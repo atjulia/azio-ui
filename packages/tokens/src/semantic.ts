@@ -41,6 +41,7 @@ const light = {
     border: {
       default: ref('{color.neutral.200}'),
       strong: ref('{color.neutral.500}'),
+      accent: ref('{color.blue.600}'),
       focus: ref('{color.blue.600}'),
       danger: ref('{color.red.600}'),
     },
@@ -82,6 +83,8 @@ const dark: Theme = {
     border: {
       default: ref('{color.neutral.800}'),
       strong: ref('{color.neutral.500}'),
+      // Mais claro que `bg.accent`: o preenchimento sozinho não chega a 3:1 sobre o fundo escuro.
+      accent: ref('{color.blue.400}'),
       focus: ref('{color.blue.400}'),
       danger: ref('{color.red.400}'),
     },

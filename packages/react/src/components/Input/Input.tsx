@@ -2,7 +2,8 @@
 
 import type { ComponentPropsWithRef } from 'react';
 import { cx } from '../../utils/cx.js';
-import { useFieldContext } from '../Field/FieldContext.js';
+import { useFieldControl } from '../Field/useFieldControl.js';
+import '../../styles/text-control.css';
 import './Input.css';
 
 /**
@@ -43,31 +44,14 @@ export interface InputProps extends Omit<ComponentPropsWithRef<'input'>, 'type' 
  * Dentro de um `Field`, recebe automaticamente `id`, `aria-describedby`, `aria-invalid`,
  * `required` e `disabled`. Props explícitas têm precedência; `aria-describedby` é combinado.
  */
-export function Input({
-  type = 'text',
-  size = 'md',
-  invalid,
-  className,
-  id,
-  required,
-  disabled,
-  'aria-describedby': ariaDescribedBy,
-  ...props
-}: InputProps) {
-  const field = useFieldContext();
-  const isInvalid = invalid ?? field?.invalid ?? false;
-  const describedBy = cx(ariaDescribedBy, field?.describedBy) || undefined;
+export function Input({ type = 'text', size = 'md', className, ...props }: InputProps) {
+  const controlProps = useFieldControl(props);
 
   return (
     <input
-      {...props}
+      {...controlProps}
       type={type}
-      id={id ?? field?.controlId}
-      required={required ?? field?.required}
-      disabled={disabled ?? field?.disabled}
-      aria-invalid={isInvalid || undefined}
-      aria-describedby={describedBy}
-      className={cx('azio-input', className)}
+      className={cx('azio-text-control azio-input', className)}
       data-size={size}
     />
   );

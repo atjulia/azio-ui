@@ -15,7 +15,9 @@ export type LabelProps = ComponentPropsWithRef<'label'>;
  * a partir do atributo `required` do controle.
  */
 export function Label({ className, children, htmlFor, ...props }: LabelProps) {
-  const field = useFieldContext();
+  const context = useFieldContext();
+  // Um grupo é nomeado pelo Legend, não por um Label.
+  const field = context?.kind === 'control' ? context : null;
 
   return (
     <label

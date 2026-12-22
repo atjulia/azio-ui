@@ -3,15 +3,16 @@
 Decisões de arquitetura do Azio, uma por arquivo. Uma ADR aceita não é editada para mudar de ideia:
 crie uma nova que a substitua e marque a antiga como `Substituída por ADR-NNNN`.
 
-| ADR                                       | Decisão                                         | Status |
-| ----------------------------------------- | ----------------------------------------------- | ------ |
-| [0001](0001-monorepo-pnpm-workspaces.md)  | Monorepo com pnpm workspaces                    | Aceita |
-| [0002](0002-design-tokens.md)             | Tokens em TS (formato DTCG) com gerador próprio | Aceita |
-| [0003](0003-estrategia-de-estilo.md)      | CSS puro com prefixo, camadas e data-attributes | Aceita |
-| [0004](0004-api-de-componentes.md)        | Convenções de API dos componentes React         | Aceita |
-| [0005](0005-acessibilidade.md)            | Acessibilidade como requisito verificado        | Aceita |
-| [0006](0006-distribuicao-e-escopo-npm.md) | Escopo `@azio-ui` e formato de distribuição     | Aceita |
-| [0007](0007-composicao-de-formularios.md) | Composição de campos: Field, Label, Input       | Aceita |
+| ADR                                           | Decisão                                         | Status |
+| --------------------------------------------- | ----------------------------------------------- | ------ |
+| [0001](0001-monorepo-pnpm-workspaces.md)      | Monorepo com pnpm workspaces                    | Aceita |
+| [0002](0002-design-tokens.md)                 | Tokens em TS (formato DTCG) com gerador próprio | Aceita |
+| [0003](0003-estrategia-de-estilo.md)          | CSS puro com prefixo, camadas e data-attributes | Aceita |
+| [0004](0004-api-de-componentes.md)            | Convenções de API dos componentes React         | Aceita |
+| [0005](0005-acessibilidade.md)                | Acessibilidade como requisito verificado        | Aceita |
+| [0006](0006-distribuicao-e-escopo-npm.md)     | Escopo `@azio-ui` e formato de distribuição     | Aceita |
+| [0007](0007-composicao-de-formularios.md)     | Composição de campos: Field, Label, Input       | Aceita |
+| [0008](0008-controles-de-escolha-e-grupos.md) | Checkbox, Radio e grupos com Fieldset           | Aceita |
 
 ## Modelo
 

@@ -1,0 +1,31 @@
+@layer azio.components {
+  .azio-fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: var(--azio-space-3);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .azio-legend {
+    /* O `gap` do fieldset não se aplica ao legend. */
+    margin-block-end: var(--azio-space-3);
+    padding: 0;
+    color: var(--azio-color-text);
+    font-family: var(--azio-font-family-sans);
+    font-size: var(--azio-font-size-sm);
+    font-weight: var(--azio-font-weight-semibold);
+    line-height: var(--azio-font-line-height-tight);
+  }
+
+  .azio-legend[data-disabled] {
+    color: var(--azio-color-text-disabled);
+  }
+
+  .azio-legend__required {
+    margin-inline-start: var(--azio-space-1);
+    color: var(--azio-color-text-danger);
+  }
+}

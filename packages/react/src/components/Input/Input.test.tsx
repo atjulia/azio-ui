@@ -39,6 +39,11 @@ describe('Input', () => {
     expect(screen.getByRole('textbox')).not.toHaveAttribute('aria-invalid');
   });
 
+  it('respeita aria-invalid passado diretamente', () => {
+    render(<Input aria-label="Nome" aria-invalid="grammar" />);
+    expect(screen.getByRole('textbox')).toHaveAttribute('aria-invalid', 'grammar');
+  });
+
   it('desabilitado não recebe foco nem digitação', async () => {
     const user = userEvent.setup();
     render(<Input aria-label="Nome" disabled />);

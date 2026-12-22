@@ -1,0 +1,80 @@
+@layer azio.components {
+  /*
+   * Base visual dos controles de escolha (Checkbox, Radio). São inputs nativos: teclado,
+   * formulário e leitor de tela vêm do navegador; aqui só muda a aparência.
+   */
+  .azio-choice {
+    --_bg: var(--azio-color-bg-surface);
+    --_border: var(--azio-color-border-strong);
+    --_mark: var(--azio-color-text-on-accent);
+
+    appearance: none;
+    display: inline-grid;
+    flex-shrink: 0;
+    place-content: center;
+    box-sizing: border-box;
+    inline-size: var(--azio-space-5);
+    block-size: var(--azio-space-5);
+    margin: 0;
+    border: 1px solid var(--_border);
+    background-color: var(--_bg);
+    cursor: pointer;
+    transition-property: background-color, border-color;
+    transition-duration: var(--azio-duration-fast);
+    transition-timing-function: ease-out;
+  }
+
+  /* A marca de cada controle (✓, – ou ponto). */
+  .azio-choice::before {
+    content: '';
+    visibility: hidden;
+    background-color: var(--_mark);
+  }
+
+  /*
+   * Estados com `:where()`: todos têm a mesma especificidade, então vale a ordem do arquivo
+   * (marcado < inválido < desabilitado). O filtro por tipo existe porque um radio também é
+   * `:indeterminate` enquanto nenhuma opção do grupo foi escolhida.
+   */
+  .azio-choice:where(:checked, [type='checkbox']:indeterminate) {
+    --_bg: var(--azio-color-bg-accent);
+    --_border: var(--azio-color-border-accent);
+  }
+
+  .azio-choice:where(:checked, [type='checkbox']:indeterminate)::before {
+    visibility: visible;
+  }
+
+  .azio-choice:focus-visible {
+    outline: 2px solid var(--azio-color-border-focus);
+    outline-offset: 2px;
+  }
+
+  .azio-choice:where([aria-invalid='true'], [role='radiogroup'][aria-invalid='true'] *) {
+    --_border: var(--azio-color-border-danger);
+  }
+
+  .azio-choice:where(:disabled) {
+    --_bg: var(--azio-color-bg-disabled);
+    --_border: var(--azio-color-border);
+    --_mark: var(--azio-color-text-disabled);
+    cursor: not-allowed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .azio-choice {
+      transition: none;
+    }
+  }
+
+  /* No alto contraste do sistema, o controle nativo já é o mais legível. */
+  @media (forced-colors: active) {
+    .azio-choice {
+      appearance: auto;
+    }
+
+    .azio-choice::before {
+      content: none;
+    }
+  }
+}

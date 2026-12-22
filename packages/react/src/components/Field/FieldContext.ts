@@ -3,6 +3,11 @@
 import { createContext, useContext } from 'react';
 
 export interface FieldContextValue {
+  /**
+   * `control`: `Field`, dono de um único controle. `group`: `Fieldset`/`RadioGroup`, dono de
+   * vários. Label e controles só se ligam a `control`; descrição e erro servem aos dois.
+   */
+  kind: 'control' | 'group';
   /** `id` do controle (Input etc.), usado pelo `htmlFor` do Label. */
   controlId: string;
   descriptionId: string;

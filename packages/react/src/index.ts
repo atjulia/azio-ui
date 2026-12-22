@@ -4,6 +4,9 @@ import './styles/base.css';
 export { Button } from './components/Button/index.js';
 export type { ButtonProps, ButtonSize, ButtonVariant } from './components/Button/index.js';
 
+export { Checkbox } from './components/Checkbox/index.js';
+export type { CheckboxProps } from './components/Checkbox/index.js';
+
 export { Field, FieldDescription, FieldError } from './components/Field/index.js';
 export type {
   FieldDescriptionProps,
@@ -11,8 +14,17 @@ export type {
   FieldProps,
 } from './components/Field/index.js';
 
+export { Fieldset, Legend } from './components/Fieldset/index.js';
+export type { FieldsetProps, LegendProps } from './components/Fieldset/index.js';
+
 export { Input } from './components/Input/index.js';
 export type { InputProps, InputSize, InputType } from './components/Input/index.js';
 
 export { Label } from './components/Label/index.js';
 export type { LabelProps } from './components/Label/index.js';
+
+export { Radio, RadioGroup } from './components/RadioGroup/index.js';
+export type { RadioGroupProps, RadioProps } from './components/RadioGroup/index.js';
+
+export { Textarea } from './components/Textarea/index.js';
+export type { TextareaProps } from './components/Textarea/index.js';

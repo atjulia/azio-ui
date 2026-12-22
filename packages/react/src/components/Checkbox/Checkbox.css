@@ -1,0 +1,16 @@
+@layer azio.components {
+  /* Aparência e estados: `styles/choice-control.css`. */
+  .azio-checkbox {
+    border-radius: var(--azio-radius-sm);
+  }
+
+  .azio-checkbox::before {
+    inline-size: var(--azio-space-3);
+    block-size: var(--azio-space-3);
+    clip-path: polygon(14% 47%, 4% 58%, 38% 90%, 97% 22%, 86% 12%, 37% 68%);
+  }
+
+  .azio-checkbox:indeterminate::before {
+    clip-path: inset(42% 8%);
+  }
+}

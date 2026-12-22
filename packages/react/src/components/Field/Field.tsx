@@ -1,10 +1,10 @@
 'use client';
 
-import { useId, useLayoutEffect, useMemo, useState } from 'react';
+import { useLayoutEffect } from 'react';
 import type { ComponentPropsWithRef } from 'react';
 import { cx } from '../../utils/cx.js';
 import { FieldContext, useFieldContext } from './FieldContext.js';
-import type { FieldContextValue } from './FieldContext.js';
+import { useFieldState } from './useFieldState.js';
 import './Field.css';
 
 export interface FieldProps extends ComponentPropsWithRef<'div'> {
@@ -17,7 +17,13 @@ export interface FieldProps extends ComponentPropsWithRef<'div'> {
   invalid?: boolean;
   /** Campo obrigatório: o controle recebe `required` e o Label mostra o indicador. */
   required?: boolean;
+  /** Desabilita o controle. Dentro de um grupo (`Fieldset`, `RadioGroup`), herda o do grupo. */
   disabled?: boolean;
+  /**
+   * `vertical` para campos de texto; `horizontal` para controles com o rótulo ao lado
+   * (Checkbox, Radio). A descrição e o erro ficam alinhados ao rótulo.
+   */
+  orientation?: 'vertical' | 'horizontal';
 }
 
 /**
@@ -38,39 +44,30 @@ export function Field({
   id,
   invalid = false,
   required = false,
-  disabled = false,
+  disabled,
+  orientation = 'vertical',
   className,
   ...props
 }: FieldProps) {
-  const generatedId = useId();
-  const controlId = id ?? `azio-field-${generatedId}`;
-  const [hasDescription, setHasDescription] = useState(false);
-  const [hasError, setHasError] = useState(false);
-
-  const context = useMemo<FieldContextValue>(() => {
-    const descriptionId = `${controlId}-description`;
-    const errorId = `${controlId}-error`;
-    const ids = [hasDescription && descriptionId, hasError && errorId].filter(Boolean);
-    return {
-      controlId,
-      descriptionId,
-      errorId,
-      invalid,
-      required,
-      disabled,
-      describedBy: ids.length > 0 ? ids.join(' ') : undefined,
-      setHasDescription,
-      setHasError,
-    };
-  }, [controlId, invalid, required, disabled, hasDescription, hasError]);
+  const parent = useFieldContext();
+  const inheritedDisabled = parent?.kind === 'group' && parent.disabled;
+  const isDisabled = disabled ?? inheritedDisabled;
+  const context = useFieldState({
+    kind: 'control',
+    id,
+    invalid,
+    required,
+    disabled: isDisabled,
+  });
 
   return (
     <FieldContext value={context}>
       <div
         {...props}
         className={cx('azio-field', className)}
+        data-orientation={orientation}
         data-invalid={invalid || undefined}
-        data-disabled={disabled || undefined}
+        data-disabled={isDisabled || undefined}
       />
     </FieldContext>
   );

@@ -6,6 +6,28 @@
     min-inline-size: 0;
   }
 
+  /* Controle na primeira coluna; rótulo, descrição e erro na segunda. */
+  .azio-field[data-orientation='horizontal'] {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--azio-space-1) var(--azio-space-2);
+    align-items: start;
+  }
+
+  .azio-field[data-orientation='horizontal'] > * {
+    grid-column: 2;
+  }
+
+  .azio-field[data-orientation='horizontal'] > .azio-choice {
+    grid-row: 1;
+    grid-column: 1;
+  }
+
+  /* Primeira linha do rótulo com a mesma altura do controle. */
+  .azio-field[data-orientation='horizontal'] > .azio-label {
+    line-height: var(--azio-space-5);
+  }
+
   .azio-field-description,
   .azio-field-error {
     margin: 0;
