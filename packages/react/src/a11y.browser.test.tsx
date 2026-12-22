@@ -1,0 +1,89 @@
+import { render } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import { axeViolations } from '../test/axe.js';
+import {
+  Button,
+  Checkbox,
+  Dialog,
+  DialogActions,
+  DialogClose,
+  DialogDescription,
+  DialogTitle,
+  Field,
+  FieldDescription,
+  FieldError,
+  Fieldset,
+  Input,
+  Label,
+  Legend,
+  Radio,
+  RadioGroup,
+  Switch,
+  Textarea,
+} from './index.js';
+
+/** Todos os componentes, com o CSS real. Inclua aqui cada componente novo. */
+function Gallery() {
+  return (
+    <main style={{ background: 'var(--azio-color-bg-canvas)' }}>
+      <Button>Primário</Button>
+      <Button variant="secondary">Secundário</Button>
+      <Button variant="ghost">Ghost</Button>
+      <Button variant="danger">Excluir</Button>
+      <Field invalid required>
+        <Label>Nome</Label>
+        <Input placeholder="Seu nome" />
+        <FieldDescription>Como no documento.</FieldDescription>
+        <FieldError>Informe o nome.</FieldError>
+      </Field>
+      <Field>
+        <Label>Mensagem</Label>
+        <Textarea placeholder="Escreva aqui" />
+      </Field>
+      <Fieldset>
+        <Legend>Preferências</Legend>
+        <Field orientation="horizontal">
+          <Checkbox defaultChecked />
+          <Label>Novidades</Label>
+        </Field>
+        <Field orientation="horizontal">
+          <Switch defaultChecked />
+          <Label>Modo compacto</Label>
+        </Field>
+      </Fieldset>
+      <RadioGroup invalid required>
+        <Legend>Plano</Legend>
+        <Field orientation="horizontal">
+          <Radio value="mensal" />
+          <Label>Mensal</Label>
+        </Field>
+        <FieldError>Escolha um plano.</FieldError>
+      </RadioGroup>
+    </main>
+  );
+}
+
+describe.each(['light', 'dark'])('acessibilidade no tema %s, com contraste', (theme) => {
+  it('componentes na página', async () => {
+    document.documentElement.dataset['theme'] = theme;
+    const { container } = render(<Gallery />);
+    expect(await axeViolations(container, { contrast: true })).toEqual([]);
+  });
+
+  it('diálogo aberto', async () => {
+    document.documentElement.dataset['theme'] = theme;
+    const { container } = render(
+      <Dialog open>
+        <DialogTitle>Excluir projeto?</DialogTitle>
+        <DialogDescription>Esta ação não pode ser desfeita.</DialogDescription>
+        <DialogActions>
+          <DialogClose>Cancelar</DialogClose>
+          <Button variant="danger">Excluir</Button>
+        </DialogActions>
+      </Dialog>,
+    );
+    const dialog = container.querySelector('dialog')!;
+    await Promise.all(dialog.getAnimations().map((animation) => animation.finished));
+    expect(await axeViolations(container, { contrast: true })).toEqual([]);
+  });
+});

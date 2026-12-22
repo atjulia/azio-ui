@@ -20,8 +20,10 @@ consistentes. Foco inicial em Web (React), com arquitetura preparada para React 
 
 ```sh
 pnpm install
+pnpm test:browser:install  # navegadores dos testes (uma vez)
 pnpm dev          # Storybook em http://localhost:6006
-pnpm test         # testes de todos os pacotes
+pnpm test         # testes unitários de todos os pacotes
+pnpm test:browser # testes em Chromium, Firefox e WebKit
 pnpm build        # build dos pacotes
 pnpm check        # formatação + lint + build + typecheck + testes (rode antes de abrir PR)
 ```

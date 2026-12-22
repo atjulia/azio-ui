@@ -71,7 +71,7 @@ export interface DialogProps extends ComponentPropsWithRef<'dialog'> {
  *   <DialogDescription>Esta ação não pode ser desfeita.</DialogDescription>
  *   <DialogActions>
  *     <DialogClose>Cancelar</DialogClose>
- *     <Button onClick={handleDelete}>Excluir</Button>
+ *     <Button variant="danger" onClick={handleDelete}>Excluir</Button>
  *   </DialogActions>
  * </Dialog>
  * ```
@@ -79,6 +79,7 @@ export interface DialogProps extends ComponentPropsWithRef<'dialog'> {
 export function Dialog({
   open,
   onClose,
+  onFocus,
   closedby = 'closerequest',
   size = 'md',
   className,
@@ -136,6 +137,15 @@ export function Dialog({
           // que é assíncrono, chegou (acontece no StrictMode): não foi ação da pessoa.
           if (open === false || event.currentTarget.open) return;
           onClose?.(event);
+        }}
+        onFocus={(event) => {
+          onFocus?.(event);
+          // O Safari não rola até um campo coberto pelo rodapé fixo (ver `scroll-margin` no CSS).
+          // Só no foco visível: rolar no clique tiraria o alvo de baixo do cursor. O jsdom não
+          // tem `scrollIntoView`.
+          if (event.target !== event.currentTarget && event.target.matches(':focus-visible')) {
+            event.target.scrollIntoView?.({ block: 'nearest' });
+          }
         }}
         className={cx('azio-dialog', className)}
         data-size={size}

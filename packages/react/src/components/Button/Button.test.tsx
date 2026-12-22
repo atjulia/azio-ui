@@ -93,7 +93,7 @@ describe('Button', () => {
     expect(button).not.toHaveFocus();
   });
 
-  it.each<ButtonVariant>(['primary', 'secondary', 'ghost'])(
+  it.each<ButtonVariant>(['primary', 'secondary', 'ghost', 'danger'])(
     'variante %s não tem violações de acessibilidade',
     async (variant) => {
       const { container } = render(<Button variant={variant}>Botão</Button>);

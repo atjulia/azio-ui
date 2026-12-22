@@ -36,7 +36,9 @@ function ConfirmExample(props: DialogProps) {
         </DialogDescription>
         <DialogActions>
           <DialogClose>Cancelar</DialogClose>
-          <Button onClick={() => setOpen(false)}>Excluir</Button>
+          <Button variant="danger" onClick={() => setOpen(false)}>
+            Excluir
+          </Button>
         </DialogActions>
       </Dialog>
     </>

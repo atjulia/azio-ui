@@ -49,6 +49,13 @@
     --_fg: var(--azio-color-text-on-accent);
   }
 
+  .azio-button[data-variant='danger'] {
+    --_bg: var(--azio-color-bg-danger);
+    --_bg-hover: var(--azio-color-bg-danger-hover);
+    --_bg-active: var(--azio-color-bg-danger-active);
+    --_fg: var(--azio-color-text-on-danger);
+  }
+
   .azio-button[data-variant='secondary'] {
     --_bg: var(--azio-color-bg-surface);
     --_border: var(--azio-color-border-strong);

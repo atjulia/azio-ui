@@ -109,8 +109,11 @@
     background-color: var(--azio-color-bg-surface);
   }
 
-  /* Um campo que recebe foco rola para acima do rodapé fixo, não para trás dele. */
-  .azio-dialog:has(.azio-dialog-actions) :focus:not(.azio-dialog-actions *) {
+  /*
+   * Um campo que recebe foco rola para acima do rodapé fixo, não para trás dele. O Safari só
+   * respeita esta margem na rolagem pedida pelo `onFocus` do Dialog.
+   */
+  .azio-dialog:has(.azio-dialog-actions) :not(.azio-dialog-actions, .azio-dialog-actions *) {
     scroll-margin-block-end: calc(var(--azio-space-10) + 3 * var(--_padding));
   }
 

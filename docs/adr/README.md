@@ -14,6 +14,7 @@ crie uma nova que a substitua e marque a antiga como `Substituída por ADR-NNNN`
 | [0007](0007-composicao-de-formularios.md)     | Composição de campos: Field, Label, Input       | Aceita |
 | [0008](0008-controles-de-escolha-e-grupos.md) | Checkbox, Radio e grupos com Fieldset           | Aceita |
 | [0009](0009-dialog-nativo.md)                 | Dialog sobre o `<dialog>` nativo                | Aceita |
+| [0010](0010-testes-no-navegador.md)           | Testes no navegador com Vitest e Playwright     | Aceita |
 
 ## Modelo
 

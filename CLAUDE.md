@@ -19,8 +19,10 @@ arquitetura; decisão nova ou mudança de decisão vira ADR nova.
 - Estrutura de componente: `Name.tsx`, `Name.css`, `Name.test.tsx`, `Name.stories.tsx`, `index.ts`.
 - CSS: classe `azio-<nome>` dentro de `@layer azio.components`; variantes via `data-*`;
   propriedades privadas `--_*`.
-- Diálogos seguem a ADR 0009 (`<dialog>` nativo). O jsdom não tem `showModal`: os testes usam
-  `installDialogStub()` (`test/dialog.ts`); foco, Esc e fundo precisam ser conferidos no navegador.
+- Diálogos seguem a ADR 0009 (`<dialog>` nativo). O jsdom não tem `showModal`: os testes unitários
+  usam `installDialogStub()` (`test/dialog.ts`).
+- Foco, teclado nativo, rolagem, layout e RTL são testados em `*.browser.test.tsx` (ADR 0010).
+  Componente novo entra em `src/a11y.browser.test.tsx`.
 - RTL: use propriedades lógicas (`inset-inline-start`, `padding-inline`), nunca `:dir()` nem
   `translate` horizontal. O build converte `:dir()` em `:lang()`, que ignora o atributo `dir`.
 - Props estendem o elemento nativo (`ComponentPropsWithRef<'el'>`); `ref` como prop (sem
@@ -38,4 +40,5 @@ arquitetura; decisão nova ou mudança de decisão vira ADR nova.
 
 ## Verificação
 
-`pnpm check` precisa passar (prettier, eslint, build, typecheck, testes).
+`pnpm check` precisa passar (prettier, eslint, build, typecheck, testes unitários e no navegador).
+Na primeira vez, `pnpm test:browser:install`.

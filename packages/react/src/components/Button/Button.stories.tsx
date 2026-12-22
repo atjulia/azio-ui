@@ -11,7 +11,7 @@ const meta = {
     onClick: fn(),
   },
   argTypes: {
-    variant: { control: 'inline-radio', options: ['primary', 'secondary', 'ghost'] },
+    variant: { control: 'inline-radio', options: ['primary', 'secondary', 'ghost', 'danger'] },
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
     disabled: { control: 'boolean' },
   },
@@ -30,6 +30,10 @@ export const Secondary: Story = {
 
 export const Ghost: Story = {
   args: { variant: 'ghost' },
+};
+
+export const Danger: Story = {
+  args: { variant: 'danger', children: 'Excluir projeto' },
 };
 
 export const Sizes: Story = {
@@ -54,6 +58,7 @@ export const Disabled: Story = {
       <Button {...args} variant="primary" disabled />
       <Button {...args} variant="secondary" disabled />
       <Button {...args} variant="ghost" disabled />
+      <Button {...args} variant="danger" disabled />
     </div>
   ),
 };

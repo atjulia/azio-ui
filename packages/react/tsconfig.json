@@ -4,8 +4,8 @@
     "module": "esnext",
     "moduleResolution": "bundler",
     "jsx": "react-jsx",
-    "types": ["vite/client"],
+    "types": ["vite/client", "node"],
     "noEmit": true
   },
-  "include": ["src", "test", "vite.config.ts", "vitest.setup.ts"]
+  "include": ["src", "test", "vite.config.ts", "vitest.setup.ts", "vitest.browser.setup.ts"]
 }

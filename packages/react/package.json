@@ -20,8 +20,10 @@
   "scripts": {
     "build": "rm -rf dist && vite build && tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
-    "test:watch": "vitest"
+    "test": "vitest run --project unit",
+    "test:watch": "vitest --project unit",
+    "test:browser": "vitest run --project browser",
+    "test:browser:install": "PLAYWRIGHT_SKIP_BROWSER_GC=1 playwright install chromium firefox webkit"
   },
   "peerDependencies": {
     "react": "^19.0.0",
@@ -36,11 +38,14 @@
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.15",
+    "@types/node": "^22.20.8",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "@vitest/browser-playwright": "^5.1.2",
     "axe-core": "^4.14.1",
     "jsdom": "^31.3.0",
+    "playwright": "^1.66.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "storybook": "^11.0.7",

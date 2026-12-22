@@ -11,11 +11,13 @@
     "dev": "pnpm --filter @azio-ui/tokens build && pnpm --filter docs dev",
     "docs:build": "pnpm build && pnpm --filter docs build",
     "test": "pnpm -r test",
+    "test:browser": "pnpm --filter @azio-ui/react test:browser",
+    "test:browser:install": "pnpm --filter @azio-ui/react test:browser:install",
     "typecheck": "pnpm -r typecheck",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "pnpm format:check && pnpm lint && pnpm build && pnpm typecheck && pnpm test"
+    "check": "pnpm format:check && pnpm lint && pnpm build && pnpm typecheck && pnpm test && pnpm test:browser"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
