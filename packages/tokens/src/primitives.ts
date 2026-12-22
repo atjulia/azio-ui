@@ -15,6 +15,8 @@ export const primitives = {
   color: {
     white: color('#ffffff'),
     black: color('#000000'),
+    /** Película sobre a página enquanto um diálogo está aberto. */
+    scrim: color('rgb(18 20 23 / 0.6)'),
     neutral: scale({
       50: '#f7f8fa',
       100: '#eef0f3',

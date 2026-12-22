@@ -18,6 +18,7 @@ const light = {
       surface: ref('{color.white}'),
       subtle: ref('{color.neutral.100}'),
       disabled: ref('{color.neutral.100}'),
+      overlay: ref('{color.scrim}'),
       neutral: {
         hover: ref('{color.neutral.100}'),
         active: ref('{color.neutral.200}'),
@@ -58,6 +59,7 @@ const dark: Theme = {
       surface: ref('{color.neutral.900}'),
       subtle: ref('{color.neutral.800}'),
       disabled: ref('{color.neutral.800}'),
+      overlay: ref('{color.scrim}'),
       neutral: {
         hover: ref('{color.neutral.800}'),
         active: ref('{color.neutral.700}'),

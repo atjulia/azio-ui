@@ -1,8 +1,8 @@
 'use client';
 
-import { useLayoutEffect } from 'react';
 import type { ComponentPropsWithRef } from 'react';
 import { cx } from '../../utils/cx.js';
+import { useRegister } from '../../utils/useRegister.js';
 import { FieldContext, useFieldContext } from './FieldContext.js';
 import { useFieldState } from './useFieldState.js';
 import './Field.css';
@@ -71,15 +71,6 @@ export function Field({
       />
     </FieldContext>
   );
-}
-
-/** Registra no Field a presença de um elemento descritivo enquanto ele está montado. */
-function useRegister(register: ((present: boolean) => void) | undefined) {
-  useLayoutEffect(() => {
-    if (!register) return;
-    register(true);
-    return () => register(false);
-  }, [register]);
 }
 
 export type FieldDescriptionProps = ComponentPropsWithRef<'p'>;

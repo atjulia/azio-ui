@@ -7,6 +7,22 @@ export type { ButtonProps, ButtonSize, ButtonVariant } from './components/Button
 export { Checkbox } from './components/Checkbox/index.js';
 export type { CheckboxProps } from './components/Checkbox/index.js';
 
+export {
+  Dialog,
+  DialogActions,
+  DialogClose,
+  DialogDescription,
+  DialogTitle,
+} from './components/Dialog/index.js';
+export type {
+  DialogActionsProps,
+  DialogCloseProps,
+  DialogDescriptionProps,
+  DialogProps,
+  DialogSize,
+  DialogTitleProps,
+} from './components/Dialog/index.js';
+
 export { Field, FieldDescription, FieldError } from './components/Field/index.js';
 export type {
   FieldDescriptionProps,

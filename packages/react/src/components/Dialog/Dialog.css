@@ -1,0 +1,123 @@
+@layer azio.components {
+  .azio-dialog {
+    --_width: 32rem;
+    --_padding: var(--azio-space-6);
+
+    box-sizing: border-box;
+    inline-size: calc(100% - var(--azio-space-8));
+    max-inline-size: var(--_width);
+    max-block-size: calc(100dvb - var(--azio-space-8));
+    margin: auto;
+    padding: var(--_padding);
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--azio-color-border);
+    border-radius: var(--azio-radius-lg);
+    background-color: var(--azio-color-bg-surface);
+    color: var(--azio-color-text);
+    font-family: var(--azio-font-family-sans);
+    font-size: var(--azio-font-size-sm);
+    line-height: var(--azio-font-line-height-normal);
+    box-shadow: var(--azio-shadow-lg);
+
+    /* Entrada e saída. `allow-discrete` mantém o diálogo visível até a saída terminar. */
+    opacity: 0;
+    translate: 0 var(--azio-space-2);
+    transition-property: opacity, translate, overlay, display;
+    transition-duration: var(--azio-duration-normal);
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+
+  .azio-dialog[data-size='sm'] {
+    --_width: 24rem;
+  }
+
+  .azio-dialog[data-size='lg'] {
+    --_width: 48rem;
+  }
+
+  .azio-dialog::backdrop {
+    background-color: var(--azio-color-bg-overlay);
+    opacity: 0;
+    transition-property: opacity, overlay, display;
+    transition-duration: var(--azio-duration-normal);
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+
+  .azio-dialog[open] {
+    opacity: 1;
+    translate: 0;
+  }
+
+  .azio-dialog[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .azio-dialog[open] {
+      opacity: 0;
+      translate: 0 var(--azio-space-2);
+    }
+
+    .azio-dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  /* O foco vai para o próprio diálogo quando não há nada focável dentro dele. */
+  .azio-dialog:focus-visible {
+    outline: 2px solid var(--azio-color-border-focus);
+    outline-offset: 2px;
+  }
+
+  /* Trava a rolagem da página ao fundo. */
+  :root:has(.azio-dialog:modal) {
+    overflow: hidden;
+  }
+
+  .azio-dialog-title {
+    margin: 0;
+    font-size: var(--azio-font-size-lg);
+    font-weight: var(--azio-font-weight-semibold);
+    line-height: var(--azio-font-line-height-tight);
+  }
+
+  .azio-dialog-description {
+    margin: 0;
+    margin-block-start: var(--azio-space-2);
+    color: var(--azio-color-text-subtle);
+  }
+
+  .azio-dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--azio-space-2);
+    /*
+     * Fixo no rodapé, ocupando também o espaço interno do diálogo. Em conteúdo longo, as ações
+     * ficam sempre à vista, e o foco inicial em um botão não rola o diálogo até o fim.
+     */
+    position: sticky;
+    inset-block-end: calc(-1 * var(--_padding));
+    margin-inline: calc(-1 * var(--_padding));
+    /* A margem deixa espaço para o contorno de foco do elemento logo acima. */
+    margin-block: var(--azio-space-2) calc(-1 * var(--_padding));
+    padding: var(--_padding);
+    padding-block-start: var(--azio-space-4);
+    background-color: var(--azio-color-bg-surface);
+  }
+
+  /* Um campo que recebe foco rola para acima do rodapé fixo, não para trás dele. */
+  .azio-dialog:has(.azio-dialog-actions) :focus:not(.azio-dialog-actions *) {
+    scroll-margin-block-end: calc(var(--azio-space-10) + 3 * var(--_padding));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .azio-dialog,
+    .azio-dialog::backdrop {
+      transition: none;
+    }
+  }
+}
