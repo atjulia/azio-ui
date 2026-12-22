@@ -1,0 +1,75 @@
+@layer azio.components {
+  /* Estados e foco: `styles/choice-control.css`. Aqui, o trilho e o botão deslizante. */
+  .azio-switch {
+    --_thumb: var(--azio-space-3);
+
+    justify-content: start;
+    inline-size: var(--azio-space-10);
+    /* Mesma folga em volta do botão nos quatro lados, descontando a borda de 1px. */
+    padding-inline: calc((var(--azio-space-5) - var(--_thumb)) / 2 - 1px);
+    border-radius: var(--azio-radius-full);
+  }
+
+  .azio-switch:where(:enabled:not(:checked)) {
+    --_mark: var(--azio-color-border-strong);
+  }
+
+  .azio-switch::before {
+    visibility: visible;
+    position: relative;
+    inset-inline-start: 0;
+    inline-size: var(--_thumb);
+    block-size: var(--_thumb);
+    border-radius: var(--azio-radius-full);
+    transition: inset-inline-start var(--azio-duration-fast) ease-out;
+  }
+
+  /*
+   * Percurso: largura do trilho menos a altura (o botão e as folgas ocupam um quadrado).
+   * `inset-inline-start` em vez de `translate`, que não acompanha a direção do texto (RTL).
+   */
+  .azio-switch:where(:checked)::before {
+    inset-inline-start: calc(var(--azio-space-10) - var(--azio-space-5));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .azio-switch::before {
+      transition: none;
+    }
+  }
+
+  /*
+   * O navegador não tem um switch nativo para o alto contraste (cairia em um checkbox
+   * esticado), então o desenho é mantido com as cores do sistema.
+   */
+  @media (forced-colors: active) {
+    .azio-switch {
+      --_bg: Canvas;
+      --_border: ButtonText;
+      --_mark: ButtonText;
+
+      appearance: none;
+      forced-color-adjust: none;
+    }
+
+    .azio-switch::before {
+      content: '';
+    }
+
+    .azio-switch:where(:checked) {
+      --_bg: Highlight;
+      --_border: Highlight;
+      --_mark: HighlightText;
+    }
+
+    .azio-switch:where(:disabled) {
+      --_bg: Canvas;
+      --_border: GrayText;
+      --_mark: GrayText;
+    }
+
+    .azio-switch:focus-visible {
+      outline-color: Highlight;
+    }
+  }
+}

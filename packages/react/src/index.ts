@@ -26,5 +26,8 @@ export type { LabelProps } from './components/Label/index.js';
 export { Radio, RadioGroup } from './components/RadioGroup/index.js';
 export type { RadioGroupProps, RadioProps } from './components/RadioGroup/index.js';
 
+export { Switch } from './components/Switch/index.js';
+export type { SwitchProps } from './components/Switch/index.js';
+
 export { Textarea } from './components/Textarea/index.js';
 export type { TextareaProps } from './components/Textarea/index.js';

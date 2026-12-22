@@ -19,6 +19,8 @@ arquitetura; decisão nova ou mudança de decisão vira ADR nova.
 - Estrutura de componente: `Name.tsx`, `Name.css`, `Name.test.tsx`, `Name.stories.tsx`, `index.ts`.
 - CSS: classe `azio-<nome>` dentro de `@layer azio.components`; variantes via `data-*`;
   propriedades privadas `--_*`.
+- RTL: use propriedades lógicas (`inset-inline-start`, `padding-inline`), nunca `:dir()` nem
+  `translate` horizontal. O build converte `:dir()` em `:lang()`, que ignora o atributo `dir`.
 - Props estendem o elemento nativo (`ComponentPropsWithRef<'el'>`); `ref` como prop (sem
   `forwardRef`); `className` é combinado com `cx`; props do Azio vêm depois do spread.
 - `'use client'` no topo de todo módulo de componente que usa hooks ou contexto (RSC).
