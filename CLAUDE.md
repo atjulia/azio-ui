@@ -1,0 +1,32 @@
+# Azio — guia para agentes
+
+Design System independente (React 19 + TypeScript). Leia `docs/adr/` antes de decisões de
+arquitetura; decisão nova ou mudança de decisão vira ADR nova.
+
+## Estrutura
+
+- `packages/tokens` (`@azio-ui/tokens`): primitivos (`src/primitives.ts`) e temas semânticos
+  (`src/semantic.ts`) em TS no formato DTCG. `scripts/build-css.ts` gera `dist/tokens.css`.
+  Sem dependência de React: é o pacote que será compartilhado com React Native.
+- `packages/react` (`@azio-ui/react`): componentes Web. `Button` é a referência de padrões.
+- `apps/docs`: Storybook. Stories de componente ficam ao lado do componente.
+
+## Regras
+
+- Componentes consomem apenas tokens **semânticos** (`--azio-color-bg-accent`), nunca primitivos
+  nem valores literais de cor ou espaçamento.
+- Estrutura de componente: `Name.tsx`, `Name.css`, `Name.test.tsx`, `Name.stories.tsx`, `index.ts`.
+- CSS: classe `azio-<nome>` dentro de `@layer azio.components`; variantes via `data-*`;
+  propriedades privadas `--_*`.
+- Props estendem o elemento nativo (`ComponentPropsWithRef<'el'>`); `ref` como prop (sem
+  `forwardRef`); `className` é combinado com `cx`; props do Azio vêm depois do spread.
+- Imports relativos em `packages/react` usam extensão `.js`; em `packages/tokens`, `.ts`.
+- Todo componente tem teste de teclado/estados e `axeViolations(container)` vazio.
+- Novo token semântico de texto ou borda: adicione o par no teste de contraste
+  (`packages/tokens/test/tokens.test.ts`).
+- Não adicione dependências sem justificar (e registrar em ADR quando for estrutural).
+- Docs e comentários em PT-BR; identificadores em inglês.
+
+## Verificação
+
+`pnpm check` precisa passar (prettier, eslint, build, typecheck, testes).

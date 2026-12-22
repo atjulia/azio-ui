@@ -1,0 +1,106 @@
+@layer azio.components {
+  /*
+   * Propriedades privadas (--_*) concentram o que muda entre variantes e tamanhos.
+   * As regras de layout ficam num lugar só; variantes só trocam valores.
+   */
+  .azio-button {
+    --_bg: transparent;
+    --_bg-hover: var(--azio-color-bg-neutral-hover);
+    --_bg-active: var(--azio-color-bg-neutral-active);
+    --_fg: var(--azio-color-text);
+    --_border: transparent;
+    --_height: var(--azio-space-10);
+    --_padding-x: var(--azio-space-4);
+    --_font-size: var(--azio-font-size-sm);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--azio-space-2);
+    box-sizing: border-box;
+    min-block-size: var(--_height);
+    padding-block: 0;
+    padding-inline: var(--_padding-x);
+    margin: 0;
+    /* Borda sempre presente (mesmo transparente): mantém o tamanho estável entre
+       variantes e fica visível no modo de alto contraste (forced-colors). */
+    border: 1px solid var(--_border);
+    border-radius: var(--azio-radius-md);
+    background-color: var(--_bg);
+    color: var(--_fg);
+    font-family: var(--azio-font-family-sans);
+    font-size: var(--_font-size);
+    font-weight: var(--azio-font-weight-medium);
+    line-height: var(--azio-font-line-height-tight);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition-property: background-color, border-color, color;
+    transition-duration: var(--azio-duration-fast);
+    transition-timing-function: ease-out;
+  }
+
+  /* Variantes */
+  .azio-button[data-variant='primary'] {
+    --_bg: var(--azio-color-bg-accent);
+    --_bg-hover: var(--azio-color-bg-accent-hover);
+    --_bg-active: var(--azio-color-bg-accent-active);
+    --_fg: var(--azio-color-text-on-accent);
+  }
+
+  .azio-button[data-variant='secondary'] {
+    --_bg: var(--azio-color-bg-surface);
+    --_border: var(--azio-color-border-strong);
+  }
+
+  /* `ghost` usa os valores padrão. */
+
+  /* Tamanhos (sm = 32 px, acima do mínimo de 24 px do WCAG 2.5.8) */
+  .azio-button[data-size='sm'] {
+    --_height: var(--azio-space-8);
+    --_padding-x: var(--azio-space-3);
+  }
+
+  .azio-button[data-size='lg'] {
+    --_height: var(--azio-space-12);
+    --_padding-x: var(--azio-space-5);
+    --_font-size: var(--azio-font-size-md);
+  }
+
+  /* Estados. Hover só em dispositivos com hover real, para não "grudar" no toque. */
+  @media (hover: hover) {
+    .azio-button:hover:not(:disabled) {
+      background-color: var(--_bg-hover);
+    }
+  }
+
+  .azio-button:active:not(:disabled) {
+    background-color: var(--_bg-active);
+  }
+
+  .azio-button:focus-visible {
+    outline: 2px solid var(--azio-color-border-focus);
+    outline-offset: 2px;
+  }
+
+  .azio-button:disabled {
+    --_bg: var(--azio-color-bg-disabled);
+    --_fg: var(--azio-color-text-disabled);
+    --_border: transparent;
+    cursor: not-allowed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .azio-button {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .azio-button:disabled {
+      color: GrayText;
+      border-color: GrayText;
+    }
+  }
+}

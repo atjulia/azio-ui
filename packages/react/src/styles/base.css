@@ -1,0 +1,7 @@
+/*
+ * Ordem das camadas do Azio. Estilos do consumidor fora de camadas sempre vencem,
+ * sem precisar de !important.
+ */
+@layer azio.tokens, azio.components;
+
+@import '@azio-ui/tokens/tokens.css';

@@ -1,0 +1,6 @@
+/* Fundo e texto do canvas seguem o tema ativo. */
+body {
+  background-color: var(--azio-color-bg-canvas);
+  color: var(--azio-color-text);
+  font-family: var(--azio-font-family-sans);
+}

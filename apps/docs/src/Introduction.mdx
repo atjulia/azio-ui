@@ -1,0 +1,41 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introdução" />
+
+# Azio
+
+Design System independente: tokens, componentes e padrões reutilizáveis, acessíveis e consistentes.
+
+## Pacotes
+
+| Pacote            | O que é                                                           |
+| ----------------- | ----------------------------------------------------------------- |
+| `@azio-ui/tokens` | Fonte da verdade visual, sem dependência de plataforma. Gera CSS. |
+| `@azio-ui/react`  | Componentes React para Web.                                       |
+
+## Uso
+
+```tsx
+import '@azio-ui/react/styles.css'; // tokens + estilos dos componentes, uma vez na raiz
+import { Button } from '@azio-ui/react';
+
+<Button variant="primary">Salvar</Button>;
+```
+
+## Temas
+
+O tema segue `prefers-color-scheme` por padrão. Para fixar um tema, aplique `data-theme="light"` ou
+`data-theme="dark"` em `<html>` ou em qualquer elemento (o tema vale para a subárvore).
+
+## Customização
+
+Os estilos do Azio ficam nas camadas CSS `azio.tokens` e `azio.components`. Qualquer CSS seu fora de
+camadas vence automaticamente, sem `!important`. Prefira sobrescrever **tokens semânticos**
+(`--azio-color-bg-accent`) em vez de classes internas.
+
+## Princípios
+
+- Acessibilidade é requisito: cada componente tem testes com axe-core, e os pares de cor dos tokens
+  têm contraste WCAG AA verificado em teste.
+- Componentes consomem apenas tokens semânticos, nunca primitivos.
+- Decisões de arquitetura ficam registradas em `docs/adr/`.
