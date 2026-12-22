@@ -1,0 +1,83 @@
+@layer azio.components {
+  /* Posição e animação: `styles/floating.css`. */
+  .azio-menu {
+    --_padding: var(--azio-space-1);
+
+    min-inline-size: 12rem;
+    max-inline-size: min(20rem, 100dvi - var(--azio-space-4));
+    max-block-size: min(20rem, 100dvb - var(--azio-space-4));
+    padding: var(--_padding);
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--azio-color-border-strong);
+    border-radius: var(--azio-radius-md);
+    outline: none;
+    background-color: var(--azio-color-bg-surface);
+    color: var(--azio-color-text);
+  }
+
+  .azio-menu-item {
+    display: flex;
+    align-items: center;
+    gap: var(--azio-space-2);
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-block-size: var(--azio-space-8);
+    margin: 0;
+    padding: var(--azio-space-1) var(--azio-space-2);
+    border: 0;
+    /* Concêntrico com o canto do menu. */
+    border-radius: calc(var(--azio-radius-md) - var(--_padding));
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    line-height: var(--azio-font-line-height-tight);
+    text-align: start;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .azio-menu-item[data-variant='danger'] {
+    color: var(--azio-color-text-danger);
+  }
+
+  /* O ponteiro também move o foco: há um só item em destaque. */
+  .azio-menu-item:focus {
+    outline: none;
+    background-color: var(--azio-color-bg-subtle);
+  }
+
+  .azio-menu-item:focus-visible {
+    outline: 2px solid var(--azio-color-border-focus);
+    outline-offset: -2px;
+  }
+
+  .azio-menu-item[aria-disabled='true'] {
+    color: var(--azio-color-text-disabled);
+    cursor: not-allowed;
+  }
+
+  .azio-menu-separator {
+    margin-block: var(--_padding);
+    margin-inline: var(--azio-space-2);
+    border: 0;
+    border-block-start: 1px solid var(--azio-color-border);
+  }
+
+  @media (pointer: coarse) {
+    .azio-menu-item {
+      min-block-size: var(--azio-space-10);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .azio-menu-item:focus {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+
+    .azio-menu-item[aria-disabled='true'] {
+      color: GrayText;
+    }
+  }
+}

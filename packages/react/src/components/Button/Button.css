@@ -81,6 +81,11 @@
     }
   }
 
+  /* Enquanto o menu que ele abriu está à vista. */
+  .azio-button[aria-expanded='true'] {
+    background-color: var(--_bg-hover);
+  }
+
   .azio-button:active:not(:disabled) {
     background-color: var(--_bg-active);
     scale: 0.97;

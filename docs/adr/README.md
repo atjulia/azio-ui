@@ -17,6 +17,7 @@ crie uma nova que a substitua e marque a antiga como `Substituída por ADR-NNNN`
 | [0010](0010-testes-no-navegador.md)           | Testes no navegador com Vitest e Playwright     | Aceita |
 | [0011](0011-linguagem-visual.md)              | Linguagem visual: Camada neutra                 | Aceita |
 | [0012](0012-dtcg-2025-10.md)                  | Tokens no formato DTCG 2025.10                  | Aceita |
+| [0013](0013-camadas-flutuantes.md)            | Tooltip e Menu com Popover e âncora CSS         | Aceita |
 
 ## Modelo
 

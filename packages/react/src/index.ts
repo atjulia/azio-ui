@@ -39,6 +39,15 @@ export type { InputProps, InputSize, InputType } from './components/Input/index.
 export { Label } from './components/Label/index.js';
 export type { LabelProps } from './components/Label/index.js';
 
+export { Menu, MenuItem, MenuList, MenuSeparator, MenuTrigger } from './components/Menu/index.js';
+export type {
+  MenuItemProps,
+  MenuListProps,
+  MenuProps,
+  MenuSeparatorProps,
+  MenuTriggerProps,
+} from './components/Menu/index.js';
+
 export { Radio, RadioGroup } from './components/RadioGroup/index.js';
 export type { RadioGroupProps, RadioProps } from './components/RadioGroup/index.js';
 
@@ -47,3 +56,6 @@ export type { SwitchProps } from './components/Switch/index.js';
 
 export { Textarea } from './components/Textarea/index.js';
 export type { TextareaProps } from './components/Textarea/index.js';
+
+export { Tooltip } from './components/Tooltip/index.js';
+export type { TooltipProps } from './components/Tooltip/index.js';

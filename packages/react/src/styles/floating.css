@@ -1,0 +1,75 @@
+@layer azio.components {
+  /*
+   * Camadas flutuantes (Tooltip, Menu). O `popover` as põe acima de tudo; a âncora é quem abriu
+   * (âncora implícita). `self-*` segue a direção do texto da própria camada.
+   */
+  .azio-floating {
+    position: fixed;
+    position-anchor: auto;
+    position-try-fallbacks:
+      flip-block,
+      flip-inline,
+      flip-block flip-inline;
+    inset: auto;
+    box-sizing: border-box;
+    margin: 0;
+    margin-block: var(--_gap, var(--azio-space-1));
+    font-family: var(--azio-font-family-sans);
+    font-size: var(--azio-font-size-sm);
+    font-weight: var(--azio-font-weight-regular);
+    text-align: start;
+    white-space: normal;
+    cursor: default;
+
+    opacity: 0;
+    transition-property: opacity, overlay, display;
+    transition-duration: var(--azio-duration-fast);
+    transition-timing-function: var(--azio-easing-standard);
+    transition-behavior: allow-discrete;
+  }
+
+  .azio-floating:popover-open {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .azio-floating:popover-open {
+      opacity: 0;
+    }
+  }
+
+  .azio-floating[data-side='top'] {
+    position-area: self-block-start;
+  }
+
+  .azio-floating[data-side='bottom'] {
+    position-area: self-block-end;
+  }
+
+  .azio-floating[data-side='bottom'][data-align='start'] {
+    position-area: self-block-end span-self-inline-end;
+  }
+
+  .azio-floating[data-side='bottom'][data-align='end'] {
+    position-area: self-block-end span-self-inline-start;
+  }
+
+  .azio-floating:where([data-side='start'], [data-side='end']) {
+    margin-block: 0;
+    margin-inline: var(--_gap, var(--azio-space-1));
+  }
+
+  .azio-floating[data-side='start'] {
+    position-area: self-inline-start;
+  }
+
+  .azio-floating[data-side='end'] {
+    position-area: self-inline-end;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .azio-floating {
+      transition: none;
+    }
+  }
+}

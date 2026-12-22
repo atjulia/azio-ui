@@ -124,6 +124,7 @@ describe('contraste WCAG AA', () => {
     ...onFill('color.text.onAction', 'color.bg.action'),
     ...onFill('color.text.default', 'color.bg.neutral'),
     ...onFill('color.text.onDanger', 'color.bg.danger'),
+    ['color.text.onInverse', 'color.bg.inverse', TEXT],
     // A marca de Checkbox, Radio e Switch.
     ['color.text.onAccent', 'color.bg.accent', NON_TEXT],
   ];

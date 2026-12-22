@@ -16,10 +16,16 @@ import {
   Input,
   Label,
   Legend,
+  Menu,
+  MenuItem,
+  MenuList,
+  MenuSeparator,
+  MenuTrigger,
   Radio,
   RadioGroup,
   Switch,
   Textarea,
+  Tooltip,
 } from './index.js';
 
 /** Todos os componentes, com o CSS real. Inclua aqui cada componente novo. */
@@ -84,6 +90,31 @@ describe.each(['light', 'dark'])('acessibilidade no tema %s, com contraste', (th
     );
     const dialog = container.querySelector('dialog')!;
     await Promise.all(dialog.getAnimations().map((animation) => animation.finished));
+    expect(await axeViolations(container, { contrast: true })).toEqual([]);
+  });
+
+  it('menu e tooltip abertos', async () => {
+    document.documentElement.dataset['theme'] = theme;
+    const { container } = render(
+      <main style={{ padding: 80 }}>
+        <Menu>
+          <Tooltip content="Opções do projeto">
+            <MenuTrigger>Ações</MenuTrigger>
+          </Tooltip>
+          <MenuList>
+            <MenuItem>Renomear</MenuItem>
+            <MenuItem disabled>Mover</MenuItem>
+            <MenuSeparator />
+            <MenuItem variant="danger">Excluir</MenuItem>
+          </MenuList>
+        </Menu>
+      </main>,
+    );
+    const floating = Array.from(container.querySelectorAll<HTMLElement>('[popover]'));
+    for (const element of floating) element.showPopover();
+    await Promise.all(
+      floating.flatMap((element) => element.getAnimations().map(({ finished }) => finished)),
+    );
     expect(await axeViolations(container, { contrast: true })).toEqual([]);
   });
 });

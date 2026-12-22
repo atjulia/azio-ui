@@ -22,6 +22,8 @@ const light = {
       subtle: ref('{color.neutral.100}'),
       disabled: ref('{color.neutral.100}'),
       overlay: ref('{color.scrim}'),
+      /** Contraste máximo com a página: informação passageira, como o Tooltip. */
+      inverse: ref('{color.neutral.900}'),
       action: {
         default: ref('{color.neutral.900}'),
         hover: ref('{color.neutral.800}'),
@@ -44,6 +46,7 @@ const light = {
       default: ref('{color.neutral.900}'),
       subtle: ref('{color.neutral.600}'),
       disabled: ref('{color.neutral.400}'),
+      onInverse: ref('{color.white}'),
       onAction: ref('{color.white}'),
       onAccent: ref('{color.white}'),
       onDanger: ref('{color.white}'),
@@ -73,6 +76,7 @@ const dark: Theme = {
       subtle: ref('{color.neutral.800}'),
       disabled: ref('{color.neutral.800}'),
       overlay: ref('{color.scrim}'),
+      inverse: ref('{color.neutral.50}'),
       action: {
         default: ref('{color.neutral.50}'),
         hover: ref('{color.neutral.200}'),
@@ -95,6 +99,7 @@ const dark: Theme = {
       default: ref('{color.neutral.50}'),
       subtle: ref('{color.neutral.400}'),
       disabled: ref('{color.neutral.600}'),
+      onInverse: ref('{color.neutral.900}'),
       onAction: ref('{color.neutral.900}'),
       onAccent: ref('{color.neutral.900}'),
       onDanger: ref('{color.red.950}'),

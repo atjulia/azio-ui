@@ -24,6 +24,9 @@ arquitetura; decisão nova ou mudança de decisão vira ADR nova.
   propriedades privadas `--_*`.
 - Diálogos seguem a ADR 0009 (`<dialog>` nativo). O jsdom não tem `showModal`: os testes unitários
   usam `installDialogStub()` (`test/dialog.ts`).
+- Camadas flutuantes seguem a ADR 0013: `popover` nativo, classe `azio-floating` com `data-side` e
+  `data-align`, e `trackPosition()` enquanto abertas. Sem portal, `z-index` nem biblioteca de posição.
+  Só fazem sentido no navegador: teste-as em `*.browser.test.tsx`.
 - Foco, teclado nativo, rolagem, layout e RTL são testados em `*.browser.test.tsx` (ADR 0010).
   Componente novo entra em `src/a11y.browser.test.tsx`.
 - RTL: use propriedades lógicas (`inset-inline-start`, `padding-inline`), nunca `:dir()` nem

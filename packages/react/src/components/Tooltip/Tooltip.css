@@ -1,0 +1,17 @@
+@layer azio.components {
+  /* Posição e animação: `styles/floating.css`. */
+  .azio-tooltip {
+    /* Deixa à vista o anel de foco do elemento. */
+    --_gap: var(--azio-space-2);
+
+    max-inline-size: 18rem;
+    padding: var(--azio-space-1) var(--azio-space-2);
+    /* Transparente: vira contorno no modo de alto contraste. */
+    border: 1px solid transparent;
+    border-radius: var(--azio-radius-sm);
+    background-color: var(--azio-color-bg-inverse);
+    color: var(--azio-color-text-on-inverse);
+    line-height: var(--azio-font-line-height-normal);
+    overflow-wrap: break-word;
+  }
+}
