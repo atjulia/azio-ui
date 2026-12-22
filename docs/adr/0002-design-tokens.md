@@ -1,6 +1,6 @@
 # 0002 — Tokens em TypeScript (formato DTCG) com gerador próprio
 
-- Status: Aceita
+- Status: Aceita (itens 2 e 3 revistos pela ADR-0012)
 - Data: 2026-12-22
 
 ## Contexto

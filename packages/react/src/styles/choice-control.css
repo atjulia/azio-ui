@@ -21,7 +21,7 @@
     cursor: pointer;
     transition-property: background-color, border-color;
     transition-duration: var(--azio-duration-fast);
-    transition-timing-function: ease-out;
+    transition-timing-function: var(--azio-easing-standard);
   }
 
   /* A marca de cada controle (✓, – ou ponto). */

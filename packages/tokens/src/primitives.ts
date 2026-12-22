@@ -1,12 +1,32 @@
-import type { Token, TokenGroup } from './types.ts';
+import type { TokenGroup, TokenOf } from './types.ts';
 
 /**
- * Primitivos: a paleta e as escalas brutas. Componentes NUNCA consomem primitivos
+ * Primitivos: a paleta e as escalas brutas. Componentes NUNCA consomem cores primitivas
  * diretamente — apenas tokens semânticos (ver `semantic.ts`). É isso que permite temas.
  */
 
-const color = (value: string): Token => ({ $value: value, $type: 'color' });
-const dimension = (value: number | string): Token => ({ $value: value, $type: 'dimension' });
+/** `#rrggbb` → valor de cor do DTCG. */
+const color = (hex: string, alpha?: number): TokenOf<'color'> => {
+  const channel = (start: number) =>
+    Number((parseInt(hex.slice(start, start + 2), 16) / 255).toFixed(4));
+  return {
+    $value: {
+      colorSpace: 'srgb',
+      components: [channel(1), channel(3), channel(5)],
+      ...(alpha !== undefined && { alpha }),
+      hex,
+    },
+    $type: 'color',
+  };
+};
+const px = (value: number): TokenOf<'dimension'> => ({
+  $value: { value, unit: 'px' },
+  $type: 'dimension',
+});
+const ms = (value: number): TokenOf<'duration'> => ({
+  $value: { value, unit: 'ms' },
+  $type: 'duration',
+});
 
 const scale = (values: Record<string, string>): TokenGroup =>
   Object.fromEntries(Object.entries(values).map(([step, value]) => [step, color(value)]));
@@ -16,13 +36,14 @@ export const primitives = {
     white: color('#ffffff'),
     black: color('#000000'),
     /** Película sobre a página enquanto um diálogo está aberto. */
-    scrim: color('rgb(18 20 23 / 0.6)'),
+    scrim: color('#121417', 0.6),
     neutral: scale({
       50: '#f7f8fa',
       100: '#eef0f3',
       200: '#dde1e6',
       300: '#c3c9d1',
       400: '#9aa2ad',
+      450: '#87909c',
       500: '#737c88',
       600: '#59616c',
       700: '#444b55',
@@ -86,48 +107,63 @@ export const primitives = {
 
   /** Escala de 4 px. A chave é o multiplicador: `space.4` = 16 px. */
   space: {
-    0: dimension(0),
-    1: dimension(4),
-    2: dimension(8),
-    3: dimension(12),
-    4: dimension(16),
-    5: dimension(20),
-    6: dimension(24),
-    8: dimension(32),
-    10: dimension(40),
-    12: dimension(48),
-    16: dimension(64),
+    0: px(0),
+    1: px(4),
+    2: px(8),
+    3: px(12),
+    4: px(16),
+    5: px(20),
+    6: px(24),
+    8: px(32),
+    10: px(40),
+    12: px(48),
+    16: px(64),
   },
 
+  /** Quanto maior a superfície, maior o raio: marcação (sm), controle (md), contêiner (lg). */
   radius: {
-    none: dimension(0),
-    sm: dimension(4),
-    md: dimension(6),
-    lg: dimension(8),
-    xl: dimension(12),
-    full: dimension('9999px'),
+    none: px(0),
+    sm: px(6),
+    md: px(12),
+    lg: px(20),
+    full: px(9999),
   },
 
   font: {
     family: {
       sans: {
-        $value: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+        $value: [
+          'system-ui',
+          '-apple-system',
+          'Segoe UI',
+          'Roboto',
+          'Helvetica Neue',
+          'Arial',
+          'sans-serif',
+        ],
         $type: 'fontFamily',
       },
       mono: {
-        $value: 'ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace',
+        $value: [
+          'ui-monospace',
+          'SFMono-Regular',
+          'Menlo',
+          'Consolas',
+          'Liberation Mono',
+          'monospace',
+        ],
         $type: 'fontFamily',
       },
     },
     size: {
-      xs: dimension(12),
-      sm: dimension(14),
-      md: dimension(16),
-      lg: dimension(18),
-      xl: dimension(20),
-      '2xl': dimension(24),
-      '3xl': dimension(30),
-      '4xl': dimension(36),
+      xs: px(12),
+      sm: px(14),
+      md: px(16),
+      lg: px(18),
+      xl: px(20),
+      '2xl': px(24),
+      '3xl': px(30),
+      '4xl': px(36),
     },
     weight: {
       regular: { $value: 400, $type: 'fontWeight' },
@@ -142,22 +178,15 @@ export const primitives = {
     },
   },
 
-  /** Em milissegundos. */
   duration: {
-    fast: { $value: 100, $type: 'duration' },
-    normal: { $value: 200, $type: 'duration' },
-    slow: { $value: 300, $type: 'duration' },
+    /** Mudança de estado: cor, borda. */
+    fast: ms(120),
+    /** Mudança de posição, entrada e saída. */
+    normal: ms(160),
   },
 
-  shadow: {
-    sm: { $value: '0 1px 2px 0 rgb(18 20 23 / 0.08)', $type: 'shadow' },
-    md: {
-      $value: '0 4px 8px -2px rgb(18 20 23 / 0.12), 0 2px 4px -2px rgb(18 20 23 / 0.08)',
-      $type: 'shadow',
-    },
-    lg: {
-      $value: '0 12px 24px -6px rgb(18 20 23 / 0.16), 0 4px 8px -4px rgb(18 20 23 / 0.08)',
-      $type: 'shadow',
-    },
+  easing: {
+    /** Começa rápido e assenta devagar: a resposta parece imediata. */
+    standard: { $value: [0.3, 0.7, 0.2, 1], $type: 'cubicBezier' },
   },
 } satisfies TokenGroup;

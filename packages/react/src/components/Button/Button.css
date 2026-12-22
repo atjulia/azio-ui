@@ -5,10 +5,9 @@
    */
   .azio-button {
     --_bg: transparent;
-    --_bg-hover: var(--azio-color-bg-neutral-hover);
-    --_bg-active: var(--azio-color-bg-neutral-active);
+    --_bg-hover: var(--azio-color-bg-neutral);
+    --_bg-active: var(--azio-color-bg-neutral-hover);
     --_fg: var(--azio-color-text);
-    --_border: transparent;
     --_height: var(--azio-space-10);
     --_padding-x: var(--azio-space-4);
     --_font-size: var(--azio-font-size-sm);
@@ -22,9 +21,8 @@
     padding-block: 0;
     padding-inline: var(--_padding-x);
     margin: 0;
-    /* Borda sempre presente (mesmo transparente): mantém o tamanho estável entre
-       variantes e fica visível no modo de alto contraste (forced-colors). */
-    border: 1px solid var(--_border);
+    /* Transparente, mas presente: fica visível no modo de alto contraste (forced-colors). */
+    border: 1px solid transparent;
     border-radius: var(--azio-radius-md);
     background-color: var(--_bg);
     color: var(--_fg);
@@ -36,17 +34,17 @@
     white-space: nowrap;
     cursor: pointer;
     user-select: none;
-    transition-property: background-color, border-color, color;
+    transition-property: background-color, color, scale;
     transition-duration: var(--azio-duration-fast);
-    transition-timing-function: ease-out;
+    transition-timing-function: var(--azio-easing-standard);
   }
 
   /* Variantes */
   .azio-button[data-variant='primary'] {
-    --_bg: var(--azio-color-bg-accent);
-    --_bg-hover: var(--azio-color-bg-accent-hover);
-    --_bg-active: var(--azio-color-bg-accent-active);
-    --_fg: var(--azio-color-text-on-accent);
+    --_bg: var(--azio-color-bg-action);
+    --_bg-hover: var(--azio-color-bg-action-hover);
+    --_bg-active: var(--azio-color-bg-action-active);
+    --_fg: var(--azio-color-text-on-action);
   }
 
   .azio-button[data-variant='danger'] {
@@ -57,8 +55,9 @@
   }
 
   .azio-button[data-variant='secondary'] {
-    --_bg: var(--azio-color-bg-surface);
-    --_border: var(--azio-color-border-strong);
+    --_bg: var(--azio-color-bg-neutral);
+    --_bg-hover: var(--azio-color-bg-neutral-hover);
+    --_bg-active: var(--azio-color-bg-neutral-active);
   }
 
   /* `ghost` usa os valores padrão. */
@@ -84,6 +83,7 @@
 
   .azio-button:active:not(:disabled) {
     background-color: var(--_bg-active);
+    scale: 0.97;
   }
 
   .azio-button:focus-visible {
@@ -94,13 +94,16 @@
   .azio-button:disabled {
     --_bg: var(--azio-color-bg-disabled);
     --_fg: var(--azio-color-text-disabled);
-    --_border: transparent;
     cursor: not-allowed;
   }
 
   @media (prefers-reduced-motion: reduce) {
     .azio-button {
       transition: none;
+    }
+
+    .azio-button:active:not(:disabled) {
+      scale: none;
     }
   }
 

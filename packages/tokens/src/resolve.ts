@@ -1,4 +1,4 @@
-import type { FlatToken, Token, TokenAlias, TokenGroup } from './types.ts';
+import type { FlatToken, RawValue, Token, TokenAlias, TokenGroup } from './types.ts';
 
 const ALIAS_PATTERN = /^\{([^{}]+)\}$/;
 
@@ -42,7 +42,7 @@ export function resolveValue(
   value: Token['$value'],
   source: TokenGroup,
   seen: string[] = [],
-): string | number {
+): RawValue {
   if (!isAlias(value)) return value;
 
   const path = aliasPath(value);
@@ -59,10 +59,7 @@ export function resolveValue(
  * Valores brutos de um conjunto de tokens, indexados pelo caminho com pontos.
  * Útil para plataformas sem CSS vars (React Native) e para testes.
  */
-export function resolveTokens(
-  group: TokenGroup,
-  source: TokenGroup,
-): Record<string, string | number> {
+export function resolveTokens(group: TokenGroup, source: TokenGroup): Record<string, RawValue> {
   return Object.fromEntries(
     flatten(group).map(({ path, token }) => [path.join('.'), resolveValue(token.$value, source)]),
   );

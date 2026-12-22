@@ -15,6 +15,8 @@ crie uma nova que a substitua e marque a antiga como `Substituída por ADR-NNNN`
 | [0008](0008-controles-de-escolha-e-grupos.md) | Checkbox, Radio e grupos com Fieldset           | Aceita |
 | [0009](0009-dialog-nativo.md)                 | Dialog sobre o `<dialog>` nativo                | Aceita |
 | [0010](0010-testes-no-navegador.md)           | Testes no navegador com Vitest e Playwright     | Aceita |
+| [0011](0011-linguagem-visual.md)              | Linguagem visual: Camada neutra                 | Aceita |
+| [0012](0012-dtcg-2025-10.md)                  | Tokens no formato DTCG 2025.10                  | Aceita |
 
 ## Modelo
 

@@ -6,7 +6,7 @@ arquitetura; decisão nova ou mudança de decisão vira ADR nova.
 ## Estrutura
 
 - `packages/tokens` (`@azio-ui/tokens`): primitivos (`src/primitives.ts`) e temas semânticos
-  (`src/semantic.ts`) em TS no formato DTCG. `scripts/build-css.ts` gera `dist/tokens.css`.
+  (`src/semantic.ts`) em TS no formato DTCG 2025.10 (ADR 0012). `scripts/build-css.ts` gera `dist/tokens.css`.
   Sem dependência de React: é o pacote que será compartilhado com React Native.
 - `packages/react` (`@azio-ui/react`): componentes Web. `Button` é a referência de padrões;
   `Field` + `Label` + `Input`, a referência de composição e formulários.
@@ -14,8 +14,11 @@ arquitetura; decisão nova ou mudança de decisão vira ADR nova.
 
 ## Regras
 
-- Componentes consomem apenas tokens **semânticos** (`--azio-color-bg-accent`), nunca primitivos
-  nem valores literais de cor ou espaçamento.
+- Cores nos componentes vêm só de tokens **semânticos** (`--azio-color-bg-action`), nunca de
+  primitivos. Nenhum valor literal de cor ou espaçamento.
+- Linguagem visual (ADR 0011): neutro age (`action`), azul informa (`accent`: seleção, foco, link);
+  profundidade por tom, sem `box-shadow`; raio `sm` em marcações, `md` em controles, `lg` em
+  contêineres; movimento com `--azio-easing-standard`.
 - Estrutura de componente: `Name.tsx`, `Name.css`, `Name.test.tsx`, `Name.stories.tsx`, `index.ts`.
 - CSS: classe `azio-<nome>` dentro de `@layer azio.components`; variantes via `data-*`;
   propriedades privadas `--_*`.

@@ -4,6 +4,7 @@ import { primitives } from '../src/primitives.ts';
 import { flatten, resolveTokens, resolveValue } from '../src/resolve.ts';
 import { themes } from '../src/semantic.ts';
 import type { ThemeName } from '../src/semantic.ts';
+import type { ColorValue } from '../src/types.ts';
 
 const themeNames = Object.keys(themes) as ThemeName[];
 
@@ -21,7 +22,10 @@ describe('temas', () => {
 
 describe('resolveValue', () => {
   it('resolve aliases até o valor bruto', () => {
-    expect(resolveValue('{color.blue.600}', primitives)).toBe('#2557d6');
+    expect(resolveValue('{color.blue.600}', primitives)).toMatchObject({
+      colorSpace: 'srgb',
+      hex: '#2557d6',
+    });
   });
 
   it('repassa valores que não são alias', () => {
@@ -43,18 +47,31 @@ describe('resolveValue', () => {
 
 describe('saída CSS', () => {
   it('omite o segmento default e converte camelCase em kebab-case', () => {
-    expect(cssVarName(['color', 'bg', 'accent', 'default'])).toBe('--azio-color-bg-accent');
+    expect(cssVarName(['color', 'bg', 'action', 'default'])).toBe('--azio-color-bg-action');
     expect(cssVarName(['color', 'text', 'onAccent'])).toBe('--azio-color-text-on-accent');
   });
 
-  it('converte dimensões de px para rem e preserva strings literais', () => {
-    expect(cssValue({ $value: 16, $type: 'dimension' })).toBe('1rem');
-    expect(cssValue({ $value: 0, $type: 'dimension' })).toBe('0');
-    expect(cssValue({ $value: '9999px', $type: 'dimension' })).toBe('9999px');
+  it('converte dimensões de px para rem', () => {
+    expect(cssValue({ $value: { value: 16, unit: 'px' }, $type: 'dimension' })).toBe('1rem');
+    expect(cssValue({ $value: { value: 0, unit: 'px' }, $type: 'dimension' })).toBe('0');
   });
 
-  it('converte durações para ms e aliases para var()', () => {
-    expect(cssValue({ $value: 200, $type: 'duration' })).toBe('200ms');
+  it('escreve cores opacas em hex e translúcidas em rgb()', () => {
+    expect(cssValue(primitives.color.white)).toBe('#ffffff');
+    expect(cssValue(primitives.color.scrim)).toBe('rgb(18 20 23 / 0.6)');
+  });
+
+  it('põe aspas só em nomes de fonte com espaço', () => {
+    expect(cssValue({ $value: ['Segoe UI', 'sans-serif'], $type: 'fontFamily' })).toBe(
+      '"Segoe UI", sans-serif',
+    );
+  });
+
+  it('converte durações, curvas e aliases', () => {
+    expect(cssValue({ $value: { value: 200, unit: 'ms' }, $type: 'duration' })).toBe('200ms');
+    expect(cssValue({ $value: [0.3, 0.7, 0.2, 1], $type: 'cubicBezier' })).toBe(
+      'cubic-bezier(0.3, 0.7, 0.2, 1)',
+    );
     expect(cssValue({ $value: '{color.blue.600}', $type: 'color' })).toBe(
       'var(--azio-color-blue-600)',
     );
@@ -83,39 +100,40 @@ describe('contraste WCAG AA', () => {
   const TEXT = 4.5; // texto normal
   const NON_TEXT = 3; // bordas de controles, indicador de foco (WCAG 1.4.11)
 
-  const pairs: Array<[foreground: string, background: string, minimum: number]> = [
-    ['color.text.default', 'color.bg.canvas', TEXT],
-    ['color.text.default', 'color.bg.surface', TEXT],
-    ['color.text.default', 'color.bg.subtle', TEXT],
-    ['color.text.default', 'color.bg.neutral.hover', TEXT],
-    ['color.text.default', 'color.bg.neutral.active', TEXT],
-    ['color.text.subtle', 'color.bg.canvas', TEXT],
-    ['color.text.subtle', 'color.bg.surface', TEXT],
-    ['color.text.subtle', 'color.bg.subtle', TEXT],
-    ['color.text.onAccent', 'color.bg.accent.default', TEXT],
-    ['color.text.onAccent', 'color.bg.accent.hover', TEXT],
-    ['color.text.onAccent', 'color.bg.accent.active', TEXT],
-    ['color.text.onDanger', 'color.bg.danger.default', TEXT],
-    ['color.text.onDanger', 'color.bg.danger.hover', TEXT],
-    ['color.text.onDanger', 'color.bg.danger.active', TEXT],
-    ['color.text.accent', 'color.bg.surface', TEXT],
-    ['color.text.danger', 'color.bg.surface', TEXT],
-    ['color.text.success', 'color.bg.surface', TEXT],
-    ['color.text.warning', 'color.bg.surface', TEXT],
-    ['color.border.strong', 'color.bg.surface', NON_TEXT],
-    ['color.border.danger', 'color.bg.surface', NON_TEXT],
-    ['color.border.accent', 'color.bg.canvas', NON_TEXT],
-    ['color.border.accent', 'color.bg.surface', NON_TEXT],
-    ['color.text.danger', 'color.bg.canvas', TEXT],
-    ['color.border.focus', 'color.bg.canvas', NON_TEXT],
-    ['color.border.focus', 'color.bg.surface', NON_TEXT],
+  type Pair = [foreground: string, background: string, minimum: number];
+
+  /** Tudo que fica sobre a página precisa passar nas três superfícies. */
+  const onSurfaces = (foreground: string, minimum: number): Pair[] =>
+    ['canvas', 'surface', 'subtle'].map((bg) => [foreground, `color.bg.${bg}`, minimum]);
+
+  /** Texto sobre um preenchimento, em repouso, hover e pressionado. */
+  const onFill = (foreground: string, background: string): Pair[] =>
+    ['default', 'hover', 'active'].map((state) => [foreground, `${background}.${state}`, TEXT]);
+
+  const pairs: Pair[] = [
+    ...onSurfaces('color.text.default', TEXT),
+    ...onSurfaces('color.text.subtle', TEXT),
+    ...onSurfaces('color.text.accent', TEXT),
+    ...onSurfaces('color.text.danger', TEXT),
+    ...onSurfaces('color.text.success', TEXT),
+    ...onSurfaces('color.text.warning', TEXT),
+    ...onSurfaces('color.border.strong', NON_TEXT),
+    ...onSurfaces('color.border.danger', NON_TEXT),
+    ...onSurfaces('color.border.accent', NON_TEXT),
+    ...onSurfaces('color.border.focus', NON_TEXT),
+    ...onFill('color.text.onAction', 'color.bg.action'),
+    ...onFill('color.text.default', 'color.bg.neutral'),
+    ...onFill('color.text.onDanger', 'color.bg.danger'),
+    // A marca de Checkbox, Radio e Switch.
+    ['color.text.onAccent', 'color.bg.accent', NON_TEXT],
   ];
 
   for (const name of themeNames) {
     const values = resolveTokens(themes[name], primitives);
+    const hexOf = (path: string) => (values[path] as ColorValue).hex;
 
     it.each(pairs)(`[${name}] %s sobre %s ≥ %d:1`, (foreground, background, minimum) => {
-      const ratio = contrast(String(values[foreground]), String(values[background]));
+      const ratio = contrast(hexOf(foreground), hexOf(background));
       expect(ratio).toBeGreaterThanOrEqual(minimum);
     });
   }

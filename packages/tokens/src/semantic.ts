@@ -1,15 +1,18 @@
-import type { Token, TokenAlias, TokenGroup } from './types.ts';
+import type { TokenAlias, TokenGroup, TokenOf } from './types.ts';
 
 /**
  * Tokens semânticos: descrevem INTENÇÃO (fundo de destaque, texto secundário), não aparência.
  * São a única camada que os componentes consomem. Todo tema precisa definir exatamente as
  * mesmas chaves — garantido pelo tipo `Theme` e pelos testes.
  *
- * O segmento `default` é omitido no nome da CSS var: `color.bg.accent.default` →
- * `--azio-color-bg-accent`.
+ * Ação e estado têm cores separadas: `action` (neutra) é o que se pode fazer; `accent` (azul) é
+ * o que está selecionado, focado ou é link. Um botão nunca usa `accent`.
+ *
+ * O segmento `default` é omitido no nome da CSS var: `color.bg.action.default` →
+ * `--azio-color-bg-action`.
  */
 
-const ref = (alias: TokenAlias): Token => ({ $value: alias, $type: 'color' });
+const ref = (alias: TokenAlias): TokenOf<'color'> => ({ $value: alias, $type: 'color' });
 
 const light = {
   color: {
@@ -19,15 +22,18 @@ const light = {
       subtle: ref('{color.neutral.100}'),
       disabled: ref('{color.neutral.100}'),
       overlay: ref('{color.scrim}'),
+      action: {
+        default: ref('{color.neutral.900}'),
+        hover: ref('{color.neutral.800}'),
+        active: ref('{color.neutral.700}'),
+      },
+      // Um passo além de `subtle`: ações secundárias aparecem também sobre superfícies sutis.
       neutral: {
-        hover: ref('{color.neutral.100}'),
-        active: ref('{color.neutral.200}'),
+        default: ref('{color.neutral.200}'),
+        hover: ref('{color.neutral.300}'),
+        active: ref('{color.neutral.400}'),
       },
-      accent: {
-        default: ref('{color.blue.600}'),
-        hover: ref('{color.blue.700}'),
-        active: ref('{color.blue.800}'),
-      },
+      accent: ref('{color.blue.600}'),
       danger: {
         default: ref('{color.red.600}'),
         hover: ref('{color.red.700}'),
@@ -38,6 +44,7 @@ const light = {
       default: ref('{color.neutral.900}'),
       subtle: ref('{color.neutral.600}'),
       disabled: ref('{color.neutral.400}'),
+      onAction: ref('{color.white}'),
       onAccent: ref('{color.white}'),
       onDanger: ref('{color.white}'),
       accent: ref('{color.blue.600}'),
@@ -66,41 +73,42 @@ const dark: Theme = {
       subtle: ref('{color.neutral.800}'),
       disabled: ref('{color.neutral.800}'),
       overlay: ref('{color.scrim}'),
+      action: {
+        default: ref('{color.neutral.50}'),
+        hover: ref('{color.neutral.200}'),
+        active: ref('{color.neutral.300}'),
+      },
       neutral: {
-        hover: ref('{color.neutral.800}'),
-        active: ref('{color.neutral.700}'),
+        default: ref('{color.neutral.700}'),
+        hover: ref('{color.neutral.600}'),
+        active: ref('{color.neutral.800}'),
       },
-      accent: {
-        // No escuro o hover escurece em vez de clarear: `blue.500` com texto branco
-        // fica abaixo de 4.5:1.
-        default: ref('{color.blue.600}'),
-        hover: ref('{color.blue.700}'),
-        active: ref('{color.blue.800}'),
-      },
+      // No escuro, os preenchimentos são claros com texto escuro: destacam mais que a superfície.
+      accent: ref('{color.blue.300}'),
       danger: {
-        default: ref('{color.red.600}'),
-        hover: ref('{color.red.700}'),
-        active: ref('{color.red.800}'),
+        default: ref('{color.red.300}'),
+        hover: ref('{color.red.200}'),
+        active: ref('{color.red.100}'),
       },
     },
     text: {
       default: ref('{color.neutral.50}'),
       subtle: ref('{color.neutral.400}'),
       disabled: ref('{color.neutral.600}'),
-      onAccent: ref('{color.white}'),
-      onDanger: ref('{color.white}'),
-      accent: ref('{color.blue.400}'),
-      danger: ref('{color.red.400}'),
+      onAction: ref('{color.neutral.900}'),
+      onAccent: ref('{color.neutral.900}'),
+      onDanger: ref('{color.red.950}'),
+      accent: ref('{color.blue.300}'),
+      danger: ref('{color.red.300}'),
       success: ref('{color.green.400}'),
       warning: ref('{color.amber.400}'),
     },
     border: {
-      default: ref('{color.neutral.800}'),
-      strong: ref('{color.neutral.500}'),
-      // Mais claro que `bg.accent`: o preenchimento sozinho não chega a 3:1 sobre o fundo escuro.
-      accent: ref('{color.blue.400}'),
-      focus: ref('{color.blue.400}'),
-      danger: ref('{color.red.400}'),
+      default: ref('{color.neutral.700}'),
+      strong: ref('{color.neutral.450}'),
+      accent: ref('{color.blue.300}'),
+      focus: ref('{color.blue.300}'),
+      danger: ref('{color.red.300}'),
     },
   },
 };

@@ -9,4 +9,28 @@
     block-size: var(--azio-space-2);
     border-radius: var(--azio-radius-full);
   }
+
+  /*
+   * A opção escolhida ganha um tom, além da marca. O espaço interno existe em todas, para nada se
+   * mover ao trocar de opção; o `gap` do grupo já separa uma da outra.
+   */
+  .azio-field:where(:has(> .azio-radio)) {
+    padding: var(--azio-space-2) var(--azio-space-3);
+    border-radius: var(--azio-radius-md);
+    transition: background-color var(--azio-duration-fast) var(--azio-easing-standard);
+  }
+
+  .azio-field:where(:has(> .azio-radio:checked)) {
+    background-color: var(--azio-color-bg-subtle);
+  }
+
+  .azio-fieldset:where(:has(.azio-radio)) {
+    gap: var(--azio-space-1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .azio-field:where(:has(> .azio-radio)) {
+      transition: none;
+    }
+  }
 }

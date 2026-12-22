@@ -18,14 +18,13 @@
     font-family: var(--azio-font-family-sans);
     font-size: var(--azio-font-size-sm);
     line-height: var(--azio-font-line-height-normal);
-    box-shadow: var(--azio-shadow-lg);
 
     /* Entrada e saída. `allow-discrete` mantém o diálogo visível até a saída terminar. */
     opacity: 0;
     translate: 0 var(--azio-space-2);
     transition-property: opacity, translate, overlay, display;
     transition-duration: var(--azio-duration-normal);
-    transition-timing-function: ease-out;
+    transition-timing-function: var(--azio-easing-standard);
     transition-behavior: allow-discrete;
   }
 
@@ -42,7 +41,7 @@
     opacity: 0;
     transition-property: opacity, overlay, display;
     transition-duration: var(--azio-duration-normal);
-    transition-timing-function: ease-out;
+    transition-timing-function: var(--azio-easing-standard);
     transition-behavior: allow-discrete;
   }
 

@@ -47,7 +47,8 @@ camadas vence sem `!important`. Prefira sobrescrever tokens semânticos:
 
 ```css
 :root {
-  --azio-color-bg-accent: #7c3aed;
+  --azio-color-bg-action: #7c3aed; /* botão principal */
+  --azio-color-text-on-action: #ffffff;
 }
 ```
 

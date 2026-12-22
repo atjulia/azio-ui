@@ -21,7 +21,7 @@
     inline-size: var(--_thumb);
     block-size: var(--_thumb);
     border-radius: var(--azio-radius-full);
-    transition: inset-inline-start var(--azio-duration-fast) ease-out;
+    transition: inset-inline-start var(--azio-duration-normal) var(--azio-easing-standard);
   }
 
   /*

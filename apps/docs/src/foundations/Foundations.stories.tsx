@@ -129,7 +129,7 @@ export const Spacing: Story = {
           style={{
             inlineSize: value,
             blockSize: '1rem',
-            background: 'var(--azio-color-bg-accent)',
+            background: 'var(--azio-color-bg-action)',
           }}
         />
       )}
@@ -178,24 +178,4 @@ export const Typography: Story = {
       </>
     );
   },
-};
-
-export const Shadows: Story = {
-  name: 'Sombras',
-  render: () => (
-    <TokenTable
-      tokens={group(primitives, 'shadow')}
-      preview={(value) => (
-        <div
-          style={{
-            inlineSize: '4rem',
-            blockSize: '3rem',
-            borderRadius: 'var(--azio-radius-md)',
-            background: 'var(--azio-color-bg-surface)',
-            boxShadow: value,
-          }}
-        />
-      )}
-    />
-  ),
 };

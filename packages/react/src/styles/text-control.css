@@ -19,7 +19,7 @@
     line-height: var(--azio-font-line-height-normal);
     transition-property: border-color, background-color;
     transition-duration: var(--azio-duration-fast);
-    transition-timing-function: ease-out;
+    transition-timing-function: var(--azio-easing-standard);
   }
 
   .azio-text-control::placeholder {
