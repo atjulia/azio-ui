@@ -42,6 +42,7 @@ const light = {
       default: ref('{color.neutral.200}'),
       strong: ref('{color.neutral.500}'),
       focus: ref('{color.blue.600}'),
+      danger: ref('{color.red.600}'),
     },
   },
 } satisfies TokenGroup;
@@ -82,6 +83,7 @@ const dark: Theme = {
       default: ref('{color.neutral.800}'),
       strong: ref('{color.neutral.500}'),
       focus: ref('{color.blue.400}'),
+      danger: ref('{color.red.400}'),
     },
   },
 };

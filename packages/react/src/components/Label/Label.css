@@ -1,0 +1,20 @@
+@layer azio.components {
+  .azio-label {
+    display: inline-flex;
+    gap: var(--azio-space-1);
+    align-self: flex-start;
+    color: var(--azio-color-text);
+    font-family: var(--azio-font-family-sans);
+    font-size: var(--azio-font-size-sm);
+    font-weight: var(--azio-font-weight-medium);
+    line-height: var(--azio-font-line-height-tight);
+  }
+
+  .azio-label[data-disabled] {
+    color: var(--azio-color-text-disabled);
+  }
+
+  .azio-label__required {
+    color: var(--azio-color-text-danger);
+  }
+}

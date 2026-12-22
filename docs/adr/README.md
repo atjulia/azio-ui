@@ -11,6 +11,7 @@ crie uma nova que a substitua e marque a antiga como `Substituída por ADR-NNNN`
 | [0004](0004-api-de-componentes.md)        | Convenções de API dos componentes React         | Aceita |
 | [0005](0005-acessibilidade.md)            | Acessibilidade como requisito verificado        | Aceita |
 | [0006](0006-distribuicao-e-escopo-npm.md) | Escopo `@azio-ui` e formato de distribuição     | Aceita |
+| [0007](0007-composicao-de-formularios.md) | Composição de campos: Field, Label, Input       | Aceita |
 
 ## Modelo
 

@@ -8,7 +8,8 @@ arquitetura; decisão nova ou mudança de decisão vira ADR nova.
 - `packages/tokens` (`@azio-ui/tokens`): primitivos (`src/primitives.ts`) e temas semânticos
   (`src/semantic.ts`) em TS no formato DTCG. `scripts/build-css.ts` gera `dist/tokens.css`.
   Sem dependência de React: é o pacote que será compartilhado com React Native.
-- `packages/react` (`@azio-ui/react`): componentes Web. `Button` é a referência de padrões.
+- `packages/react` (`@azio-ui/react`): componentes Web. `Button` é a referência de padrões;
+  `Field` + `Label` + `Input`, a referência de composição e formulários.
 - `apps/docs`: Storybook. Stories de componente ficam ao lado do componente.
 
 ## Regras
@@ -20,6 +21,9 @@ arquitetura; decisão nova ou mudança de decisão vira ADR nova.
   propriedades privadas `--_*`.
 - Props estendem o elemento nativo (`ComponentPropsWithRef<'el'>`); `ref` como prop (sem
   `forwardRef`); `className` é combinado com `cx`; props do Azio vêm depois do spread.
+- `'use client'` no topo de todo módulo de componente que usa hooks ou contexto (RSC).
+- Controles de formulário seguem a ADR 0007: leem `useFieldContext()` e aplicam `id`,
+  `aria-describedby` (combinado), `aria-invalid`, `required` e `disabled`; props explícitas vencem.
 - Imports relativos em `packages/react` usam extensão `.js`; em `packages/tokens`, `.ts`.
 - Todo componente tem teste de teclado/estados e `axeViolations(container)` vazio.
 - Novo token semântico de texto ou borda: adicione o par no teste de contraste

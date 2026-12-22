@@ -1,0 +1,24 @@
+@layer azio.components {
+  .azio-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--azio-space-2);
+    min-inline-size: 0;
+  }
+
+  .azio-field-description,
+  .azio-field-error {
+    margin: 0;
+    font-family: var(--azio-font-family-sans);
+    font-size: var(--azio-font-size-sm);
+    line-height: var(--azio-font-line-height-normal);
+  }
+
+  .azio-field-description {
+    color: var(--azio-color-text-subtle);
+  }
+
+  .azio-field-error {
+    color: var(--azio-color-text-danger);
+  }
+}

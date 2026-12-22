@@ -100,6 +100,8 @@ describe('contraste WCAG AA', () => {
     ['color.text.success', 'color.bg.surface', TEXT],
     ['color.text.warning', 'color.bg.surface', TEXT],
     ['color.border.strong', 'color.bg.surface', NON_TEXT],
+    ['color.border.danger', 'color.bg.surface', NON_TEXT],
+    ['color.text.danger', 'color.bg.canvas', TEXT],
     ['color.border.focus', 'color.bg.canvas', NON_TEXT],
     ['color.border.focus', 'color.bg.surface', NON_TEXT],
   ];
