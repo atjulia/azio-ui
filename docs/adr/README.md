@@ -22,6 +22,7 @@ crie uma nova que a substitua e marque a antiga como `Substituída por ADR-NNNN`
 | [0015](0015-paleta-neutra-e-perigo-tonal.md)  | Paleta neutra e ação de perigo tonal            | Aceita |
 | [0016](0016-resumo-de-erros.md)               | Resumo de erros do formulário                   | Aceita |
 | [0017](0017-componentes-de-status.md)         | Alert, Badge e Spinner                          | Aceita |
+| [0018](0018-carregamento-no-button.md)        | Carregamento no Button                          | Aceita |
 
 ## Modelo
 

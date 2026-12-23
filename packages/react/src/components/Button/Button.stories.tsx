@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useState } from 'react';
 import { fn } from 'storybook/test';
 import { Button } from './Button.js';
 
@@ -14,6 +15,7 @@ const meta = {
     variant: { control: 'inline-radio', options: ['primary', 'secondary', 'ghost', 'danger'] },
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
     disabled: { control: 'boolean' },
+    loading: { control: 'boolean' },
   },
 } satisfies Meta<typeof Button>;
 
@@ -61,6 +63,40 @@ export const Disabled: Story = {
       <Button {...args} variant="danger" disabled />
     </div>
   ),
+};
+
+export const Loading: Story = {
+  render: (args) => (
+    <div style={{ display: 'flex', gap: 'var(--azio-space-3)' }}>
+      <Button {...args} variant="primary" loading />
+      <Button {...args} variant="secondary" loading />
+      <Button {...args} variant="ghost" loading />
+      <Button {...args} variant="danger" loading />
+    </div>
+  ),
+};
+
+/** O foco continua no botão, e o resultado é anunciado em um `role="status"`. */
+export const LoadingOnClick: Story = {
+  render: (args) => {
+    function Example() {
+      const [state, setState] = useState<'idle' | 'saving' | 'saved'>('idle');
+      return (
+        <div style={{ display: 'flex', gap: 'var(--azio-space-3)', alignItems: 'center' }}>
+          <Button
+            {...args}
+            loading={state === 'saving'}
+            onClick={() => {
+              setState('saving');
+              setTimeout(() => setState('saved'), 2000);
+            }}
+          />
+          <span role="status">{state === 'saved' && 'Alterações salvas.'}</span>
+        </div>
+      );
+    }
+    return <Example />;
+  },
 };
 
 /** Botões só com ícone precisam de `aria-label`: sem texto, não há nome acessível. */

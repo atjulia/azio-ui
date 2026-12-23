@@ -12,6 +12,7 @@
     --_padding-x: var(--azio-space-4);
     --_font-size: var(--azio-font-size-sm);
 
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -102,6 +103,26 @@
     cursor: not-allowed;
   }
 
+  /* O conteúdo continua ocupando espaço, para o botão não mudar de largura. */
+  .azio-button[data-loading] {
+    color: transparent;
+    cursor: progress;
+    /* A troca do conteúdo pelo Spinner é imediata: os dois não podem se sobrepor. */
+    transition: none;
+  }
+
+  .azio-button[data-loading]:not(:disabled) {
+    background-color: var(--_bg);
+    scale: none;
+  }
+
+  .azio-button__spinner {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    color: var(--_fg);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .azio-button {
       transition: none;
@@ -116,6 +137,13 @@
     .azio-button:disabled {
       color: GrayText;
       border-color: GrayText;
+    }
+
+    /* O navegador ignora o texto transparente: o Spinner fica ao lado, não por cima. */
+    .azio-button__spinner {
+      position: static;
+      margin: 0;
+      color: inherit;
     }
   }
 }

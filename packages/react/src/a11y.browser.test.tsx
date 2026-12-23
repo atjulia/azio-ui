@@ -47,6 +47,7 @@ function Gallery() {
       <Spinner label="Carregando" />
       <Button>Primário</Button>
       <Button variant="secondary">Secundário</Button>
+      <Button loading>Salvando</Button>
       <Button variant="ghost">Ghost</Button>
       <Button variant="danger">Excluir</Button>
       <ErrorSummary

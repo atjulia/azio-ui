@@ -93,6 +93,42 @@ describe('Button', () => {
     expect(button).not.toHaveFocus();
   });
 
+  it('carregando, ignora cliques sem perder o foco nem o nome', async () => {
+    const user = userEvent.setup();
+    const onClick = vi.fn();
+    const onParentClick = vi.fn();
+    const example = (loading: boolean) => (
+      // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions
+      <div onClick={onParentClick}>
+        <Button loading={loading} onClick={onClick}>
+          Salvar
+        </Button>
+      </div>
+    );
+    const { rerender } = render(example(false));
+    const button = screen.getByRole('button', { name: 'Salvar' });
+    button.focus();
+
+    rerender(example(true));
+    await user.click(button);
+    await user.keyboard('{Enter}');
+    expect(onClick).not.toHaveBeenCalled();
+    expect(onParentClick).not.toHaveBeenCalled();
+    expect(button).toHaveFocus();
+    expect(button).toHaveAccessibleName('Salvar');
+    expect(button).toHaveAttribute('aria-disabled', 'true');
+
+    rerender(example(false));
+    await user.click(button);
+    expect(onClick).toHaveBeenCalledOnce();
+    expect(button).not.toHaveAttribute('aria-disabled');
+  });
+
+  it('carregando, não tem violações de acessibilidade', async () => {
+    const { container } = render(<Button loading>Salvar</Button>);
+    expect(await axeViolations(container)).toEqual([]);
+  });
+
   it.each<ButtonVariant>(['primary', 'secondary', 'ghost', 'danger'])(
     'variante %s não tem violações de acessibilidade',
     async (variant) => {
