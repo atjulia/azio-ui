@@ -18,7 +18,8 @@ arquitetura; decisão nova ou mudança de decisão vira ADR nova.
   primitivos. Nenhum valor literal de cor ou espaçamento.
 - Linguagem visual (ADRs 0011 e 0015): neutro age (`action`), azul informa (`accent`: seleção, foco, link);
   perigo é tonal; profundidade por tom, sem `box-shadow`; raio `sm` em marcações, `md` em controles, `lg` em
-  contêineres; movimento com `--azio-easing-standard`.
+  contêineres; movimento segue a ADR 0021 (só em resposta a uma ação, até 240 ms, desligado com
+  `prefers-reduced-motion`).
 - Estrutura de componente: `Name.tsx`, `Name.css` (se houver estilo próprio), `Name.test.tsx`, `Name.stories.tsx`, `index.ts`.
 - CSS: classe `azio-<nome>` dentro de `@layer azio.components`; variantes via `data-*`;
   propriedades privadas `--_*`.

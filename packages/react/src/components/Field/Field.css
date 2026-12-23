@@ -42,5 +42,21 @@
 
   .azio-field-error {
     color: var(--azio-color-text-danger);
+    transition-property: opacity, translate;
+    transition-duration: var(--azio-duration-normal);
+    transition-timing-function: var(--azio-easing-standard);
+  }
+
+  @starting-style {
+    .azio-field-error {
+      opacity: 0;
+      translate: 0 calc(-1 * var(--azio-space-1));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .azio-field-error {
+      transition: none;
+    }
   }
 }

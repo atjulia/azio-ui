@@ -9,7 +9,7 @@ import '../../styles/floating.css';
 import './Tooltip.css';
 
 /** Espera antes de mostrar no hover, para não piscar quando o ponteiro só passa. */
-const SHOW_DELAY = 600;
+const SHOW_DELAY = 150;
 /** Tempo para o ponteiro atravessar do elemento até o tooltip (WCAG 1.4.13). */
 const HIDE_DELAY = 150;
 /** Depois de um tooltip, o próximo abre sem espera durante este tempo. */

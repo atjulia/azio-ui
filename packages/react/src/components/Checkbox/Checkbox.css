@@ -11,6 +11,7 @@
   }
 
   .azio-checkbox:indeterminate::before {
-    clip-path: inset(42% 8%);
+    /* Os mesmos seis pontos do ✓: um se transforma no outro. */
+    clip-path: polygon(8% 42%, 8% 58%, 50% 58%, 92% 58%, 92% 42%, 50% 42%);
   }
 }

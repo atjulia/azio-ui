@@ -187,10 +187,14 @@ export const primitives = {
     fast: ms(120),
     /** Mudança de posição, entrada e saída. */
     normal: ms(160),
+    /** Movimento com `easing.spring`, que precisa de tempo para assentar. */
+    slow: ms(240),
   },
 
   easing: {
     /** Começa rápido e assenta devagar: a resposta parece imediata. */
     standard: { $value: [0.3, 0.7, 0.2, 1], $type: 'cubicBezier' },
+    /** Passa um pouco do ponto e volta. Só em peças pequenas que respondem a um toque. */
+    spring: { $value: [0.34, 1.56, 0.64, 1], $type: 'cubicBezier' },
   },
 } satisfies TokenGroup;

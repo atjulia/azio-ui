@@ -61,7 +61,17 @@
     color: var(--azio-color-text-subtle);
   }
 
-  /* Abertura animada onde o CSS anima até a altura automática. Nos demais, é imediata. */
+  @keyframes azio-accordion-reveal {
+    from {
+      opacity: 0;
+    }
+  }
+
+  .azio-accordion-item[open] > .azio-accordion-content {
+    animation: azio-accordion-reveal var(--azio-duration-slow) var(--azio-easing-standard);
+  }
+
+  /* A altura só é animada onde o CSS anima até a altura automática. */
   @supports (interpolate-size: allow-keywords) {
     .azio-accordion-item {
       interpolate-size: allow-keywords;
@@ -86,6 +96,10 @@
     .azio-accordion-item::details-content,
     .azio-accordion-title__icon {
       transition: none;
+    }
+
+    .azio-accordion-item[open] > .azio-accordion-content {
+      animation: none;
     }
   }
 }

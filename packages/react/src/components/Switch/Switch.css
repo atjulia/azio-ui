@@ -15,13 +15,30 @@
   }
 
   .azio-switch::before {
-    visibility: visible;
     position: relative;
+    opacity: 1;
+    scale: 1;
     inset-inline-start: 0;
     inline-size: var(--_thumb);
     block-size: var(--_thumb);
     border-radius: var(--azio-radius-full);
-    transition: inset-inline-start var(--azio-duration-normal) var(--azio-easing-standard);
+  }
+
+  .azio-switch:where(:checked, :not(:checked))::before {
+    transition-property: inset-inline-start, inline-size, background-color;
+    transition-duration:
+      var(--azio-duration-slow), var(--azio-duration-fast), var(--azio-duration-fast);
+    transition-timing-function:
+      var(--azio-easing-spring), var(--azio-easing-standard), var(--azio-easing-standard);
+  }
+
+  /* Pressionado, o botão estica na direção para onde vai; o trilho fica parado. */
+  .azio-switch:where(:enabled:active) {
+    scale: none;
+  }
+
+  .azio-switch:where(:enabled:active)::before {
+    inline-size: calc(var(--_thumb) + var(--azio-space-1));
   }
 
   /*
@@ -32,8 +49,12 @@
     inset-inline-start: calc(var(--azio-space-10) - var(--azio-space-5));
   }
 
+  .azio-switch:where(:checked:enabled:active)::before {
+    inset-inline-start: calc(var(--azio-space-10) - var(--azio-space-5) - var(--azio-space-1));
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .azio-switch::before {
+    .azio-switch:where(:checked, :not(:checked))::before {
       transition: none;
     }
   }

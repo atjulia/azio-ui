@@ -21,8 +21,10 @@
     white-space: normal;
     cursor: default;
 
+    /* Cresce a partir de quem abriu. */
     opacity: 0;
-    transition-property: opacity, overlay, display;
+    scale: 0.96;
+    transition-property: opacity, scale, overlay, display;
     transition-duration: var(--azio-duration-fast);
     transition-timing-function: var(--azio-easing-standard);
     transition-behavior: allow-discrete;
@@ -30,20 +32,24 @@
 
   .azio-floating:popover-open {
     opacity: 1;
+    scale: 1;
   }
 
   @starting-style {
     .azio-floating:popover-open {
       opacity: 0;
+      scale: 0.96;
     }
   }
 
   .azio-floating[data-side='top'] {
     position-area: self-block-start;
+    transform-origin: bottom;
   }
 
   .azio-floating[data-side='bottom'] {
     position-area: self-block-end;
+    transform-origin: top;
   }
 
   .azio-floating[data-side='bottom'][data-align='start'] {

@@ -26,6 +26,12 @@
     clip-path: polygon(8% 34%, 18% 24%, 50% 56%, 82% 24%, 92% 34%, 50% 76%);
     /* O clique na seta abre a lista. */
     pointer-events: none;
+    transition: rotate var(--azio-duration-normal) var(--azio-easing-standard);
+  }
+
+  /* Onde o navegador informa que a lista está aberta. */
+  .azio-select:has(> :open)::after {
+    rotate: 180deg;
   }
 
   .azio-select__control {
@@ -51,6 +57,12 @@
 
   .azio-select__control:disabled {
     color: var(--azio-color-text-disabled);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .azio-select::after {
+      transition: none;
+    }
   }
 
   @media (forced-colors: active) {

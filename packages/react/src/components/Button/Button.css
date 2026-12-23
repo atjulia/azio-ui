@@ -121,10 +121,18 @@
     inset: 0;
     margin: auto;
     color: var(--_fg);
+    transition: opacity var(--azio-duration-normal) var(--azio-easing-standard);
+  }
+
+  @starting-style {
+    .azio-button__spinner {
+      opacity: 0;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .azio-button {
+    .azio-button,
+    .azio-button__spinner {
       transition: none;
     }
 

@@ -49,6 +49,38 @@
     border-block-end: 2px solid var(--azio-color-border-accent);
   }
 
+  /*
+   * A linha desliza até a aba escolhida. É uma só, da lista, ancorada na aba selecionada; sem
+   * âncora no navegador, vale a linha de cada aba, acima.
+   */
+  @supports (anchor-scope: all) {
+    .azio-tab-list {
+      position: relative;
+      anchor-scope: --azio-tab;
+    }
+
+    .azio-tab[aria-selected='true'] {
+      anchor-name: --azio-tab;
+    }
+
+    .azio-tab[aria-selected='true']::after {
+      content: none;
+    }
+
+    .azio-tab-list::after {
+      content: '';
+      position: absolute;
+      position-anchor: --azio-tab;
+      inset-inline: anchor(start) anchor(end);
+      inset-block-end: 0;
+      border-block-end: 2px solid var(--azio-color-border-accent);
+      pointer-events: none;
+      transition-property: inset-inline-start, inset-inline-end;
+      transition-duration: var(--azio-duration-slow);
+      transition-timing-function: var(--azio-easing-standard);
+    }
+  }
+
   @media (hover: hover) {
     .azio-tab:hover:not(:disabled) {
       background-color: var(--azio-color-bg-neutral);
@@ -75,13 +107,25 @@
     line-height: var(--azio-font-line-height-normal);
   }
 
+  .azio-tab-panel {
+    transition: opacity var(--azio-duration-normal) var(--azio-easing-standard);
+  }
+
+  @starting-style {
+    .azio-tab-panel {
+      opacity: 0.4;
+    }
+  }
+
   .azio-tab-panel:focus-visible {
     outline: 2px solid var(--azio-color-border-focus);
     outline-offset: 2px;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .azio-tab {
+    .azio-tab,
+    .azio-tab-list::after,
+    .azio-tab-panel {
       transition: none;
     }
   }

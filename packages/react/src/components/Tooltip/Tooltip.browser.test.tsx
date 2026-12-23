@@ -4,6 +4,7 @@ import { page, userEvent } from 'vitest/browser';
 import { pressTab } from '../../../test/keyboard.js';
 import { Button } from '../Button/index.js';
 import { Dialog } from '../Dialog/index.js';
+import { transitionsSettled } from '../../../test/motion.js';
 import { Tooltip } from './Tooltip.js';
 import type { TooltipProps } from './Tooltip.js';
 
@@ -126,6 +127,7 @@ describe('Tooltip no navegador', () => {
       );
       await focusByKeyboard();
       await waitFor(() => expect(isOpen()).toBe(true));
+      await transitionsSettled();
       return {
         anchor: button().getBoundingClientRect(),
         box: tip().getBoundingClientRect(),

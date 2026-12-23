@@ -17,7 +17,8 @@
     font-family: var(--azio-font-family-sans);
     font-size: var(--_font-size);
     line-height: var(--azio-font-line-height-normal);
-    transition-property: border-color, background-color;
+    outline-offset: 0;
+    transition-property: border-color, background-color, outline-offset;
     transition-duration: var(--azio-duration-fast);
     transition-timing-function: var(--azio-easing-standard);
   }
@@ -47,6 +48,12 @@
   }
 
   /* Estados */
+  @media (hover: hover) {
+    .azio-text-control:hover {
+      --_border: var(--azio-color-text-subtle);
+    }
+  }
+
   .azio-text-control[aria-invalid='true'] {
     --_border: var(--azio-color-border-danger);
   }

@@ -25,6 +25,7 @@ crie uma nova que a substitua e marque a antiga como `Substituída por ADR-NNNN`
 | [0018](0018-carregamento-no-button.md)        | Carregamento no Button                          | Aceita |
 | [0019](0019-tabs-e-accordion.md)              | Tabs e Accordion                                | Aceita |
 | [0020](0020-toast.md)                         | Toast                                           | Aceita |
+| [0021](0021-movimento.md)                     | Movimento e microinterações                     | Aceita |
 
 ## Modelo
 

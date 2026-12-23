@@ -26,7 +26,7 @@ describe('Accordion no navegador', () => {
     await userEvent.keyboard('{Enter}');
     expect(item('Um').open).toBe(true);
     await vi.waitFor(() => expect(onToggle).toHaveBeenCalled());
-    expect(screen.getByText('Conteúdo Um')).toBeVisible();
+    await vi.waitFor(() => expect(screen.getByText('Conteúdo Um')).toBeVisible());
     await userEvent.keyboard(' ');
     expect(item('Um').open).toBe(false);
   });

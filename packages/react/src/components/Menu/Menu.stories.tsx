@@ -9,6 +9,9 @@ import {
   DialogDescription,
   DialogTitle,
 } from '../Dialog/Dialog.js';
+import { Field } from '../Field/Field.js';
+import { Input } from '../Input/Input.js';
+import { Label } from '../Label/Label.js';
 import { Tooltip } from '../Tooltip/Tooltip.js';
 import { Menu, MenuItem, MenuList, MenuSeparator, MenuTrigger } from './Menu.js';
 
@@ -64,27 +67,51 @@ export const IconTrigger: Story = {
   ),
 };
 
-/** Ação destrutiva: o menu abre a confirmação. Ao cancelar, o foco volta ao botão do menu. */
+/** Cada item abre um diálogo. Ao fechar, o foco volta ao botão do menu. */
 export const OpensDialog: Story = {
   render: function Render() {
-    const [open, setOpen] = useState(false);
+    const [dialog, setDialog] = useState<'rename' | 'delete' | null>(null);
+    const [name, setName] = useState('Projeto Aurora');
+    const close = () => setDialog(null);
+
     return (
       <>
         <Menu>
-          <MenuTrigger>Projeto</MenuTrigger>
-          <MenuList>
-            <MenuItem onClick={onClick}>Renomear</MenuItem>
-            <MenuItem variant="danger" onClick={() => setOpen(true)}>
+          <MenuTrigger>{name}</MenuTrigger>
+          <MenuList aria-label="Ações do projeto">
+            <MenuItem onClick={() => setDialog('rename')}>Renomear…</MenuItem>
+            <MenuItem variant="danger" onClick={() => setDialog('delete')}>
               Excluir…
             </MenuItem>
           </MenuList>
         </Menu>
-        <Dialog open={open} onClose={() => setOpen(false)} size="sm">
+
+        <Dialog open={dialog === 'rename'} onClose={close} size="sm">
+          <form
+            onSubmit={(event) => {
+              event.preventDefault();
+              setName(String(new FormData(event.currentTarget).get('nome')));
+              close();
+            }}
+          >
+            <DialogTitle>Renomear projeto</DialogTitle>
+            <Field style={{ marginBlockStart: 'var(--azio-space-4)' }} required>
+              <Label>Nome</Label>
+              <Input name="nome" defaultValue={name} />
+            </Field>
+            <DialogActions>
+              <DialogClose>Cancelar</DialogClose>
+              <Button type="submit">Salvar</Button>
+            </DialogActions>
+          </form>
+        </Dialog>
+
+        <Dialog open={dialog === 'delete'} onClose={close} size="sm">
           <DialogTitle>Excluir projeto?</DialogTitle>
           <DialogDescription>Esta ação não pode ser desfeita.</DialogDescription>
           <DialogActions>
             <DialogClose>Cancelar</DialogClose>
-            <Button variant="danger" onClick={() => setOpen(false)}>
+            <Button variant="danger" onClick={close}>
               Excluir
             </Button>
           </DialogActions>

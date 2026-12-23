@@ -19,7 +19,7 @@
     border: 1px solid var(--_border);
     background-color: var(--_bg);
     cursor: pointer;
-    transition-property: background-color, border-color;
+    transition-property: background-color, border-color, scale;
     transition-duration: var(--azio-duration-fast);
     transition-timing-function: var(--azio-easing-standard);
   }
@@ -27,8 +27,11 @@
   /* A marca de cada controle (✓, – ou ponto). */
   .azio-choice::before {
     content: '';
-    visibility: hidden;
     background-color: var(--_mark);
+    opacity: 0;
+    scale: 0.4;
+    /* Ao desmarcar, a marca só some; ao marcar, ela salta. */
+    transition: opacity var(--azio-duration-fast) var(--azio-easing-standard);
   }
 
   /*
@@ -42,7 +45,18 @@
   }
 
   .azio-choice:where(:checked, [type='checkbox']:indeterminate)::before {
-    visibility: visible;
+    opacity: 1;
+    scale: 1;
+    transition-property: opacity, scale, clip-path;
+    transition-duration:
+      var(--azio-duration-fast), var(--azio-duration-slow), var(--azio-duration-normal);
+    transition-timing-function:
+      var(--azio-easing-standard), var(--azio-easing-spring), var(--azio-easing-standard);
+  }
+
+  /* Vale também ao pressionar o Label. */
+  .azio-choice:where(:enabled:active) {
+    scale: 0.9;
   }
 
   .azio-choice:focus-visible {
@@ -62,8 +76,14 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .azio-choice {
+    .azio-choice,
+    .azio-choice::before,
+    .azio-choice:where(:checked, [type='checkbox']:indeterminate)::before {
       transition: none;
+    }
+
+    .azio-choice:where(:enabled:active) {
+      scale: none;
     }
   }
 

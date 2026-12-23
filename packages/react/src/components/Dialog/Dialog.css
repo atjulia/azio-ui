@@ -22,7 +22,8 @@
     /* Entrada e saída. `allow-discrete` mantém o diálogo visível até a saída terminar. */
     opacity: 0;
     translate: 0 var(--azio-space-2);
-    transition-property: opacity, translate, overlay, display;
+    scale: 0.98;
+    transition-property: opacity, translate, scale, overlay, display;
     transition-duration: var(--azio-duration-normal);
     transition-timing-function: var(--azio-easing-standard);
     transition-behavior: allow-discrete;
@@ -48,6 +49,7 @@
   .azio-dialog[open] {
     opacity: 1;
     translate: 0;
+    scale: 1;
   }
 
   .azio-dialog[open]::backdrop {
@@ -58,6 +60,7 @@
     .azio-dialog[open] {
       opacity: 0;
       translate: 0 var(--azio-space-2);
+      scale: 0.98;
     }
 
     .azio-dialog[open]::backdrop {
