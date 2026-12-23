@@ -19,6 +19,7 @@ crie uma nova que a substitua e marque a antiga como `Substituída por ADR-NNNN`
 | [0012](0012-dtcg-2025-10.md)                  | Tokens no formato DTCG 2025.10                  | Aceita |
 | [0013](0013-camadas-flutuantes.md)            | Tooltip e Menu com Popover e âncora CSS         | Aceita |
 | [0014](0014-select-nativo.md)                 | Select sobre o `<select>` nativo                | Aceita |
+| [0015](0015-paleta-neutra-e-perigo-tonal.md)  | Paleta neutra e ação de perigo tonal            | Aceita |
 
 ## Modelo
 

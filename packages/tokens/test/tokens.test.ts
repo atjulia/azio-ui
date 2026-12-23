@@ -24,7 +24,7 @@ describe('resolveValue', () => {
   it('resolve aliases até o valor bruto', () => {
     expect(resolveValue('{color.blue.600}', primitives)).toMatchObject({
       colorSpace: 'srgb',
-      hex: '#2557d6',
+      hex: '#1b63f2',
     });
   });
 
@@ -58,7 +58,7 @@ describe('saída CSS', () => {
 
   it('escreve cores opacas em hex e translúcidas em rgb()', () => {
     expect(cssValue(primitives.color.white)).toBe('#ffffff');
-    expect(cssValue(primitives.color.scrim)).toBe('rgb(18 20 23 / 0.6)');
+    expect(cssValue(primitives.color.scrim)).toBe('rgb(10 10 12 / 0.5)');
   });
 
   it('põe aspas só em nomes de fonte com espaço', () => {

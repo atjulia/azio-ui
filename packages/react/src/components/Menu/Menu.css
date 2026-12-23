@@ -47,6 +47,11 @@
     background-color: var(--azio-color-bg-subtle);
   }
 
+  .azio-menu-item[data-variant='danger']:focus:not([aria-disabled='true']) {
+    background-color: var(--azio-color-bg-danger);
+    color: var(--azio-color-text-on-danger);
+  }
+
   .azio-menu-item:focus-visible {
     outline: 2px solid var(--azio-color-border-focus);
     outline-offset: -2px;

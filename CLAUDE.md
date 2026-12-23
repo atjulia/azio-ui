@@ -16,8 +16,8 @@ arquitetura; decisão nova ou mudança de decisão vira ADR nova.
 
 - Cores nos componentes vêm só de tokens **semânticos** (`--azio-color-bg-action`), nunca de
   primitivos. Nenhum valor literal de cor ou espaçamento.
-- Linguagem visual (ADR 0011): neutro age (`action`), azul informa (`accent`: seleção, foco, link);
-  profundidade por tom, sem `box-shadow`; raio `sm` em marcações, `md` em controles, `lg` em
+- Linguagem visual (ADRs 0011 e 0015): neutro age (`action`), azul informa (`accent`: seleção, foco, link);
+  perigo é tonal; profundidade por tom, sem `box-shadow`; raio `sm` em marcações, `md` em controles, `lg` em
   contêineres; movimento com `--azio-easing-standard`.
 - Estrutura de componente: `Name.tsx`, `Name.css` (se houver estilo próprio), `Name.test.tsx`, `Name.stories.tsx`, `index.ts`.
 - CSS: classe `azio-<nome>` dentro de `@layer azio.components`; variantes via `data-*`;

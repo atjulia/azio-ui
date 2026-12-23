@@ -2,14 +2,10 @@ import type { Decorator, Preview } from '@storybook/react-vite';
 // Mesmo CSS base que o pacote publica: ordem das camadas + tokens.
 import '../../../packages/react/src/styles/base.css';
 import './preview.css';
+import { applyTheme, ThemedDocsContainer } from './ThemedDocsContainer.tsx';
 
 const withTheme: Decorator = (Story, context) => {
-  const theme = context.globals['theme'] as string;
-  if (theme === 'system') {
-    delete document.documentElement.dataset['theme'];
-  } else {
-    document.documentElement.dataset['theme'] = theme;
-  }
+  applyTheme(context.globals['theme'] as string);
   return <Story />;
 };
 
@@ -35,6 +31,7 @@ const preview: Preview = {
   },
   parameters: {
     layout: 'centered',
+    docs: { container: ThemedDocsContainer },
     controls: { expanded: true },
     a11y: {
       // Violações de acessibilidade aparecem como erro no painel, não só como aviso.

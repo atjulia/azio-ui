@@ -4,3 +4,9 @@ body {
   color: var(--azio-color-text);
   font-family: var(--azio-font-family-sans);
 }
+
+/* Nas páginas de documentação, as amostras usam o fundo do Azio, não o do Storybook. */
+.sbdocs-preview .docs-story {
+  background-color: var(--azio-color-bg-canvas);
+  color: var(--azio-color-text);
+}
