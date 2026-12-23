@@ -1,5 +1,5 @@
 import axe from 'axe-core';
-import { transitionsSettled } from './motion.js';
+import { animationsSettled } from './motion.js';
 
 /**
  * Roda o axe-core num container e devolve as violações, num formato legível no diff do
@@ -10,7 +10,7 @@ import { transitionsSettled } from './motion.js';
  */
 export async function axeViolations(container: Element, { contrast = false } = {}) {
   // Durante uma entrada, a opacidade parcial muda o contraste.
-  if (contrast) await transitionsSettled();
+  if (contrast) await animationsSettled();
 
   const results = await axe.run(container, {
     rules: { 'color-contrast': { enabled: contrast } },

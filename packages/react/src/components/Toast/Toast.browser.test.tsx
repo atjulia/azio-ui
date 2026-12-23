@@ -2,7 +2,7 @@ import { act, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { pressTab } from '../../../test/keyboard.js';
-import { transitionsSettled } from '../../../test/motion.js';
+import { animationsSettled } from '../../../test/motion.js';
 import { Dialog, DialogTitle } from '../Dialog/index.js';
 import { Toaster } from './Toaster.js';
 import type { ToastPosition } from './Toaster.js';
@@ -45,7 +45,7 @@ describe('Toast no navegador', () => {
     document.documentElement.dir = dir;
     render(<Example position={position} />);
     act(() => void toast('Salvo.'));
-    await transitionsSettled();
+    await animationsSettled();
     const box = item('Salvo.').getBoundingClientRect();
     expect(box.top < 50).toBe(expected.top);
     expect(window.innerHeight - box.bottom < 50).toBe(!expected.top);
@@ -56,7 +56,7 @@ describe('Toast no navegador', () => {
     await page.viewport(360, 500);
     render(<Example />);
     act(() => void toast('Salvo.'));
-    await transitionsSettled();
+    await animationsSettled();
     const box = item('Salvo.').getBoundingClientRect();
     expect(window.innerHeight - box.bottom).toBeLessThan(50);
     expect(box.width).toBeGreaterThan(300);
@@ -104,11 +104,11 @@ describe('Toast no navegador', () => {
     render(<Example />);
     act(() => void toast('Um', { action }));
     act(() => void toast('Dois', { action }));
-    await transitionsSettled();
+    await animationsSettled();
     const [first, second] = [item('Um'), item('Dois')];
     // Com a pilha aberta pelo foco.
     await focusFront();
-    await transitionsSettled();
+    await animationsSettled();
     await Promise.all(document.getAnimations().map(({ finished }) => finished));
     const top = second.getBoundingClientRect().top;
 
@@ -129,7 +129,7 @@ describe('Toast no navegador', () => {
     async (position, side) => {
       render(<Example position={position} />);
       for (const message of ['Um', 'Dois', 'Três']) act(() => void toast(message, { action }));
-      await transitionsSettled();
+      await animationsSettled();
       const edge = (message: string) => {
         const box = item(message).getBoundingClientRect();
         return side === 1 ? box.bottom : -box.top;
@@ -142,7 +142,7 @@ describe('Toast no navegador', () => {
 
       await focusFront();
       expect(item('Três')).toContainElement(document.activeElement as HTMLElement);
-      await transitionsSettled();
+      await animationsSettled();
       await Promise.all(document.getAnimations().map(({ finished }) => finished));
       expect(edge('Dois') - edge('Três')).toBeGreaterThan(40);
       expect(item('Dois').querySelector('p')).toBeVisible();

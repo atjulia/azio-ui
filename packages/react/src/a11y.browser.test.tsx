@@ -142,8 +142,6 @@ describe.each(['light', 'dark'])('acessibilidade no tema %s, com contraste', (th
         </DialogActions>
       </Dialog>,
     );
-    const dialog = container.querySelector('dialog')!;
-    await Promise.all(dialog.getAnimations().map((animation) => animation.finished));
     expect(await axeViolations(container, { contrast: true })).toEqual([]);
   });
 
@@ -166,9 +164,6 @@ describe.each(['light', 'dark'])('acessibilidade no tema %s, com contraste', (th
     );
     const floating = Array.from(container.querySelectorAll<HTMLElement>('[popover]'));
     for (const element of floating) element.showPopover();
-    await Promise.all(
-      floating.flatMap((element) => element.getAnimations().map(({ finished }) => finished)),
-    );
     expect(await axeViolations(container, { contrast: true })).toEqual([]);
   });
 

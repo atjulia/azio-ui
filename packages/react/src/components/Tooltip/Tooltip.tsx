@@ -55,6 +55,9 @@ function createController() {
   const show = (trigger: HTMLElement, tooltip: HTMLElement | null) => {
     clearTimeout(timer);
     if (close || !tooltip || !trigger.isConnected) return;
+    // O tooltip cobriria o menu. E, ao fechar o menu, o navegador devolve o foco ao botão antes de
+    // terminar: abrir outro popover nesse instante é um erro.
+    if (trigger.matches('[aria-haspopup][aria-expanded="true"]')) return;
 
     hideCurrent?.();
     tooltip.showPopover({ source: trigger });

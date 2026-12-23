@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { pressTab } from '../../../test/keyboard.js';
-import { transitionsSettled } from '../../../test/motion.js';
+import { animationsSettled } from '../../../test/motion.js';
 import { Tab, TabList, TabPanel, Tabs } from './Tabs.js';
 
 const VALUES = Array.from({ length: 12 }, (_, index) => `Seção ${index + 1}`);
@@ -80,7 +80,7 @@ describe('Tabs no navegador', () => {
     near(line().left, tab('Seção 1').offsetLeft);
 
     await userEvent.click(target);
-    await transitionsSettled();
+    await animationsSettled();
     near(line().left, target.offsetLeft);
     near(line().width, target.offsetWidth);
   });

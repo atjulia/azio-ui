@@ -1,17 +1,26 @@
 const nextFrame = () => new Promise(requestAnimationFrame);
 
+/** Transições e animações em curso. O Spinner não tem fim, então não entra na conta. */
+const running = () =>
+  document
+    .getAnimations()
+    .filter(
+      ({ effect, playState }) =>
+        playState !== 'finished' && effect?.getComputedTiming().endTime !== Infinity,
+    );
+
 /**
- * Espera as transições em curso. O Spinner é uma animação sem fim, então não entra na conta.
+ * Espera o movimento em curso terminar.
  *
- * Em máquinas lentas, a transição pode começar só no quadro seguinte à mudança: por isso espera um
- * quadro antes de olhar, e olha de novo até não haver nenhuma.
+ * Em máquinas lentas, ele pode começar só no quadro seguinte à mudança: por isso espera um quadro
+ * antes de olhar, e olha de novo até não haver nada.
  */
-export async function transitionsSettled() {
+export async function animationsSettled() {
   for (;;) {
     await nextFrame();
     await nextFrame();
-    const transitions = document.getAnimations().filter((item) => item instanceof CSSTransition);
-    if (transitions.length === 0) return;
-    await Promise.allSettled(transitions.map(({ finished }) => finished));
+    const animations = running();
+    if (animations.length === 0) return;
+    await Promise.allSettled(animations.map(({ finished }) => finished));
   }
 }

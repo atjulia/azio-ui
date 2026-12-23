@@ -1,10 +1,11 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { pressTab } from '../../../test/keyboard.js';
 import { Button } from '../Button/index.js';
 import { Dialog } from '../Dialog/index.js';
-import { transitionsSettled } from '../../../test/motion.js';
+import { Menu, MenuItem, MenuList, MenuTrigger } from '../Menu/index.js';
+import { animationsSettled } from '../../../test/motion.js';
 import { Tooltip } from './Tooltip.js';
 import type { TooltipProps } from './Tooltip.js';
 
@@ -127,7 +128,7 @@ describe('Tooltip no navegador', () => {
       );
       await focusByKeyboard();
       await waitFor(() => expect(isOpen()).toBe(true));
-      await transitionsSettled();
+      await animationsSettled();
       return {
         anchor: button().getBoundingClientRect(),
         box: tip().getBoundingClientRect(),
@@ -155,6 +156,57 @@ describe('Tooltip no navegador', () => {
       const { anchor, box } = await boxes({ side: 'end' }, { left: 300, top: 200 }, dir);
       if (dir === 'ltr') expect(box.left).toBeCloseTo(anchor.right + 8, 0);
       else expect(box.right).toBeCloseTo(anchor.left - 8, 0);
+    });
+  });
+
+  describe('no botão de um menu', () => {
+    const setup = () => {
+      render(
+        <div style={{ padding: 80 }}>
+          <Menu>
+            <Tooltip content="Mais ações" type="label">
+              <MenuTrigger>…</MenuTrigger>
+            </Tooltip>
+            <MenuList aria-label="Mais ações">
+              <MenuItem>Copiar</MenuItem>
+            </MenuList>
+          </Menu>
+        </div>,
+      );
+      return {
+        trigger: screen.getByRole('button'),
+        tip: screen.getByText('Mais ações'),
+        item: screen.getByText('Copiar'),
+      };
+    };
+
+    // Ao fechar, o navegador devolve o foco ao botão antes de terminar, e recusa abrir outro popover.
+    it.each(['{Enter}', '{Escape}'])(
+      '%s fecha o menu sem erro e sem abrir o tooltip',
+      async (key) => {
+        const errors = vi.fn((event: ErrorEvent) => event.preventDefault());
+        window.addEventListener('error', errors);
+        const { trigger, tip, item } = setup();
+        await pressTab();
+        await userEvent.keyboard('{Enter}');
+        await waitFor(() => expect(item).toHaveFocus());
+
+        await userEvent.keyboard(key);
+        await waitFor(() => expect(trigger).toHaveAttribute('aria-expanded', 'false'));
+        window.removeEventListener('error', errors);
+        expect(errors).not.toHaveBeenCalled();
+        expect(trigger).toHaveFocus();
+        expect(tip.matches(':popover-open')).toBe(false);
+      },
+    );
+
+    it('com o menu aberto, o ponteiro no botão não abre o tooltip por cima', async () => {
+      const { trigger, tip } = setup();
+      await userEvent.click(trigger);
+      await waitFor(() => expect(trigger).toHaveAttribute('aria-expanded', 'true'));
+      fireEvent.pointerEnter(trigger, { pointerType: 'mouse' });
+      await wait(250);
+      expect(tip.matches(':popover-open')).toBe(false);
     });
   });
 });

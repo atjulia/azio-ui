@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { pressTab } from '../../../test/keyboard.js';
-import { transitionsSettled } from '../../../test/motion.js';
+import { animationsSettled } from '../../../test/motion.js';
 import { Dialog, DialogClose } from '../Dialog/index.js';
 import { Tooltip } from '../Tooltip/index.js';
 import { Menu, MenuItem, MenuList, MenuSeparator, MenuTrigger } from './Menu.js';
@@ -226,7 +226,7 @@ describe('Menu no navegador', () => {
         </div>,
       );
       await openWith('Enter');
-      await transitionsSettled();
+      await animationsSettled();
       return { anchor: trigger().getBoundingClientRect(), box: list().getBoundingClientRect() };
     }
 
