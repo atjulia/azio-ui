@@ -23,6 +23,7 @@ import {
   MenuTrigger,
   Radio,
   RadioGroup,
+  Select,
   Switch,
   Textarea,
   Tooltip,
@@ -45,6 +46,12 @@ function Gallery() {
       <Field>
         <Label>Mensagem</Label>
         <Textarea placeholder="Escreva aqui" />
+      </Field>
+      <Field>
+        <Label>Estado</Label>
+        <Select placeholder="Selecione">
+          <option value="sc">Santa Catarina</option>
+        </Select>
       </Field>
       <Fieldset>
         <Legend>Preferências</Legend>

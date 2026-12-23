@@ -1,5 +1,5 @@
 @layer azio.components {
-  /* Base visual dos controles de texto (Input, Textarea). */
+  /* Base visual dos controles de texto (Input, Select, Textarea). */
   .azio-text-control {
     --_padding-x: var(--azio-space-3);
     --_font-size: var(--azio-font-size-sm);
@@ -20,6 +20,25 @@
     transition-property: border-color, background-color;
     transition-duration: var(--azio-duration-fast);
     transition-timing-function: var(--azio-easing-standard);
+  }
+
+  /* Uma linha (Input, Select): as mesmas alturas do Button. */
+  .azio-text-control[data-size] {
+    --_height: var(--azio-space-10);
+
+    block-size: var(--_height);
+    padding-block: 0;
+  }
+
+  .azio-text-control[data-size='sm'] {
+    --_height: var(--azio-space-8);
+    --_padding-x: var(--azio-space-2);
+  }
+
+  .azio-text-control[data-size='lg'] {
+    --_height: var(--azio-space-12);
+    --_padding-x: var(--azio-space-4);
+    --_font-size: var(--azio-font-size-md);
   }
 
   .azio-text-control::placeholder {

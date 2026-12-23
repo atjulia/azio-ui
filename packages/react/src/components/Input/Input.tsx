@@ -4,7 +4,6 @@ import type { ComponentPropsWithRef } from 'react';
 import { cx } from '../../utils/cx.js';
 import { useFieldControl } from '../Field/useFieldControl.js';
 import '../../styles/text-control.css';
-import './Input.css';
 
 /**
  * Tipos de entrada de texto. Checkbox, radio, arquivo, cor e faixa terão componentes próprios:

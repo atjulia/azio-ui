@@ -1,0 +1,66 @@
+@layer azio.components {
+  /*
+   * Aparência, estados e alturas: `styles/text-control.css`. O contêiner existe só para a seta: um
+   * `<select>` não aceita `::after`, e uma imagem de fundo não segue o tema nem a direção do texto.
+   */
+  .azio-select {
+    display: inline-grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
+
+  .azio-select > .azio-select__control,
+  .azio-select::after {
+    grid-area: 1 / 1;
+  }
+
+  .azio-select::after {
+    content: '';
+    justify-self: end;
+    inline-size: var(--azio-space-3);
+    block-size: var(--azio-space-3);
+    margin-inline-end: var(--azio-space-3);
+    background-color: var(--azio-color-text-subtle);
+    clip-path: polygon(8% 34%, 18% 24%, 50% 56%, 82% 24%, 92% 34%, 50% 76%);
+    /* O clique na seta abre a lista. */
+    pointer-events: none;
+  }
+
+  .azio-select__control {
+    appearance: none;
+    /* Espaço da seta: a margem, a largura dela e uma folga. */
+    padding-inline-end: calc(var(--azio-space-3) * 2 + var(--azio-space-2));
+    text-overflow: ellipsis;
+    cursor: pointer;
+  }
+
+  .azio-select__control:has(> [data-placeholder]:checked) {
+    color: var(--azio-color-text-subtle);
+  }
+
+  /* Na lista aberta, as opções não herdam a cor do texto provisório. */
+  .azio-select__control :where(option:enabled, optgroup:enabled) {
+    color: var(--azio-color-text);
+  }
+
+  .azio-select:has(> :disabled)::after {
+    background-color: var(--azio-color-text-disabled);
+  }
+
+  .azio-select__control:disabled {
+    color: var(--azio-color-text-disabled);
+  }
+
+  @media (forced-colors: active) {
+    .azio-select::after {
+      background-color: ButtonText;
+      forced-color-adjust: none;
+    }
+
+    .azio-select:has(> :disabled)::after {
+      background-color: GrayText;
+    }
+  }
+}

@@ -19,7 +19,7 @@ arquitetura; decisão nova ou mudança de decisão vira ADR nova.
 - Linguagem visual (ADR 0011): neutro age (`action`), azul informa (`accent`: seleção, foco, link);
   profundidade por tom, sem `box-shadow`; raio `sm` em marcações, `md` em controles, `lg` em
   contêineres; movimento com `--azio-easing-standard`.
-- Estrutura de componente: `Name.tsx`, `Name.css`, `Name.test.tsx`, `Name.stories.tsx`, `index.ts`.
+- Estrutura de componente: `Name.tsx`, `Name.css` (se houver estilo próprio), `Name.test.tsx`, `Name.stories.tsx`, `index.ts`.
 - CSS: classe `azio-<nome>` dentro de `@layer azio.components`; variantes via `data-*`;
   propriedades privadas `--_*`.
 - Diálogos seguem a ADR 0009 (`<dialog>` nativo). O jsdom não tem `showModal`: os testes unitários
