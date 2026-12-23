@@ -30,9 +30,9 @@ afterEach(() => {
 });
 
 describe('Toast', () => {
-  it('aparece no alto, no fim, por padrão', () => {
+  it('aparece embaixo, no fim, por padrão', () => {
     setup();
-    expect(region()).toHaveAttribute('data-position', 'top-end');
+    expect(region()).toHaveAttribute('data-position', 'bottom-end');
   });
 
   it('some em 6 segundos', () => {

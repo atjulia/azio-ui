@@ -17,8 +17,7 @@ serem lidas, não chegar ao leitor de tela e esconder uma ação que a pessoa ai
 3. **Empilhados, com o mais novo na frente.** Dos anteriores, só a borda de dois aparece. O ponteiro, o
    foco ou um toque abre a pilha e para a contagem. Nenhum espera a vez: a mensagem mais recente está
    sempre visível.
-4. **No alto, no fim, por padrão,** com `position` para mudar. Em telas estreitas, sempre embaixo, na
-   largura toda.
+4. **Embaixo, no fim, por padrão,** com `position` para mudar. Em telas estreitas, na largura toda.
 5. **O anúncio é separado do que se vê.** Uma região `role="status"`, presente desde o início, recebe
    só o texto. A lista visível é uma região com nome, para ser encontrada depois.
 6. **Nunca tira o foco.** Esc fecha o Toast que tem o foco, que segue para outro Toast ou volta para
@@ -32,6 +31,8 @@ serem lidas, não chegar ao leitor de tela e esconder uma ação que a pessoa ai
 - **Provider e hook `useToast`:** permite várias listas, mas não funciona fora de componentes.
 - **Lista com até 3 e fila:** foi a primeira versão. Em ações seguidas, ocupava a tela, e a mensagem mais
   recente podia chegar atrasada.
+- **No alto, no fim, por padrão:** foi a primeira versão. Na tela de exemplo (Exemplos/Equipe), cobria por
+  6 s a ação principal da página, que costuma ficar nesse canto.
 - **Todos somem:** quem lê devagar perderia a ação (WCAG 2.2.1).
 
 ## Consequências

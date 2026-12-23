@@ -11,7 +11,7 @@ const meta = {
   title: 'Components/Toast',
   component: Toaster,
   tags: ['autodocs'],
-  args: { label: 'Notificações', closeLabel: 'Fechar', position: 'top-end' },
+  args: { label: 'Notificações', closeLabel: 'Fechar', position: 'bottom-end' },
   argTypes: {
     position: {
       control: 'select',

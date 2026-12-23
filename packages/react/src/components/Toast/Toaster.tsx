@@ -28,7 +28,7 @@ export interface ToasterProps {
   label: string;
   /** Nome do botão de fechar, como "Fechar". */
   closeLabel: string;
-  /** Onde os Toasts aparecem. Em telas estreitas, é sempre embaixo, na largura toda. */
+  /** Onde os Toasts aparecem. No alto, cuide para não cobrirem as ações da página. Em telas estreitas, é sempre embaixo, na largura toda. */
   position?: ToastPosition;
 }
 
@@ -43,7 +43,7 @@ export interface ToasterProps {
  * <Toaster label="Notificações" closeLabel="Fechar" />
  * ```
  */
-export function Toaster({ label, closeLabel, position = 'top-end' }: ToasterProps) {
+export function Toaster({ label, closeLabel, position = 'bottom-end' }: ToasterProps) {
   const toasts = useSyncExternalStore(subscribe, getToasts, getServerToasts);
   const newestFirst = toasts.toReversed();
   const newestId = newestFirst[0]?.id;
