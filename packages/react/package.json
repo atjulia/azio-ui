@@ -21,6 +21,7 @@
     "build": "rm -rf dist && vite build && tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --project unit",
+    "test:coverage": "vitest run --coverage",
     "test:watch": "vitest --project unit",
     "test:browser": "vitest run --project browser",
     "test:browser:install": "PLAYWRIGHT_SKIP_BROWSER_GC=1 playwright install chromium firefox webkit"
@@ -43,6 +44,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "@vitest/browser-playwright": "^5.1.2",
+    "@vitest/coverage-istanbul": "^5.1.2",
     "axe-core": "^4.14.1",
     "jsdom": "^31.3.0",
     "playwright": "^1.66.1",

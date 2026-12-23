@@ -24,12 +24,13 @@ arquitetura; decisão nova ou mudança de decisão vira ADR nova.
 - CSS: classe `azio-<nome>` dentro de `@layer azio.components`; variantes via `data-*`;
   propriedades privadas `--_*`.
 - Diálogos seguem a ADR 0009 (`<dialog>` nativo). O jsdom não tem `showModal`: os testes unitários
-  usam `installDialogStub()` (`test/dialog.ts`).
+  usam `installDialogStub()` (`test/dialog.ts`). Para `popover`, `installPopoverStub()`
+  (`test/popover.ts`), em `*.interaction.test.tsx`.
 - Camadas flutuantes seguem a ADR 0013: `popover` nativo, classe `azio-floating` com `data-side` e
   `data-align`, e `trackPosition()` enquanto abertas. Sem portal, `z-index` nem biblioteca de posição.
   Só fazem sentido no navegador: teste-as em `*.browser.test.tsx`.
 - Foco, teclado nativo, rolagem, layout e RTL são testados em `*.browser.test.tsx` (ADR 0010).
-  Componente novo entra em `src/a11y.browser.test.tsx`.
+  Componente novo entra em `src/a11y.browser.test.tsx` e em `src/ssr.test.tsx`.
 - RTL: use propriedades lógicas (`inset-inline-start`, `padding-inline`), nunca `:dir()` nem
   `translate` horizontal. O build converte `:dir()` em `:lang()`, que ignora o atributo `dir`.
 - Props estendem o elemento nativo (`ComponentPropsWithRef<'el'>`); `ref` como prop (sem

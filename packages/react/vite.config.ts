@@ -37,6 +37,13 @@ export default defineConfig({
     },
   },
   test: {
+    coverage: {
+      // O V8 só mede o Chromium; o Istanbul soma os unitários e os três navegadores.
+      provider: 'istanbul',
+      include: ['src/**/*.{ts,tsx}'],
+      exclude: ['**/*.stories.tsx', '**/*.test.tsx', '**/index.ts'],
+      reporter: ['text', 'html'],
+    },
     projects: [
       {
         extends: true,

@@ -24,6 +24,7 @@ pnpm test:browser:install  # navegadores dos testes (uma vez)
 pnpm dev          # Storybook em http://localhost:6006
 pnpm test         # testes unitários de todos os pacotes
 pnpm test:browser # testes em Chromium, Firefox e WebKit
+pnpm test:coverage # unitários e navegadores, com o relatório de cobertura
 pnpm build        # build dos pacotes
 pnpm check        # formatação + lint + build + typecheck + testes (rode antes de abrir PR)
 ```

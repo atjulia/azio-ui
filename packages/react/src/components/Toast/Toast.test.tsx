@@ -18,6 +18,8 @@ const show = (...args: Parameters<typeof toast>) => {
 const wait = (ms: number) => act(() => void vi.advanceTimersByTime(ms));
 // O jsdom não implementa popover: para ele, a região está sempre oculta e sem nome acessível.
 const region = () => screen.getByLabelText('Notificações');
+/** O que está oculto não recebe foco, nem no jsdom. */
+const reveal = () => void (region().style.display = 'block');
 const messages = () =>
   Array.from(region().querySelectorAll('.azio-toast__message'), (node) => node.textContent);
 
@@ -129,5 +131,56 @@ describe('Toast', () => {
     const { container } = setup();
     show('Salvo.', { variant: 'success' });
     expect(await axeViolations(container)).toEqual([]);
+  });
+
+  it('Esc fecha o que tem o foco; o foco vai para outro e depois volta', () => {
+    render(<button>Página</button>);
+    setup();
+    reveal();
+    const page = screen.getByText('Página');
+    const action = { label: 'Agir', onClick: () => {} };
+    show('Um', { action });
+    show('Dois', { action });
+    const item = (message: string) => screen.getByText(message, { selector: 'p' }).closest('li')!;
+
+    act(() => page.focus());
+    act(() => item('Dois').querySelector('button')!.focus());
+    expect(region()).toHaveAttribute('data-expanded');
+    fireEvent.keyDown(document.activeElement!, { key: 'a' });
+    expect(messages()).toEqual(['Dois', 'Um']);
+
+    fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
+    expect(messages()).toEqual(['Um']);
+    expect(item('Um')).toContainElement(document.activeElement as HTMLElement);
+    fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
+    expect(page).toHaveFocus();
+    expect(region()).not.toHaveAttribute('data-expanded');
+  });
+
+  it('o foco nele para a contagem, que volta quando o foco sai', () => {
+    setup();
+    reveal();
+    show('Salvo.');
+    const close = screen.getByLabelText('Fechar');
+    act(() => close.focus());
+    wait(60_000);
+    expect(messages()).toEqual(['Salvo.']);
+    act(() => close.blur());
+    wait(6000);
+    expect(messages()).toEqual([]);
+  });
+
+  it('o botão de fechar fecha só o seu', () => {
+    setup();
+    show('Um');
+    show('Dois');
+    fireEvent.click(screen.getAllByLabelText('Fechar')[1]!);
+    expect(messages()).toEqual(['Dois']);
+  });
+
+  it('mostra o que foi pedido antes de o Toaster entrar na página', () => {
+    show('Cedo.');
+    setup();
+    expect(messages()).toEqual(['Cedo.']);
   });
 });

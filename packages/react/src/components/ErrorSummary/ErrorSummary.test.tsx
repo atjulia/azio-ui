@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef } from 'react';
 import { describe, expect, it } from 'vitest';
@@ -92,5 +92,34 @@ describe('ErrorSummary', () => {
   it('não tem violações de acessibilidade', async () => {
     const { container } = render(<Form />);
     expect(await axeViolations(container)).toEqual([]);
+  });
+
+  it('leva a um controle sem rótulo associado', async () => {
+    render(
+      <>
+        <ErrorSummary
+          title="Corrija"
+          errors={[{ fieldId: 'busca', message: 'Informe a busca.' }]}
+          submitCount={0}
+        />
+        <input id="busca" aria-label="Busca" />
+      </>,
+    );
+    await userEvent.click(screen.getByRole('link'));
+    expect(screen.getByLabelText('Busca')).toHaveFocus();
+  });
+
+  it('se o campo não existe, o link continua sendo um link comum', () => {
+    render(
+      <ErrorSummary
+        title="Corrija"
+        errors={[{ fieldId: 'sumiu', message: 'Informe.' }]}
+        submitCount={0}
+      />,
+    );
+    const link = screen.getByRole('link');
+    expect(link).toHaveAttribute('href', '#sumiu');
+    // `fireEvent` devolve `false` quando alguém chama `preventDefault`.
+    expect(fireEvent.click(link)).toBe(true);
   });
 });

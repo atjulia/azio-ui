@@ -121,4 +121,24 @@ describe('Tabs', () => {
     const { container } = render(<Example />);
     expect(await axeViolations(container)).toEqual([]);
   });
+
+  it('ignora outras teclas e respeita preventDefault no onKeyDown da lista', async () => {
+    const onKeyDown = vi.fn((event: React.KeyboardEvent) => event.preventDefault());
+    render(
+      <Tabs defaultValue="a">
+        <TabList aria-label="Seções" onKeyDown={onKeyDown}>
+          <Tab value="a">A</Tab>
+          <Tab value="b">B</Tab>
+        </TabList>
+      </Tabs>,
+    );
+    tab('A').focus();
+    await userEvent.keyboard('{ArrowRight}');
+    expect(onKeyDown).toHaveBeenCalledOnce();
+    expect(tab('A')).toHaveFocus();
+
+    onKeyDown.mockImplementation(() => {});
+    await userEvent.keyboard('x{ArrowDown}');
+    expect(tab('A')).toHaveFocus();
+  });
 });

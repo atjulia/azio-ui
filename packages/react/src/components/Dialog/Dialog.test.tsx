@@ -164,4 +164,55 @@ describe('Dialog', () => {
     );
     expect(await axeViolations(container)).toEqual([]);
   });
+
+  describe('closedby em navegadores que não o implementam', () => {
+    const open = (closedby: DialogProps['closedby']) => {
+      const onClose = vi.fn();
+      const view = render(
+        <Dialog open closedby={closedby} onClose={onClose}>
+          <DialogTitle>Título</DialogTitle>
+        </Dialog>,
+      );
+      const dialog = screen.getByRole<HTMLDialogElement>('dialog');
+      dialog.getBoundingClientRect = () => new DOMRect(100, 100, 200, 200);
+      return { ...view, dialog };
+    };
+    const INSIDE = { clientX: 150, clientY: 150 };
+    const OUTSIDE = { clientX: 10, clientY: 10 };
+    const cancel = (dialog: HTMLElement) =>
+      fireEvent(dialog, new Event('cancel', { cancelable: true }));
+
+    it('none: cancela o Esc, mas não o de um diálogo aninhado nem outras teclas', () => {
+      const { dialog, unmount } = open('none');
+      expect(cancel(dialog)).toBe(false);
+      expect(fireEvent.keyDown(dialog, { key: 'Escape' })).toBe(false);
+      expect(fireEvent.keyDown(dialog, { key: 'a' })).toBe(true);
+      const nested = new Event('cancel', { cancelable: true, bubbles: true });
+      expect(fireEvent(screen.getByText('Título'), nested)).toBe(true);
+
+      unmount();
+      expect(cancel(dialog)).toBe(true);
+    });
+
+    it('any: fecha só quando o clique começa e termina no fundo', () => {
+      const { dialog } = open('any');
+      fireEvent.pointerDown(dialog, INSIDE);
+      fireEvent.click(dialog, OUTSIDE);
+      expect(dialog).toHaveAttribute('open');
+      fireEvent.pointerDown(dialog, OUTSIDE);
+      fireEvent.click(dialog, INSIDE);
+      expect(dialog).toHaveAttribute('open');
+      fireEvent.pointerDown(dialog, OUTSIDE);
+      fireEvent.click(dialog, OUTSIDE);
+      expect(dialog).not.toHaveAttribute('open');
+    });
+
+    it('closerequest: não interfere no Esc nem no clique', () => {
+      const { dialog } = open('closerequest');
+      expect(cancel(dialog)).toBe(true);
+      fireEvent.pointerDown(dialog, OUTSIDE);
+      fireEvent.click(dialog, OUTSIDE);
+      expect(dialog).toHaveAttribute('open');
+    });
+  });
 });

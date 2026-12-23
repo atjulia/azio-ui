@@ -151,4 +151,17 @@ describe('Field', () => {
     const { container } = render(<EmailField {...props} />);
     expect(await axeViolations(container)).toEqual([]);
   });
+
+  it('descrição e erro funcionam fora de um Field, com o próprio id', () => {
+    render(
+      <>
+        <input aria-label="Nome" aria-describedby="ajuda erro" />
+        <FieldDescription id="ajuda">Como no documento.</FieldDescription>
+        <FieldError id="erro">Informe o nome.</FieldError>
+      </>,
+    );
+    expect(screen.getByRole('textbox')).toHaveAccessibleDescription(
+      'Como no documento. Informe o nome.',
+    );
+  });
 });
