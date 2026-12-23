@@ -1,0 +1,53 @@
+@layer azio.components {
+  .azio-error-summary {
+    padding: var(--azio-space-4);
+    /* Transparente, mas presente: fica visível no modo de alto contraste (forced-colors). */
+    border: 1px solid transparent;
+    border-radius: var(--azio-radius-lg);
+    background-color: var(--azio-color-bg-danger);
+    color: var(--azio-color-text);
+    font-family: var(--azio-font-family-sans);
+    font-size: var(--azio-font-size-sm);
+    line-height: var(--azio-font-line-height-normal);
+  }
+
+  .azio-error-summary:focus-visible,
+  .azio-error-summary__link:focus-visible {
+    outline: 2px solid var(--azio-color-border-focus);
+    outline-offset: 2px;
+  }
+
+  .azio-error-summary__title {
+    margin: 0;
+    font-size: inherit;
+    font-weight: var(--azio-font-weight-semibold);
+    line-height: inherit;
+  }
+
+  .azio-error-summary__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--azio-space-1);
+    margin: 0;
+    margin-block-start: var(--azio-space-2);
+    padding: 0;
+    padding-inline-start: var(--azio-space-5);
+    list-style: disc;
+  }
+
+  .azio-error-summary__link {
+    /* Área de toque mínima de 24 px (WCAG 2.5.8). */
+    display: inline-block;
+    padding-block: calc(var(--azio-space-1) / 2);
+    border-radius: var(--azio-radius-sm);
+    color: var(--azio-color-text-on-danger);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  @media (hover: hover) {
+    .azio-error-summary__link:hover {
+      text-decoration-thickness: 2px;
+    }
+  }
+}

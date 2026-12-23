@@ -9,6 +9,7 @@ import {
   DialogClose,
   DialogDescription,
   DialogTitle,
+  ErrorSummary,
   Field,
   FieldDescription,
   FieldError,
@@ -37,7 +38,12 @@ function Gallery() {
       <Button variant="secondary">Secundário</Button>
       <Button variant="ghost">Ghost</Button>
       <Button variant="danger">Excluir</Button>
-      <Field invalid required>
+      <ErrorSummary
+        title="Corrija 1 campo para continuar"
+        errors={[{ fieldId: 'nome', message: 'Informe o nome.' }]}
+        submitCount={1}
+      />
+      <Field id="nome" invalid required>
         <Label>Nome</Label>
         <Input placeholder="Seu nome" />
         <FieldDescription>Como no documento.</FieldDescription>

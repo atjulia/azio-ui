@@ -23,6 +23,9 @@ export type {
   DialogTitleProps,
 } from './components/Dialog/index.js';
 
+export { ErrorSummary } from './components/ErrorSummary/index.js';
+export type { ErrorSummaryItem, ErrorSummaryProps } from './components/ErrorSummary/index.js';
+
 export { Field, FieldDescription, FieldError } from './components/Field/index.js';
 export type {
   FieldDescriptionProps,

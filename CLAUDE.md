@@ -36,7 +36,7 @@ arquitetura; decisão nova ou mudança de decisão vira ADR nova.
 - `'use client'` no topo de todo módulo de componente que usa hooks ou contexto (RSC).
 - Controles de formulário seguem as ADRs 0007 e 0008: ligam-se ao `Field` com
   `useFieldControl(props)`; grupos usam `Fieldset`/`RadioGroup` com `Legend`. Aparência comum em
-  `styles/text-control.css` e `styles/choice-control.css`.
+  `styles/text-control.css` e `styles/choice-control.css`. Erros do envio: `ErrorSummary` (ADR 0016).
 - Imports relativos em `packages/react` usam extensão `.js`; em `packages/tokens`, `.ts`.
 - Todo componente tem teste de teclado/estados e `axeViolations(container)` vazio.
 - Novo token semântico de texto ou borda: adicione o par no teste de contraste

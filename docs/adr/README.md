@@ -20,6 +20,7 @@ crie uma nova que a substitua e marque a antiga como `Substituída por ADR-NNNN`
 | [0013](0013-camadas-flutuantes.md)            | Tooltip e Menu com Popover e âncora CSS         | Aceita |
 | [0014](0014-select-nativo.md)                 | Select sobre o `<select>` nativo                | Aceita |
 | [0015](0015-paleta-neutra-e-perigo-tonal.md)  | Paleta neutra e ação de perigo tonal            | Aceita |
+| [0016](0016-resumo-de-erros.md)               | Resumo de erros do formulário                   | Aceita |
 
 ## Modelo
 
