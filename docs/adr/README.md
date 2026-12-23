@@ -23,6 +23,7 @@ crie uma nova que a substitua e marque a antiga como `Substituída por ADR-NNNN`
 | [0016](0016-resumo-de-erros.md)               | Resumo de erros do formulário                   | Aceita |
 | [0017](0017-componentes-de-status.md)         | Alert, Badge e Spinner                          | Aceita |
 | [0018](0018-carregamento-no-button.md)        | Carregamento no Button                          | Aceita |
+| [0019](0019-tabs-e-accordion.md)              | Tabs e Accordion                                | Aceita |
 
 ## Modelo
 

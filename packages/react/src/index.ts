@@ -1,6 +1,19 @@
 // Precisa vir primeiro: define a ordem das camadas CSS antes do CSS dos componentes.
 import './styles/base.css';
 
+export {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTitle,
+} from './components/Accordion/index.js';
+export type {
+  AccordionContentProps,
+  AccordionItemProps,
+  AccordionProps,
+  AccordionTitleProps,
+} from './components/Accordion/index.js';
+
 export { Alert, AlertTitle } from './components/Alert/index.js';
 export type { AlertProps, AlertTitleProps, AlertVariant } from './components/Alert/index.js';
 
@@ -68,6 +81,9 @@ export type { SpinnerProps } from './components/Spinner/index.js';
 
 export { Switch } from './components/Switch/index.js';
 export type { SwitchProps } from './components/Switch/index.js';
+
+export { Tab, TabList, TabPanel, Tabs } from './components/Tabs/index.js';
+export type { TabListProps, TabPanelProps, TabProps, TabsProps } from './components/Tabs/index.js';
 
 export { Textarea } from './components/Textarea/index.js';
 export type { TextareaProps } from './components/Textarea/index.js';

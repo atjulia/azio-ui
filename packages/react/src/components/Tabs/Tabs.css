@@ -1,0 +1,94 @@
+@layer azio.components {
+  .azio-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: var(--azio-space-4);
+    min-inline-size: 0;
+  }
+
+  .azio-tab-list {
+    display: flex;
+    gap: var(--azio-space-1);
+    /* Muitas abas: a lista rola, e as setas trazem a aba para a parte visível. */
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-block-end: 1px solid var(--azio-color-border);
+  }
+
+  .azio-tab {
+    position: relative;
+    flex: none;
+    min-block-size: var(--azio-space-10);
+    margin: 0;
+    padding: 0 var(--azio-space-3);
+    border: 0;
+    border-radius: var(--azio-radius-md) var(--azio-radius-md) 0 0;
+    background-color: transparent;
+    color: var(--azio-color-text-subtle);
+    font-family: var(--azio-font-family-sans);
+    font-size: var(--azio-font-size-sm);
+    font-weight: var(--azio-font-weight-medium);
+    line-height: var(--azio-font-line-height-tight);
+    white-space: nowrap;
+    cursor: pointer;
+    transition-property: background-color, color;
+    transition-duration: var(--azio-duration-fast);
+    transition-timing-function: var(--azio-easing-standard);
+  }
+
+  .azio-tab[aria-selected='true'] {
+    color: var(--azio-color-text);
+  }
+
+  /* Borda, e não fundo: continua visível no modo de alto contraste (forced-colors). */
+  .azio-tab[aria-selected='true']::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    border-block-end: 2px solid var(--azio-color-border-accent);
+  }
+
+  @media (hover: hover) {
+    .azio-tab:hover:not(:disabled) {
+      background-color: var(--azio-color-bg-neutral);
+      color: var(--azio-color-text);
+    }
+  }
+
+  /* Para dentro: a lista que rola cortaria o contorno. */
+  .azio-tab:focus-visible {
+    outline: 2px solid var(--azio-color-border-focus);
+    outline-offset: -2px;
+  }
+
+  .azio-tab:disabled {
+    color: var(--azio-color-text-disabled);
+    cursor: not-allowed;
+  }
+
+  .azio-tab-panel {
+    border-radius: var(--azio-radius-sm);
+    color: var(--azio-color-text);
+    font-family: var(--azio-font-family-sans);
+    font-size: var(--azio-font-size-sm);
+    line-height: var(--azio-font-line-height-normal);
+  }
+
+  .azio-tab-panel:focus-visible {
+    outline: 2px solid var(--azio-color-border-focus);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .azio-tab {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .azio-tab:disabled {
+      color: GrayText;
+    }
+  }
+}

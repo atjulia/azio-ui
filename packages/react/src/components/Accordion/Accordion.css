@@ -1,0 +1,91 @@
+@layer azio.components {
+  .azio-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: var(--azio-space-1);
+  }
+
+  .azio-accordion-item {
+    border-radius: var(--azio-radius-md);
+    color: var(--azio-color-text);
+    font-family: var(--azio-font-family-sans);
+    font-size: var(--azio-font-size-sm);
+    line-height: var(--azio-font-line-height-normal);
+    transition: background-color var(--azio-duration-fast) var(--azio-easing-standard);
+  }
+
+  .azio-accordion-item[open] {
+    background-color: var(--azio-color-bg-subtle);
+  }
+
+  .azio-accordion-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--azio-space-3);
+    padding: var(--azio-space-3) var(--azio-space-4);
+    border-radius: var(--azio-radius-md);
+    font-weight: var(--azio-font-weight-medium);
+    list-style: none;
+    cursor: pointer;
+  }
+
+  /* O Safari usa um pseudoelemento próprio para a seta. */
+  .azio-accordion-title::-webkit-details-marker {
+    display: none;
+  }
+
+  @media (hover: hover) {
+    .azio-accordion-title:hover {
+      background-color: var(--azio-color-bg-neutral);
+    }
+  }
+
+  .azio-accordion-title:focus-visible {
+    outline: 2px solid var(--azio-color-border-focus);
+    outline-offset: -2px;
+  }
+
+  .azio-accordion-title__icon {
+    flex: none;
+    color: var(--azio-color-text-subtle);
+    transition: rotate var(--azio-duration-normal) var(--azio-easing-standard);
+  }
+
+  .azio-accordion-item[open] > .azio-accordion-title > .azio-accordion-title__icon {
+    rotate: 180deg;
+  }
+
+  .azio-accordion-content {
+    padding: var(--azio-space-1) var(--azio-space-4) var(--azio-space-4);
+    color: var(--azio-color-text-subtle);
+  }
+
+  /* Abertura animada onde o CSS anima até a altura automática. Nos demais, é imediata. */
+  @supports (interpolate-size: allow-keywords) {
+    .azio-accordion-item {
+      interpolate-size: allow-keywords;
+    }
+
+    .azio-accordion-item::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition-property: block-size, content-visibility;
+      transition-duration: var(--azio-duration-normal);
+      transition-timing-function: var(--azio-easing-standard);
+      transition-behavior: allow-discrete;
+    }
+
+    .azio-accordion-item[open]::details-content {
+      block-size: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .azio-accordion-item,
+    .azio-accordion-item::details-content,
+    .azio-accordion-title__icon {
+      transition: none;
+    }
+  }
+}

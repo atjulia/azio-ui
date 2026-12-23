@@ -2,6 +2,10 @@ import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { axeViolations } from '../test/axe.js';
 import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTitle,
   Alert,
   AlertTitle,
   Badge,
@@ -30,6 +34,10 @@ import {
   Select,
   Spinner,
   Switch,
+  Tab,
+  TabList,
+  TabPanel,
+  Tabs,
   Textarea,
   Tooltip,
 } from './index.js';
@@ -45,6 +53,24 @@ function Gallery() {
         </Alert>
       ))}
       <Spinner label="Carregando" />
+      <Accordion>
+        <AccordionItem open>
+          <AccordionTitle>Aberto</AccordionTitle>
+          <AccordionContent>Conteúdo</AccordionContent>
+        </AccordionItem>
+        <AccordionItem>
+          <AccordionTitle>Fechado</AccordionTitle>
+          <AccordionContent>Conteúdo</AccordionContent>
+        </AccordionItem>
+      </Accordion>
+      <Tabs defaultValue="a">
+        <TabList aria-label="Seções">
+          <Tab value="a">Selecionada</Tab>
+          <Tab value="b">Outra</Tab>
+        </TabList>
+        <TabPanel value="a">Painel A</TabPanel>
+        <TabPanel value="b">Painel B</TabPanel>
+      </Tabs>
       <Button>Primário</Button>
       <Button variant="secondary">Secundário</Button>
       <Button loading>Salvando</Button>
