@@ -1,6 +1,12 @@
 // Precisa vir primeiro: define a ordem das camadas CSS antes do CSS dos componentes.
 import './styles/base.css';
 
+export { Alert, AlertTitle } from './components/Alert/index.js';
+export type { AlertProps, AlertTitleProps, AlertVariant } from './components/Alert/index.js';
+
+export { Badge } from './components/Badge/index.js';
+export type { BadgeProps, BadgeVariant } from './components/Badge/index.js';
+
 export { Button } from './components/Button/index.js';
 export type { ButtonProps, ButtonSize, ButtonVariant } from './components/Button/index.js';
 
@@ -56,6 +62,9 @@ export type { RadioGroupProps, RadioProps } from './components/RadioGroup/index.
 
 export { Select } from './components/Select/index.js';
 export type { SelectProps, SelectSize } from './components/Select/index.js';
+
+export { Spinner } from './components/Spinner/index.js';
+export type { SpinnerProps } from './components/Spinner/index.js';
 
 export { Switch } from './components/Switch/index.js';
 export type { SwitchProps } from './components/Switch/index.js';

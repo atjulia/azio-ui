@@ -1,0 +1,31 @@
+@layer azio.components {
+  .azio-alert {
+    display: flex;
+    gap: var(--azio-space-3);
+    box-sizing: border-box;
+    padding: var(--azio-space-4);
+    border-radius: var(--azio-radius-lg);
+    color: var(--azio-color-text);
+    font-family: var(--azio-font-family-sans);
+    font-size: var(--azio-font-size-sm);
+    line-height: var(--azio-font-line-height-normal);
+  }
+
+  .azio-alert__icon {
+    flex: none;
+    /* Centraliza na primeira linha do texto. */
+    block-size: calc(1em * var(--azio-font-line-height-normal));
+    color: var(--_fg);
+  }
+
+  .azio-alert__content {
+    flex: 1;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .azio-alert-title {
+    margin: 0;
+    font-weight: var(--azio-font-weight-semibold);
+  }
+}

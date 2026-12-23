@@ -1,0 +1,17 @@
+@layer azio.components {
+  .azio-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--azio-space-1);
+    box-sizing: border-box;
+    min-block-size: var(--azio-space-6);
+    padding-inline: var(--azio-space-2);
+    border-radius: var(--azio-radius-sm);
+    color: var(--_fg);
+    font-family: var(--azio-font-family-sans);
+    font-size: var(--azio-font-size-xs);
+    font-weight: var(--azio-font-weight-medium);
+    line-height: var(--azio-font-line-height-tight);
+    white-space: nowrap;
+  }
+}

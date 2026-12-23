@@ -2,6 +2,9 @@ import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { axeViolations } from '../test/axe.js';
 import {
+  Alert,
+  AlertTitle,
+  Badge,
   Button,
   Checkbox,
   Dialog,
@@ -25,6 +28,7 @@ import {
   Radio,
   RadioGroup,
   Select,
+  Spinner,
   Switch,
   Textarea,
   Tooltip,
@@ -34,6 +38,13 @@ import {
 function Gallery() {
   return (
     <main style={{ background: 'var(--azio-color-bg-canvas)' }}>
+      {(['neutral', 'success', 'warning', 'danger'] as const).map((variant) => (
+        <Alert key={variant} variant={variant}>
+          <AlertTitle>Título</AlertTitle>
+          Mensagem <Badge variant={variant}>Situação</Badge>
+        </Alert>
+      ))}
+      <Spinner label="Carregando" />
       <Button>Primário</Button>
       <Button variant="secondary">Secundário</Button>
       <Button variant="ghost">Ghost</Button>

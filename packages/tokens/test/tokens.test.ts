@@ -126,6 +126,11 @@ describe('contraste WCAG AA', () => {
     ...onFill('color.text.onDanger', 'color.bg.danger'),
     // Título do ErrorSummary.
     ...onFill('color.text.default', 'color.bg.danger'),
+    // Fundos de status, com o destaque e com o texto comum do Alert.
+    ['color.text.onSuccess', 'color.bg.success', TEXT],
+    ['color.text.default', 'color.bg.success', TEXT],
+    ['color.text.onWarning', 'color.bg.warning', TEXT],
+    ['color.text.default', 'color.bg.warning', TEXT],
     ['color.text.onInverse', 'color.bg.inverse', TEXT],
     // A marca de Checkbox, Radio e Switch.
     ['color.text.onAccent', 'color.bg.accent', NON_TEXT],

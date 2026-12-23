@@ -1,0 +1,26 @@
+/* Fundo tingido e cor de destaque dos componentes de status (Alert, Badge). */
+@layer azio.components {
+  .azio-tone {
+    --_bg: var(--azio-color-bg-neutral);
+    --_fg: var(--azio-color-text);
+
+    /* Transparente, mas presente: fica visível no modo de alto contraste (forced-colors). */
+    border: 1px solid transparent;
+    background-color: var(--_bg);
+  }
+
+  .azio-tone[data-variant='success'] {
+    --_bg: var(--azio-color-bg-success);
+    --_fg: var(--azio-color-text-on-success);
+  }
+
+  .azio-tone[data-variant='warning'] {
+    --_bg: var(--azio-color-bg-warning);
+    --_fg: var(--azio-color-text-on-warning);
+  }
+
+  .azio-tone[data-variant='danger'] {
+    --_bg: var(--azio-color-bg-danger);
+    --_fg: var(--azio-color-text-on-danger);
+  }
+}

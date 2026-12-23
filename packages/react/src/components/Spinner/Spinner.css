@@ -1,0 +1,33 @@
+@layer azio.components {
+  /* Tamanho e cor vêm do texto ao redor. */
+  .azio-spinner {
+    flex: none;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    vertical-align: middle;
+    animation: azio-spinner-rotate 800ms linear infinite;
+  }
+
+  .azio-spinner__track {
+    opacity: 0.25;
+  }
+
+  @keyframes azio-spinner-rotate {
+    to {
+      rotate: 360deg;
+    }
+  }
+
+  @keyframes azio-spinner-pulse {
+    50% {
+      opacity: 0.4;
+    }
+  }
+
+  /* Sem giro, mas ainda com sinal de atividade. */
+  @media (prefers-reduced-motion: reduce) {
+    .azio-spinner {
+      animation: azio-spinner-pulse 2s ease-in-out infinite;
+    }
+  }
+}
