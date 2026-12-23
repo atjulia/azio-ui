@@ -1,6 +1,7 @@
-import { render } from '@testing-library/react';
+import { act, render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { axeViolations } from '../test/axe.js';
+import { clearToasts } from './components/Toast/toastStore.js';
 import {
   Accordion,
   AccordionContent,
@@ -39,6 +40,8 @@ import {
   TabPanel,
   Tabs,
   Textarea,
+  toast,
+  Toaster,
   Tooltip,
 } from './index.js';
 
@@ -167,5 +170,17 @@ describe.each(['light', 'dark'])('acessibilidade no tema %s, com contraste', (th
       floating.flatMap((element) => element.getAnimations().map(({ finished }) => finished)),
     );
     expect(await axeViolations(container, { contrast: true })).toEqual([]);
+  });
+
+  it('toasts à vista', async () => {
+    document.documentElement.dataset['theme'] = theme;
+    const { container } = render(<Toaster label="Notificações" closeLabel="Fechar" />);
+    act(() => {
+      toast('Link copiado.', { action: { label: 'Desfazer', onClick: () => {} } });
+      toast('Alterações salvas.', { variant: 'success' });
+      toast('Sem conexão.', { variant: 'warning' });
+    });
+    expect(await axeViolations(container, { contrast: true })).toEqual([]);
+    act(clearToasts);
   });
 });

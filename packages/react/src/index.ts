@@ -88,5 +88,14 @@ export type { TabListProps, TabPanelProps, TabProps, TabsProps } from './compone
 export { Textarea } from './components/Textarea/index.js';
 export type { TextareaProps } from './components/Textarea/index.js';
 
+export { toast, Toaster } from './components/Toast/index.js';
+export type {
+  ToastAction,
+  ToasterProps,
+  ToastOptions,
+  ToastPosition,
+  ToastVariant,
+} from './components/Toast/index.js';
+
 export { Tooltip } from './components/Tooltip/index.js';
 export type { TooltipProps } from './components/Tooltip/index.js';

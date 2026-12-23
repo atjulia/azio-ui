@@ -24,6 +24,7 @@ crie uma nova que a substitua e marque a antiga como `Substituída por ADR-NNNN`
 | [0017](0017-componentes-de-status.md)         | Alert, Badge e Spinner                          | Aceita |
 | [0018](0018-carregamento-no-button.md)        | Carregamento no Button                          | Aceita |
 | [0019](0019-tabs-e-accordion.md)              | Tabs e Accordion                                | Aceita |
+| [0020](0020-toast.md)                         | Toast                                           | Aceita |
 
 ## Modelo
 

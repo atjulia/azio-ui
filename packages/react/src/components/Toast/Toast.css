@@ -1,0 +1,204 @@
+@layer azio.components {
+  /* Visível só para o leitor de tela. */
+  .azio-toaster__announcer {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Sempre aberta, mesmo vazia; os cliques passam por ela. */
+  .azio-toaster {
+    position: fixed;
+    inset: auto;
+    box-sizing: border-box;
+    inline-size: min(26rem, 100%);
+    margin: 0;
+    padding: var(--azio-space-4);
+    overflow: visible;
+    border: 0;
+    background: none;
+    pointer-events: none;
+  }
+
+  /* Aberta, a pilha pode passar da altura da tela. */
+  .azio-toaster[data-expanded] {
+    max-block-size: 100dvb;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .azio-toaster[data-position^='top'] {
+    /* Para onde aparecem as bordas dos cartões de trás: 1 para baixo, -1 para cima. */
+    --_peek: 1;
+
+    inset-block-start: 0;
+  }
+
+  .azio-toaster[data-position^='bottom'] {
+    --_peek: -1;
+
+    inset-block-end: 0;
+  }
+
+  .azio-toaster[data-position$='start'] {
+    inset-inline-start: 0;
+  }
+
+  .azio-toaster[data-position$='center'] {
+    inset-inline: 0;
+    margin-inline: auto;
+  }
+
+  .azio-toaster[data-position$='end'] {
+    inset-inline-end: 0;
+  }
+
+  /* O mais novo vem primeiro no HTML e fica sempre junto da borda. */
+  .azio-toaster__list {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    gap: var(--azio-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .azio-toaster[data-position^='bottom'] > .azio-toaster__list {
+    flex-direction: column-reverse;
+  }
+
+  /* Os espaços entre os Toasts também contam: sem isto, a pilha fecharia ao passar por eles. */
+  .azio-toaster[data-expanded] > .azio-toaster__list {
+    pointer-events: auto;
+  }
+
+  .azio-toast {
+    --_enter: calc(-1 * var(--azio-space-2));
+
+    z-index: calc(-1 * var(--_depth));
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--azio-space-2);
+    box-sizing: border-box;
+    min-block-size: var(--azio-space-12);
+    padding-block: var(--azio-space-2);
+    padding-inline: var(--azio-space-4) var(--azio-space-2);
+    border: 1px solid var(--azio-color-border-strong);
+    border-radius: var(--azio-radius-md);
+    background-color: var(--azio-color-bg-surface);
+    color: var(--azio-color-text);
+    font-family: var(--azio-font-family-sans);
+    font-size: var(--azio-font-size-sm);
+    line-height: var(--azio-font-line-height-normal);
+    pointer-events: auto;
+    transform-origin: 50% calc(50% + 50% * var(--_peek));
+    transition-property: opacity, translate, scale, transform;
+    transition-duration: var(--azio-duration-normal);
+    transition-timing-function: var(--azio-easing-standard);
+  }
+
+  .azio-toaster[data-position^='bottom'] .azio-toast {
+    --_enter: var(--azio-space-2);
+  }
+
+  @starting-style {
+    .azio-toast {
+      opacity: 0;
+      translate: 0 var(--_enter);
+    }
+  }
+
+  /*
+   * Pilha fechada: os de trás ficam do tamanho do da frente, um pouco menores e deslocados, só com a
+   * borda à vista. `transform`, porque `translate` e `scale` já animam a entrada e a saída.
+   */
+  .azio-toaster:not([data-expanded]) .azio-toast {
+    transform: translateY(calc(var(--_depth) * var(--_peek) * var(--azio-space-2)))
+      scale(calc(1 - 0.05 * var(--_depth)));
+  }
+
+  .azio-toaster:not([data-expanded]) .azio-toast:not([data-front]) {
+    position: absolute;
+    inset: 0;
+    min-block-size: 0;
+    overflow: hidden;
+  }
+
+  .azio-toaster:not([data-expanded]) .azio-toast:not([data-front]) > * {
+    opacity: 0;
+  }
+
+  .azio-toaster:not([data-expanded]) .azio-toast[data-buried] {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Fechado: fora do alcance do ponteiro, do teclado e do leitor de tela. */
+  .azio-toaster .azio-toaster__list > .azio-toast[inert] {
+    z-index: 1;
+    opacity: 0;
+    scale: 0.96;
+  }
+
+  .azio-toast__icon {
+    flex: none;
+    block-size: 1rem;
+  }
+
+  .azio-toast[data-variant='success'] > .azio-toast__icon {
+    color: var(--azio-color-text-success);
+  }
+
+  .azio-toast[data-variant='warning'] > .azio-toast__icon {
+    color: var(--azio-color-text-warning);
+  }
+
+  .azio-toast[data-variant='danger'] > .azio-toast__icon {
+    color: var(--azio-color-text-danger);
+  }
+
+  .azio-toast__message {
+    flex: 1;
+    min-inline-size: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .azio-toast > .azio-button {
+    flex: none;
+  }
+
+  .azio-toast > .azio-toast__close {
+    inline-size: var(--azio-space-8);
+    padding: 0;
+  }
+
+  /* No celular, embaixo e na largura toda: ao alcance do polegar. */
+  @media (width < 40rem) {
+    .azio-toaster[data-position] {
+      --_peek: -1;
+
+      inset: auto 0 0;
+      inline-size: 100%;
+      margin: 0;
+      padding-block-end: max(var(--azio-space-4), env(safe-area-inset-bottom));
+    }
+
+    .azio-toaster[data-position] > .azio-toaster__list {
+      flex-direction: column-reverse;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .azio-toast {
+      transition: none;
+    }
+  }
+}
