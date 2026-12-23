@@ -47,4 +47,4 @@ arquitetura; decisão nova ou mudança de decisão vira ADR nova.
 ## Verificação
 
 `pnpm check` precisa passar (prettier, eslint, build, typecheck, testes unitários e no navegador).
-Na primeira vez, `pnpm test:browser:install`.
+Na primeira vez, `pnpm test:browser:install`. A CI (`.github/workflows/ci.yml`) roda as mesmas etapas.
