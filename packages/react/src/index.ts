@@ -105,6 +105,32 @@ export type {
   DialogTitleProps,
 } from './components/Dialog/index.js';
 
+export {
+  Drawer,
+  DrawerBody,
+  DrawerClose,
+  DrawerConfirm,
+  DrawerDescription,
+  DrawerDiscard,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerKeepEditing,
+  DrawerTitle,
+} from './components/Drawer/index.js';
+export type {
+  DrawerBodyProps,
+  DrawerCloseProps,
+  DrawerConfirmProps,
+  DrawerDescriptionProps,
+  DrawerDiscardProps,
+  DrawerFooterProps,
+  DrawerHeaderProps,
+  DrawerKeepEditingProps,
+  DrawerProps,
+  DrawerSide,
+  DrawerTitleProps,
+} from './components/Drawer/index.js';
+
 export { EmptyState, ErrorState } from './components/EmptyState/index.js';
 export type { EmptyStateProps, ErrorStateProps } from './components/EmptyState/index.js';
 
@@ -230,32 +256,6 @@ export type {
 
 export { Select } from './components/Select/index.js';
 export type { SelectProps, SelectSize } from './components/Select/index.js';
-
-export {
-  Rollover,
-  RolloverBody,
-  RolloverClose,
-  RolloverConfirm,
-  RolloverDescription,
-  RolloverDiscard,
-  RolloverFooter,
-  RolloverHeader,
-  RolloverKeepEditing,
-  RolloverTitle,
-} from './components/Rollover/index.js';
-export type {
-  RolloverBodyProps,
-  RolloverCloseProps,
-  RolloverConfirmProps,
-  RolloverDescriptionProps,
-  RolloverDiscardProps,
-  RolloverFooterProps,
-  RolloverHeaderProps,
-  RolloverKeepEditingProps,
-  RolloverProps,
-  RolloverSide,
-  RolloverTitleProps,
-} from './components/Rollover/index.js';
 
 export { Skeleton } from './components/Skeleton/index.js';
 export type { SkeletonProps } from './components/Skeleton/index.js';

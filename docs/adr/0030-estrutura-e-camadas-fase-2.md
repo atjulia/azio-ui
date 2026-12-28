@@ -1,4 +1,4 @@
-# 0030 — Cartão, Rollover, popover e estrutura da aplicação
+# 0030 — Cartão, Drawer, popover e estrutura da aplicação
 
 - Status: Aceita
 - Data: 2026-12-28
@@ -16,13 +16,13 @@ menu da aplicação.
    com o foco em qualquer botão, as setas do teclado rolam o texto.
 3. **`ConfirmDialog` é sempre para o que destrói algo,** e o foco começa em Cancelar. A senha ou o texto exigido
    entram como `children`, porque só a aplicação sabe conferi-los. Os campos são limpos ao fechar.
-4. **`Rollover` é um `Dialog` que entra por uma borda da tela:** `side` é `end`, `start` ou `bottom`, e `size` muda
+4. **`Drawer` é um `Dialog` que entra por uma borda da tela:** `side` é `end`, `start` ou `bottom`, e `size` muda
    a largura ou, embaixo, a altura máxima. Foco, Esc e fundo inerte são os do `Dialog`. O clique no fundo fecha,
    ao contrário do `Dialog`, porque `confirmClose` protege o que foi digitado.
 5. **O painel de baixo pode ser arrastado para fechar.** Esc e o botão de fechar fazem o mesmo para quem não
    arrasta (WCAG 2.5.7).
 6. **A pergunta "Sair sem salvar?" fica no próprio painel,** no lugar do rodapé, e não em outra janela por cima.
-   Esc volta para a edição. Sem `RolloverConfirm`, `confirmClose` não bloqueia: a pessoa nunca fica presa.
+   Esc volta para a edição. Sem `DrawerConfirm`, `confirmClose` não bloqueia: a pessoa nunca fica presa.
 7. **`Popover` segue a ADR 0013.** O foco vai para o painel, e não para o primeiro campo, para o celular não abrir
    o teclado sozinho. Título, descrição e rodapé são peças opcionais.
 8. **`AppShell` tem uma navegação só.** Abaixo de 48rem, o CSS leva os mesmos links para uma barra embaixo.
@@ -37,7 +37,8 @@ menu da aplicação.
 
 - **Cartão inteiro como link:** botão dentro de link é HTML inválido e confunde o leitor de tela.
 - **`DialogBody` com rolagem própria:** com o foco no rodapé, o teclado não rolaria o texto.
-- **Nome `Drawer` ou `Sheet`:** é o mais comum em outras bibliotecas. `Rollover` foi a escolha da mantenedora.
+- **Nomes `Rollover` e `Sheet`:** "rollover", em inglês, costuma ser o efeito de passar o mouse. `Drawer` é o nome
+  mais reconhecido para um painel que entra pela borda.
 - **`side` no `Dialog`:** a confirmação de saída complicaria a API de quem só quer uma janela.
 - **Dois menus, um para cada tamanho de tela:** links repetidos no HTML e duas listas para manter iguais.
 

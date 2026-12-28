@@ -15,32 +15,32 @@ import { Input } from '../Input/Input.js';
 import { Label } from '../Label/Label.js';
 import { Textarea } from '../Textarea/Textarea.js';
 import {
-  Rollover,
-  RolloverBody,
-  RolloverClose,
-  RolloverConfirm,
-  RolloverDescription,
-  RolloverDiscard,
-  RolloverFooter,
-  RolloverHeader,
-  RolloverKeepEditing,
-  RolloverTitle,
-} from './Rollover.js';
-import type { RolloverProps, RolloverSide } from './Rollover.js';
+  Drawer,
+  DrawerBody,
+  DrawerClose,
+  DrawerConfirm,
+  DrawerDescription,
+  DrawerDiscard,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerKeepEditing,
+  DrawerTitle,
+} from './Drawer.js';
+import type { DrawerProps, DrawerSide } from './Drawer.js';
 
 const meta = {
-  title: 'Components/Rollover',
-  component: Rollover,
+  title: 'Components/Drawer',
+  component: Drawer,
   subcomponents: {
-    RolloverHeader,
-    RolloverTitle,
-    RolloverDescription,
-    RolloverBody,
-    RolloverFooter,
-    RolloverClose,
-    RolloverConfirm,
-    RolloverDiscard,
-    RolloverKeepEditing,
+    DrawerHeader,
+    DrawerTitle,
+    DrawerDescription,
+    DrawerBody,
+    DrawerFooter,
+    DrawerClose,
+    DrawerConfirm,
+    DrawerDiscard,
+    DrawerKeepEditing,
   },
   tags: ['autodocs'],
   argTypes: {
@@ -50,14 +50,14 @@ const meta = {
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
     closedby: { control: 'inline-radio', options: ['any', 'closerequest', 'none'] },
   },
-} satisfies Meta<typeof Rollover>;
+} satisfies Meta<typeof Drawer>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 const initial = { name: 'Site novo', due: '2027-03-12', notes: '' };
 
-function EditExample(props: RolloverProps) {
+function EditExample(props: DrawerProps) {
   const [open, setOpen] = useState(false);
   const [saved, setSaved] = useState(initial);
   const [draft, setDraft] = useState(initial);
@@ -74,14 +74,14 @@ function EditExample(props: RolloverProps) {
       >
         Editar {saved.name}
       </Button>
-      <Rollover {...props} open={open} onClose={() => setOpen(false)} confirmClose={isDirty}>
-        <RolloverHeader>
-          <RolloverTitle>Editar projeto</RolloverTitle>
-          <RolloverDescription>Toda a equipe vê as mudanças.</RolloverDescription>
-          <RolloverClose label="Fechar">
+      <Drawer {...props} open={open} onClose={() => setOpen(false)} confirmClose={isDirty}>
+        <DrawerHeader>
+          <DrawerTitle>Editar projeto</DrawerTitle>
+          <DrawerDescription>Toda a equipe vê as mudanças.</DrawerDescription>
+          <DrawerClose label="Fechar">
             <X />
-          </RolloverClose>
-        </RolloverHeader>
+          </DrawerClose>
+        </DrawerHeader>
         <form
           onSubmit={(event) => {
             event.preventDefault();
@@ -89,7 +89,7 @@ function EditExample(props: RolloverProps) {
             setOpen(false);
           }}
         >
-          <RolloverBody
+          <DrawerBody
             style={{ display: 'grid', alignContent: 'start', gap: 'var(--azio-space-5)' }}
           >
             <Field required>
@@ -114,17 +114,17 @@ function EditExample(props: RolloverProps) {
                 onChange={(event) => setDraft({ ...draft, notes: event.target.value })}
               />
             </Field>
-          </RolloverBody>
-          <RolloverFooter>
-            <RolloverClose>Cancelar</RolloverClose>
+          </DrawerBody>
+          <DrawerFooter>
+            <DrawerClose>Cancelar</DrawerClose>
             <Button type="submit">Salvar</Button>
-          </RolloverFooter>
-          <RolloverConfirm message="Sair sem salvar?">
-            <RolloverDiscard>Descartar</RolloverDiscard>
-            <RolloverKeepEditing>Continuar editando</RolloverKeepEditing>
-          </RolloverConfirm>
+          </DrawerFooter>
+          <DrawerConfirm message="Sair sem salvar?">
+            <DrawerDiscard>Descartar</DrawerDiscard>
+            <DrawerKeepEditing>Continuar editando</DrawerKeepEditing>
+          </DrawerConfirm>
         </form>
-      </Rollover>
+      </Drawer>
     </>
   );
 }
@@ -144,7 +144,7 @@ const sides = [
 function OptionsExample({
   options,
 }: {
-  options: readonly { label: string; side?: RolloverSide; size?: DialogSize }[];
+  options: readonly { label: string; side?: DrawerSide; size?: DialogSize }[];
 }) {
   const [opened, setOpened] = useState<number | null>(null);
   return (
@@ -154,25 +154,25 @@ function OptionsExample({
           <Button variant="secondary" onClick={() => setOpened(index)}>
             {label}
           </Button>
-          <Rollover {...option} open={opened === index} onClose={() => setOpened(null)}>
-            <RolloverHeader>
-              <RolloverTitle>Compartilhar projeto</RolloverTitle>
-              <RolloverDescription>Quem tiver o link pode ver.</RolloverDescription>
-              <RolloverClose label="Fechar">
+          <Drawer {...option} open={opened === index} onClose={() => setOpened(null)}>
+            <DrawerHeader>
+              <DrawerTitle>Compartilhar projeto</DrawerTitle>
+              <DrawerDescription>Quem tiver o link pode ver.</DrawerDescription>
+              <DrawerClose label="Fechar">
                 <X />
-              </RolloverClose>
-            </RolloverHeader>
-            <RolloverBody>
+              </DrawerClose>
+            </DrawerHeader>
+            <DrawerBody>
               <Field>
                 <Label>Link</Label>
                 <Input readOnly defaultValue="https://exemplo.com/site-novo" />
               </Field>
-            </RolloverBody>
-            <RolloverFooter>
-              <RolloverClose>Cancelar</RolloverClose>
+            </DrawerBody>
+            <DrawerFooter>
+              <DrawerClose>Cancelar</DrawerClose>
               <Button onClick={() => setOpened(null)}>Copiar link</Button>
-            </RolloverFooter>
-          </Rollover>
+            </DrawerFooter>
+          </Drawer>
         </Fragment>
       ))}
     </div>
@@ -195,26 +195,26 @@ export const Sizes: Story = {
   ),
 };
 
-function DetailsExample(props: RolloverProps) {
+function DetailsExample(props: DrawerProps) {
   const [open, setOpen] = useState(false);
   return (
     <>
       <Button variant="secondary" onClick={() => setOpen(true)}>
         Ver histórico
       </Button>
-      <Rollover {...props} open={open} onClose={() => setOpen(false)}>
-        <RolloverHeader>
-          <RolloverTitle>Histórico</RolloverTitle>
-          <RolloverClose label="Fechar">
+      <Drawer {...props} open={open} onClose={() => setOpen(false)}>
+        <DrawerHeader>
+          <DrawerTitle>Histórico</DrawerTitle>
+          <DrawerClose label="Fechar">
             <X />
-          </RolloverClose>
-        </RolloverHeader>
-        <RolloverBody>
+          </DrawerClose>
+        </DrawerHeader>
+        <DrawerBody>
           {Array.from({ length: 24 }, (_, index) => (
             <p key={index}>Versão {24 - index}: o cabeçalho fica parado enquanto o texto rola.</p>
           ))}
-        </RolloverBody>
-      </Rollover>
+        </DrawerBody>
+      </Drawer>
     </>
   );
 }

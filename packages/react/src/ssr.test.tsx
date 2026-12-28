@@ -91,16 +91,16 @@ const {
   Radio,
   RadioGroup,
   Select,
-  Rollover,
-  RolloverBody,
-  RolloverClose,
-  RolloverConfirm,
-  RolloverDescription,
-  RolloverDiscard,
-  RolloverFooter,
-  RolloverHeader,
-  RolloverKeepEditing,
-  RolloverTitle,
+  Drawer,
+  DrawerBody,
+  DrawerClose,
+  DrawerConfirm,
+  DrawerDescription,
+  DrawerDiscard,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerKeepEditing,
+  DrawerTitle,
   Spinner,
   StepProgress,
   Switch,
@@ -179,20 +179,20 @@ const examples: Record<string, React.ReactElement> = {
       </PopoverContent>
     </Popover>
   ),
-  Rollover: (
-    <Rollover open confirmClose>
-      <RolloverHeader>
-        <RolloverDescription>Text</RolloverDescription>
-        <RolloverTitle>Edit</RolloverTitle>
-        <RolloverClose label="Close" />
-      </RolloverHeader>
-      <RolloverBody>Content</RolloverBody>
-      <RolloverFooter>Save</RolloverFooter>
-      <RolloverConfirm message="Leave?">
-        <RolloverDiscard>Discard</RolloverDiscard>
-        <RolloverKeepEditing>Keep</RolloverKeepEditing>
-      </RolloverConfirm>
-    </Rollover>
+  Drawer: (
+    <Drawer open confirmClose>
+      <DrawerHeader>
+        <DrawerDescription>Text</DrawerDescription>
+        <DrawerTitle>Edit</DrawerTitle>
+        <DrawerClose label="Close" />
+      </DrawerHeader>
+      <DrawerBody>Content</DrawerBody>
+      <DrawerFooter>Save</DrawerFooter>
+      <DrawerConfirm message="Leave?">
+        <DrawerDiscard>Discard</DrawerDiscard>
+        <DrawerKeepEditing>Keep</DrawerKeepEditing>
+      </DrawerConfirm>
+    </Drawer>
   ),
   Accordion: (
     <Accordion exclusive>

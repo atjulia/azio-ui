@@ -34,7 +34,7 @@ crie uma nova que a substitua e marque a antiga como `Substituída por ADR-NNNN`
 | [0027](0027-cartao-do-kanban.md)              | Peças do cartão do Kanban e cores de categoria      | Aceita |
 | [0028](0028-temas-da-aplicacao.md)            | Tema completo definido pela aplicação               | Aceita |
 | [0029](0029-formularios-fase-1.md)            | Escolhas em cartões, campos com ícone e links       | Aceita |
-| [0030](0030-estrutura-e-camadas-fase-2.md)    | Cartão, Rollover, popover e estrutura da aplicação  | Aceita |
+| [0030](0030-estrutura-e-camadas-fase-2.md)    | Cartão, Drawer, popover e estrutura da aplicação    | Aceita |
 | [0031](0031-dados-estados-e-busca-rapida.md)  | Dados, estados e busca rápida                       | Aceita |
 
 ## Modelo

@@ -26,7 +26,7 @@ arquitetura; decisão nova ou mudança de decisão vira ADR nova.
 - Diálogos seguem a ADR 0009 (`<dialog>` nativo). O jsdom não tem `showModal`: os testes unitários
   usam `installDialogStub()` (`test/dialog.ts`). Para `popover`, `installPopoverStub()`
   (`test/popover.ts`), em `*.interaction.test.tsx`.
-- `Rollover`, cartão que abre algo e estrutura da aplicação seguem a ADR 0030. O corte entre celular e
+- `Drawer`, cartão que abre algo e estrutura da aplicação seguem a ADR 0030. O corte entre celular e
   computador é 48rem.
 - Dados, estados, `CommandPalette` e `Carousel` seguem a ADR 0031. Link ou botão que cobre um contêiner:
   `utils/Cover.tsx`. Progresso sempre com o valor em texto.

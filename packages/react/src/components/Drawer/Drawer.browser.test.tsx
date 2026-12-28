@@ -8,17 +8,17 @@ import { Button } from '../Button/index.js';
 import { Dialog } from '../Dialog/index.js';
 import { Menu, MenuItem, MenuList, MenuTrigger } from '../Menu/index.js';
 import {
-  Rollover,
-  RolloverBody,
-  RolloverClose,
-  RolloverConfirm,
-  RolloverDiscard,
-  RolloverFooter,
-  RolloverHeader,
-  RolloverKeepEditing,
-  RolloverTitle,
-} from './Rollover.js';
-import type { RolloverProps } from './Rollover.js';
+  Drawer,
+  DrawerBody,
+  DrawerClose,
+  DrawerConfirm,
+  DrawerDiscard,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerKeepEditing,
+  DrawerTitle,
+} from './Drawer.js';
+import type { DrawerProps } from './Drawer.js';
 
 const onClose = vi.fn();
 
@@ -26,12 +26,12 @@ function Example({
   children,
   withConfirm = true,
   ...props
-}: RolloverProps & { withConfirm?: boolean }) {
+}: DrawerProps & { withConfirm?: boolean }) {
   const [open, setOpen] = useState(false);
   return (
     <>
       <Button onClick={() => setOpen(true)}>Open</Button>
-      <Rollover
+      <Drawer
         {...props}
         open={open}
         onClose={() => {
@@ -39,31 +39,31 @@ function Example({
           setOpen(false);
         }}
       >
-        <RolloverHeader>
-          <RolloverTitle>Edit</RolloverTitle>
-          <RolloverClose label="Close" />
-        </RolloverHeader>
+        <DrawerHeader>
+          <DrawerTitle>Edit</DrawerTitle>
+          <DrawerClose label="Close" />
+        </DrawerHeader>
         <form>
-          <RolloverBody>
+          <DrawerBody>
             <input aria-label="Name" />
             {children}
-          </RolloverBody>
-          <RolloverFooter>
+          </DrawerBody>
+          <DrawerFooter>
             <Button>Save</Button>
-          </RolloverFooter>
+          </DrawerFooter>
           {withConfirm && (
-            <RolloverConfirm message="Leave without saving?">
-              <RolloverDiscard>Discard</RolloverDiscard>
-              <RolloverKeepEditing>Keep editing</RolloverKeepEditing>
-            </RolloverConfirm>
+            <DrawerConfirm message="Leave without saving?">
+              <DrawerDiscard>Discard</DrawerDiscard>
+              <DrawerKeepEditing>Keep editing</DrawerKeepEditing>
+            </DrawerConfirm>
           )}
         </form>
-      </Rollover>
+      </Drawer>
     </>
   );
 }
 
-const panel = () => document.querySelector<HTMLDialogElement>('.azio-rollover')!;
+const panel = () => document.querySelector<HTMLDialogElement>('.azio-drawer')!;
 const box = (element: Element) => element.getBoundingClientRect();
 const button = (name: string) => screen.getByRole('button', { name });
 const field = () => screen.getByRole('textbox', { name: 'Name' });
@@ -90,14 +90,14 @@ afterEach(async () => {
   await page.viewport(800, 500);
 });
 
-describe('Rollover in the browser', () => {
+describe('Drawer in the browser', () => {
   it('floats at the end of the screen, with the footer at the bottom', async () => {
     render(<Example />);
     await open();
     const { left, right, top, bottom } = box(panel());
     expect([innerWidth - right, top, innerHeight - bottom]).toEqual([8, 8, 8]);
     expect(left).toBeGreaterThan(8);
-    expect(box(panel().querySelector('.azio-rollover-footer')!).bottom).toBeCloseTo(bottom - 1, 0);
+    expect(box(panel().querySelector('.azio-drawer-footer')!).bottom).toBeCloseTo(bottom - 1, 0);
   });
 
   it.each([
@@ -115,7 +115,7 @@ describe('Rollover in the browser', () => {
 
   it('size changes the width at the sides, and the maximum height at the bottom', async () => {
     await page.viewport(1000, 600);
-    const width = async (size: RolloverProps['size'] & string) => {
+    const width = async (size: DrawerProps['size'] & string) => {
       const { unmount } = render(<Example size={size} />);
       await open();
       const result = box(panel()).width;
@@ -152,7 +152,7 @@ describe('Rollover in the browser', () => {
 
   describe('dragging the handle', () => {
     const drag = (distance: number) => {
-      const handle = panel().querySelector('.azio-rollover__handle')!;
+      const handle = panel().querySelector('.azio-drawer__handle')!;
       // Without a real pointer, there is nothing to capture.
       handle.setPointerCapture = () => {};
       const at = (type: string, clientY: number) =>
@@ -197,7 +197,7 @@ describe('Rollover in the browser', () => {
     it('does not exist where only the buttons close', async () => {
       render(<Example side="bottom" closedby="none" />);
       await open();
-      expect(panel().querySelector('.azio-rollover__handle')).toBeNull();
+      expect(panel().querySelector('.azio-drawer__handle')).toBeNull();
     });
   });
 
@@ -214,8 +214,8 @@ describe('Rollover in the browser', () => {
         </Example>,
       );
       await open();
-      const header = panel().querySelector('.azio-rollover-header')!;
-      const footer = panel().querySelector('.azio-rollover-footer')!;
+      const header = panel().querySelector('.azio-drawer-header')!;
+      const footer = panel().querySelector('.azio-drawer-footer')!;
       const between = (element: Element) => {
         expect(box(element).top).toBeGreaterThanOrEqual(box(header).bottom);
         expect(box(element).bottom).toBeLessThanOrEqual(box(footer).top);
@@ -238,7 +238,7 @@ describe('Rollover in the browser', () => {
   it.each([
     ['Esc', () => userEvent.keyboard('{Escape}')],
     ['the backdrop', clickBackdrop],
-    ['RolloverClose', () => userEvent.click(button('Close'))],
+    ['DrawerClose', () => userEvent.click(button('Close'))],
   ])('without unsaved changes, %s closes right away', async (_, close) => {
     render(<Example />);
     await open();
@@ -252,7 +252,7 @@ describe('Rollover in the browser', () => {
     it.each([
       ['Esc', () => userEvent.keyboard('{Escape}')],
       ['the backdrop', clickBackdrop],
-      ['RolloverClose', () => userEvent.click(button('Close'))],
+      ['DrawerClose', () => userEvent.click(button('Close'))],
     ])('%s asks first, in place of the footer', async (_, close) => {
       render(<Example confirmClose />);
       await open();
@@ -354,7 +354,7 @@ describe('Rollover in the browser', () => {
       expect(panel().open).toBe(true);
     });
 
-    it('without a RolloverConfirm, there is always a way out', async () => {
+    it('without a DrawerConfirm, there is always a way out', async () => {
       render(<Example confirmClose withConfirm={false} />);
       await open();
       await userEvent.keyboard('{Escape}');

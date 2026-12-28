@@ -23,9 +23,9 @@ import type {
   DialogSize,
   DialogTitleProps,
 } from '../Dialog/index.js';
-import './Rollover.css';
+import './Drawer.css';
 
-interface RolloverContextValue {
+interface DrawerContextValue {
   /** The question about unsaved changes is in place of the footer. */
   confirming: boolean;
   setHasConfirm: (present: boolean) => void;
@@ -34,11 +34,11 @@ interface RolloverContextValue {
   keepEditing: () => void;
 }
 
-const RolloverContext = createContext<RolloverContextValue | null>(null);
+const DrawerContext = createContext<DrawerContextValue | null>(null);
 
-function useRolloverContext(component: string): RolloverContextValue {
-  const context = useContext(RolloverContext);
-  if (!context) throw new Error(`${component} must be inside a Rollover.`);
+function useDrawerContext(component: string): DrawerContextValue {
+  const context = useContext(DrawerContext);
+  if (!context) throw new Error(`${component} must be inside a Drawer.`);
   return context;
 }
 
@@ -52,19 +52,19 @@ const hasOpenLayer = (panel: Element) =>
     }
   });
 
-export type RolloverSide = 'start' | 'end' | 'bottom';
+export type DrawerSide = 'start' | 'end' | 'bottom';
 
-export interface RolloverProps extends DialogProps {
+export interface DrawerProps extends DialogProps {
   /**
    * Edge of the screen it comes from. `bottom` can also be dragged down to close, and suits short
    * content and phones.
    */
-  side?: RolloverSide;
+  side?: DrawerSide;
   /** Width, or the maximum height when `side` is `bottom`. */
   size?: DialogSize;
   /**
-   * There are unsaved changes: closing with Esc, `RolloverClose` or a click on the backdrop shows
-   * the `RolloverConfirm` first. Does not cover closing the browser tab.
+   * There are unsaved changes: closing with Esc, `DrawerClose` or a click on the backdrop shows
+   * the `DrawerConfirm` first. Does not cover closing the browser tab.
    */
   confirmClose?: boolean;
   /**
@@ -77,7 +77,7 @@ export interface RolloverProps extends DialogProps {
 /** How far down, in pixels, the panel has to be dragged to close. */
 const DRAG_TO_CLOSE = 80;
 
-/** Lets the pointer drag the panel down. Those who cannot drag have Esc and `RolloverClose`. */
+/** Lets the pointer drag the panel down. Those who cannot drag have Esc and `DrawerClose`. */
 function DragHandle({ onDismiss }: { onDismiss: (panel: HTMLDialogElement) => void }) {
   const startRef = useRef<number | null>(null);
 
@@ -95,7 +95,7 @@ function DragHandle({ onDismiss }: { onDismiss: (panel: HTMLDialogElement) => vo
   return (
     <div
       aria-hidden="true"
-      className="azio-rollover__handle"
+      className="azio-drawer__handle"
       onPointerDown={(event) => {
         if (event.button !== 0) return;
         event.currentTarget.setPointerCapture(event.pointerId);
@@ -122,22 +122,22 @@ function DragHandle({ onDismiss }: { onDismiss: (panel: HTMLDialogElement) => vo
  * the panel, around the body and the footer.
  *
  * ```tsx
- * <Rollover open={open} onClose={() => setOpen(false)} confirmClose={isDirty}>
- *   <RolloverHeader>
- *     <RolloverTitle>Edit</RolloverTitle>
- *     <RolloverDescription>Everyone on the team sees the changes.</RolloverDescription>
- *     <RolloverClose label="Close"><X /></RolloverClose>
- *   </RolloverHeader>
- *   <RolloverBody>…</RolloverBody>
- *   <RolloverFooter><Button onClick={save}>Save</Button></RolloverFooter>
- *   <RolloverConfirm message="Leave without saving?">
- *     <RolloverDiscard>Discard</RolloverDiscard>
- *     <RolloverKeepEditing>Keep editing</RolloverKeepEditing>
- *   </RolloverConfirm>
- * </Rollover>
+ * <Drawer open={open} onClose={() => setOpen(false)} confirmClose={isDirty}>
+ *   <DrawerHeader>
+ *     <DrawerTitle>Edit</DrawerTitle>
+ *     <DrawerDescription>Everyone on the team sees the changes.</DrawerDescription>
+ *     <DrawerClose label="Close"><X /></DrawerClose>
+ *   </DrawerHeader>
+ *   <DrawerBody>…</DrawerBody>
+ *   <DrawerFooter><Button onClick={save}>Save</Button></DrawerFooter>
+ *   <DrawerConfirm message="Leave without saving?">
+ *     <DrawerDiscard>Discard</DrawerDiscard>
+ *     <DrawerKeepEditing>Keep editing</DrawerKeepEditing>
+ *   </DrawerConfirm>
+ * </Drawer>
  * ```
  */
-export function Rollover({
+export function Drawer({
   open,
   side = 'end',
   confirmClose = false,
@@ -149,7 +149,7 @@ export function Rollover({
   className,
   children,
   ...props
-}: RolloverProps) {
+}: DrawerProps) {
   const [asked, setAsked] = useState(false);
   const [hasConfirm, setHasConfirm] = useState(false);
   const [wasOpen, setWasOpen] = useState(open);
@@ -164,7 +164,7 @@ export function Rollover({
   // Saved while the question was on screen.
   if (asked && open !== false && !confirmClose) setAsked(false);
 
-  // Without a `RolloverConfirm`, blocking would leave no way out.
+  // Without a `DrawerConfirm`, blocking would leave no way out.
   const mustConfirm = confirmClose && hasConfirm;
   const confirming = asked && hasConfirm;
 
@@ -174,7 +174,7 @@ export function Rollover({
     lastFocusedRef.current?.focus();
   }, [confirming]);
 
-  const context = useMemo<RolloverContextValue>(
+  const context = useMemo<DrawerContextValue>(
     () => ({
       confirming,
       setHasConfirm,
@@ -191,7 +191,7 @@ export function Rollover({
   );
 
   return (
-    <RolloverContext value={context}>
+    <DrawerContext value={context}>
       <Dialog
         {...props}
         open={open}
@@ -224,7 +224,7 @@ export function Rollover({
           if (open === undefined) setAsked(false);
           onClose?.(event);
         }}
-        className={cx('azio-rollover', className)}
+        className={cx('azio-drawer', className)}
         data-side={side}
       >
         {side === 'bottom' && closedby !== 'none' && (
@@ -236,52 +236,48 @@ export function Rollover({
         )}
         {children}
       </Dialog>
-    </RolloverContext>
+    </DrawerContext>
   );
 }
 
-export type RolloverHeaderProps = ComponentPropsWithRef<'div'>;
+export type DrawerHeaderProps = ComponentPropsWithRef<'div'>;
 
-/** Stays at the top: the title, a `RolloverDescription` and a `RolloverClose` with `label`. */
-export function RolloverHeader({ className, ...props }: RolloverHeaderProps) {
-  return <div {...props} className={cx('azio-rollover-header', className)} />;
+/** Stays at the top: the title, a `DrawerDescription` and a `DrawerClose` with `label`. */
+export function DrawerHeader({ className, ...props }: DrawerHeaderProps) {
+  return <div {...props} className={cx('azio-drawer-header', className)} />;
 }
 
-export type RolloverTitleProps = DialogTitleProps;
+export type DrawerTitleProps = DialogTitleProps;
 
-/** The accessible name of the panel. Without it, pass `aria-label` to `Rollover`. */
-export const RolloverTitle = DialogTitle;
+/** The accessible name of the panel. Without it, pass `aria-label` to `Drawer`. */
+export const DrawerTitle = DialogTitle;
 
-export type RolloverDescriptionProps = DialogDescriptionProps;
+export type DrawerDescriptionProps = DialogDescriptionProps;
 
 /** Short text under the title, read together with it when the panel opens. */
-export const RolloverDescription = DialogDescription;
+export const DrawerDescription = DialogDescription;
 
-export type RolloverBodyProps = ComponentPropsWithRef<'div'>;
+export type DrawerBodyProps = ComponentPropsWithRef<'div'>;
 
-export function RolloverBody({ className, ...props }: RolloverBodyProps) {
-  return <div {...props} className={cx('azio-rollover-body', className)} />;
+export function DrawerBody({ className, ...props }: DrawerBodyProps) {
+  return <div {...props} className={cx('azio-drawer-body', className)} />;
 }
 
-export type RolloverFooterProps = ComponentPropsWithRef<'div'>;
+export type DrawerFooterProps = ComponentPropsWithRef<'div'>;
 
-/** Stays at the bottom. Gives its place to `RolloverConfirm` when there is something to confirm. */
-export function RolloverFooter({ className, hidden, ...props }: RolloverFooterProps) {
-  const { confirming } = useRolloverContext('RolloverFooter');
+/** Stays at the bottom. Gives its place to `DrawerConfirm` when there is something to confirm. */
+export function DrawerFooter({ className, hidden, ...props }: DrawerFooterProps) {
+  const { confirming } = useDrawerContext('DrawerFooter');
   return (
-    <div
-      {...props}
-      hidden={confirming || hidden}
-      className={cx('azio-rollover-footer', className)}
-    />
+    <div {...props} hidden={confirming || hidden} className={cx('azio-drawer-footer', className)} />
   );
 }
 
-export type RolloverCloseProps = DialogCloseProps;
+export type DrawerCloseProps = DialogCloseProps;
 
 /** Button that closes the panel, or asks first. With `label`, it is an icon button. */
-export function RolloverClose({ onClick, ...props }: RolloverCloseProps) {
-  const { askBeforeClosing } = useRolloverContext('RolloverClose');
+export function DrawerClose({ onClick, ...props }: DrawerCloseProps) {
+  const { askBeforeClosing } = useDrawerContext('DrawerClose');
   return (
     <DialogClose
       {...props}
@@ -293,16 +289,16 @@ export function RolloverClose({ onClick, ...props }: RolloverCloseProps) {
   );
 }
 
-export interface RolloverConfirmProps extends ComponentPropsWithRef<'div'> {
+export interface DrawerConfirmProps extends ComponentPropsWithRef<'div'> {
   /** The question, read by the screen reader together with the first button. */
   message: ReactNode;
 }
 
 /** Appears in place of the footer when closing with `confirmClose`. Goes next to the footer. */
-export function RolloverConfirm({ message, className, children, ...props }: RolloverConfirmProps) {
-  const { confirming, setHasConfirm } = useRolloverContext('RolloverConfirm');
+export function DrawerConfirm({ message, className, children, ...props }: DrawerConfirmProps) {
+  const { confirming, setHasConfirm } = useDrawerContext('DrawerConfirm');
   useRegister(setHasConfirm);
-  const id = `azio-rollover-${useId()}-message`;
+  const id = `azio-drawer-${useId()}-message`;
   if (!confirming) return null;
 
   return (
@@ -310,9 +306,9 @@ export function RolloverConfirm({ message, className, children, ...props }: Roll
       {...props}
       role="group"
       aria-labelledby={id}
-      className={cx('azio-rollover-footer azio-rollover-confirm', className)}
+      className={cx('azio-drawer-footer azio-drawer-confirm', className)}
     >
-      <p id={id} className="azio-rollover-confirm__message">
+      <p id={id} className="azio-drawer-confirm__message">
         {message}
       </p>
       {children}
@@ -320,23 +316,23 @@ export function RolloverConfirm({ message, className, children, ...props }: Roll
   );
 }
 
-export type RolloverDiscardProps = ButtonProps;
+export type DrawerDiscardProps = ButtonProps;
 
 /** Closes the panel without saving. The application throws the changes away in `onClose`. */
-export function RolloverDiscard({ variant = 'danger', ...props }: RolloverDiscardProps) {
+export function DrawerDiscard({ variant = 'danger', ...props }: DrawerDiscardProps) {
   return <DialogClose {...props} variant={variant} />;
 }
 
-export type RolloverKeepEditingProps = ButtonProps;
+export type DrawerKeepEditingProps = ButtonProps;
 
 /** Receives the focus when the question appears, and gives it back to where it was. */
-export function RolloverKeepEditing({
+export function DrawerKeepEditing({
   variant = 'secondary',
   onClick,
   ref,
   ...props
-}: RolloverKeepEditingProps) {
-  const { keepEditing } = useRolloverContext('RolloverKeepEditing');
+}: DrawerKeepEditingProps) {
+  const { keepEditing } = useDrawerContext('DrawerKeepEditing');
   const buttonRef = useRef<HTMLButtonElement>(null);
   useImperativeHandle(ref, () => buttonRef.current!, []);
   useEffect(() => buttonRef.current?.focus(), []);
