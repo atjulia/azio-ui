@@ -28,7 +28,7 @@
     "CHANGELOG.md"
   ],
   "scripts": {
-    "build": "rm -rf dist && vite build && tsc -p tsconfig.build.json",
+    "build": "rm -rf dist && vite build && tsc -p tsconfig.build.json && node --experimental-strip-types --no-warnings scripts/clean-types.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --project unit",
     "test:coverage": "vitest run --coverage",

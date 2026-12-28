@@ -54,6 +54,8 @@ arquitetura; decisão nova ou mudança de decisão vira ADR nova.
 - Ícones (ADR 0023): `lucide-react` só em stories e exemplos, nunca no código do pacote.
 - Mudança visível para quem usa os pacotes leva um arquivo em `.changeset/` (ADR 0026). Publicar é decisão
   da mantenedora: não publique sem pedido explícito.
+- API pública: `src/api.test.ts` guarda a lista do que o pacote exporta. `pnpm check:packages` usa os pacotes
+  como quem instala.
 - Não adicione dependências sem justificar (e registrar em ADR quando for estrutural).
 - Código, comentários, testes e mensagens de erro em inglês. Docs, ADRs e textos das stories em PT-BR.
 
