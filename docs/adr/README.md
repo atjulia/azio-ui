@@ -28,6 +28,8 @@ crie uma nova que a substitua e marque a antiga como `Substituída por ADR-NNNN`
 | [0021](0021-movimento.md)                     | Movimento e microinterações                     | Aceita |
 | [0022](0022-superficie-flutuante.md)          | Superfície flutuante com sombra suave           | Aceita |
 | [0023](0023-icones.md)                        | Ícones: Lucide sugerido, sem dependência        | Aceita |
+| [0024](0024-cores-da-marca.md)                | Cores da marca com `createThemeCss`             | Aceita |
+| [0025](0025-kanban.md)                        | Kanban com arrastar nativo e menu               | Aceita |
 
 ## Modelo
 

@@ -1,0 +1,45 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as ThemesStories from './Themes.stories.tsx';
+
+<Meta of={ThemesStories} />
+
+# Temas
+
+O Azio tem duas cores principais, e a aplicação pode trocar as duas:
+
+- **`action`:** o que a pessoa pode fazer. É o botão principal, quase preto por padrão.
+- **`accent`:** o que está selecionado, focado ou é link. É azul por padrão.
+
+<Canvas of={ThemesStories.Brand} />
+<Controls of={ThemesStories.Brand} />
+
+## Como trocar
+
+Gere o CSS com uma cor de cada e ponha na página, depois dos estilos do Azio:
+
+```tsx
+import { createThemeCss } from '@azio-ui/tokens';
+
+<style>{createThemeCss({ action: '#7c3aed', accent: '#7c3aed' })}</style>;
+```
+
+Hover, pressionado, cor do texto e tema escuro saem dessas cores. Quando a cor não tem contraste
+suficiente, ela é clareada ou escurecida só o necessário: um azul médio pode ficar um pouco mais escuro
+no botão, e um amarelo recebe texto preto.
+
+A função pode rodar no navegador, com uma cor escolhida por quem usa a aplicação. Só aceita `#rrggbb` e
+lança um erro com qualquer outro valor.
+
+## Ajuste fino
+
+Qualquer token semântico pode ser trocado em CSS. Nesse caso, o contraste e os dois temas ficam por sua
+conta:
+
+```css
+:root {
+  --azio-font-family-sans: 'Inter', sans-serif;
+  --azio-radius-md: 0.5rem;
+}
+```
+
+As cores de sucesso, atenção e perigo não entram na função, porque carregam significado.

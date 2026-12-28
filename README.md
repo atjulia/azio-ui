@@ -43,15 +43,17 @@ export function Example() {
 **Temas:** seguem `prefers-color-scheme` por padrão. Para fixar, use `data-theme="light"` ou
 `data-theme="dark"` em `<html>` ou em qualquer elemento (vale para a subárvore).
 
-**Customização:** os estilos ficam nas camadas `azio.tokens` e `azio.components`; seu CSS fora de
-camadas vence sem `!important`. Prefira sobrescrever tokens semânticos:
+**Cores da marca:** `createThemeCss` gera o CSS dos dois temas a partir de uma cor, com contraste
+garantido. Detalhes em Foundations/Temas, no Storybook.
 
-```css
-:root {
-  --azio-color-bg-action: #7c3aed; /* botão principal */
-  --azio-color-text-on-action: #ffffff;
-}
+```tsx
+import { createThemeCss } from '@azio-ui/tokens';
+
+<style>{createThemeCss({ action: '#7c3aed', accent: '#7c3aed' })}</style>;
 ```
+
+**Customização:** os estilos ficam nas camadas `azio.tokens` e `azio.components`; seu CSS fora de
+camadas vence sem `!important`. Prefira sobrescrever tokens semânticos.
 
 ## Arquitetura
 
