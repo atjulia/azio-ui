@@ -31,6 +31,7 @@ crie uma nova que a substitua e marque a antiga como `Substituída por ADR-NNNN`
 | [0024](0024-cores-da-marca.md)                | Cores da marca com `createThemeCss`                 | Aceita |
 | [0025](0025-kanban.md)                        | Kanban com arrastar nativo e menu                   | Aceita |
 | [0026](0026-licenca-e-versoes.md)             | Licença MIT, Changesets e publicação aprovada à mão | Aceita |
+| [0027](0027-cartao-do-kanban.md)              | Peças do cartão do Kanban e cores de categoria      | Aceita |
 
 ## Modelo
 

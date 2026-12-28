@@ -1,0 +1,68 @@
+@layer azio.components {
+  .azio-step-progress {
+    --_line: var(--_category-line, var(--azio-color-bg-accent));
+    --_rest: var(--azio-color-border-strong);
+
+    display: flex;
+    gap: var(--azio-space-1);
+    align-items: center;
+  }
+
+  .azio-step-progress__step {
+    display: flex;
+    flex: 1 1 0;
+    gap: var(--azio-space-1);
+    align-items: center;
+    min-inline-size: 0;
+  }
+
+  .azio-step-progress__dot {
+    flex: none;
+    box-sizing: border-box;
+    inline-size: var(--azio-space-3);
+    block-size: var(--azio-space-3);
+    border: 2.5px solid var(--_rest);
+    border-radius: var(--azio-radius-full);
+  }
+
+  .azio-step-progress__dot[data-state] {
+    border-color: var(--_line);
+  }
+
+  .azio-step-progress__dot[data-state='done'] {
+    background-color: var(--_line);
+  }
+
+  .azio-step-progress__line {
+    display: flex;
+    flex: 1;
+    gap: var(--azio-space-1);
+    min-inline-size: 0;
+  }
+
+  .azio-step-progress__done,
+  .azio-step-progress__rest {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    block-size: 3px;
+  }
+
+  .azio-step-progress__done {
+    border-radius: var(--azio-radius-full);
+    background-color: var(--_line);
+  }
+
+  .azio-step-progress__rest {
+    background: radial-gradient(circle, var(--_rest) 1.25px, transparent 1.5px) 0 50% / 7px 3px
+      round;
+  }
+
+  @media (forced-colors: active) {
+    .azio-step-progress {
+      --_line: Highlight;
+      --_rest: CanvasText;
+
+      forced-color-adjust: none;
+    }
+  }
+}

@@ -1,0 +1,32 @@
+/* Cores de categoria: distinguem assuntos, sem indicar situação. O que está dentro herda. */
+@layer azio.components {
+  .azio-category[data-color='blue'] {
+    --_category-text: var(--azio-color-text-category-blue);
+    --_category-line: var(--azio-color-bg-category-blue);
+  }
+
+  .azio-category[data-color='cyan'] {
+    --_category-text: var(--azio-color-text-category-cyan);
+    --_category-line: var(--azio-color-bg-category-cyan);
+  }
+
+  .azio-category[data-color='teal'] {
+    --_category-text: var(--azio-color-text-category-teal);
+    --_category-line: var(--azio-color-bg-category-teal);
+  }
+
+  .azio-category[data-color='green'] {
+    --_category-text: var(--azio-color-text-category-green);
+    --_category-line: var(--azio-color-bg-category-green);
+  }
+
+  .azio-category[data-color='orange'] {
+    --_category-text: var(--azio-color-text-category-orange);
+    --_category-line: var(--azio-color-bg-category-orange);
+  }
+
+  .azio-category[data-color='pink'] {
+    --_category-text: var(--azio-color-text-category-pink);
+    --_category-line: var(--azio-color-bg-category-pink);
+  }
+}

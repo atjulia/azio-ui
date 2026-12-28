@@ -21,6 +21,8 @@ export interface KanbanLabels {
   empty: string;
 }
 
+export type KanbanVariant = 'contained' | 'plain';
+
 export interface KanbanProps<Card extends { id: string }> extends Omit<
   ComponentPropsWithRef<'div'>,
   'onChange' | 'children' | 'role' | 'aria-label'
@@ -35,6 +37,8 @@ export interface KanbanProps<Card extends { id: string }> extends Omit<
   getCardLabel: (card: Card) => string;
   renderCard: (card: Card) => ReactNode;
   labels: KanbanLabels;
+  /** `plain` tira a moldura das colunas: os cartões ficam direto sobre a página. */
+  variant?: KanbanVariant;
   /** Nível do título das colunas na página. */
   headingLevel?: 2 | 3 | 4 | 5 | 6;
 }
@@ -51,6 +55,8 @@ interface DropTarget {
  *
  * É controlado: guarde as colunas no estado e atualize em `onChange`. Para uma lista sem etapas, use
  * uma lista comum.
+ *
+ * Em `renderCard`, use `KanbanCard` para o visual pronto, ou o seu próprio conteúdo.
  *
  * ```tsx
  * <Kanban
@@ -70,6 +76,7 @@ export function Kanban<Card extends { id: string }>({
   getCardLabel,
   renderCard,
   labels,
+  variant = 'contained',
   headingLevel = 3,
   className,
   ref,
@@ -156,6 +163,7 @@ export function Kanban<Card extends { id: string }>({
         role="group"
         aria-label={label}
         className={cx('azio-kanban', className)}
+        data-variant={variant}
         onDragLeave={(event) => {
           onDragLeave?.(event);
           if (!event.currentTarget.contains(event.relatedTarget as Node | null))

@@ -132,6 +132,27 @@
     color: var(--azio-color-text-subtle);
   }
 
+  /* Sem moldura: a coluna só aparece quando um cartão está sobre ela. */
+  .azio-kanban[data-variant='plain'] {
+    gap: var(--azio-space-2);
+  }
+
+  .azio-kanban[data-variant='plain'] .azio-kanban__column {
+    border-color: transparent;
+  }
+
+  .azio-kanban[data-variant='plain'] .azio-kanban__column:not([data-over]) {
+    background-color: transparent;
+  }
+
+  .azio-kanban[data-variant='plain'] .azio-kanban__header {
+    padding-inline: var(--azio-space-2);
+  }
+
+  .azio-kanban[data-variant='plain'] .azio-kanban__empty {
+    padding-inline: var(--azio-space-2);
+  }
+
   /* Visível só para o leitor de tela. */
   .azio-kanban-status {
     position: absolute;

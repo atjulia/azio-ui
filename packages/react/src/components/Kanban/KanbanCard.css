@@ -1,0 +1,91 @@
+@layer azio.components {
+  .azio-kanban-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--azio-space-2);
+    color: var(--azio-color-text);
+  }
+
+  .azio-kanban-card > .azio-step-progress {
+    margin-block: var(--azio-space-2) var(--azio-space-1);
+  }
+
+  .azio-kanban-card-header {
+    display: flex;
+    gap: var(--azio-space-2);
+    align-items: center;
+    color: var(--_category-text, var(--azio-color-text-subtle));
+    font-weight: var(--azio-font-weight-semibold);
+  }
+
+  .azio-kanban-card-title {
+    margin: 0;
+    font-size: var(--azio-font-size-md);
+    font-weight: var(--azio-font-weight-bold);
+    line-height: var(--azio-font-line-height-tight);
+  }
+
+  .azio-kanban-card-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--azio-space-1) var(--azio-space-2);
+    align-items: center;
+  }
+
+  .azio-kanban-card-row[data-variant='subtle'] {
+    color: var(--azio-color-text-subtle);
+  }
+
+  .azio-kanban-card-row__start {
+    display: flex;
+    gap: var(--azio-space-2);
+    align-items: center;
+    min-inline-size: 0;
+  }
+
+  .azio-kanban-card-row__end {
+    margin-inline-start: auto;
+  }
+
+  .azio-kanban-card-header > svg {
+    flex: none;
+  }
+
+  /* A altura de uma linha mantém o ícone na primeira, quando o texto quebra. */
+  .azio-kanban-card-row__start > svg {
+    flex: none;
+    align-self: flex-start;
+    block-size: 1lh;
+    color: var(--_category-text, var(--azio-color-text-subtle));
+  }
+
+  /* O botão de mover sai do fluxo, e a linha de progresso ocupa a largura toda. */
+  .azio-kanban__card:has(> .azio-kanban__content > .azio-kanban-card) {
+    padding: var(--azio-space-3) var(--azio-space-4);
+  }
+
+  .azio-kanban__content > .azio-kanban-card > :first-child {
+    padding-inline-end: var(--azio-space-8);
+  }
+
+  .azio-kanban__content:has(> .azio-kanban-card) ~ .azio-kanban__move {
+    position: absolute;
+    inset-block-start: var(--azio-space-2);
+    inset-inline-end: var(--azio-space-2);
+  }
+
+  /* Com mouse, ele aparece ao passar sobre o cartão ou ao receber o foco. No toque, fica sempre. */
+  @media (hover: hover) and (pointer: fine) {
+    .azio-kanban__card:not(:hover, :focus-within)
+      > .azio-kanban__content:has(> .azio-kanban-card)
+      ~ .azio-kanban__move {
+      opacity: 0;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .azio-kanban-card-row__start > svg {
+      color: CanvasText;
+    }
+  }
+}

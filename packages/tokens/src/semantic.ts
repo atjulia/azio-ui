@@ -46,6 +46,15 @@ const light = {
         hover: ref('{color.red.150}'),
         active: ref('{color.red.200}'),
       },
+      /** Traço ou ponto de uma categoria. Não é fundo para texto. */
+      category: {
+        blue: ref('{color.blue.500}'),
+        cyan: ref('{color.cyan.500}'),
+        teal: ref('{color.teal.500}'),
+        green: ref('{color.green.500}'),
+        orange: ref('{color.amber.700}'),
+        pink: ref('{color.pink.500}'),
+      },
     },
     text: {
       default: ref('{color.neutral.900}'),
@@ -61,6 +70,15 @@ const light = {
       danger: ref('{color.red.600}'),
       success: ref('{color.green.700}'),
       warning: ref('{color.amber.800}'),
+      /** Distingue assuntos, sem dizer se algo vai bem ou mal. Sem vermelho, que é de `danger`. */
+      category: {
+        blue: ref('{color.blue.800}'),
+        cyan: ref('{color.cyan.700}'),
+        teal: ref('{color.teal.700}'),
+        green: ref('{color.green.700}'),
+        orange: ref('{color.amber.800}'),
+        pink: ref('{color.pink.700}'),
+      },
     },
     border: {
       default: ref('{color.neutral.200}'),
@@ -108,6 +126,14 @@ const dark: Theme = {
         hover: ref('{color.red.900}'),
         active: ref('{color.red.850}'),
       },
+      category: {
+        blue: ref('{color.blue.500}'),
+        cyan: ref('{color.cyan.400}'),
+        teal: ref('{color.teal.400}'),
+        green: ref('{color.green.500}'),
+        orange: ref('{color.amber.600}'),
+        pink: ref('{color.pink.400}'),
+      },
     },
     text: {
       default: ref('{color.neutral.50}'),
@@ -123,6 +149,14 @@ const dark: Theme = {
       danger: ref('{color.red.400}'),
       success: ref('{color.green.400}'),
       warning: ref('{color.amber.400}'),
+      category: {
+        blue: ref('{color.blue.400}'),
+        cyan: ref('{color.cyan.300}'),
+        teal: ref('{color.teal.300}'),
+        green: ref('{color.green.400}'),
+        orange: ref('{color.amber.400}'),
+        pink: ref('{color.pink.300}'),
+      },
     },
     border: {
       default: ref('{color.neutral.800}'),

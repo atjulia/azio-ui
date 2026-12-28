@@ -24,6 +24,10 @@ import {
   Fieldset,
   Input,
   Kanban,
+  KanbanCard,
+  KanbanCardHeader,
+  KanbanCardRow,
+  KanbanCardTitle,
   Label,
   Legend,
   Menu,
@@ -35,6 +39,7 @@ import {
   RadioGroup,
   Select,
   Spinner,
+  StepProgress,
   Switch,
   Tab,
   TabList,
@@ -138,6 +143,16 @@ function Gallery() {
           empty: 'Nenhuma tarefa.',
         }}
       />
+      {(['blue', 'cyan', 'teal', 'green', 'orange', 'pink'] as const).map((color) => (
+        <KanbanCard key={color} color={color}>
+          <KanbanCardHeader>Lazer</KanbanCardHeader>
+          <KanbanCardTitle>Viagem</KanbanCardTitle>
+          <StepProgress steps={[{ total: 2, done: 1 }]} />
+          <KanbanCardRow variant="subtle" end="Até 4 mar">
+            1 de 2 tarefas
+          </KanbanCardRow>
+        </KanbanCard>
+      ))}
     </main>
   );
 }

@@ -121,6 +121,25 @@ export const primitives = {
       900: '#763a0f',
       950: '#3a2408',
     }),
+    // Só os passos que as categorias usam.
+    cyan: scale({
+      300: '#5cc3ee',
+      400: '#22a5da',
+      500: '#0891c4',
+      700: '#075f86',
+    }),
+    teal: scale({
+      300: '#4fcabd',
+      400: '#17a99b',
+      500: '#0b978a',
+      700: '#0a635b',
+    }),
+    pink: scale({
+      300: '#f08cc0',
+      400: '#d95b9f',
+      500: '#cb4a90',
+      700: '#8a2262',
+    }),
   },
 
   /** Escala de 4 px. A chave é o multiplicador: `space.4` = 16 px. */

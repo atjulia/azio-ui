@@ -127,6 +127,10 @@ describe('contraste WCAG AA', () => {
     ...onSurfaces('color.text.danger', TEXT),
     ...onSurfaces('color.text.success', TEXT),
     ...onSurfaces('color.text.warning', TEXT),
+    ...Object.keys(themes.light.color.text.category).flatMap((name) => [
+      ...onSurfaces(`color.text.category.${name}`, TEXT),
+      ...onSurfaces(`color.bg.category.${name}`, NON_TEXT),
+    ]),
     ...onSurfaces('color.border.strong', NON_TEXT),
     ...onSurfaces('color.border.danger', NON_TEXT),
     ...onSurfaces('color.border.accent', NON_TEXT),

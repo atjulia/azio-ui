@@ -4,6 +4,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { Kanban } from './Kanban.js';
 import type { KanbanLabels, KanbanProps } from './Kanban.js';
+import { StepProgress } from '../StepProgress/StepProgress.js';
+import { KanbanCard, KanbanCardHeader, KanbanCardTitle } from './KanbanCard.js';
 
 type Card = { id: string; title: string };
 
@@ -135,6 +137,63 @@ describe('Kanban no navegador', () => {
     const item = (name: string) => within(card('Um')).getByRole('menuitem', { name });
     expect(item('Mover para cima')).toHaveAttribute('aria-disabled', 'true');
     expect(item('Mover para baixo')).not.toHaveAttribute('aria-disabled');
+  });
+
+  it('com KanbanCard, o botão aparece ao passar o mouse e ao receber o foco', async () => {
+    render(
+      <Kanban
+        variant="plain"
+        label="Projetos"
+        columns={[{ id: 'a', title: 'A', cards: [{ id: 'Um' }, { id: 'Dois' }] }]}
+        onChange={() => {}}
+        getCardLabel={({ id }) => id}
+        renderCard={({ id }) => (
+          <KanbanCard>
+            <KanbanCardTitle>{id}</KanbanCardTitle>
+            <StepProgress steps={[{ total: 2, done: 1 }]} />
+          </KanbanCard>
+        )}
+        labels={labels}
+      />,
+    );
+    const opacity = () => getComputedStyle(mover('Um')).opacity;
+    await userEvent.hover(mover('Dois'));
+    expect(opacity()).toBe('0');
+    await userEvent.hover(screen.getByText('Um'));
+    expect(opacity()).toBe('1');
+    await userEvent.hover(mover('Dois'));
+    mover('Um').focus();
+    expect(opacity()).toBe('1');
+
+    // O botão não rouba largura: a linha vai de uma borda interna à outra.
+    const track = document.querySelector('.azio-step-progress')!.getBoundingClientRect();
+    expect(track.right).toBeGreaterThanOrEqual(mover('Um').getBoundingClientRect().right - 10);
+  });
+
+  it('o que está no cartão segue a cor dele', () => {
+    render(
+      <>
+        {(['pink', 'teal'] as const).map((color) => (
+          <KanbanCard key={color} color={color}>
+            <KanbanCardHeader>{color}</KanbanCardHeader>
+            <StepProgress steps={[{ total: 1, done: 1 }]} />
+          </KanbanCard>
+        ))}
+      </>,
+    );
+    const token = (name: string) => {
+      const probe = document.body.appendChild(document.createElement('i'));
+      probe.style.color = `var(--azio-color-${name})`;
+      const { color } = getComputedStyle(probe);
+      probe.remove();
+      return color;
+    };
+    for (const color of ['pink', 'teal']) {
+      const header = screen.getByText(color);
+      const dot = header.parentElement!.querySelector('.azio-step-progress__dot')!;
+      expect(getComputedStyle(header).color).toBe(token(`text-category-${color}`));
+      expect(getComputedStyle(dot).backgroundColor).toBe(token(`bg-category-${color}`));
+    }
   });
 
   it('em tela estreita, só o quadro rola na horizontal', async () => {

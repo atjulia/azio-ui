@@ -4,4 +4,4 @@
 
 ### Minor Changes
 
-- b851e8f: Primeira versão: 21 componentes, temas claro e escuro e cores da marca com `createThemeCss`.
+- b851e8f: Primeira versão: 22 componentes, temas claro e escuro e cores da marca com `createThemeCss`.

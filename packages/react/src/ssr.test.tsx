@@ -25,6 +25,10 @@ const {
   Fieldset,
   Input,
   Kanban,
+  KanbanCard,
+  KanbanCardHeader,
+  KanbanCardRow,
+  KanbanCardTitle,
   Label,
   Legend,
   Menu,
@@ -36,6 +40,7 @@ const {
   RadioGroup,
   Select,
   Spinner,
+  StepProgress,
   Switch,
   Tab,
   TabList,
@@ -96,6 +101,17 @@ const examples: Record<string, React.ReactElement> = {
       <Select placeholder="Selecione" />
     </Fieldset>
   ),
+  KanbanCard: (
+    <KanbanCard color="cyan">
+      <KanbanCardHeader>Lazer</KanbanCardHeader>
+      <KanbanCardTitle>Viagem</KanbanCardTitle>
+      <StepProgress steps={[{ total: 2, done: 1 }]} />
+      <KanbanCardRow variant="subtle" end="Até 4 mar">
+        1 de 2 tarefas
+      </KanbanCardRow>
+    </KanbanCard>
+  ),
+  StepProgress: <StepProgress label="1 de 2 tarefas" steps={[{ total: 2, done: 1 }]} />,
   Kanban: (
     <Kanban
       label="Tarefas"

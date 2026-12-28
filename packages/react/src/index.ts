@@ -58,12 +58,24 @@ export type { FieldsetProps, LegendProps } from './components/Fieldset/index.js'
 export { Input } from './components/Input/index.js';
 export type { InputProps, InputSize, InputType } from './components/Input/index.js';
 
-export { Kanban } from './components/Kanban/index.js';
+export {
+  Kanban,
+  KanbanCard,
+  KanbanCardHeader,
+  KanbanCardRow,
+  KanbanCardTitle,
+} from './components/Kanban/index.js';
 export type {
+  KanbanCardHeaderProps,
+  KanbanCardProps,
+  KanbanCardRowProps,
+  KanbanCardRowVariant,
+  KanbanCardTitleProps,
   KanbanColumn,
   KanbanLabels,
   KanbanMove,
   KanbanProps,
+  KanbanVariant,
 } from './components/Kanban/index.js';
 
 export { Label } from './components/Label/index.js';
@@ -87,6 +99,9 @@ export type { SelectProps, SelectSize } from './components/Select/index.js';
 export { Spinner } from './components/Spinner/index.js';
 export type { SpinnerProps } from './components/Spinner/index.js';
 
+export { StepProgress } from './components/StepProgress/index.js';
+export type { ProgressStep, StepProgressProps } from './components/StepProgress/index.js';
+
 export { Switch } from './components/Switch/index.js';
 export type { SwitchProps } from './components/Switch/index.js';
 
@@ -107,3 +122,5 @@ export type {
 
 export { Tooltip } from './components/Tooltip/index.js';
 export type { TooltipProps } from './components/Tooltip/index.js';
+
+export type { CategoryColor } from './styles/category.js';
