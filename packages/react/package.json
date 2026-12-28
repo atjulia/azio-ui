@@ -2,7 +2,12 @@
   "name": "@azio-ui/react",
   "version": "0.0.0",
   "description": "Componentes React (Web) do Azio.",
+  "license": "MIT",
+  "author": "Julia Karolina Atanazio",
   "private": true,
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "sideEffects": [
     "*.css"
@@ -15,7 +20,8 @@
     "./styles.css": "./dist/styles.css"
   },
   "files": [
-    "dist"
+    "dist",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "build": "rm -rf dist && vite build && tsc -p tsconfig.build.json",

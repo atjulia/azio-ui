@@ -2,7 +2,12 @@
   "name": "@azio-ui/tokens",
   "version": "0.0.0",
   "description": "Design tokens do Azio, independentes de plataforma.",
+  "license": "MIT",
+  "author": "Julia Karolina Atanazio",
   "private": true,
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "sideEffects": [
     "*.css"
@@ -15,7 +20,8 @@
     "./tokens.css": "./dist/tokens.css"
   },
   "files": [
-    "dist"
+    "dist",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json && node --experimental-strip-types --no-warnings scripts/build-css.ts",

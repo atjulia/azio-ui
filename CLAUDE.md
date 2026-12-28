@@ -45,6 +45,8 @@ arquitetura; decisão nova ou mudança de decisão vira ADR nova.
   (`packages/tokens/test/tokens.test.ts`).
 - Cores da marca: `createThemeCss` (ADR 0024). Token novo de `action` ou `accent` entra nela e no teste.
 - Ícones (ADR 0023): `lucide-react` só em stories e exemplos, nunca no código do pacote.
+- Mudança visível para quem usa os pacotes leva um arquivo em `.changeset/` (ADR 0026). Publicar é decisão
+  da mantenedora: não remova `private` nem publique sem pedido explícito.
 - Não adicione dependências sem justificar (e registrar em ADR quando for estrutural).
 - Docs e comentários em PT-BR; identificadores em inglês.
 

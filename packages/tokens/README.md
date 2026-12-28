@@ -40,3 +40,7 @@ import { primitives, resolveTokens, themes } from '@azio-ui/tokens';
 const values = resolveTokens(themes.dark, primitives);
 values['color.bg.surface']; // { colorSpace: 'srgb', components: [...], hex: '#151517' }
 ```
+
+## Licença
+
+MIT

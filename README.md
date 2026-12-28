@@ -58,3 +58,12 @@ camadas vence sem `!important`. Prefira sobrescrever tokens semânticos.
 ## Arquitetura
 
 As decisões e seus motivos estão em [`docs/adr/`](docs/adr/).
+
+## Versões
+
+Mudança que afeta quem usa os pacotes leva um registro: `pnpm changeset` pergunta o tipo e pede o texto do
+histórico. Os dois pacotes têm sempre a mesma versão. Em `0.x`, uma mudança que quebra é `minor`.
+
+## Licença
+
+[MIT](LICENSE)

@@ -46,3 +46,7 @@ O Azio não traz textos em nenhum idioma: os nomes lidos pelo leitor de tela sã
 ## Navegadores
 
 Testado em Chromium, Firefox e WebKit atuais.
+
+## Licença
+
+MIT
