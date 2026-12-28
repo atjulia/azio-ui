@@ -2,6 +2,8 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "noEmit": false,
+    // Apontariam para `src`, que não vai no pacote.
+    "declarationMap": false,
     "rootDir": "src",
     "outDir": "dist",
     "types": []
