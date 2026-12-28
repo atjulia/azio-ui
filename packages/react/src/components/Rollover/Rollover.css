@@ -1,0 +1,282 @@
+@layer azio.components {
+  /* On top of `.azio-dialog`, which provides the surface, the text and the backdrop. */
+  .azio-dialog.azio-rollover {
+    --_width: 30rem;
+    --_height: 65dvb;
+    /* It floats: the page shows all around it. */
+    --_gap: var(--azio-space-2);
+    --_offset: calc(-1 * var(--azio-space-10));
+    /* Where the header sticks: below the handle, when there is one. */
+    --_top: 0px;
+
+    max-inline-size: min(var(--_width), 100dvi - 2 * var(--_gap));
+    inline-size: 100%;
+    margin: var(--_gap);
+    padding: 0;
+    border-color: var(--azio-color-border-floating);
+    box-shadow: var(--azio-shadow-floating);
+    translate: none;
+    scale: none;
+    transition-property: opacity, margin-inline, translate, overlay, display;
+    transition-duration: var(--azio-duration-slow);
+  }
+
+  .azio-rollover.azio-dialog[data-size='sm'] {
+    --_width: 24rem;
+    --_height: 40dvb;
+  }
+
+  .azio-rollover.azio-dialog[data-size='lg'] {
+    --_width: 44rem;
+    --_height: 90dvb;
+  }
+
+  .azio-dialog.azio-rollover[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .azio-rollover.azio-dialog:where([data-side='start'], [data-side='end']) {
+    block-size: calc(100dvb - 2 * var(--_gap));
+    max-block-size: none;
+  }
+
+  /* Slides with the margin: `translate` does not follow the direction of the text. */
+  .azio-rollover.azio-dialog[data-side='end'] {
+    margin-inline: auto var(--_offset);
+  }
+
+  .azio-rollover.azio-dialog[data-side='start'] {
+    margin-inline: var(--_offset) auto;
+  }
+
+  .azio-rollover.azio-dialog[data-side='end'][open] {
+    margin-inline: auto var(--_gap);
+  }
+
+  .azio-rollover.azio-dialog[data-side='start'][open] {
+    margin-inline: var(--_gap) auto;
+  }
+
+  .azio-rollover.azio-dialog[data-side='bottom'] {
+    --_width: 44rem;
+
+    block-size: fit-content;
+    max-block-size: min(var(--_height), 100dvb - 2 * var(--_gap));
+    margin-block: auto var(--_gap);
+    margin-inline: auto;
+    translate: 0 100%;
+  }
+
+  .azio-rollover.azio-dialog[data-side='bottom'][open] {
+    translate: 0;
+  }
+
+  .azio-rollover.azio-dialog[data-side='bottom']:has(> .azio-rollover__handle) {
+    --_top: var(--azio-space-5);
+  }
+
+  @starting-style {
+    .azio-rollover.azio-dialog[data-side='end'][open] {
+      margin-inline-end: var(--_offset);
+    }
+
+    .azio-rollover.azio-dialog[data-side='start'][open] {
+      margin-inline-start: var(--_offset);
+    }
+
+    .azio-rollover.azio-dialog[data-side='bottom'][open] {
+      translate: 0 100%;
+    }
+  }
+
+  .azio-rollover::backdrop {
+    backdrop-filter: blur(3px);
+  }
+
+  /* The form does not get in the way of the layout: its parts are laid out by the panel. */
+  .azio-rollover > form {
+    display: contents;
+  }
+
+  /* A strip as wide as the panel, easy to grab; what shows is the small bar. */
+  .azio-rollover__handle {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    flex: none;
+    display: grid;
+    place-items: center;
+    block-size: var(--_top);
+    background-color: var(--azio-color-bg-surface);
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .azio-rollover__handle:active {
+    cursor: grabbing;
+  }
+
+  .azio-rollover__handle::before {
+    content: '';
+    inline-size: var(--azio-space-10);
+    block-size: var(--azio-space-1);
+    border-radius: var(--azio-radius-full);
+    background-color: var(--azio-color-border-strong);
+    opacity: 0.6;
+  }
+
+  .azio-rollover-header,
+  .azio-rollover-footer {
+    position: sticky;
+    z-index: 1;
+    flex: none;
+    background-color: var(--azio-color-bg-surface);
+  }
+
+  .azio-rollover-header {
+    inset-block-start: var(--_top);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--azio-space-4);
+    align-items: center;
+    padding: var(--azio-space-5) var(--azio-space-6) var(--azio-space-3);
+  }
+
+  .azio-rollover__handle ~ .azio-rollover-header {
+    padding-block-start: var(--azio-space-2);
+  }
+
+  .azio-rollover-header > * {
+    grid-column: 1;
+    overflow-wrap: anywhere;
+  }
+
+  .azio-rollover-header > .azio-button {
+    grid-column: 2;
+    grid-row: 1;
+    /* The icon, not the edge of the button, lines up with the content. */
+    margin-inline-end: calc(-1 * var(--azio-space-3));
+  }
+
+  .azio-rollover-header > .azio-dialog-description {
+    margin-block-start: 0;
+  }
+
+  /* The content fades under the bars, instead of being cut by a line. */
+  .azio-rollover-header::after,
+  .azio-rollover-footer::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    block-size: var(--azio-space-4);
+    background-image: linear-gradient(var(--azio-color-bg-surface), transparent);
+    pointer-events: none;
+  }
+
+  .azio-rollover-header::after {
+    inset-block-start: 100%;
+  }
+
+  .azio-rollover-footer::before {
+    inset-block-end: 100%;
+    rotate: 180deg;
+  }
+
+  .azio-rollover-footer {
+    inset-block-end: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--azio-space-2);
+    align-items: center;
+    justify-content: flex-end;
+    padding: var(--azio-space-3) var(--azio-space-6) var(--azio-space-5);
+  }
+
+  .azio-rollover-footer[hidden] {
+    display: none;
+  }
+
+  .azio-rollover-body {
+    flex: 1 0 auto;
+    padding: var(--azio-space-4) var(--azio-space-6);
+  }
+
+  /* A focused field scrolls to between the header and the footer, not behind them. */
+  .azio-rollover-body * {
+    scroll-margin-block: calc(var(--azio-space-16) + var(--azio-space-10));
+  }
+
+  /* It asks something: set apart from the footer it replaces. */
+  .azio-rollover-confirm {
+    padding-block: var(--azio-space-4);
+    background-color: var(--azio-color-bg-subtle);
+    animation: azio-rollover-confirm var(--azio-duration-normal) var(--azio-easing-standard);
+  }
+
+  .azio-rollover-confirm::before {
+    content: none;
+  }
+
+  .azio-rollover-confirm__message {
+    flex: 1;
+    margin: 0;
+    font-weight: var(--azio-font-weight-semibold);
+  }
+
+  @keyframes azio-rollover-confirm {
+    from {
+      opacity: 0;
+      translate: 0 var(--azio-space-2);
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .azio-dialog.azio-rollover {
+      --_gap: 0px;
+
+      max-inline-size: none;
+      border: 0;
+      border-radius: 0;
+    }
+
+    .azio-rollover.azio-dialog[data-side='bottom'] {
+      border-start-start-radius: var(--azio-radius-lg);
+      border-start-end-radius: var(--azio-radius-lg);
+    }
+
+    .azio-rollover-header,
+    .azio-rollover-footer,
+    .azio-rollover-body {
+      padding-inline: var(--azio-space-4);
+    }
+
+    /* The home indicator of phones. */
+    .azio-rollover-footer {
+      padding-block-end: max(var(--azio-space-4), env(safe-area-inset-bottom));
+    }
+  }
+
+  /* On a very short screen (or zoomed in), fixed bars would leave no room for the content. */
+  @media (max-height: 20rem) {
+    .azio-rollover-header,
+    .azio-rollover-footer {
+      position: static;
+    }
+
+    .azio-rollover-header::after,
+    .azio-rollover-footer::before {
+      content: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .azio-dialog.azio-rollover {
+      transition: none;
+    }
+
+    .azio-rollover-confirm {
+      animation: none;
+    }
+  }
+}

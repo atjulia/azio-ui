@@ -1,0 +1,141 @@
+@layer azio.components {
+  .azio-card {
+    position: relative;
+    /* Keeps the `z-index` below inside the card. */
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    gap: var(--azio-space-3);
+    box-sizing: border-box;
+    min-inline-size: 0;
+    padding: var(--azio-space-5);
+    border: 1px solid var(--azio-color-border);
+    border-radius: var(--azio-radius-lg);
+    background-color: var(--azio-color-bg-surface);
+    color: var(--azio-color-text);
+    font-family: var(--azio-font-family-sans);
+    font-size: var(--azio-font-size-sm);
+    line-height: var(--azio-font-line-height-normal);
+    overflow-wrap: anywhere;
+  }
+
+  /* A wash of color that fades into the surface. */
+  .azio-card[data-color] {
+    background-image: linear-gradient(var(--_category-soft), transparent);
+    background-repeat: no-repeat;
+    background-size: 100% var(--azio-space-16);
+  }
+
+  .azio-card-header {
+    display: flex;
+    gap: var(--azio-space-3);
+    align-items: center;
+  }
+
+  .azio-card-header > * {
+    flex: none;
+  }
+
+  .azio-card-header > .azio-card-title {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  .azio-card-title {
+    margin: 0;
+    font-family: var(--azio-font-family-heading);
+    font-size: var(--azio-font-size-md);
+    font-weight: var(--azio-font-weight-heading);
+    line-height: var(--azio-font-line-height-tight);
+  }
+
+  .azio-card-description {
+    margin: 0;
+    color: var(--azio-color-text-subtle);
+  }
+
+  .azio-card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--azio-space-2) var(--azio-space-3);
+    align-items: center;
+    margin-block-start: auto;
+    padding-block-start: var(--azio-space-1);
+    color: var(--azio-color-text-subtle);
+    font-size: var(--azio-font-size-xs);
+  }
+
+  .azio-card__target {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+
+  /* The click area and the focus ring are those of the whole card. */
+  .azio-card__target::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: calc(var(--azio-radius-lg) - 1px);
+  }
+
+  .azio-card__target:focus-visible {
+    outline: none;
+  }
+
+  .azio-card__target:focus-visible::after {
+    outline: 2px solid var(--azio-color-border-focus);
+    /* 2px outside the border, like in the other components. */
+    outline-offset: 3px;
+  }
+
+  /* Other controls stay above the click area. No specificity: each component keeps its own position. */
+  :where(.azio-card)
+    :where(a, button, input, select, textarea, label, summary):where(:not(.azio-card__target)) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .azio-card:has(.azio-card__target) {
+    transition-property: box-shadow, border-color, translate, scale;
+    transition-duration: var(--azio-duration-normal);
+    transition-timing-function: var(--azio-easing-standard);
+  }
+
+  /* It comes off the page: this is the one that will open. */
+  @media (hover: hover) {
+    .azio-card:has(.azio-card__target:hover) {
+      border-color: color-mix(
+        in oklab,
+        var(--azio-color-border-strong) 40%,
+        var(--azio-color-border)
+      );
+      box-shadow: var(--azio-shadow-floating);
+      translate: 0 calc(var(--azio-space-1) / -2);
+    }
+  }
+
+  .azio-card:has(.azio-card__target:active) {
+    box-shadow: none;
+    translate: none;
+    scale: 0.99;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .azio-card:has(.azio-card__target) {
+      transition: none;
+    }
+
+    .azio-card:has(.azio-card__target:is(:hover, :active)) {
+      translate: none;
+      scale: none;
+    }
+  }
+}

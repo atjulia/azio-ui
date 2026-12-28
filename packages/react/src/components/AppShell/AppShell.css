@@ -1,0 +1,307 @@
+@layer azio.components {
+  .azio-app-shell {
+    --_sidebar: var(--azio-app-shell-sidebar-width, 16rem);
+    --_padding: var(--azio-space-3);
+    --_gap: var(--azio-space-2);
+
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    box-sizing: border-box;
+    min-block-size: 100dvb;
+    background-color: var(--azio-color-bg-canvas);
+    color: var(--azio-color-text);
+    font-family: var(--azio-font-family-sans);
+    font-size: var(--azio-font-size-sm);
+    line-height: var(--azio-font-line-height-normal);
+  }
+
+  .azio-app-shell__skip-link {
+    position: fixed;
+    inset-block-start: var(--azio-space-2);
+    inset-inline-start: var(--azio-space-2);
+    z-index: 2;
+    padding: var(--azio-space-2) var(--azio-space-4);
+    border-radius: var(--azio-radius-md);
+    background-color: var(--azio-color-bg-inverse);
+    color: var(--azio-color-text-on-inverse);
+  }
+
+  .azio-app-shell__skip-link:focus-visible {
+    outline: 2px solid var(--azio-color-border-focus);
+    outline-offset: 2px;
+  }
+
+  .azio-app-shell__skip-link:not(:focus) {
+    clip-path: inset(50%);
+    pointer-events: none;
+  }
+
+  .azio-app-shell-header,
+  .azio-app-shell-footer {
+    display: flex;
+    flex: none;
+    gap: var(--azio-space-2);
+    align-items: center;
+    min-block-size: var(--azio-space-10);
+  }
+
+  .azio-app-shell-brand,
+  .azio-app-shell-user {
+    display: flex;
+    gap: var(--azio-space-3);
+    align-items: center;
+    min-inline-size: 0;
+  }
+
+  .azio-app-shell__lines {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-inline-size: 0;
+    line-height: var(--azio-font-line-height-tight);
+    text-align: start;
+  }
+
+  .azio-app-shell__name,
+  .azio-app-shell__description {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .azio-app-shell__name {
+    font-weight: var(--azio-font-weight-semibold);
+  }
+
+  .azio-app-shell__description {
+    color: var(--azio-color-text-subtle);
+    font-size: var(--azio-font-size-xs);
+    font-weight: var(--azio-font-weight-regular);
+  }
+
+  .azio-app-shell-toggle {
+    margin-inline-start: auto;
+    color: var(--azio-color-text-subtle);
+  }
+
+  /* `Button` highlights itself while what it opened is on screen; here, that is most of the time. */
+  .azio-button.azio-app-shell-toggle[aria-expanded='true']:not(:hover, :active) {
+    background-color: transparent;
+  }
+
+  .azio-button.azio-app-shell-user {
+    inline-size: 100%;
+    min-block-size: var(--azio-space-12);
+    padding: var(--azio-space-2);
+  }
+
+  .azio-app-shell-user__icon {
+    flex: none;
+    color: var(--azio-color-text-subtle);
+  }
+
+  .azio-app-shell-nav__list {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--azio-space-1) / 2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .azio-app-shell-main {
+    min-inline-size: 0;
+    box-sizing: border-box;
+    padding: var(--azio-space-6);
+    background-color: var(--azio-color-bg-surface);
+  }
+
+  /* Receives the focus from the skip link; a ring around the whole page would say nothing. */
+  .azio-app-shell-main:focus {
+    outline: none;
+  }
+
+  @media (min-width: 48rem) {
+    .azio-app-shell-sidebar {
+      position: sticky;
+      inset-block-start: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--azio-space-4);
+      box-sizing: border-box;
+      inline-size: var(--_sidebar);
+      block-size: 100dvb;
+      padding: var(--_padding);
+      overflow: hidden;
+      transition: inline-size var(--azio-duration-slow) var(--azio-easing-standard);
+    }
+
+    /* Already in the final width while the sidebar widens: the text does not wrap on the way. */
+    .azio-app-shell-sidebar > * {
+      box-sizing: border-box;
+      inline-size: calc(var(--_sidebar) - 2 * var(--_padding));
+    }
+
+    /* Only the navigation scrolls: the brand and the account stay in place. */
+    .azio-app-shell-nav {
+      flex: 1;
+      min-block-size: 0;
+      overflow: hidden auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--azio-color-bg-neutral-active) transparent;
+    }
+
+    /* The page is a sheet over the background of the application. */
+    .azio-app-shell-main {
+      margin-block: var(--_gap);
+      margin-inline: 0 var(--_gap);
+      border: 1px solid var(--azio-color-border);
+      border-radius: var(--azio-radius-lg);
+    }
+
+    /* As wide as the button it comes from. */
+    .azio-app-shell:not([data-collapsed]) .azio-app-shell-user__menu {
+      inline-size: calc(var(--_sidebar) - 2 * var(--azio-space-3));
+      max-inline-size: none;
+    }
+
+    .azio-app-shell[data-collapsed] {
+      --_sidebar: var(--azio-space-16);
+    }
+
+    .azio-app-shell[data-collapsed] :is(.azio-app-shell-header, .azio-app-shell-footer) {
+      flex-direction: column;
+    }
+
+    .azio-app-shell[data-collapsed] .azio-app-shell-toggle {
+      margin-inline: auto;
+    }
+  }
+
+  @media (max-width: 47.99rem) {
+    .azio-app-shell {
+      grid-template:
+        'header footer' auto
+        'main main' 1fr
+        'nav nav' auto
+        / minmax(0, 1fr) auto;
+    }
+
+    /* Its parts go straight to the grid. */
+    .azio-app-shell-sidebar {
+      display: contents;
+    }
+
+    .azio-app-shell-header,
+    .azio-app-shell-footer {
+      padding: var(--azio-space-2) var(--azio-space-4);
+    }
+
+    .azio-app-shell-header {
+      grid-area: header;
+    }
+
+    .azio-app-shell-footer {
+      grid-area: footer;
+    }
+
+    .azio-app-shell-toggle {
+      display: none;
+    }
+
+    .azio-app-shell-main {
+      grid-area: main;
+      padding: var(--azio-space-5) var(--azio-space-4);
+      border-block-start: 1px solid var(--azio-color-border);
+      border-start-start-radius: var(--azio-radius-lg);
+      border-start-end-radius: var(--azio-radius-lg);
+    }
+
+    .azio-app-shell-nav {
+      grid-area: nav;
+      position: sticky;
+      inset-block-end: 0;
+      z-index: 1;
+      min-inline-size: 0;
+      padding: var(--azio-space-1);
+      /* The home indicator of phones. */
+      padding-block-end: max(var(--azio-space-1), env(safe-area-inset-bottom));
+      overflow-x: auto;
+      scrollbar-width: none;
+      border-block-start: 1px solid var(--azio-color-border);
+      background-color: var(--azio-color-bg-canvas);
+    }
+
+    .azio-app-shell-nav__list {
+      flex-direction: row;
+    }
+
+    .azio-app-shell-nav__list li {
+      /* Longer names take the room that shorter ones leave. */
+      flex: 1 0 auto;
+    }
+
+    .azio-button.azio-app-shell-user {
+      inline-size: auto;
+      min-block-size: 0;
+      padding: var(--azio-space-1);
+      border-radius: var(--azio-radius-full);
+    }
+
+    /* What receives the focus does not stop behind the bar, and toasts appear above it. */
+    :root:has(.azio-app-shell-nav) {
+      scroll-padding-block-end: calc(var(--azio-space-16) + var(--azio-space-4));
+    }
+
+    :root:has(.azio-app-shell-nav) .azio-toaster[data-position^='bottom'] {
+      inset-block-end: calc(var(--azio-space-16) + env(safe-area-inset-bottom));
+    }
+  }
+
+  /* Only the picture shows. The text stays for the screen reader. */
+  @media (min-width: 48rem) {
+    .azio-app-shell[data-collapsed] .azio-app-shell__lines {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .azio-app-shell[data-collapsed] .azio-app-shell-user__icon {
+      display: none;
+    }
+
+    .azio-app-shell[data-collapsed] :is(.azio-app-shell-user, .azio-app-shell-brand) {
+      justify-content: center;
+      padding-inline: 0;
+    }
+  }
+
+  @media (max-width: 47.99rem) {
+    .azio-app-shell-user .azio-app-shell__lines {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .azio-app-shell-user__icon {
+      display: none;
+    }
+  }
+
+  /* On a very short screen (or zoomed in), a fixed bar would leave no room for the page. */
+  @media (max-width: 47.99rem) and (max-height: 20rem) {
+    .azio-app-shell-nav {
+      position: static;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .azio-app-shell-sidebar {
+      transition: none;
+    }
+  }
+}

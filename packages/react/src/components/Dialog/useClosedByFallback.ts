@@ -50,7 +50,11 @@ export function useClosedByFallback(ref: RefObject<HTMLDialogElement | null>, cl
         startedOnBackdrop = isBackdrop(event);
       };
       const onClick = (event: MouseEvent) => {
-        if (startedOnBackdrop && isBackdrop(event)) dialog.close();
+        // Like the browser, lets the page cancel before closing.
+        if (startedOnBackdrop && isBackdrop(event)) {
+          const cancel = new Event('cancel', { cancelable: true });
+          if (dialog.dispatchEvent(cancel)) dialog.close();
+        }
         startedOnBackdrop = false;
       };
       dialog.addEventListener('pointerdown', onPointerDown);

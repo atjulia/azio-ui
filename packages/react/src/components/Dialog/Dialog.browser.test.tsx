@@ -2,9 +2,17 @@ import { render, screen, waitFor } from '@testing-library/react';
 import { useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
+import { animationsSettled } from '../../../test/motion.js';
 import { Button } from '../Button/index.js';
 import { Input } from '../Input/index.js';
-import { Dialog, DialogActions, DialogClose, DialogDescription, DialogTitle } from './Dialog.js';
+import {
+  Dialog,
+  DialogActions,
+  DialogClose,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from './Dialog.js';
 import type { DialogProps } from './Dialog.js';
 
 function Example({ children, ...props }: DialogProps) {
@@ -200,5 +208,40 @@ describe('Dialog in the browser', () => {
       await settle();
       expect(dialog()).toHaveAttribute('open');
     });
+  });
+});
+
+describe('DialogHeader', () => {
+  it('stays in view with its close button, and never covers the focused field', async () => {
+    render(
+      <Dialog open>
+        <DialogHeader>
+          <DialogTitle>Title</DialogTitle>
+          <DialogClose label="Close" />
+        </DialogHeader>
+        {Array.from({ length: 20 }, (_, i) => (
+          <p key={i}>
+            <Input aria-label={`Field ${i}`} />
+          </p>
+        ))}
+      </Dialog>,
+    );
+    await animationsSettled();
+    const header = document.querySelector('.azio-dialog-header')!;
+    const top = header.getBoundingClientRect().top;
+    screen.getByRole('textbox', { name: 'Field 19' }).focus();
+    await userEvent.keyboard('{Shift>}{Tab}{/Shift}');
+    dialog().scrollTop = dialog().scrollHeight;
+    expect(header.getBoundingClientRect().top).toBeCloseTo(top, 0);
+    for (let i = 17; i >= 0; i--) {
+      await userEvent.keyboard('{Shift>}{Tab}{/Shift}');
+      const input = screen.getByRole('textbox', { name: `Field ${i}` });
+      expect(input).toHaveFocus();
+      expect(input.getBoundingClientRect().top).toBeGreaterThanOrEqual(
+        header.getBoundingClientRect().bottom,
+      );
+    }
+    await userEvent.click(button('Close'));
+    await waitFor(() => expect(dialog()).not.toHaveAttribute('open'));
   });
 });

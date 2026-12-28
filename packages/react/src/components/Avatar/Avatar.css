@@ -1,0 +1,48 @@
+@layer azio.components {
+  .azio-avatar {
+    --_size: var(--azio-space-8);
+
+    position: relative;
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--_size);
+    block-size: var(--_size);
+    overflow: hidden;
+    border-radius: var(--azio-radius-full);
+    background-color: var(--_category-soft, var(--azio-color-bg-neutral-hover));
+    color: var(--_category-text, var(--azio-color-text));
+    font-family: var(--azio-font-family-sans);
+    font-size: var(--azio-font-size-xs);
+    font-weight: var(--azio-font-weight-semibold);
+    line-height: 1;
+    user-select: none;
+  }
+
+  .azio-avatar[data-size='sm'] {
+    --_size: var(--azio-space-6);
+
+    letter-spacing: -0.04em;
+  }
+
+  .azio-avatar[data-size='lg'] {
+    --_size: var(--azio-space-10);
+
+    font-size: var(--azio-font-size-sm);
+  }
+
+  .azio-avatar__image {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  @media (forced-colors: active) {
+    .azio-avatar {
+      border: 1px solid;
+      box-sizing: border-box;
+    }
+  }
+}

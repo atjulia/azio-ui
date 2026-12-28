@@ -26,6 +26,8 @@ arquitetura; decisão nova ou mudança de decisão vira ADR nova.
 - Diálogos seguem a ADR 0009 (`<dialog>` nativo). O jsdom não tem `showModal`: os testes unitários
   usam `installDialogStub()` (`test/dialog.ts`). Para `popover`, `installPopoverStub()`
   (`test/popover.ts`), em `*.interaction.test.tsx`.
+- `Rollover`, cartão que abre algo e estrutura da aplicação seguem a ADR 0030. O corte entre celular e
+  computador é 48rem.
 - Camadas flutuantes seguem a ADR 0013: `popover` nativo, classe `azio-floating` com `data-side` e
   `data-align`, e `trackPosition()` enquanto abertas. Sem portal, `z-index` nem biblioteca de posição.
   Só fazem sentido no navegador: teste-as em `*.browser.test.tsx`.
@@ -52,7 +54,6 @@ arquitetura; decisão nova ou mudança de decisão vira ADR nova.
   da mantenedora: não publique sem pedido explícito.
 - Não adicione dependências sem justificar (e registrar em ADR quando for estrutural).
 - Código, comentários, testes e mensagens de erro em inglês. Docs, ADRs e textos das stories em PT-BR.
-  Arquivos antigos ainda têm comentários em português: traduza ao mexer neles.
 
 ## Verificação
 

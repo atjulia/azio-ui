@@ -29,4 +29,9 @@
     --_category-text: var(--azio-color-text-category-pink);
     --_category-line: var(--azio-color-bg-category-pink);
   }
+
+  /* Tinted background: strong enough to tell the color, light enough for its text. */
+  .azio-category[data-color] {
+    --_category-soft: color-mix(in oklab, var(--_category-line) 14%, transparent);
+  }
 }

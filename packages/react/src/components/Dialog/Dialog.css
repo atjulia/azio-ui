@@ -79,6 +79,21 @@
     overflow: hidden;
   }
 
+  .azio-dialog-header {
+    display: flex;
+    gap: var(--azio-space-3);
+    align-items: center;
+    justify-content: space-between;
+    /* Takes up the padding of the dialog too, as the actions do at the other end. */
+    position: sticky;
+    inset-block-start: calc(-1 * var(--_padding));
+    z-index: 1;
+    margin-inline: calc(-1 * var(--_padding));
+    margin-block: calc(-1 * var(--_padding)) var(--azio-space-2);
+    padding: var(--azio-space-4) var(--_padding) var(--azio-space-2);
+    background-color: var(--azio-color-bg-surface);
+  }
+
   .azio-dialog-title {
     margin: 0;
     font-family: var(--azio-font-family-heading);
@@ -118,6 +133,10 @@
    */
   .azio-dialog:has(.azio-dialog-actions) :not(.azio-dialog-actions, .azio-dialog-actions *) {
     scroll-margin-block-end: calc(var(--azio-space-10) + 3 * var(--_padding));
+  }
+
+  .azio-dialog:has(.azio-dialog-header) :not(.azio-dialog-header, .azio-dialog-header *) {
+    scroll-margin-block-start: var(--azio-space-16);
   }
 
   @media (prefers-reduced-motion: reduce) {

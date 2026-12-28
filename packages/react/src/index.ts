@@ -17,26 +17,76 @@ export type {
 export { Alert, AlertTitle } from './components/Alert/index.js';
 export type { AlertProps, AlertTitleProps, AlertVariant } from './components/Alert/index.js';
 
+export {
+  AppShell,
+  AppShellBrand,
+  AppShellFooter,
+  AppShellHeader,
+  AppShellMain,
+  AppShellNav,
+  AppShellSidebar,
+  AppShellToggle,
+  AppShellUser,
+} from './components/AppShell/index.js';
+export type {
+  AppShellBrandProps,
+  AppShellFooterProps,
+  AppShellHeaderProps,
+  AppShellMainProps,
+  AppShellNavProps,
+  AppShellProps,
+  AppShellSidebarProps,
+  AppShellToggleProps,
+  AppShellUserProps,
+} from './components/AppShell/index.js';
+
+export { Avatar } from './components/Avatar/index.js';
+export type { AvatarProps, AvatarSize } from './components/Avatar/index.js';
+
 export { Badge } from './components/Badge/index.js';
 export type { BadgeProps, BadgeVariant } from './components/Badge/index.js';
 
 export { Button } from './components/Button/index.js';
 export type { ButtonProps, ButtonSize, ButtonVariant } from './components/Button/index.js';
 
+export {
+  Card,
+  CardButton,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardLink,
+  CardTitle,
+} from './components/Card/index.js';
+export type {
+  CardButtonProps,
+  CardDescriptionProps,
+  CardFooterProps,
+  CardHeaderProps,
+  CardLinkProps,
+  CardProps,
+  CardTitleProps,
+} from './components/Card/index.js';
+
 export { Checkbox } from './components/Checkbox/index.js';
 export type { CheckboxProps } from './components/Checkbox/index.js';
+
+export { ConfirmDialog } from './components/ConfirmDialog/index.js';
+export type { ConfirmDialogProps } from './components/ConfirmDialog/index.js';
 
 export {
   Dialog,
   DialogActions,
   DialogClose,
   DialogDescription,
+  DialogHeader,
   DialogTitle,
 } from './components/Dialog/index.js';
 export type {
   DialogActionsProps,
   DialogCloseProps,
   DialogDescriptionProps,
+  DialogHeaderProps,
   DialogProps,
   DialogSize,
   DialogTitleProps,
@@ -57,6 +107,9 @@ export type { FieldsetProps, LegendProps } from './components/Fieldset/index.js'
 
 export { IconButton } from './components/IconButton/index.js';
 export type { IconButtonProps } from './components/IconButton/index.js';
+
+export { IconTile } from './components/IconTile/index.js';
+export type { IconTileProps } from './components/IconTile/index.js';
 
 export { Input } from './components/Input/index.js';
 export type { InputProps, InputSize, InputType } from './components/Input/index.js';
@@ -99,6 +152,30 @@ export type {
   MenuTriggerProps,
 } from './components/Menu/index.js';
 
+export { NavGroup, NavItem, NavSubmenu } from './components/NavItem/index.js';
+export type { NavGroupProps, NavItemProps, NavSubmenuProps } from './components/NavItem/index.js';
+
+export {
+  Popover,
+  PopoverClose,
+  PopoverContent,
+  PopoverDescription,
+  PopoverFooter,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
+} from './components/Popover/index.js';
+export type {
+  PopoverCloseProps,
+  PopoverContentProps,
+  PopoverDescriptionProps,
+  PopoverFooterProps,
+  PopoverHeaderProps,
+  PopoverProps,
+  PopoverTitleProps,
+  PopoverTriggerProps,
+} from './components/Popover/index.js';
+
 export { Radio, RadioGroup } from './components/RadioGroup/index.js';
 export type {
   RadioGroupProps,
@@ -108,6 +185,32 @@ export type {
 
 export { Select } from './components/Select/index.js';
 export type { SelectProps, SelectSize } from './components/Select/index.js';
+
+export {
+  Rollover,
+  RolloverBody,
+  RolloverClose,
+  RolloverConfirm,
+  RolloverDescription,
+  RolloverDiscard,
+  RolloverFooter,
+  RolloverHeader,
+  RolloverKeepEditing,
+  RolloverTitle,
+} from './components/Rollover/index.js';
+export type {
+  RolloverBodyProps,
+  RolloverCloseProps,
+  RolloverConfirmProps,
+  RolloverDescriptionProps,
+  RolloverDiscardProps,
+  RolloverFooterProps,
+  RolloverHeaderProps,
+  RolloverKeepEditingProps,
+  RolloverProps,
+  RolloverSide,
+  RolloverTitleProps,
+} from './components/Rollover/index.js';
 
 export { Spinner } from './components/Spinner/index.js';
 export type { SpinnerProps } from './components/Spinner/index.js';

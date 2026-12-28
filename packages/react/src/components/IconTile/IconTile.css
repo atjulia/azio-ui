@@ -1,0 +1,19 @@
+@layer azio.components {
+  .azio-icon-tile {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    box-sizing: border-box;
+    inline-size: var(--azio-space-10);
+    block-size: var(--azio-space-10);
+    border-radius: var(--azio-radius-md);
+    background-color: var(--_category-soft, var(--azio-color-bg-neutral));
+    color: var(--_category-text, var(--azio-color-text));
+  }
+
+  .azio-icon-tile[data-size='sm'] {
+    inline-size: var(--azio-space-8);
+    block-size: var(--azio-space-8);
+    border-radius: calc(var(--azio-radius-md) - var(--azio-space-1) / 2);
+  }
+}

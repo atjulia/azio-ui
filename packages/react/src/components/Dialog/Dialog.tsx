@@ -15,6 +15,7 @@ import { cx } from '../../utils/cx.js';
 import { useRegister } from '../../utils/useRegister.js';
 import { Button } from '../Button/index.js';
 import type { ButtonProps } from '../Button/index.js';
+import { IconButton } from '../IconButton/index.js';
 import { useClosedByFallback } from './useClosedByFallback.js';
 import './Dialog.css';
 
@@ -154,6 +155,13 @@ export function Dialog({
   );
 }
 
+export type DialogHeaderProps = ComponentPropsWithRef<'div'>;
+
+/** Stays at the top while the content scrolls: the title and a `DialogClose` with `label`. */
+export function DialogHeader({ className, ...props }: DialogHeaderProps) {
+  return <div {...props} className={cx('azio-dialog-header', className)} />;
+}
+
 export type DialogTitleProps = ComponentPropsWithRef<'h2'>;
 
 /** The title of the dialog and its accessible name. Without it, pass `aria-label` to `Dialog`. */
@@ -185,20 +193,22 @@ export function DialogActions({ className, ...props }: DialogActionsProps) {
   return <div {...props} className={cx('azio-dialog-actions', className)} />;
 }
 
-export type DialogCloseProps = ButtonProps;
+export interface DialogCloseProps extends ButtonProps {
+  /** Makes it an icon button, with this accessible name. For the close button in the header. */
+  label?: string;
+}
 
 /** A button that closes the dialog. `event.preventDefault()` in `onClick` keeps it open. */
-export function DialogClose({ variant = 'secondary', onClick, ...props }: DialogCloseProps) {
+export function DialogClose({ label, variant, onClick, ...props }: DialogCloseProps) {
   const { close } = useDialogContext('DialogClose');
+  const handleClick: ButtonProps['onClick'] = (event) => {
+    onClick?.(event);
+    if (!event.defaultPrevented) close();
+  };
 
-  return (
-    <Button
-      {...props}
-      variant={variant}
-      onClick={(event) => {
-        onClick?.(event);
-        if (!event.defaultPrevented) close();
-      }}
-    />
+  return label === undefined ? (
+    <Button {...props} variant={variant ?? 'secondary'} onClick={handleClick} />
+  ) : (
+    <IconButton {...props} label={label} variant={variant ?? 'ghost'} onClick={handleClick} />
   );
 }

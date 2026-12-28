@@ -1,0 +1,82 @@
+@layer azio.components {
+  /* Position and animation: `styles/floating.css`; surface: `styles/raised.css`. */
+  .azio-popover {
+    --_gap: var(--azio-space-2);
+    --_width: 20rem;
+    --_padding: var(--azio-space-4);
+
+    inline-size: min(var(--_width), 100dvi - var(--azio-space-4));
+    max-block-size: min(32rem, 100dvb - var(--azio-space-4));
+    padding: var(--_padding);
+    overflow: auto;
+    overscroll-behavior: contain;
+    /* Between a control and a dialog, in size and in roundness. */
+    border-radius: calc(var(--azio-radius-md) + var(--azio-space-1));
+    line-height: var(--azio-font-line-height-normal);
+  }
+
+  .azio-popover[data-size='sm'] {
+    --_width: 15rem;
+  }
+
+  .azio-popover[data-size='lg'] {
+    --_width: 26rem;
+  }
+
+  .azio-popover:popover-open {
+    display: flex;
+    flex-direction: column;
+    gap: var(--azio-space-4);
+  }
+
+  /* It receives the focus when it opens; the ring only matters to those using the keyboard. */
+  .azio-popover:focus {
+    outline: none;
+  }
+
+  .azio-popover:focus-visible {
+    outline: 2px solid var(--azio-color-border-focus);
+    outline-offset: -2px;
+  }
+
+  .azio-popover-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--azio-space-2);
+    align-items: center;
+  }
+
+  .azio-popover-header > * {
+    grid-column: 1;
+  }
+
+  .azio-popover-header > .azio-button {
+    grid-column: 2;
+    grid-row: 1;
+    /* The icon, not the edge of the button, lines up with the content. */
+    margin: calc(-1 * var(--azio-space-2));
+  }
+
+  .azio-popover-title {
+    margin: 0;
+    font-family: var(--azio-font-family-heading);
+    font-size: var(--azio-font-size-sm);
+    font-weight: var(--azio-font-weight-heading);
+    line-height: var(--azio-font-line-height-normal);
+  }
+
+  .azio-popover-description {
+    margin: 0;
+    color: var(--azio-color-text-subtle);
+  }
+
+  .azio-popover-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--azio-space-2);
+    justify-content: flex-end;
+    margin: 0 calc(-1 * var(--_padding)) calc(-1 * var(--_padding));
+    padding: var(--azio-space-3) var(--_padding);
+    border-block-start: 1px solid var(--azio-color-border);
+  }
+}

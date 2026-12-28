@@ -1,0 +1,270 @@
+@layer azio.components {
+  .azio-nav-item {
+    position: relative;
+    display: flex;
+    gap: var(--azio-space-3);
+    align-items: center;
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-block-size: calc(var(--azio-space-8) + var(--azio-space-1));
+    margin: 0;
+    padding: var(--azio-space-1) var(--azio-space-3);
+    /* Transparent, but there: the current item uses it. */
+    border: 1px solid transparent;
+    border-radius: var(--azio-radius-md);
+    background-color: transparent;
+    color: var(--azio-color-text-subtle);
+    font: inherit;
+    font-weight: var(--azio-font-weight-medium);
+    line-height: var(--azio-font-line-height-tight);
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+    transition-property: background-color, border-color, color;
+    transition-duration: var(--azio-duration-fast);
+    transition-timing-function: var(--azio-easing-standard);
+  }
+
+  .azio-nav-item[data-nested] {
+    min-block-size: var(--azio-space-8);
+  }
+
+  @media (hover: hover) {
+    .azio-nav-item:hover {
+      background-color: var(--azio-color-bg-neutral);
+      color: var(--azio-color-text);
+    }
+  }
+
+  .azio-nav-item:active {
+    background-color: var(--azio-color-bg-neutral-hover);
+  }
+
+  /* Made of the same material as the page it opened. */
+  .azio-nav-item[aria-current='page'] {
+    border-color: var(--azio-color-border);
+    background-color: var(--azio-color-bg-surface);
+    color: var(--azio-color-text);
+    font-weight: var(--azio-font-weight-semibold);
+  }
+
+  .azio-nav-item[aria-current='page'] > .azio-nav-item__icon {
+    color: var(--azio-color-text-accent);
+  }
+
+  /* The current page is inside, and may be out of sight. */
+  .azio-nav-submenu:has([aria-current='page']) > .azio-nav-submenu__trigger {
+    color: var(--azio-color-text);
+  }
+
+  .azio-nav-submenu:has([aria-current='page'])
+    > .azio-nav-submenu__trigger[aria-expanded='false']
+    > .azio-nav-item__icon {
+    color: var(--azio-color-text-accent);
+  }
+
+  .azio-nav-item:focus-visible {
+    outline: 2px solid var(--azio-color-border-focus);
+    /* Inwards: the navigation scrolls, and would cut the ring. */
+    outline-offset: -2px;
+  }
+
+  .azio-nav-item__icon {
+    display: flex;
+    flex: none;
+    transition: color var(--azio-duration-fast) var(--azio-easing-standard);
+  }
+
+  .azio-nav-item__text {
+    flex: 1;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .azio-nav-item__count {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    min-inline-size: var(--azio-space-5);
+    min-block-size: var(--azio-space-5);
+    padding-inline: var(--azio-space-1);
+    border-radius: var(--azio-radius-full);
+    background-color: var(--azio-color-bg-neutral);
+    color: var(--azio-color-text);
+    font-size: var(--azio-font-size-xs);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  /* Groups */
+  .azio-nav-group:not(:first-child) {
+    margin-block-start: var(--azio-space-4);
+  }
+
+  .azio-nav-group__label {
+    display: block;
+    padding: var(--azio-space-1) var(--azio-space-3);
+    color: var(--azio-color-text-subtle);
+    font-size: var(--azio-font-size-xs);
+    font-weight: var(--azio-font-weight-medium);
+  }
+
+  /* Submenu */
+  .azio-nav-submenu__chevron {
+    flex: none;
+    transition: rotate var(--azio-duration-normal) var(--azio-easing-standard);
+  }
+
+  .azio-nav-submenu__trigger[aria-expanded='true'] > .azio-nav-submenu__chevron {
+    rotate: 180deg;
+  }
+
+  .azio-nav-submenu__list {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--azio-space-1) / 2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* `visibility` takes the closed items out of the keyboard and of the screen reader. */
+  .azio-nav-submenu__inline {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition-property: grid-template-rows, visibility;
+    transition-duration: var(--azio-duration-slow);
+    transition-timing-function: var(--azio-easing-standard);
+  }
+
+  .azio-nav-submenu__inline[data-open] {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+
+  .azio-nav-submenu__inline > .azio-nav-submenu__list {
+    min-block-size: 0;
+    overflow: hidden;
+    /* The line comes down from the middle of the icon. */
+    margin-inline-start: calc(var(--azio-space-5) + 1px);
+    padding-inline-start: var(--azio-space-3);
+    border-inline-start: 1px solid var(--azio-color-border);
+  }
+
+  .azio-nav-submenu__floating {
+    --_gap: var(--azio-space-2);
+
+    min-inline-size: 13rem;
+    max-inline-size: min(20rem, 100dvi - var(--azio-space-4));
+    max-block-size: min(24rem, 100dvb - var(--azio-space-4));
+    padding: var(--azio-space-1);
+    overflow: auto;
+    border-radius: calc(var(--azio-radius-md) + var(--azio-space-1));
+  }
+
+  /* On the floating panel, the page would have the same color as the background. */
+  .azio-nav-submenu__floating .azio-nav-item[aria-current='page'] {
+    border-color: transparent;
+    background-color: var(--azio-color-bg-neutral);
+  }
+
+  /* Only the icon, with the count at its corner. The text stays for the screen reader. */
+  @media (min-width: 48rem) {
+    .azio-app-shell[data-collapsed] .azio-nav-item:not([data-nested]) {
+      justify-content: center;
+      min-block-size: var(--azio-space-10);
+      padding-inline: 0;
+    }
+
+    .azio-app-shell[data-collapsed] .azio-nav-item:not([data-nested]) > .azio-nav-item__text {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .azio-app-shell[data-collapsed] .azio-nav-item:not([data-nested]) > .azio-nav-item__count {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-start: 50%;
+      min-inline-size: var(--azio-space-4);
+      min-block-size: var(--azio-space-4);
+    }
+
+    .azio-app-shell[data-collapsed]
+      :is(.azio-nav-submenu__chevron, .azio-app-shell-nav__list > li > .azio-nav-group__label) {
+      display: none;
+    }
+
+    .azio-app-shell[data-collapsed] .azio-nav-group:not(:first-child) {
+      margin-block-start: var(--azio-space-2);
+      padding-block-start: var(--azio-space-2);
+      border-block-start: 1px solid var(--azio-color-border);
+    }
+  }
+
+  /* Bar at the bottom: icon over text. */
+  @media (max-width: 47.99rem) {
+    .azio-app-shell-nav :is(.azio-nav-group, .azio-nav-group > ul) {
+      display: contents;
+    }
+
+    .azio-app-shell-nav .azio-nav-group > .azio-nav-group__label {
+      display: none;
+    }
+
+    .azio-app-shell-nav .azio-nav-item:not([data-nested]) {
+      flex-direction: column;
+      gap: var(--azio-space-1);
+      justify-content: center;
+      block-size: 100%;
+      min-block-size: var(--azio-space-12);
+      padding-inline: 0;
+      font-size: var(--azio-font-size-xs);
+      text-align: center;
+    }
+
+    .azio-app-shell-nav .azio-nav-item:not([data-nested]) > .azio-nav-item__text {
+      flex: none;
+      white-space: nowrap;
+    }
+
+    .azio-app-shell-nav .azio-nav-item:not([data-nested]) > .azio-nav-item__count {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-start: calc(50% + var(--azio-space-1));
+      min-inline-size: var(--azio-space-4);
+      min-block-size: var(--azio-space-4);
+    }
+
+    .azio-app-shell-nav .azio-nav-submenu__chevron {
+      display: none;
+    }
+
+    .azio-app-shell-nav .azio-nav-item[data-nested] {
+      min-block-size: var(--azio-space-10);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .azio-nav-item,
+    .azio-nav-item__icon,
+    .azio-nav-submenu__chevron,
+    .azio-nav-submenu__inline {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .azio-nav-item {
+      border-color: Canvas;
+    }
+
+    .azio-nav-item[aria-current='page'] {
+      border-color: Highlight;
+    }
+  }
+}

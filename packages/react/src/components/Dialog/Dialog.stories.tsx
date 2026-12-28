@@ -1,16 +1,24 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { X } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { Button } from '../Button/Button.js';
 import { Field, FieldDescription } from '../Field/Field.js';
 import { Input } from '../Input/Input.js';
 import { Label } from '../Label/Label.js';
-import { Dialog, DialogActions, DialogClose, DialogDescription, DialogTitle } from './Dialog.js';
+import {
+  Dialog,
+  DialogActions,
+  DialogClose,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from './Dialog.js';
 import type { DialogProps } from './Dialog.js';
 
 const meta = {
   title: 'Components/Dialog',
   component: Dialog,
-  subcomponents: { DialogTitle, DialogDescription, DialogActions, DialogClose },
+  subcomponents: { DialogHeader, DialogTitle, DialogDescription, DialogActions, DialogClose },
   tags: ['autodocs'],
   argTypes: {
     open: { control: false },
@@ -97,7 +105,12 @@ function UncontrolledExample(props: DialogProps) {
     <>
       <Button onClick={() => ref.current?.showModal()}>Ver termos</Button>
       <Dialog {...props} ref={ref}>
-        <DialogTitle>Termos de uso</DialogTitle>
+        <DialogHeader>
+          <DialogTitle>Termos de uso</DialogTitle>
+          <DialogClose label="Fechar">
+            <X />
+          </DialogClose>
+        </DialogHeader>
         {Array.from({ length: 20 }, (_, index) => (
           <p key={index}>
             {index + 1}. O conteúdo longo rola dentro do diálogo, e a página ao fundo fica parada.
@@ -111,7 +124,10 @@ function UncontrolledExample(props: DialogProps) {
   );
 }
 
-/** Sem `open`, o estado fica no DOM: abre-se pela `ref`. */
+/**
+ * Com `DialogHeader`, o título e o botão de fechar ficam à vista enquanto o texto rola. Sem `open`, o
+ * estado fica no DOM: abre-se pela `ref`.
+ */
 export const UncontrolledLongContent: Story = {
   render: (args) => <UncontrolledExample {...args} />,
 };

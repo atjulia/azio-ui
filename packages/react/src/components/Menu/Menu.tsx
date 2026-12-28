@@ -13,6 +13,7 @@ import {
 import type { ComponentPropsWithRef, KeyboardEvent, ReactNode, RefObject } from 'react';
 import { cx } from '../../utils/cx.js';
 import { trackPosition } from '../../utils/trackPosition.js';
+import type { FloatingSide } from '../../utils/trackPosition.js';
 import { Button } from '../Button/index.js';
 import type { ButtonProps } from '../Button/index.js';
 import '../../styles/floating.css';
@@ -149,11 +150,14 @@ export interface MenuListProps extends Omit<
 > {
   /** Edge of the button that the menu aligns with. Flips when it does not fit. */
   align?: 'start' | 'end';
+  /** Side of the button where it opens. Goes to the opposite one when it does not fit. */
+  side?: FloatingSide;
 }
 
 /** The list of actions. The accessible name comes from the button; pass `aria-label` to change it. */
 export function MenuList({
   align = 'start',
+  side = 'bottom',
   className,
   ref,
   onToggle,
@@ -234,8 +238,12 @@ export function MenuList({
             initialFocus !== 'list' && itemsOf(list).at(initialFocus === 'last' ? -1 : 0);
           (target || list).focus({ preventScroll: true });
           initialFocusRef.current = 'first';
-        } else if (document.activeElement === document.body) {
-          // Closed with the focus in the menu: without this, it would be lost.
+        } else if (
+          list.contains(document.activeElement) ||
+          document.activeElement === document.body
+        ) {
+          // Closed with the focus in the menu: without this, it would be lost. The browser only
+          // gives it back when the menu is not inside another popover.
           trigger?.focus({ preventScroll: true });
         }
       }}
@@ -251,7 +259,7 @@ export function MenuList({
         }
       }}
       className={cx('azio-floating azio-raised azio-menu', className)}
-      data-side="bottom"
+      data-side={side}
       data-align={align}
     />
   );

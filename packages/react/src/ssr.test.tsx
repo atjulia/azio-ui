@@ -10,13 +10,32 @@ const {
   AccordionTitle,
   Alert,
   AlertTitle,
+  AppShell,
+  AppShellBrand,
+  AppShellFooter,
+  AppShellHeader,
+  AppShellMain,
+  AppShellNav,
+  AppShellSidebar,
+  AppShellToggle,
+  AppShellUser,
+  Avatar,
   Badge,
   Button,
+  Card,
+  CardButton,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardLink,
+  CardTitle,
   Checkbox,
+  ConfirmDialog,
   Dialog,
   DialogActions,
   DialogClose,
   DialogDescription,
+  DialogHeader,
   DialogTitle,
   ErrorSummary,
   Field,
@@ -24,6 +43,7 @@ const {
   FieldError,
   Fieldset,
   IconButton,
+  IconTile,
   Input,
   InputGroup,
   Kanban,
@@ -39,9 +59,30 @@ const {
   MenuList,
   MenuSeparator,
   MenuTrigger,
+  NavGroup,
+  NavItem,
+  NavSubmenu,
+  Popover,
+  PopoverClose,
+  PopoverContent,
+  PopoverDescription,
+  PopoverFooter,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
   Radio,
   RadioGroup,
   Select,
+  Rollover,
+  RolloverBody,
+  RolloverClose,
+  RolloverConfirm,
+  RolloverDescription,
+  RolloverDiscard,
+  RolloverFooter,
+  RolloverHeader,
+  RolloverKeepEditing,
+  RolloverTitle,
   Spinner,
   StepProgress,
   Switch,
@@ -56,6 +97,85 @@ const {
 
 /** Each component on the server, without `window` or `document`. Add each new component here. */
 const examples: Record<string, React.ReactElement> = {
+  AppShell: (
+    <AppShell skipLinkLabel="Skip">
+      <AppShellSidebar>
+        <AppShellHeader>
+          <AppShellBrand logo={null}>Acme</AppShellBrand>
+          <AppShellToggle label="Sidebar" />
+        </AppShellHeader>
+        <AppShellNav aria-label="Main">
+          <NavGroup label="Work">
+            <NavSubmenu icon={null} label="Projects">
+              <NavItem href="/a">A</NavItem>
+            </NavSubmenu>
+          </NavGroup>
+          <NavItem href="/" icon={null}>
+            Home
+          </NavItem>
+        </AppShellNav>
+        <AppShellFooter>
+          <AppShellUser name="Ana">
+            <MenuItem>Sign out</MenuItem>
+          </AppShellUser>
+        </AppShellFooter>
+      </AppShellSidebar>
+      <AppShellMain>Page</AppShellMain>
+    </AppShell>
+  ),
+  Avatar: <Avatar name="Ana Souza" />,
+  IconTile: <IconTile />,
+  Card: (
+    <Card color="blue">
+      <CardHeader>
+        <CardTitle>
+          <CardLink href="/">Link</CardLink>
+        </CardTitle>
+        <CardTitle>
+          <CardButton>Button</CardButton>
+        </CardTitle>
+      </CardHeader>
+      <CardDescription>Text</CardDescription>
+      <CardFooter>Today</CardFooter>
+    </Card>
+  ),
+  ConfirmDialog: (
+    <ConfirmDialog
+      open
+      title="Delete?"
+      confirmLabel="Delete"
+      cancelLabel="Cancel"
+      onConfirm={() => {}}
+    />
+  ),
+  Popover: (
+    <Popover>
+      <PopoverTrigger>Filters</PopoverTrigger>
+      <PopoverContent>
+        <PopoverHeader>
+          <PopoverTitle>T</PopoverTitle>
+          <PopoverDescription>D</PopoverDescription>
+        </PopoverHeader>
+        <PopoverFooter>F</PopoverFooter>
+        <PopoverClose>Done</PopoverClose>
+      </PopoverContent>
+    </Popover>
+  ),
+  Rollover: (
+    <Rollover open confirmClose>
+      <RolloverHeader>
+        <RolloverDescription>Text</RolloverDescription>
+        <RolloverTitle>Edit</RolloverTitle>
+        <RolloverClose label="Close" />
+      </RolloverHeader>
+      <RolloverBody>Content</RolloverBody>
+      <RolloverFooter>Save</RolloverFooter>
+      <RolloverConfirm message="Leave?">
+        <RolloverDiscard>Discard</RolloverDiscard>
+        <RolloverKeepEditing>Keep</RolloverKeepEditing>
+      </RolloverConfirm>
+    </Rollover>
+  ),
   Accordion: (
     <Accordion exclusive>
       <AccordionItem open>
@@ -73,7 +193,9 @@ const examples: Record<string, React.ReactElement> = {
   Button: <Button loading>Save</Button>,
   Dialog: (
     <Dialog open>
-      <DialogTitle>Title</DialogTitle>
+      <DialogHeader>
+        <DialogTitle>Title</DialogTitle>
+      </DialogHeader>
       <DialogDescription>Description</DialogDescription>
       <DialogActions>
         <DialogClose>Close</DialogClose>

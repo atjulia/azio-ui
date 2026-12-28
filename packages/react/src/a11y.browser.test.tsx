@@ -9,13 +9,21 @@ import {
   AccordionTitle,
   Alert,
   AlertTitle,
+  Avatar,
   Badge,
   Button,
+  Card,
+  CardButton,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
   Checkbox,
   Dialog,
   DialogActions,
   DialogClose,
   DialogDescription,
+  DialogHeader,
   DialogTitle,
   ErrorSummary,
   Field,
@@ -23,6 +31,7 @@ import {
   FieldError,
   Fieldset,
   IconButton,
+  IconTile,
   Input,
   InputGroup,
   Kanban,
@@ -38,6 +47,9 @@ import {
   MenuList,
   MenuSeparator,
   MenuTrigger,
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
   Radio,
   RadioGroup,
   Select,
@@ -179,6 +191,23 @@ function Gallery() {
           </KanbanCardRow>
         </KanbanCard>
       ))}
+      <Avatar name="Ana Souza" />
+      {(['blue', 'cyan', 'teal', 'green', 'orange', 'pink'] as const).map((color) => (
+        <div key={color} style={{ background: 'var(--azio-color-bg-surface)' }}>
+          <Avatar name="Ana Souza" color={color} />
+          <IconTile color={color}>A</IconTile>
+        </div>
+      ))}
+      <Card color="green">
+        <CardHeader>
+          <CardTitle level={2}>
+            <CardButton>Website</CardButton>
+          </CardTitle>
+          <Badge>Draft</Badge>
+        </CardHeader>
+        <CardDescription>New layout.</CardDescription>
+        <CardFooter>Updated today</CardFooter>
+      </Card>
     </main>
   );
 }
@@ -194,7 +223,10 @@ describe.each(['light', 'dark'])('accessibility in the %s theme, with contrast',
     document.documentElement.dataset['theme'] = theme;
     const { container } = render(
       <Dialog open>
-        <DialogTitle>Delete project?</DialogTitle>
+        <DialogHeader>
+          <DialogTitle>Delete project?</DialogTitle>
+          <DialogClose label="Close" />
+        </DialogHeader>
         <DialogDescription>This action cannot be undone.</DialogDescription>
         <DialogActions>
           <DialogClose>Cancel</DialogClose>
@@ -224,6 +256,22 @@ describe.each(['light', 'dark'])('accessibility in the %s theme, with contrast',
     );
     const floating = Array.from(container.querySelectorAll<HTMLElement>('[popover]'));
     for (const element of floating) element.showPopover();
+    expect(await axeViolations(container, { contrast: true })).toEqual([]);
+  });
+
+  it('open popover', async () => {
+    document.documentElement.dataset['theme'] = theme;
+    const { container } = render(
+      <main style={{ padding: 80 }}>
+        <Popover>
+          <PopoverTrigger>Filters</PopoverTrigger>
+          <PopoverContent>
+            Text <Link href="#help">help</Link>
+          </PopoverContent>
+        </Popover>
+      </main>,
+    );
+    container.querySelector<HTMLElement>('[popover]')!.showPopover();
     expect(await axeViolations(container, { contrast: true })).toEqual([]);
   });
 

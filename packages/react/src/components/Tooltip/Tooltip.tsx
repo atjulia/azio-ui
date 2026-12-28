@@ -57,7 +57,7 @@ function createController() {
     if (close || !tooltip || !trigger.isConnected) return;
     // The tooltip would cover the menu. And, when the menu closes, the browser returns the focus to the
     // button before finishing: opening another popover at that moment is an error.
-    if (trigger.matches('[aria-haspopup][aria-expanded="true"]')) return;
+    if (trigger.matches('[popovertarget][aria-expanded="true"]')) return;
 
     hideCurrent?.();
     tooltip.showPopover({ source: trigger });
