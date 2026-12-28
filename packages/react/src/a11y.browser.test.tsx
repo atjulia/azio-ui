@@ -23,6 +23,7 @@ import {
   FieldError,
   Fieldset,
   Input,
+  Kanban,
   Label,
   Legend,
   Menu,
@@ -119,6 +120,24 @@ function Gallery() {
         </Field>
         <FieldError>Escolha um plano.</FieldError>
       </RadioGroup>
+      <Kanban
+        label="Tarefas"
+        columns={[
+          { id: 'a', title: 'A fazer', cards: [{ id: 'Um' }, { id: 'Dois' }] },
+          { id: 'b', title: 'Feito', cards: [] },
+        ]}
+        onChange={() => {}}
+        getCardLabel={({ id }) => id}
+        renderCard={({ id }) => id}
+        labels={{
+          move: (card) => `Mover ${card}`,
+          moveTo: (column) => `Mover para ${column}`,
+          moveUp: 'Mover para cima',
+          moveDown: 'Mover para baixo',
+          moved: () => '',
+          empty: 'Nenhuma tarefa.',
+        }}
+      />
     </main>
   );
 }

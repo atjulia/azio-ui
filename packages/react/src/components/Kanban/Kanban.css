@@ -1,0 +1,158 @@
+@layer azio.components {
+  /* Rola na horizontal quando as colunas não cabem. Com altura definida, cada coluna rola sozinha. */
+  .azio-kanban {
+    display: flex;
+    gap: var(--azio-space-3);
+    /* Todas da altura da maior: dá para soltar em qualquer ponto da coluna. */
+    align-items: stretch;
+    box-sizing: border-box;
+    min-inline-size: 0;
+    overflow-x: auto;
+    color: var(--azio-color-text);
+    font-family: var(--azio-font-family-sans);
+    font-size: var(--azio-font-size-sm);
+    line-height: var(--azio-font-line-height-normal);
+  }
+
+  .azio-kanban__column {
+    display: flex;
+    flex: 1 0 min(16rem, 85%);
+    flex-direction: column;
+    box-sizing: border-box;
+    max-inline-size: 24rem;
+    max-block-size: 100%;
+    border: 1px solid var(--azio-color-border);
+    border-radius: var(--azio-radius-lg);
+    background-color: var(--azio-color-bg-canvas);
+    transition: background-color var(--azio-duration-fast) var(--azio-easing-standard);
+  }
+
+  .azio-kanban__column[data-over] {
+    background-color: var(--azio-color-bg-subtle);
+  }
+
+  .azio-kanban__header {
+    display: flex;
+    flex: none;
+    gap: var(--azio-space-2);
+    align-items: baseline;
+    padding: var(--azio-space-3) var(--azio-space-4) var(--azio-space-1);
+  }
+
+  .azio-kanban__title {
+    min-inline-size: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+    font-size: inherit;
+    font-weight: var(--azio-font-weight-semibold);
+  }
+
+  .azio-kanban__count,
+  .azio-kanban__empty {
+    color: var(--azio-color-text-subtle);
+  }
+
+  .azio-kanban__empty {
+    margin: 0;
+    padding: var(--azio-space-2) var(--azio-space-4) var(--azio-space-6);
+  }
+
+  .azio-kanban__list {
+    --_gap: var(--azio-space-2);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--_gap);
+    min-block-size: 0;
+    margin: 0;
+    padding: var(--azio-space-2);
+    overflow-y: auto;
+    list-style: none;
+  }
+
+  .azio-kanban__card {
+    position: relative;
+    display: flex;
+    flex: none;
+    gap: var(--azio-space-1);
+    align-items: flex-start;
+    box-sizing: border-box;
+    padding: var(--azio-space-2);
+    padding-inline-start: var(--azio-space-3);
+    border: 1px solid var(--azio-color-border);
+    /* Concêntrico com o canto da coluna. */
+    border-radius: var(--azio-radius-md);
+    background-color: var(--azio-color-bg-surface);
+    cursor: grab;
+    transition-property: border-color, opacity;
+    transition-duration: var(--azio-duration-fast);
+    transition-timing-function: var(--azio-easing-standard);
+  }
+
+  @media (hover: hover) {
+    .azio-kanban__card:hover {
+      border-color: var(--azio-color-border-strong);
+    }
+  }
+
+  .azio-kanban__card[data-dragging] {
+    opacity: 0.4;
+  }
+
+  /* Onde o cartão vai entrar: no meio do espaço entre dois. */
+  .azio-kanban__card[data-drop]::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    block-size: 2px;
+    border-radius: var(--azio-radius-full);
+    background-color: var(--azio-color-bg-accent);
+    pointer-events: none;
+  }
+
+  .azio-kanban__card[data-drop='before']::after {
+    inset-block-start: calc(var(--_gap) / -2 - 2px);
+  }
+
+  .azio-kanban__card[data-drop='after']::after {
+    inset-block-end: calc(var(--_gap) / -2 - 2px);
+  }
+
+  .azio-kanban__content {
+    flex: 1;
+    min-inline-size: 0;
+    padding-block: var(--azio-space-1);
+    overflow-wrap: anywhere;
+  }
+
+  .azio-kanban__card .azio-kanban__move {
+    flex: none;
+    inline-size: var(--azio-space-8);
+    padding: 0;
+    color: var(--azio-color-text-subtle);
+  }
+
+  /* Visível só para o leitor de tela. */
+  .azio-kanban-status {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .azio-kanban__column,
+    .azio-kanban__card {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .azio-kanban__card[data-drop]::after {
+      background-color: Highlight;
+    }
+  }
+}

@@ -24,6 +24,7 @@ const {
   FieldError,
   Fieldset,
   Input,
+  Kanban,
   Label,
   Legend,
   Menu,
@@ -94,6 +95,23 @@ const examples: Record<string, React.ReactElement> = {
       <Textarea />
       <Select placeholder="Selecione" />
     </Fieldset>
+  ),
+  Kanban: (
+    <Kanban
+      label="Tarefas"
+      columns={[{ id: 'a', title: 'A fazer', cards: [{ id: '1' }] }]}
+      onChange={() => {}}
+      getCardLabel={({ id }) => id}
+      renderCard={({ id }) => id}
+      labels={{
+        move: String,
+        moveTo: String,
+        moveUp: 'Cima',
+        moveDown: 'Baixo',
+        moved: () => '',
+        empty: 'Vazia',
+      }}
+    />
   ),
   Menu: (
     <Menu>

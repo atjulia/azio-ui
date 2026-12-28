@@ -58,6 +58,14 @@ export type { FieldsetProps, LegendProps } from './components/Fieldset/index.js'
 export { Input } from './components/Input/index.js';
 export type { InputProps, InputSize, InputType } from './components/Input/index.js';
 
+export { Kanban } from './components/Kanban/index.js';
+export type {
+  KanbanColumn,
+  KanbanLabels,
+  KanbanMove,
+  KanbanProps,
+} from './components/Kanban/index.js';
+
 export { Label } from './components/Label/index.js';
 export type { LabelProps } from './components/Label/index.js';
 
