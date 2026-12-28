@@ -145,17 +145,22 @@ export function Kanban<Card extends { id: string }>({
     setDropTarget(null);
   };
 
-  const handleDragOver = (event: DragEvent<HTMLElement>, column: string) => {
-    if (draggingRef.current === null) return;
-    // Without this, the browser does not allow dropping here.
-    event.preventDefault();
-    event.dataTransfer.dropEffect = 'move';
+  /** The place under the pointer, among the cards of the column. */
+  const placeOf = (event: DragEvent<HTMLElement>) => {
     const cards = Array.from(event.currentTarget.querySelectorAll('.azio-kanban__card'));
     const next = cards.findIndex((card) => {
       const { top, height } = card.getBoundingClientRect();
       return event.clientY < top + height / 2;
     });
-    const before = next === -1 ? cards.length : next;
+    return next === -1 ? cards.length : next;
+  };
+
+  const handleDragOver = (event: DragEvent<HTMLElement>, column: string) => {
+    if (draggingRef.current === null) return;
+    // Without this, the browser does not allow dropping here.
+    event.preventDefault();
+    event.dataTransfer.dropEffect = 'move';
+    const before = placeOf(event);
     setDropTarget((current) =>
       current?.column === column && current.before === before ? current : { column, before },
     );
@@ -199,7 +204,8 @@ export function Kanban<Card extends { id: string }>({
                 const cardId = draggingRef.current;
                 if (cardId === null) return;
                 event.preventDefault();
-                if (dropTarget) move(cardId, dropTarget.column, dropTarget.before);
+                // Not from `dropTarget`: in a quick drop, it has not been rendered yet.
+                move(cardId, column.id, placeOf(event));
                 // The card changes place on the page, and then `dragend` may not come.
                 endDrag();
               }}

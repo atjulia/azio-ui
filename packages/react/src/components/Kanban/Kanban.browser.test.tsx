@@ -73,6 +73,26 @@ describe('Kanban in the browser', () => {
     expect(document.querySelector('[data-dragging], [data-drop], [data-over]')).toBeNull();
   });
 
+  it('a quick drop, before the next render, goes where the pointer is', async () => {
+    render(<Example />);
+    const target = column('Done');
+    const { left, top } = target.getBoundingClientRect();
+    const fire = (type: string, element: Element) =>
+      element.dispatchEvent(
+        new DragEvent(type, {
+          bubbles: true,
+          cancelable: true,
+          clientX: left + 5,
+          clientY: top + 5,
+          dataTransfer: new DataTransfer(),
+        }),
+      );
+    fire('dragstart', card('Two'));
+    fire('dragover', target);
+    fire('drop', target);
+    await vi.waitFor(() => expect(cardsOf('Done')).toEqual(['Two']));
+  });
+
   it('drags to an empty column, at any height of it', async () => {
     render(<Example />);
     const { height } = column('To do').getBoundingClientRect();
