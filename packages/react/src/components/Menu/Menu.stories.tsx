@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Copy, Ellipsis, Pencil, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { fn } from 'storybook/test';
 import { Button } from '../Button/Button.js';
@@ -46,39 +47,23 @@ export const Default: Story = {
   ),
 };
 
-const icon = (path: string) => (
-  <svg
-    aria-hidden="true"
-    width="16"
-    height="16"
-    viewBox="0 0 16 16"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.5"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <path d={path} />
-  </svg>
-);
-
-/** Um `<svg>` antes do texto. Use em todos os itens ou em nenhum, para os textos se alinharem. */
+/** O ícone vem antes do texto. Use em todos os itens ou em nenhum, para os textos se alinharem. */
 export const WithIcons: Story = {
   render: () => (
     <Menu>
       <MenuTrigger>Ações</MenuTrigger>
       <MenuList>
         <MenuItem onClick={onClick}>
-          {icon('M3 13l.75-3L10.5 3.25l2.25 2.25L6 12.25zM9 4.75L11.25 7')}
+          <Pencil />
           Renomear
         </MenuItem>
         <MenuItem onClick={onClick}>
-          {icon('M6 6h7v7H6zM10 3.5V3H3v7h.5')}
+          <Copy />
           Duplicar
         </MenuItem>
         <MenuSeparator />
         <MenuItem variant="danger" onClick={onClick}>
-          {icon('M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.5 8.5h6l.5-8.5')}
+          <Trash2 />
           Excluir
         </MenuItem>
       </MenuList>
@@ -92,11 +77,7 @@ export const IconTrigger: Story = {
     <Menu>
       <Tooltip content="Mais ações" type="label">
         <MenuTrigger variant="ghost">
-          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-            <circle cx="3" cy="8" r="1.5" />
-            <circle cx="8" cy="8" r="1.5" />
-            <circle cx="13" cy="8" r="1.5" />
-          </svg>
+          <Ellipsis />
         </MenuTrigger>
       </Tooltip>
       <MenuList aria-label="Mais ações" align="end">

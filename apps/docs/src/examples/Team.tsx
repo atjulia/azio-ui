@@ -35,6 +35,7 @@ import {
   Tooltip,
 } from '@azio-ui/react';
 import type { BadgeProps } from '@azio-ui/react';
+import { Ellipsis, UserPlus } from 'lucide-react';
 import { useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { flushSync } from 'react-dom';
@@ -82,7 +83,7 @@ export function Team() {
           <p className="team-subtle">Quem acessa esta conta e o que pode fazer.</p>
         </div>
         <Button onClick={() => setInviting(({ count }) => ({ open: true, count: count + 1 }))}>
-          Convidar pessoa
+          <UserPlus /> Convidar pessoa
         </Button>
       </header>
 
@@ -281,11 +282,7 @@ function PersonMenu({ person, onRoleChange, onResend, onRemove }: PersonMenuProp
     <Menu>
       <Tooltip content={label} type="label">
         <MenuTrigger variant="ghost" size="sm">
-          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-            <circle cx="3" cy="8" r="1.5" />
-            <circle cx="8" cy="8" r="1.5" />
-            <circle cx="13" cy="8" r="1.5" />
-          </svg>
+          <Ellipsis />
         </MenuTrigger>
       </Tooltip>
       <MenuList aria-label={label} align="end">

@@ -27,6 +27,7 @@ crie uma nova que a substitua e marque a antiga como `Substituída por ADR-NNNN`
 | [0020](0020-toast.md)                         | Toast                                           | Aceita |
 | [0021](0021-movimento.md)                     | Movimento e microinterações                     | Aceita |
 | [0022](0022-superficie-flutuante.md)          | Superfície flutuante com sombra suave           | Aceita |
+| [0023](0023-icones.md)                        | Ícones: Lucide sugerido, sem dependência        | Aceita |
 
 ## Modelo
 

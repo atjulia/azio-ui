@@ -43,6 +43,7 @@ arquitetura; decisão nova ou mudança de decisão vira ADR nova.
 - Todo componente tem teste de teclado/estados e `axeViolations(container)` vazio.
 - Novo token semântico de texto ou borda: adicione o par no teste de contraste
   (`packages/tokens/test/tokens.test.ts`).
+- Ícones (ADR 0023): `lucide-react` só em stories e exemplos, nunca no código do pacote.
 - Não adicione dependências sem justificar (e registrar em ADR quando for estrutural).
 - Docs e comentários em PT-BR; identificadores em inglês.
 

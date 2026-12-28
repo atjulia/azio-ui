@@ -1,0 +1,45 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as IconsStories from './Icons.stories.tsx';
+
+<Meta of={IconsStories} />
+
+# Ícones
+
+O Azio não traz uma biblioteca de ícones: os componentes aceitam qualquer `<svg>` como conteúdo. A
+sugestão é o [Lucide](https://lucide.dev), usado em todos os exemplos daqui. Só os ícones importados
+entram na sua aplicação.
+
+## Configuração
+
+Instale `lucide-react` e defina o tamanho e o traço uma vez, na raiz:
+
+```tsx
+import { LucideProvider } from 'lucide-react';
+
+<LucideProvider size={16} strokeWidth={2.25}>
+  <App />
+</LucideProvider>;
+```
+
+O Lucide desenha em uma grade de 24 px. Em 16 px, `2.25` dá um traço de 1,5 px, igual ao dos ícones
+internos do Azio.
+
+## Com texto
+
+O ícone vem antes do texto e é decorativo: o Lucide já o esconde do leitor de tela. O espaço entre os
+dois vem do componente.
+
+<Canvas of={IconsStories.WithText} />
+
+## Só ícone
+
+Sem texto, o botão precisa de um nome. Prefira o `Tooltip` com `type="label"`, que também mostra o nome
+para quem enxerga; ou passe `aria-label` **no botão**, nunca no ícone.
+
+<Canvas of={IconsStories.IconOnly} />
+
+## Regras
+
+- **Cor:** deixe o ícone herdar a do texto. Para mudar, use tokens semânticos de texto.
+- **Significado:** cor e desenho nunca são o único sinal. Na dúvida, use texto.
+- **Constância:** em um menu, use ícones em todos os itens ou em nenhum.
