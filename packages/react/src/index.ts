@@ -68,8 +68,21 @@ export type {
   CardTitleProps,
 } from './components/Card/index.js';
 
+export { Carousel } from './components/Carousel/index.js';
+export type { CarouselProps } from './components/Carousel/index.js';
+
+export { CheckCircle } from './components/CheckCircle/index.js';
+export type { CheckCircleProps } from './components/CheckCircle/index.js';
+
 export { Checkbox } from './components/Checkbox/index.js';
 export type { CheckboxProps } from './components/Checkbox/index.js';
+
+export { CommandPalette } from './components/CommandPalette/index.js';
+export type {
+  CommandGroup,
+  CommandItem,
+  CommandPaletteProps,
+} from './components/CommandPalette/index.js';
 
 export { ConfirmDialog } from './components/ConfirmDialog/index.js';
 export type { ConfirmDialogProps } from './components/ConfirmDialog/index.js';
@@ -92,6 +105,9 @@ export type {
   DialogTitleProps,
 } from './components/Dialog/index.js';
 
+export { EmptyState, ErrorState } from './components/EmptyState/index.js';
+export type { EmptyStateProps, ErrorStateProps } from './components/EmptyState/index.js';
+
 export { ErrorSummary } from './components/ErrorSummary/index.js';
 export type { ErrorSummaryItem, ErrorSummaryProps } from './components/ErrorSummary/index.js';
 
@@ -104,6 +120,9 @@ export type {
 
 export { Fieldset, Legend } from './components/Fieldset/index.js';
 export type { FieldsetProps, LegendProps } from './components/Fieldset/index.js';
+
+export { FilterChip } from './components/FilterChip/index.js';
+export type { FilterChipProps } from './components/FilterChip/index.js';
 
 export { IconButton } from './components/IconButton/index.js';
 export type { IconButtonProps } from './components/IconButton/index.js';
@@ -137,11 +156,31 @@ export type {
   KanbanVariant,
 } from './components/Kanban/index.js';
 
+export { Kbd } from './components/Kbd/index.js';
+export type { KbdProps } from './components/Kbd/index.js';
+
 export { Label } from './components/Label/index.js';
 export type { LabelProps } from './components/Label/index.js';
 
 export { Link } from './components/Link/index.js';
 export type { LinkProps } from './components/Link/index.js';
+
+export {
+  List,
+  ListRow,
+  ListRowButton,
+  ListRowDescription,
+  ListRowLink,
+  ListRowTitle,
+} from './components/List/index.js';
+export type {
+  ListProps,
+  ListRowButtonProps,
+  ListRowDescriptionProps,
+  ListRowLinkProps,
+  ListRowProps,
+  ListRowTitleProps,
+} from './components/List/index.js';
 
 export { Menu, MenuItem, MenuList, MenuSeparator, MenuTrigger } from './components/Menu/index.js';
 export type {
@@ -175,6 +214,12 @@ export type {
   PopoverTitleProps,
   PopoverTriggerProps,
 } from './components/Popover/index.js';
+
+export { ProgressBar } from './components/ProgressBar/index.js';
+export type { ProgressBarProps, ProgressPart } from './components/ProgressBar/index.js';
+
+export { ProgressRing } from './components/ProgressRing/index.js';
+export type { ProgressRingProps } from './components/ProgressRing/index.js';
 
 export { Radio, RadioGroup } from './components/RadioGroup/index.js';
 export type {
@@ -212,8 +257,14 @@ export type {
   RolloverTitleProps,
 } from './components/Rollover/index.js';
 
+export { Skeleton } from './components/Skeleton/index.js';
+export type { SkeletonProps } from './components/Skeleton/index.js';
+
 export { Spinner } from './components/Spinner/index.js';
 export type { SpinnerProps } from './components/Spinner/index.js';
+
+export { Stat, StatStrip } from './components/StatStrip/index.js';
+export type { StatProps, StatStripProps } from './components/StatStrip/index.js';
 
 export { StepProgress } from './components/StepProgress/index.js';
 export type { ProgressStep, StepProgressProps } from './components/StepProgress/index.js';

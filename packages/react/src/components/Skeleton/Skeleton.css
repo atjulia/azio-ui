@@ -1,0 +1,54 @@
+@layer azio.components {
+  .azio-skeleton {
+    display: block;
+    flex: none;
+    max-inline-size: 100%;
+    border-radius: var(--azio-radius-md);
+    background-color: var(--azio-color-bg-neutral);
+    /* A soft light that crosses it. */
+    background-image: linear-gradient(
+      100deg,
+      transparent 30%,
+      color-mix(in oklab, var(--azio-color-bg-surface) 60%, transparent) 50%,
+      transparent 70%
+    );
+    background-repeat: no-repeat;
+    background-size: 200% 100%;
+    animation: azio-skeleton 1.6s ease-in-out infinite;
+  }
+
+  .azio-skeleton[data-shape='text'] {
+    block-size: 0.75em;
+    margin-block: calc((1lh - 0.75em) / 2);
+    border-radius: var(--azio-radius-sm);
+  }
+
+  .azio-skeleton[data-shape='circle'] {
+    aspect-ratio: 1;
+    border-radius: var(--azio-radius-full);
+  }
+
+  @keyframes azio-skeleton {
+    from {
+      background-position: 150% 0;
+    }
+
+    to {
+      background-position: -100% 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .azio-skeleton {
+      background-image: none;
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .azio-skeleton {
+      border: 1px solid GrayText;
+      background-image: none;
+    }
+  }
+}

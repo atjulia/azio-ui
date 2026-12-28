@@ -62,6 +62,9 @@ export const WithColor: Story = {
   ),
 };
 
+/** Opcional: com `gradient`, a cor também tinge o topo do cartão. */
+export const WithGradient: Story = { ...WithColor, args: { color: 'blue', gradient: true } };
+
 /**
  * O cartão inteiro abre o projeto, e o botão de excluir continua separado, com o mouse e com o
  * teclado. Use `CardLink` para ir a outra página e `CardButton` para abrir algo na mesma.

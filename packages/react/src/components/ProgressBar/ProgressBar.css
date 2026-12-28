@@ -1,0 +1,82 @@
+@layer azio.components {
+  .azio-progress-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--azio-space-2) var(--azio-space-3);
+    align-items: baseline;
+    min-inline-size: 0;
+    color: var(--azio-color-text);
+    font-family: var(--azio-font-family-sans);
+    font-size: var(--azio-font-size-sm);
+    line-height: var(--azio-font-line-height-tight);
+  }
+
+  .azio-progress-bar__label {
+    flex: 1 1 6rem;
+    min-inline-size: 0;
+    font-weight: var(--azio-font-weight-medium);
+    overflow-wrap: anywhere;
+  }
+
+  .azio-progress-bar__value {
+    color: var(--azio-color-text-subtle);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .azio-progress-bar__track {
+    display: flex;
+    flex: 1 0 100%;
+    gap: calc(var(--azio-space-1) / 2);
+    block-size: var(--azio-space-2);
+    /* Rounded at the ends; straight between the parts. */
+    overflow: hidden;
+    border-radius: var(--azio-radius-full);
+  }
+
+  .azio-progress-bar__part {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    background-color: var(--azio-color-bg-neutral-hover);
+  }
+
+  .azio-progress-bar__fill {
+    display: block;
+    block-size: 100%;
+    background-color: var(--_category-line, var(--azio-color-bg-accent));
+    border-start-end-radius: var(--azio-radius-full);
+    border-end-end-radius: var(--azio-radius-full);
+    transition: inline-size var(--azio-duration-slow) var(--azio-easing-standard);
+  }
+
+  .azio-progress-bar[data-label-hidden] {
+    position: relative;
+    align-items: center;
+    font-size: var(--azio-font-size-xs);
+  }
+
+  .azio-progress-bar[data-label-hidden] > .azio-progress-bar__track {
+    flex: 1 1 4rem;
+  }
+
+  .azio-progress-bar[data-label-hidden] > .azio-progress-bar__value {
+    order: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .azio-progress-bar__fill {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .azio-progress-bar__part {
+      forced-color-adjust: none;
+      background-color: Canvas;
+      box-shadow: inset 0 0 0 1px CanvasText;
+    }
+
+    .azio-progress-bar__fill {
+      background-color: Highlight;
+    }
+  }
+}

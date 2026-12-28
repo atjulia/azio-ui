@@ -28,6 +28,8 @@ arquitetura; decisão nova ou mudança de decisão vira ADR nova.
   (`test/popover.ts`), em `*.interaction.test.tsx`.
 - `Rollover`, cartão que abre algo e estrutura da aplicação seguem a ADR 0030. O corte entre celular e
   computador é 48rem.
+- Dados, estados, `CommandPalette` e `Carousel` seguem a ADR 0031. Link ou botão que cobre um contêiner:
+  `utils/Cover.tsx`. Progresso sempre com o valor em texto.
 - Camadas flutuantes seguem a ADR 0013: `popover` nativo, classe `azio-floating` com `data-side` e
   `data-align`, e `trackPosition()` enquanto abertas. Sem portal, `z-index` nem biblioteca de posição.
   Só fazem sentido no navegador: teste-as em `*.browser.test.tsx`.

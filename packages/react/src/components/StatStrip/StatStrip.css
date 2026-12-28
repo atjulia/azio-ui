@@ -1,0 +1,104 @@
+@layer azio.components {
+  .azio-stat-strip {
+    container-type: inline-size;
+    /* A container does not grow with its content: without this, it would vanish in a parent that does. */
+    inline-size: 100%;
+    min-inline-size: 240px;
+    font-family: var(--azio-font-family-sans);
+    line-height: var(--azio-font-line-height-tight);
+  }
+
+  /* The lines are the background showing between the cells. */
+  .azio-stat-strip__list {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 1px;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--azio-color-border);
+    border-radius: var(--azio-radius-lg);
+    background-color: var(--azio-color-border);
+  }
+
+  .azio-stat {
+    display: flex;
+    flex-direction: column;
+    gap: var(--azio-space-1);
+    min-inline-size: 0;
+    padding: var(--azio-space-4) var(--azio-space-5);
+    background-color: var(--azio-color-bg-surface);
+    color: var(--azio-color-text);
+    overflow-wrap: anywhere;
+  }
+
+  .azio-stat__label {
+    display: flex;
+    gap: var(--azio-space-2);
+    align-items: center;
+    color: var(--azio-color-text-subtle);
+    font-size: var(--azio-font-size-sm);
+  }
+
+  .azio-stat__icon {
+    display: flex;
+    flex: none;
+  }
+
+  .azio-stat__value,
+  .azio-stat__description {
+    margin: 0;
+  }
+
+  .azio-stat__value {
+    font-family: var(--azio-font-family-heading);
+    font-size: var(--azio-font-size-2xl);
+    font-weight: var(--azio-font-weight-heading);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+
+  .azio-stat__description {
+    color: var(--azio-color-text-subtle);
+    font-size: var(--azio-font-size-xs);
+  }
+
+  @container (max-width: 36rem) {
+    .azio-stat-strip__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-flow: row;
+    }
+
+    /* Three: the last one takes the whole line. */
+    .azio-stat:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+
+    .azio-stat {
+      padding: var(--azio-space-3) var(--azio-space-4);
+    }
+
+    .azio-stat__value {
+      font-size: var(--azio-font-size-xl);
+    }
+  }
+
+  /* Less than the minimum width: only with very large text. */
+  @container (max-width: 14rem) {
+    .azio-stat-strip__list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .azio-stat-strip__list {
+      forced-color-adjust: none;
+      border-color: CanvasText;
+      background-color: CanvasText;
+    }
+
+    .azio-stat {
+      forced-color-adjust: auto;
+    }
+  }
+}

@@ -1,0 +1,100 @@
+@layer azio.components {
+  .azio-list {
+    margin: 0;
+    padding: 0;
+    /* The background of the rows follows the corners. */
+    overflow: hidden;
+    border: 1px solid var(--azio-color-border);
+    border-radius: var(--azio-radius-lg);
+    background-color: var(--azio-color-bg-surface);
+    color: var(--azio-color-text);
+    font-family: var(--azio-font-family-sans);
+    font-size: var(--azio-font-size-sm);
+    line-height: var(--azio-font-line-height-normal);
+    list-style: none;
+  }
+
+  .azio-list-row {
+    --_cover-radius: var(--azio-radius-md);
+    /* Inwards: the list cuts what goes past it. */
+    --_cover-ring: -4px;
+
+    display: flex;
+    /* Only with very large text: then each part takes its own line. */
+    flex-wrap: wrap;
+    gap: var(--azio-space-3);
+    align-items: center;
+    box-sizing: border-box;
+    min-block-size: var(--azio-space-16);
+    padding: var(--azio-space-2) var(--azio-space-4);
+    transition: background-color var(--azio-duration-fast) var(--azio-easing-standard);
+  }
+
+  .azio-list-row:not(:first-child) {
+    border-block-start: 1px solid var(--azio-color-border);
+  }
+
+  .azio-list-row__side {
+    display: flex;
+    flex: none;
+    align-items: center;
+  }
+
+  /* A large touch area does not push the circle away from the edge. */
+  .azio-list-row__side > .azio-check-circle {
+    margin-inline: calc(-1 * var(--azio-space-2));
+  }
+
+  .azio-list-row__main {
+    display: flex;
+    flex: 1 1 8rem;
+    flex-wrap: wrap;
+    gap: var(--azio-space-2) var(--azio-space-4);
+    align-items: center;
+    min-inline-size: 0;
+  }
+
+  .azio-list-row__content {
+    flex: 1 1 14rem;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .azio-list-row__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--azio-space-2) var(--azio-space-3);
+    align-items: center;
+    color: var(--azio-color-text-subtle);
+  }
+
+  .azio-list-row-title,
+  .azio-list-row-description {
+    margin: 0;
+  }
+
+  .azio-list-row-title {
+    font-weight: var(--azio-font-weight-medium);
+  }
+
+  .azio-list-row-description {
+    color: var(--azio-color-text-subtle);
+    font-size: var(--azio-font-size-xs);
+  }
+
+  @media (hover: hover) {
+    .azio-list-row:has(.azio-cover:hover) {
+      background-color: var(--azio-color-bg-subtle);
+    }
+  }
+
+  .azio-list-row:has(.azio-cover:active) {
+    background-color: var(--azio-color-bg-neutral);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .azio-list-row {
+      transition: none;
+    }
+  }
+}

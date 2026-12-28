@@ -1,0 +1,59 @@
+@layer azio.components {
+  .azio-empty-state {
+    --_tile: var(--azio-color-bg-neutral);
+    --_icon: var(--azio-color-text);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+    padding: var(--azio-space-10) var(--azio-space-4);
+    color: var(--azio-color-text);
+    font-family: var(--azio-font-family-sans);
+    font-size: var(--azio-font-size-sm);
+    line-height: var(--azio-font-line-height-normal);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .azio-error-state {
+    --_tile: var(--azio-color-bg-danger);
+    --_icon: var(--azio-color-text-on-danger);
+  }
+
+  /* A halo of the same color gives it presence without an illustration. */
+  .azio-empty-state__icon {
+    display: grid;
+    place-items: center;
+    inline-size: var(--azio-space-12);
+    block-size: var(--azio-space-12);
+    margin-block: var(--azio-space-2) var(--azio-space-5);
+    border-radius: calc(var(--azio-radius-md) + var(--azio-space-1));
+    background-color: var(--_tile);
+    box-shadow: 0 0 0 var(--azio-space-2) color-mix(in oklab, var(--_tile) 45%, transparent);
+    color: var(--_icon);
+  }
+
+  .azio-empty-state__title {
+    margin: 0;
+    font-family: var(--azio-font-family-heading);
+    font-size: var(--azio-font-size-md);
+    font-weight: var(--azio-font-weight-heading);
+    line-height: var(--azio-font-line-height-tight);
+  }
+
+  .azio-empty-state__description {
+    max-inline-size: 26rem;
+    margin: var(--azio-space-2) 0 0;
+    color: var(--azio-color-text-subtle);
+    text-wrap: balance;
+  }
+
+  .azio-empty-state__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--azio-space-2);
+    justify-content: center;
+    margin-block-start: var(--azio-space-5);
+  }
+}

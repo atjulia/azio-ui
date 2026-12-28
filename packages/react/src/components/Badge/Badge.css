@@ -14,4 +14,15 @@
     line-height: var(--azio-font-line-height-tight);
     white-space: nowrap;
   }
+
+  .azio-badge[data-color] {
+    --_bg: var(--_category-soft);
+    --_fg: var(--_category-text);
+  }
+
+  .azio-badge > svg {
+    flex: none;
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+  }
 }

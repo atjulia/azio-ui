@@ -51,7 +51,7 @@ describe('Card', () => {
       </CardLink>,
     );
     const link = screen.getByRole('link', { name: 'Website' });
-    expect(link).toHaveClass('azio-card__target');
+    expect(link).toHaveClass('azio-cover');
     expect(link).toHaveAttribute('data-router');
   });
 

@@ -3,6 +3,23 @@ import { describe, expect, it } from 'vitest';
 import { axeViolations } from '../test/axe.js';
 import { clearToasts } from './components/Toast/toastStore.js';
 import {
+  Carousel,
+  CheckCircle,
+  CommandPalette,
+  EmptyState,
+  ErrorState,
+  FilterChip,
+  Kbd,
+  List,
+  ListRow,
+  ListRowButton,
+  ListRowDescription,
+  ListRowTitle,
+  ProgressBar,
+  ProgressRing,
+  Skeleton,
+  Stat,
+  StatStrip,
   Accordion,
   AccordionContent,
   AccordionItem,
@@ -208,6 +225,52 @@ function Gallery() {
         <CardDescription>New layout.</CardDescription>
         <CardFooter>Updated today</CardFooter>
       </Card>
+      <div role="group" aria-label="Filters">
+        <FilterChip defaultPressed count={2}>
+          Overdue
+        </FilterChip>
+        <FilterChip count={2}>Mine</FilterChip>
+      </div>
+      <List aria-label="Tasks">
+        {(['blue', 'cyan', 'teal', 'green', 'orange', 'pink'] as const).map((color) => (
+          <ListRow
+            key={color}
+            start={<CheckCircle label={`Complete ${color}`} defaultChecked />}
+            meta={<Badge color={color}>{color}</Badge>}
+            end={<Kbd>K</Kbd>}
+          >
+            <ListRowTitle>
+              <ListRowButton>Open {color}</ListRowButton>
+            </ListRowTitle>
+            <ListRowDescription>Website</ListRowDescription>
+            <ProgressBar labelHidden label={color} color={color} value={40} valueText="40%" />
+          </ListRow>
+        ))}
+      </List>
+      <ProgressBar label="Storage" value={40} valueText="40%" />
+      <ProgressRing label="Website" value={40} valueText="40%">
+        40%
+      </ProgressRing>
+      <StatStrip>
+        <Stat label="Tasks" description="4 this week">
+          12
+        </Stat>
+        <Stat label="Deadline">Mar 12</Stat>
+      </StatStrip>
+      <EmptyState level={2} title="No tasks yet" description="Create one." />
+      <ErrorState
+        level={2}
+        title="Could not load"
+        description="Check your connection."
+        retryLabel="Try again"
+        onRetry={() => {}}
+      />
+      <Skeleton />
+      <Carousel title="Templates" previousLabel="Previous" nextLabel="Next">
+        {['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'].map((name) => (
+          <Card key={name}>{name}</Card>
+        ))}
+      </Carousel>
     </main>
   );
 }
@@ -272,6 +335,32 @@ describe.each(['light', 'dark'])('accessibility in the %s theme, with contrast',
       </main>,
     );
     container.querySelector<HTMLElement>('[popover]')!.showPopover();
+    expect(await axeViolations(container, { contrast: true })).toEqual([]);
+  });
+
+  it('open command palette', async () => {
+    document.documentElement.dataset['theme'] = theme;
+    const { container } = render(
+      <CommandPalette
+        open
+        onOpenChange={() => {}}
+        label="Search"
+        placeholder="Type to search"
+        emptyMessage="Nothing found."
+        resultsMessage={String}
+        footer={<Kbd>Esc</Kbd>}
+        groups={[
+          {
+            id: 'pages',
+            label: 'Pages',
+            items: [
+              { id: 'a', label: 'Home', description: 'Start', shortcut: 'H', onSelect: () => {} },
+              { id: 'b', label: 'Settings', description: 'Account', onSelect: () => {} },
+            ],
+          },
+        ]}
+      />,
+    );
     expect(await axeViolations(container, { contrast: true })).toEqual([]);
   });
 

@@ -1,0 +1,128 @@
+@layer azio.components {
+  .azio-carousel {
+    --_edge: var(--azio-space-10);
+    /* Room for the focus rings and for the cards that rise, which the scroller would cut. */
+    --_room: var(--azio-space-2);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--azio-space-2);
+    container-type: inline-size;
+    /* A container does not grow with its content: without this, it would vanish in a parent that does. */
+    inline-size: 100%;
+    min-inline-size: 240px;
+    color: var(--azio-color-text);
+    font-family: var(--azio-font-family-sans);
+  }
+
+  .azio-carousel__header {
+    display: flex;
+    gap: var(--azio-space-3);
+    align-items: center;
+    justify-content: space-between;
+    min-block-size: var(--azio-space-8);
+  }
+
+  .azio-carousel__title {
+    min-inline-size: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+    font-family: var(--azio-font-family-heading);
+    font-size: var(--azio-font-size-lg);
+    font-weight: var(--azio-font-weight-heading);
+    line-height: var(--azio-font-line-height-tight);
+  }
+
+  .azio-carousel__buttons {
+    display: flex;
+    flex: none;
+    gap: var(--azio-space-1);
+  }
+
+  .azio-button.azio-carousel__button {
+    border-radius: var(--azio-radius-full);
+  }
+
+  .azio-button.azio-carousel__button[aria-disabled='true'] {
+    background-color: var(--azio-color-bg-disabled);
+    color: var(--azio-color-text-disabled);
+    cursor: default;
+    scale: none;
+  }
+
+  .azio-carousel__next > svg {
+    scale: -1 1;
+  }
+
+  .azio-carousel__scroller {
+    margin: calc(-1 * var(--_room));
+    padding: var(--_room);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-behavior: smooth;
+    scroll-padding-inline: var(--_room);
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .azio-carousel__scroller:focus-visible {
+    /* Only here: otherwise it would round the item cut at the edge. */
+    border-radius: var(--azio-radius-lg);
+    outline: 2px solid var(--azio-color-border-focus);
+  }
+
+  /* What is cut fades out: there is more on that side. */
+  .azio-carousel[data-more-after] > .azio-carousel__scroller:not(:focus-visible) {
+    mask-image: linear-gradient(to right, black calc(100% - var(--_edge)), transparent);
+  }
+
+  .azio-carousel[data-more-before] > .azio-carousel__scroller:not(:focus-visible) {
+    mask-image: linear-gradient(to left, black calc(100% - var(--_edge)), transparent);
+  }
+
+  .azio-carousel[data-more-before][data-more-after] > .azio-carousel__scroller:not(:focus-visible) {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black var(--_edge) calc(100% - var(--_edge)),
+      transparent
+    );
+  }
+
+  .azio-carousel__list {
+    display: flex;
+    gap: var(--azio-space-4);
+    inline-size: max-content;
+    min-inline-size: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .azio-carousel__item {
+    display: grid;
+    flex: none;
+    inline-size: min(var(--azio-carousel-item-width, 16rem), 80cqi);
+    scroll-snap-align: start;
+  }
+
+  /* The finger scrolls better than the buttons. */
+  @media (hover: none) and (pointer: coarse) {
+    .azio-carousel__buttons {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .azio-carousel__scroller {
+      scroll-behavior: auto;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .azio-button.azio-carousel__button[aria-disabled='true'] {
+      border-color: GrayText;
+      color: GrayText;
+    }
+  }
+}

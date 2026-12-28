@@ -23,6 +23,12 @@ describe('Badge', () => {
     expect(ref.current).toHaveAttribute('title', 'Was due yesterday');
   });
 
+  it('color replaces the status', () => {
+    render(<Badge color="teal">Marketing</Badge>);
+    expect(screen.getByText('Marketing')).toHaveAttribute('data-color', 'teal');
+    expect(screen.getByText('Marketing')).not.toHaveAttribute('data-variant');
+  });
+
   it('has no accessibility violations', async () => {
     const { container } = render(<Badge variant="success">Paid</Badge>);
     expect(await axeViolations(container)).toEqual([]);

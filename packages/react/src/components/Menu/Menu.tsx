@@ -12,6 +12,7 @@ import {
 } from 'react';
 import type { ComponentPropsWithRef, KeyboardEvent, ReactNode, RefObject } from 'react';
 import { cx } from '../../utils/cx.js';
+import { normalizeText } from '../../utils/normalizeText.js';
 import { trackPosition } from '../../utils/trackPosition.js';
 import type { FloatingSide } from '../../utils/trackPosition.js';
 import { Button } from '../Button/index.js';
@@ -130,14 +131,6 @@ export function MenuTrigger({
   );
 }
 
-/** Without accents or capitals, for typeahead. */
-const normalize = (text: string | null) =>
-  (text ?? '')
-    .normalize('NFD')
-    .replace(/\p{Diacritic}/gu, '')
-    .trim()
-    .toLowerCase();
-
 const itemsOf = (list: HTMLElement) =>
   Array.from(list.querySelectorAll<HTMLElement>('[role="menuitem"]'));
 
@@ -200,7 +193,7 @@ export function MenuList({
     event.preventDefault();
     const typed = typedRef.current;
     const expired = event.timeStamp - typed.at > TYPEAHEAD_TIMEOUT;
-    typed.text = (expired ? '' : typed.text) + normalize(event.key);
+    typed.text = (expired ? '' : typed.text) + normalizeText(event.key);
     typed.at = event.timeStamp;
 
     // The same letter repeated goes through the items that start with it.
@@ -208,7 +201,7 @@ export function MenuList({
     const query = repeated ? typed.text[0]! : typed.text;
     const from = repeated ? current + 1 : Math.max(current, 0);
     const match = [...items.slice(from), ...items.slice(0, from)].find((item) =>
-      normalize(item.textContent).startsWith(query),
+      normalizeText(item.textContent).startsWith(query),
     );
     match?.focus();
   };

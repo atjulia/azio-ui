@@ -1,0 +1,137 @@
+@layer azio.components {
+  /* 40px to touch, with a smaller circle in the middle. */
+  .azio-check-circle {
+    --_border: var(--azio-color-border-strong);
+    --_bg: transparent;
+    --_mark: transparent;
+
+    appearance: none;
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--azio-space-10);
+    block-size: var(--azio-space-10);
+    margin: 0;
+    border-radius: var(--azio-radius-full);
+    cursor: pointer;
+  }
+
+  .azio-check-circle::before,
+  .azio-check-circle::after {
+    content: '';
+    grid-area: 1 / 1;
+    box-sizing: border-box;
+  }
+
+  .azio-check-circle::before {
+    inline-size: 1.375rem;
+    block-size: 1.375rem;
+    border: 2px solid var(--_border);
+    border-radius: var(--azio-radius-full);
+    background-color: var(--_bg);
+    transition-property: background-color, border-color, scale;
+    transition-duration: var(--azio-duration-normal);
+    transition-timing-function: var(--azio-easing-standard);
+  }
+
+  .azio-check-circle::after {
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+    background-color: var(--_mark);
+    clip-path: polygon(14% 50%, 0 65%, 38% 100%, 100% 22%, 85% 8%, 37% 71%);
+    opacity: 0;
+    scale: 0.4;
+  }
+
+  @media (hover: hover) {
+    .azio-check-circle:hover:not(:checked, [aria-disabled='true']) {
+      --_border: var(--azio-color-text-success);
+    }
+  }
+
+  .azio-check-circle:checked {
+    --_border: var(--azio-color-text-success);
+    --_bg: var(--azio-color-text-success);
+    --_mark: var(--azio-color-bg-surface);
+  }
+
+  .azio-check-circle:checked::after {
+    opacity: 1;
+    scale: 0.85;
+    transition-property: opacity, scale;
+    transition-duration: var(--azio-duration-fast), var(--azio-duration-slow);
+    transition-timing-function: var(--azio-easing-standard), var(--azio-easing-spring);
+  }
+
+  .azio-check-circle:active:not([aria-disabled='true'])::before {
+    scale: 0.9;
+  }
+
+  .azio-check-circle:focus-visible {
+    outline: none;
+  }
+
+  .azio-check-circle:focus-visible::before {
+    outline: 2px solid var(--azio-color-border-focus);
+    outline-offset: 2px;
+  }
+
+  /* A padlock in place of the check, so as not to depend on the color. */
+  .azio-check-circle[aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+
+  .azio-check-circle[aria-disabled='true']:not(:checked) {
+    --_bg: var(--azio-color-bg-neutral);
+    --_mark: var(--azio-color-text-subtle);
+  }
+
+  .azio-check-circle[aria-disabled='true']:not(:checked)::before {
+    border-color: transparent;
+  }
+
+  .azio-check-circle[aria-disabled='true']:not(:checked)::after {
+    /* `path()` is in pixels. */
+    inline-size: 12px;
+    block-size: 12px;
+    clip-path: path(
+      'M3 5V4a3 3 0 0 1 6 0v1h.5a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1H3Zm1.25 0h3.5V4a1.75 1.75 0 0 0-3.5 0v1Z'
+    );
+    opacity: 1;
+    scale: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .azio-check-circle::before,
+    .azio-check-circle:checked::after {
+      transition: none;
+    }
+
+    .azio-check-circle:active:not([aria-disabled='true'])::before {
+      scale: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .azio-check-circle {
+      --_border: CanvasText;
+
+      forced-color-adjust: none;
+    }
+
+    .azio-check-circle:checked {
+      --_border: Highlight;
+      --_bg: Highlight;
+      --_mark: HighlightText;
+    }
+
+    .azio-check-circle[aria-disabled='true']:not(:checked) {
+      --_bg: Canvas;
+      --_mark: GrayText;
+    }
+
+    .azio-check-circle[aria-disabled='true']:not(:checked)::before {
+      border-color: GrayText;
+    }
+  }
+}

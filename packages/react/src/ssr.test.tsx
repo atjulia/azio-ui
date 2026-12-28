@@ -4,6 +4,24 @@ import { expect, it } from 'vitest';
 import * as azio from './index.js';
 
 const {
+  Carousel,
+  CheckCircle,
+  CommandPalette,
+  EmptyState,
+  ErrorState,
+  FilterChip,
+  Kbd,
+  List,
+  ListRow,
+  ListRowButton,
+  ListRowDescription,
+  ListRowLink,
+  ListRowTitle,
+  ProgressBar,
+  ProgressRing,
+  Skeleton,
+  Stat,
+  StatStrip,
   Accordion,
   AccordionContent,
   AccordionItem,
@@ -271,6 +289,45 @@ const examples: Record<string, React.ReactElement> = {
       <Legend>Plan</Legend>
       <Radio value="a" />
     </RadioGroup>
+  ),
+  Carousel: (
+    <Carousel title="Templates" previousLabel="Previous" nextLabel="Next">
+      <p>One</p>
+    </Carousel>
+  ),
+  CheckCircle: <CheckCircle label="Complete" />,
+  CommandPalette: (
+    <CommandPalette
+      open
+      onOpenChange={() => {}}
+      groups={[]}
+      label="Search"
+      emptyMessage="Nothing"
+      resultsMessage={String}
+    />
+  ),
+  EmptyState: <EmptyState title="Empty" />,
+  ErrorState: <ErrorState title="Error" retryLabel="Try again" onRetry={() => {}} />,
+  FilterChip: <FilterChip>Overdue</FilterChip>,
+  Kbd: <Kbd>K</Kbd>,
+  List: (
+    <List>
+      <ListRow>
+        <ListRowTitle>
+          <ListRowLink href="/">A</ListRowLink>
+          <ListRowButton>B</ListRowButton>
+        </ListRowTitle>
+        <ListRowDescription>C</ListRowDescription>
+      </ListRow>
+    </List>
+  ),
+  ProgressBar: <ProgressBar label="A" value={1} valueText="1%" />,
+  ProgressRing: <ProgressRing label="A" value={1} valueText="1%" />,
+  Skeleton: <Skeleton />,
+  StatStrip: (
+    <StatStrip>
+      <Stat label="A">1</Stat>
+    </StatStrip>
   ),
   Spinner: <Spinner label="Loading" />,
   Tabs: (

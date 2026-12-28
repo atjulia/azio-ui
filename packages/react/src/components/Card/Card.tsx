@@ -1,16 +1,19 @@
 import type { ComponentPropsWithRef } from 'react';
 import type { CategoryColor } from '../../styles/category.js';
+import { CoverButton, CoverLink } from '../../utils/Cover.js';
+import type { CoverButtonProps, CoverLinkProps } from '../../utils/Cover.js';
 import { cx } from '../../utils/cx.js';
-import type { LinkProps } from '../Link/index.js';
 import '../../styles/category.css';
 import './Card.css';
 
 export interface CardProps extends Omit<ComponentPropsWithRef<'div'>, 'color'> {
   /**
-   * Tints the top of the card. It is decorative: also say the subject in the text. An `IconTile` or a
-   * `StepProgress` inside follows it.
+   * Color of the subject: an `IconTile` or a `StepProgress` inside follows it. It is decorative: also
+   * say the subject in the text.
    */
   color?: CategoryColor;
+  /** Tints the top of the card with `color`. */
+  gradient?: boolean;
 }
 
 /**
@@ -29,8 +32,15 @@ export interface CardProps extends Omit<ComponentPropsWithRef<'div'>, 'color'> {
  * </Card>
  * ```
  */
-export function Card({ color, className, ...props }: CardProps) {
-  return <div {...props} className={cx('azio-category azio-card', className)} data-color={color} />;
+export function Card({ color, gradient = false, className, ...props }: CardProps) {
+  return (
+    <div
+      {...props}
+      className={cx('azio-category azio-cover-area azio-card', className)}
+      data-color={color}
+      data-gradient={gradient || undefined}
+    />
+  );
 }
 
 export type CardHeaderProps = ComponentPropsWithRef<'div'>;
@@ -67,17 +77,12 @@ export function CardFooter({ className, ...props }: CardFooterProps) {
   return <div {...props} className={cx('azio-card-footer', className)} />;
 }
 
-export type CardLinkProps = LinkProps;
+export type CardLinkProps = CoverLinkProps;
 
 /** Link that covers the whole card. Use one per card, around the text that names it. */
-export function CardLink({ render, className, children, ...props }: CardLinkProps) {
-  const linkProps = { ...props, className: cx('azio-card__target', className), children };
-  return render ? render(linkProps) : <a {...linkProps}>{children}</a>;
-}
+export const CardLink = CoverLink;
 
-export type CardButtonProps = ComponentPropsWithRef<'button'>;
+export type CardButtonProps = CoverButtonProps;
 
 /** Button that covers the whole card, for when it opens something on the same page. */
-export function CardButton({ type = 'button', className, ...props }: CardButtonProps) {
-  return <button {...props} type={type} className={cx('azio-card__target', className)} />;
-}
+export const CardButton = CoverButton;

@@ -1,0 +1,48 @@
+@layer azio.components {
+  /*
+   * A link or button whose click area covers a container (Card, ListRow), with other controls above
+   * it. The container sets `--_cover-radius` and `--_cover-ring`.
+   */
+  .azio-cover-area {
+    position: relative;
+    /* Keeps the `z-index` below inside the container. */
+    isolation: isolate;
+  }
+
+  .azio-cover {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+
+  /* The click area and the focus ring are those of the whole container. */
+  .azio-cover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--_cover-radius);
+  }
+
+  .azio-cover:focus-visible {
+    outline: none;
+  }
+
+  .azio-cover:focus-visible::after {
+    outline: 2px solid var(--azio-color-border-focus);
+    outline-offset: var(--_cover-ring);
+  }
+
+  /* Other controls stay above the click area. No specificity: each component keeps its own position. */
+  :where(.azio-cover-area)
+    :where(a, button, input, select, textarea, label, summary):where(:not(.azio-cover)) {
+    position: relative;
+    z-index: 1;
+  }
+}

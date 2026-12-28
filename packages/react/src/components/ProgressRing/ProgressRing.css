@@ -1,0 +1,66 @@
+@layer azio.components {
+  .azio-progress-ring {
+    --_size: var(--azio-space-16);
+
+    position: relative;
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--_size);
+    block-size: var(--_size);
+    color: var(--azio-color-text);
+    font-family: var(--azio-font-family-heading);
+    font-size: var(--azio-font-size-sm);
+    font-weight: var(--azio-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  .azio-progress-ring[data-size='sm'] {
+    --_size: var(--azio-space-10);
+
+    font-size: var(--azio-font-size-xs);
+    letter-spacing: -0.03em;
+  }
+
+  .azio-progress-ring[data-size='lg'] {
+    --_size: calc(2 * var(--azio-space-12));
+
+    font-size: var(--azio-font-size-xl);
+  }
+
+  .azio-progress-ring__circle {
+    position: absolute;
+    inset: 0;
+    /* Starts at the top. */
+    rotate: -90deg;
+    fill: none;
+    stroke-width: 3.5;
+  }
+
+  .azio-progress-ring__track {
+    stroke: var(--azio-color-bg-neutral-hover);
+  }
+
+  .azio-progress-ring__fill {
+    stroke: var(--_category-line, var(--azio-color-bg-accent));
+    stroke-linecap: round;
+    transition: stroke-dashoffset var(--azio-duration-slow) var(--azio-easing-standard);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .azio-progress-ring__fill {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .azio-progress-ring__track {
+      stroke: GrayText;
+    }
+
+    .azio-progress-ring__fill {
+      stroke: Highlight;
+    }
+  }
+}

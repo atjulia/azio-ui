@@ -1,0 +1,19 @@
+@layer azio.components {
+  .azio-kbd {
+    display: inline-grid;
+    place-items: center;
+    box-sizing: border-box;
+    min-inline-size: var(--azio-space-5);
+    min-block-size: var(--azio-space-5);
+    padding-inline: var(--azio-space-1);
+    border: 1px solid var(--azio-color-border);
+    border-radius: var(--azio-radius-sm);
+    background-color: var(--azio-color-bg-surface);
+    color: var(--azio-color-text-subtle);
+    font-family: var(--azio-font-family-sans);
+    font-size: var(--azio-font-size-xs);
+    font-weight: var(--azio-font-weight-medium);
+    line-height: 1;
+    white-space: nowrap;
+  }
+}

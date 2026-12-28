@@ -1,0 +1,166 @@
+@layer azio.components {
+  /* On top of `.azio-dialog`. Near the top, so that it does not move while the results change. */
+  .azio-dialog.azio-command-palette {
+    --_width: 38rem;
+    --_gap: var(--azio-space-2);
+
+    max-block-size: min(30rem, 80dvb);
+    margin-block: min(12dvb, 7rem) auto;
+    padding: 0;
+    overflow: hidden;
+    border-color: var(--azio-color-border-floating);
+    box-shadow: var(--azio-shadow-floating);
+    translate: 0 calc(-1 * var(--azio-space-2));
+  }
+
+  .azio-dialog.azio-command-palette[open] {
+    display: flex;
+    flex-direction: column;
+    translate: none;
+  }
+
+  @starting-style {
+    .azio-dialog.azio-command-palette[open] {
+      translate: 0 calc(-1 * var(--azio-space-2));
+    }
+  }
+
+  .azio-command-palette::backdrop {
+    backdrop-filter: blur(3px);
+  }
+
+  .azio-command-palette__search {
+    display: flex;
+    flex: none;
+    gap: var(--azio-space-3);
+    align-items: center;
+    padding-inline: var(--azio-space-5);
+    border-block-end: 1px solid var(--azio-color-border);
+    color: var(--azio-color-text-subtle);
+  }
+
+  .azio-command-palette__search > svg {
+    flex: none;
+  }
+
+  .azio-command-palette__input {
+    flex: 1;
+    min-inline-size: 0;
+    block-size: calc(var(--azio-space-12) + var(--azio-space-2));
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--azio-color-text);
+    font: inherit;
+    font-size: var(--azio-font-size-md);
+    /* The dialog has a single field, always focused: the caret shows it. */
+    outline: none;
+  }
+
+  .azio-command-palette__input::placeholder {
+    color: var(--azio-color-text-subtle);
+    opacity: 1;
+  }
+
+  .azio-command-palette__list {
+    min-block-size: 0;
+    padding: var(--_gap);
+    overflow: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: var(--azio-space-8) var(--_gap);
+  }
+
+  .azio-command-palette__group:not(:first-child) {
+    margin-block-start: var(--azio-space-2);
+  }
+
+  .azio-command-palette__group-label {
+    padding: var(--azio-space-2) var(--azio-space-3) var(--azio-space-1);
+    color: var(--azio-color-text-subtle);
+    font-size: var(--azio-font-size-xs);
+    font-weight: var(--azio-font-weight-medium);
+  }
+
+  .azio-command-palette__option {
+    display: flex;
+    gap: var(--azio-space-3);
+    align-items: center;
+    min-block-size: var(--azio-space-10);
+    box-sizing: border-box;
+    padding: var(--azio-space-1) var(--azio-space-3);
+    /* Transparent, but there: the active option needs it in forced-colors mode. */
+    border: 1px solid transparent;
+    border-radius: var(--azio-radius-md);
+    line-height: var(--azio-font-line-height-tight);
+    cursor: pointer;
+  }
+
+  .azio-command-palette__option[aria-selected='true'] {
+    background-color: var(--azio-color-bg-neutral);
+  }
+
+  .azio-command-palette__icon {
+    display: flex;
+    flex: none;
+    color: var(--azio-color-text-subtle);
+  }
+
+  .azio-command-palette__option[aria-selected='true'] > .azio-command-palette__icon {
+    color: var(--azio-color-text-accent);
+  }
+
+  .azio-command-palette__text {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    gap: 0 var(--azio-space-2);
+    align-items: baseline;
+    min-inline-size: 0;
+    font-weight: var(--azio-font-weight-medium);
+    overflow-wrap: anywhere;
+  }
+
+  .azio-command-palette__description {
+    color: var(--azio-color-text-subtle);
+    font-size: var(--azio-font-size-xs);
+    font-weight: var(--azio-font-weight-regular);
+  }
+
+  .azio-command-palette__empty {
+    margin: 0;
+    padding: var(--azio-space-10) var(--azio-space-5);
+    color: var(--azio-color-text-subtle);
+    text-align: center;
+  }
+
+  .azio-command-palette__footer {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    gap: var(--azio-space-2) var(--azio-space-4);
+    align-items: center;
+    padding: var(--azio-space-2) var(--azio-space-5);
+    border-block-start: 1px solid var(--azio-color-border);
+    background-color: var(--azio-color-bg-subtle);
+    color: var(--azio-color-text-subtle);
+    font-size: var(--azio-font-size-xs);
+  }
+
+  /* The keys mean nothing without a keyboard. */
+  @media (hover: none) and (pointer: coarse) {
+    .azio-command-palette__footer,
+    .azio-command-palette__option > .azio-kbd {
+      display: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .azio-command-palette__option {
+      border-color: Canvas;
+    }
+
+    .azio-command-palette__option[aria-selected='true'] {
+      border-color: Highlight;
+    }
+  }
+}

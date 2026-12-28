@@ -43,18 +43,18 @@ describe('Card in the browser', () => {
     expect(onOpen).toHaveBeenCalledOnce();
   });
 
-  it('is tinted by its color, and plain without one', () => {
+  it('is tinted by its color only with gradient', () => {
     render(
       <>
-        <Card data-testid="blue" color="blue" />
-        <Card data-testid="plain" />
+        <Card data-testid="color" color="blue" />
+        <Card data-testid="blue" color="blue" gradient />
+        <Card data-testid="pink" color="pink" gradient />
       </>,
     );
-    const { card } = setup();
-    const image = (element: Element) => getComputedStyle(element).backgroundImage;
-    expect(image(screen.getByTestId('plain'))).toBe('none');
-    expect(image(card)).toContain('gradient');
-    expect(image(card)).not.toBe(image(screen.getByTestId('blue')));
+    const image = (id: string) => getComputedStyle(screen.getByTestId(id)).backgroundImage;
+    expect(image('color')).toBe('none');
+    expect(image('blue')).toContain('gradient');
+    expect(image('pink')).not.toBe(image('blue'));
   });
 
   it('long text without spaces does not overflow', () => {
