@@ -38,8 +38,8 @@ import { createThemeCss } from '@azio-ui/tokens';
 
 ## Componentes
 
-Accordion, Alert, Badge, Button, Checkbox, Dialog, ErrorSummary, Field, Fieldset, Input, Kanban, Label,
-Menu, RadioGroup, Select, Spinner, StepProgress, Switch, Tabs, Textarea, Toast e Tooltip.
+Accordion, Alert, Badge, Button, Checkbox, Dialog, ErrorSummary, Field, Fieldset, IconButton, Input, InputGroup,
+Kanban, Label, Link, Menu, RadioGroup, Select, Spinner, StepProgress, Switch, Tabs, Textarea, Toast e Tooltip.
 
 O Kanban aceita qualquer conteúdo nos cartões. `KanbanCard`, `KanbanCardHeader`, `KanbanCardTitle` e
 `KanbanCardRow` são peças opcionais para montar o seu.

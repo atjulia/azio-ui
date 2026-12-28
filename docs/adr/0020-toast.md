@@ -31,7 +31,7 @@ serem lidas, não chegar ao leitor de tela e esconder uma ação que a pessoa ai
 - **Provider e hook `useToast`:** permite várias listas, mas não funciona fora de componentes.
 - **Lista com até 3 e fila:** foi a primeira versão. Em ações seguidas, ocupava a tela, e a mensagem mais
   recente podia chegar atrasada.
-- **No alto, no fim, por padrão:** foi a primeira versão. Na tela de exemplo (Exemplos/Equipe), cobria por
+- **No alto, no fim, por padrão:** foi a primeira versão. Na tela de exemplo da época, cobria por
   6 s a ação principal da página, que costuma ficar nesse canto.
 - **Todos somem:** quem lê devagar perderia a ação (WCAG 2.2.1).
 

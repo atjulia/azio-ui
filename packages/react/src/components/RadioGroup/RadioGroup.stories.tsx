@@ -36,3 +36,35 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = { args: { defaultValue: 'mensal' } };
 export const Invalid: Story = { args: { invalid: true, required: true } };
 export const Disabled: Story = { args: { disabled: true, defaultValue: 'anual' } };
+
+/** Opções com descrição: o cartão inteiro é clicável. */
+export const Cards: Story = { args: { variant: 'card', defaultValue: 'mensal' } };
+
+const options = (names: string[]) =>
+  names.map((name) => (
+    <Field key={name}>
+      <Radio value={name} />
+      <Label>{name}</Label>
+    </Field>
+  ));
+
+/** Opções curtas, que passam para a linha de baixo quando não cabem. */
+export const Chips: Story = {
+  args: { variant: 'chip', defaultValue: 'Estudos' },
+  render: (args) => (
+    <RadioGroup {...args}>
+      <Legend>Assunto</Legend>
+      {options(['Saúde', 'Estudos', 'Viagem', 'Finanças', 'Projeto pessoal'])}
+    </RadioGroup>
+  ),
+};
+
+/** De 2 a 4 opções curtas. Sem `Legend`, passe `aria-label`. */
+export const Segmented: Story = {
+  args: { variant: 'segmented', defaultValue: 'Lista', 'aria-label': 'Visualização' },
+  render: (args) => (
+    <RadioGroup {...args} style={{ maxInlineSize: '20rem' }}>
+      {options(['Lista', 'Quadro', 'Linha do tempo'])}
+    </RadioGroup>
+  ),
+};

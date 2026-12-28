@@ -1,0 +1,59 @@
+@layer azio.components {
+  /* Everything shares one cell, so the input keeps its own border, states and click area. */
+  .azio-input-group {
+    display: grid;
+    align-items: center;
+    min-inline-size: 0;
+    isolation: isolate;
+  }
+
+  .azio-input-group > * {
+    grid-area: 1 / 1;
+  }
+
+  .azio-input-group > svg {
+    z-index: 1;
+    margin-inline-start: var(--azio-space-3);
+    color: var(--azio-color-text-subtle);
+    /* A click on the icon reaches the input. */
+    pointer-events: none;
+  }
+
+  .azio-input-group > .azio-icon-button {
+    z-index: 1;
+    justify-self: end;
+    margin-inline-end: var(--azio-space-1);
+  }
+
+  .azio-input-group > svg ~ .azio-input {
+    padding-inline-start: var(--azio-space-10);
+  }
+
+  .azio-input-group:has(> .azio-icon-button) > .azio-input {
+    padding-inline-end: var(--azio-space-10);
+  }
+
+  .azio-input-group:has(> .azio-input[data-size='sm']) > .azio-icon-button {
+    --_height: var(--azio-space-6);
+  }
+
+  .azio-input-group:has(> .azio-input[data-size='lg']) > .azio-icon-button {
+    margin-inline-end: var(--azio-space-2);
+  }
+
+  .azio-input-group:has(> .azio-input[data-size='lg'] ~ .azio-icon-button) > .azio-input {
+    padding-inline-end: var(--azio-space-12);
+  }
+
+  /* The browser's own buttons would sit under ours. */
+  .azio-input-group:has(> .azio-icon-button) > .azio-input::-webkit-search-cancel-button,
+  .azio-input-group:has(> .azio-icon-button) > .azio-input::-ms-reveal {
+    display: none;
+  }
+
+  @media (forced-colors: active) {
+    .azio-input-group > svg {
+      color: CanvasText;
+    }
+  }
+}

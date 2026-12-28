@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { primitives } from '../src/primitives.ts';
 import { resolveTokens } from '../src/resolve.ts';
 import { themes } from '../src/semantic.ts';
-import { createThemeCss } from '../src/theme.ts';
+import { createThemeCss, findContrastIssues } from '../src/theme.ts';
+import type { ThemeOptions } from '../src/theme.ts';
 import type { ColorValue } from '../src/types.ts';
 
 const luminance = (hex: string) => {
@@ -66,7 +67,7 @@ describe('createThemeCss', () => {
 
   it('só declara o que foi pedido, com variáveis que existem', () => {
     expect(createThemeCss({})).toBe('');
-    expect(Object.keys(read(createThemeCss({ accent: '#6d28d9' })))).toEqual([
+    expect(Object.keys(read(createThemeCss({ accent: '#6d28d9' }))).sort()).toEqual([
       'bg-accent',
       'border-accent',
       'border-focus',
@@ -76,5 +77,69 @@ describe('createThemeCss', () => {
 
   it.each(['red', '#fff', '#7c3aed; } body { display: none', ''])('recusa %j', (value) => {
     expect(() => createThemeCss({ action: value })).toThrow(/#rrggbb/);
+  });
+});
+
+describe('createThemeCss with exact values', () => {
+  it('sets each theme on its own and keeps the default for the other', () => {
+    const css = createThemeCss({
+      light: { 'bg.canvas': '#f1f1f3', text: '#18181b' },
+      dark: { 'bg.canvas': '#09090b' },
+    });
+    expect(css).toContain('--azio-color-bg-canvas: light-dark(#f1f1f3, #09090b);');
+    expect(css).toContain('--azio-color-text: light-dark(#18181b, #fafafd);');
+  });
+
+  it('wins over the color derived from `action`', () => {
+    const css = read(
+      createThemeCss({ action: '#6d28d9', light: { 'bg.action.hover': '#111111' } }),
+    );
+    expect(css['bg-action']!.light).toBe('#6d28d9');
+    expect(css['bg-action-hover']!.light).toBe('#111111');
+  });
+
+  it('derives `accent` against the surfaces of the theme', () => {
+    const options = { accent: '#517cd9', light: { 'bg.canvas': '#c8c8d0' } } as const;
+    const css = read(createThemeCss(options));
+    expect(contrast(css['text-accent']!.light, '#c8c8d0')).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('sets fonts and radius', () => {
+    const css = createThemeCss({
+      font: { body: 'var(--font-geist), sans-serif', heading: "'Some Font'", headingWeight: 650 },
+      radius: { md: 10, lg: 0 },
+    });
+    expect(css).toContain('--azio-font-family-sans: var(--font-geist), sans-serif;');
+    expect(css).toContain("--azio-font-family-heading: 'Some Font';");
+    expect(css).toContain('--azio-font-weight-heading: 650;');
+    expect(css).toContain('--azio-radius-md: 0.625rem;');
+    expect(css).toContain('--azio-radius-lg: 0;');
+  });
+
+  it.each<[string, ThemeOptions]>([
+    ['a color', { light: { text: 'red' } }],
+    ['a color name', { dark: { 'bg.nope': '#000000' } as never }],
+    ['a font', { font: { body: 'x; } body { display: none' } }],
+    ['an open quote', { font: { heading: "'Geist" } }],
+    ['a radius', { radius: { md: Number.NaN } }],
+    ['a radius name', { radius: { xl: 1 } as never }],
+  ])('rejects %s that is not valid', (_, options) => {
+    expect(() => createThemeCss(options)).toThrow(/createThemeCss/);
+  });
+});
+
+describe('findContrastIssues', () => {
+  it('finds nothing in the default themes', () => {
+    expect(findContrastIssues({})).toEqual([]);
+  });
+
+  it('reports the pair, the theme and the ratio', () => {
+    expect(findContrastIssues({ light: { 'text.subtle': '#999999' } })).toContainEqual({
+      theme: 'light',
+      foreground: 'text.subtle',
+      background: 'bg.surface',
+      ratio: 2.84,
+      minimum: 4.5,
+    });
   });
 });

@@ -1,0 +1,21 @@
+@layer azio.components {
+  .azio-link {
+    border-radius: var(--azio-radius-sm);
+    color: var(--azio-color-text-accent);
+    /* Always underlined: color alone would not tell it apart from the text around it. */
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  @media (hover: hover) {
+    .azio-link:hover {
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  .azio-link:focus-visible {
+    outline: 2px solid var(--azio-color-border-focus);
+    outline-offset: 2px;
+  }
+}

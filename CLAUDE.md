@@ -42,14 +42,17 @@ arquitetura; decisão nova ou mudança de decisão vira ADR nova.
 - Imports relativos em `packages/react` usam extensão `.js`; em `packages/tokens`, `.ts`.
 - Todo componente tem teste de teclado/estados e `axeViolations(container)` vazio.
 - Novo token semântico de texto ou borda: adicione o par no teste de contraste
-  (`packages/tokens/test/tokens.test.ts`).
+  (`packages/tokens/src/contrast.ts`).
+- Temas: a identidade de um produto é um tema da aplicação, nunca o padrão do Azio (ADR 0028). Nome de token
+  semântico é API pública.
 - Cores da marca: `createThemeCss` (ADR 0024). Token novo de `action` ou `accent` entra nela e no teste.
 - Cor de categoria (ADR 0027): `color.text.category` e `color.bg.category`. Não indicam situação.
 - Ícones (ADR 0023): `lucide-react` só em stories e exemplos, nunca no código do pacote.
 - Mudança visível para quem usa os pacotes leva um arquivo em `.changeset/` (ADR 0026). Publicar é decisão
   da mantenedora: não publique sem pedido explícito.
 - Não adicione dependências sem justificar (e registrar em ADR quando for estrutural).
-- Docs e comentários em PT-BR; identificadores em inglês.
+- Código, comentários, testes e mensagens de erro em inglês. Docs, ADRs e textos das stories em PT-BR.
+  Arquivos antigos ainda têm comentários em português: traduza ao mexer neles.
 
 ## Verificação
 

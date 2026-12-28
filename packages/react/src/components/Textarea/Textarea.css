@@ -8,6 +8,14 @@
     resize: vertical;
   }
 
+  /* Grows with the text. `rows` stops working here, so the minimum height comes from CSS. */
+  @supports (field-sizing: content) {
+    .azio-textarea {
+      field-sizing: content;
+      min-block-size: calc(var(--_rows) * 1lh + 2 * var(--azio-space-2) + 2px);
+    }
+  }
+
   .azio-textarea:disabled {
     resize: none;
   }

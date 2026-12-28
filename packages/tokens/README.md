@@ -23,6 +23,27 @@ const css = createThemeCss({ action: '#7c3aed', accent: '#7c3aed' });
 `action` é o que a pessoa pode fazer, como o botão principal. `accent` é o que está selecionado, focado
 ou é link.
 
+## Um tema completo
+
+Também dá para definir as cores exatas de cada tema, as fontes e os raios:
+
+```ts
+import { createThemeCss, findContrastIssues } from '@azio-ui/tokens';
+import type { ThemeOptions } from '@azio-ui/tokens';
+
+const theme: ThemeOptions = {
+  light: { 'bg.canvas': '#f1f1f3', 'text.subtle': '#5d5d66' },
+  dark: { 'bg.canvas': '#09090b', 'text.subtle': '#a5a5ae' },
+  font: { body: 'Geist, sans-serif' },
+  radius: { md: 10 },
+};
+
+const css = createThemeCss(theme);
+findContrastIssues(theme); // pares que não passam no WCAG AA; vazio quando está tudo certo
+```
+
+Cores exatas não são ajustadas. Carregar as fontes é tarefa da aplicação.
+
 ## Só o CSS
 
 ```ts

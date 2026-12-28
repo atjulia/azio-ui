@@ -1,21 +1,22 @@
 'use client';
 
-import type { ComponentPropsWithRef } from 'react';
+import type { ComponentPropsWithRef, CSSProperties } from 'react';
 import { cx } from '../../utils/cx.js';
 import { useFieldControl } from '../Field/useFieldControl.js';
 import '../../styles/text-control.css';
 import './Textarea.css';
 
 export interface TextareaProps extends ComponentPropsWithRef<'textarea'> {
-  /** Estado inválido. Dentro de um `Field`, prefira `invalid` no Field. */
+  /** Inside a `Field`, prefer `invalid` on the Field. */
   invalid?: boolean;
 }
 
 /**
- * Campo de texto de várias linhas. Precisa de um nome acessível: use dentro de um `Field` com
- * `Label`, ou passe `aria-label`. A altura inicial vem de `rows`; a pessoa pode aumentá-la.
+ * A text field with several lines. It needs an accessible name: use it inside a `Field` with a
+ * `Label`, or pass `aria-label`. It starts at `rows` and grows with the text. To limit it, set
+ * `max-block-size`. Browsers without `field-sizing` keep the initial height and scroll.
  */
-export function Textarea({ rows = 3, className, ...props }: TextareaProps) {
+export function Textarea({ rows = 3, className, style, ...props }: TextareaProps) {
   const controlProps = useFieldControl(props);
 
   return (
@@ -23,6 +24,7 @@ export function Textarea({ rows = 3, className, ...props }: TextareaProps) {
       {...controlProps}
       rows={rows}
       className={cx('azio-text-control azio-textarea', className)}
+      style={{ '--_rows': rows, ...style } as CSSProperties}
     />
   );
 }

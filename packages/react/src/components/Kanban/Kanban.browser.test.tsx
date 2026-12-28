@@ -196,6 +196,33 @@ describe('Kanban no navegador', () => {
     }
   });
 
+  it('lets the application own the header, the footer and the width of a column', async () => {
+    const onAdd = vi.fn();
+    render(
+      <Kanban
+        label="Tasks"
+        columns={[{ id: 'a', title: 'To do', cards: [{ id: 'One' }] }]}
+        onChange={() => {}}
+        getCardLabel={({ id }) => id}
+        renderCard={({ id }) => id}
+        renderColumnHeader={({ cards }) => <b>{cards.length} of 5</b>}
+        renderColumnFooter={({ id }) => (
+          <button type="button" onClick={() => onAdd(id)}>
+            Add
+          </button>
+        )}
+        labels={labels}
+        style={{ '--azio-kanban-column-width': '30rem' } as React.CSSProperties}
+      />,
+    );
+    const region = screen.getByRole('region', { name: 'To do' });
+    expect(within(region).getByText('1 of 5')).toBeInTheDocument();
+    expect(within(region).queryByRole('heading')).toBeNull();
+    expect(region.getBoundingClientRect().width).toBeCloseTo(480, 0);
+    await userEvent.click(within(region).getByRole('button', { name: 'Add' }));
+    expect(onAdd).toHaveBeenCalledWith('a');
+  });
+
   it('em tela estreita, só o quadro rola na horizontal', async () => {
     await page.viewport(360, 500);
     const { container } = render(<Example />);

@@ -20,8 +20,9 @@
 
   .azio-kanban-card-title {
     margin: 0;
+    font-family: var(--azio-font-family-heading);
     font-size: var(--azio-font-size-md);
-    font-weight: var(--azio-font-weight-bold);
+    font-weight: var(--azio-font-weight-heading);
     line-height: var(--azio-font-line-height-tight);
   }
 

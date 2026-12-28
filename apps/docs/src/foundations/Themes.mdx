@@ -30,16 +30,47 @@ no botão, e um amarelo recebe texto preto.
 A função pode rodar no navegador, com uma cor escolhida por quem usa a aplicação. Só aceita `#rrggbb` e
 lança um erro com qualquer outro valor.
 
-## Ajuste fino
+## Um tema completo
 
-Qualquer token semântico pode ser trocado em CSS. Nesse caso, o contraste e os dois temas ficam por sua
-conta:
+Para controlar tudo, passe também as cores exatas de cada tema, as fontes e os raios. O que você não
+informar continua com o padrão do Azio:
+
+```tsx
+createThemeCss({
+  action: '#18181b',
+  light: { 'bg.canvas': '#f1f1f3', 'text.subtle': '#5d5d66' },
+  dark: { 'bg.canvas': '#09090b', 'text.subtle': '#a5a5ae' },
+  font: {
+    body: 'Geist, sans-serif',
+    heading: "'Bricolage Grotesque', sans-serif",
+    headingWeight: 650,
+  },
+  radius: { sm: 8, md: 10, lg: 14 },
+});
+```
+
+O editor completa os nomes das cores. As cores exatas vencem as que saem de `action` e `accent`. As fontes
+precisam ser carregadas pela aplicação.
+
+No exemplo **Tema completo**, na barra lateral, as cores, as fontes e os raios são outros.
+
+## Confira o contraste
+
+Cores exatas não são ajustadas. `findContrastIssues` recebe o mesmo tema e devolve os pares que não passam
+no WCAG AA. Ponha em um teste da sua aplicação:
+
+```ts
+import { findContrastIssues } from '@azio-ui/tokens';
+
+expect(findContrastIssues(theme)).toEqual([]);
+```
+
+## Outros tokens
+
+Espaço, tamanhos de texto e sombras podem ser trocados em CSS:
 
 ```css
 :root {
-  --azio-font-family-sans: 'Inter', sans-serif;
-  --azio-radius-md: 0.5rem;
+  --azio-font-size-sm: 0.9375rem;
 }
 ```
-
-As cores de sucesso, atenção e perigo não entram na função, porque carregam significado.

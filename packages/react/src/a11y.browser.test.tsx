@@ -22,13 +22,16 @@ import {
   FieldDescription,
   FieldError,
   Fieldset,
+  IconButton,
   Input,
+  InputGroup,
   Kanban,
   KanbanCard,
   KanbanCardHeader,
   KanbanCardRow,
   KanbanCardTitle,
   Label,
+  Link,
   Legend,
   Menu,
   MenuItem,
@@ -62,6 +65,29 @@ function Gallery() {
         </Alert>
       ))}
       <Spinner label="Carregando" />
+      <p>
+        See the <Link href="#help">help</Link> page.
+      </p>
+      <InputGroup>
+        <svg width="16" height="16" aria-hidden="true" />
+        <Input aria-label="Search with clear" />
+        <IconButton size="sm" label="Clear">
+          <svg width="16" height="16" aria-hidden="true" />
+        </IconButton>
+      </InputGroup>
+      {(['card', 'chip', 'segmented'] as const).map((variant) => (
+        <RadioGroup key={variant} variant={variant} defaultValue="a">
+          <Legend>{variant}</Legend>
+          {['a', 'b'].map((value) => (
+            <Field key={value}>
+              <Radio value={value} />
+              <Label>
+                {variant} {value}
+              </Label>
+            </Field>
+          ))}
+        </RadioGroup>
+      ))}
       <Accordion>
         <AccordionItem open>
           <AccordionTitle>Aberto</AccordionTitle>

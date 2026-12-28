@@ -32,6 +32,8 @@ crie uma nova que a substitua e marque a antiga como `Substituída por ADR-NNNN`
 | [0025](0025-kanban.md)                        | Kanban com arrastar nativo e menu                   | Aceita |
 | [0026](0026-licenca-e-versoes.md)             | Licença MIT, Changesets e publicação aprovada à mão | Aceita |
 | [0027](0027-cartao-do-kanban.md)              | Peças do cartão do Kanban e cores de categoria      | Aceita |
+| [0028](0028-temas-da-aplicacao.md)            | Tema completo definido pela aplicação               | Aceita |
+| [0029](0029-formularios-fase-1.md)            | Escolhas em cartões, campos com ícone e links       | Aceita |
 
 ## Modelo
 

@@ -6,6 +6,7 @@ import {
   Heart,
   MessageSquareText,
   Mountain,
+  Plus,
   WalletCards,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
@@ -358,3 +359,59 @@ function MixedBoard() {
 
 /** As mesmas peças em outros assuntos, misturadas com `Badge`, `Button` e texto comum. */
 export const Slots: Story = { render: () => <MixedBoard /> };
+
+function CustomizedBoard() {
+  const [columns, setColumns] = useState(TASKS);
+  return (
+    <Kanban
+      label="Tarefas da equipe"
+      columns={columns}
+      onChange={setColumns}
+      getCardLabel={(task) => task.title}
+      renderCard={(task) => (
+        <KanbanCard>
+          <KanbanCardTitle>{task.title}</KanbanCardTitle>
+        </KanbanCard>
+      )}
+      renderColumnHeader={(column) => (
+        <>
+          <h3 style={{ margin: 0, fontSize: 'inherit' }}>{column.title}</h3>
+          <span style={{ marginInlineStart: 'auto' }}>
+            <Badge variant={column.id === 'done' ? 'success' : 'neutral'}>
+              {column.cards.length} de 5
+            </Badge>
+          </span>
+        </>
+      )}
+      renderColumnFooter={(column) => (
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={() =>
+            setColumns((current) =>
+              current.map((other) =>
+                other.id === column.id
+                  ? {
+                      ...other,
+                      cards: [
+                        ...other.cards,
+                        { id: crypto.randomUUID(), title: 'Nova tarefa', owner: 'Você' },
+                      ],
+                    }
+                  : other,
+              ),
+            )
+          }
+        >
+          <Plus />
+          Adicionar em {column.title}
+        </Button>
+      )}
+      labels={LABELS}
+      style={{ '--azio-kanban-column-width': '18rem' } as React.CSSProperties}
+    />
+  );
+}
+
+/** `renderColumnHeader`, `renderColumnFooter` e largura das colunas definidos pela aplicação. */
+export const Customized: Story = { render: () => <CustomizedBoard /> };

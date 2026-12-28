@@ -81,8 +81,9 @@
 
   .azio-dialog-title {
     margin: 0;
+    font-family: var(--azio-font-family-heading);
     font-size: var(--azio-font-size-lg);
-    font-weight: var(--azio-font-weight-semibold);
+    font-weight: var(--azio-font-weight-heading);
     line-height: var(--azio-font-line-height-tight);
   }
 

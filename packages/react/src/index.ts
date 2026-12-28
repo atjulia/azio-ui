@@ -55,8 +55,14 @@ export type {
 export { Fieldset, Legend } from './components/Fieldset/index.js';
 export type { FieldsetProps, LegendProps } from './components/Fieldset/index.js';
 
+export { IconButton } from './components/IconButton/index.js';
+export type { IconButtonProps } from './components/IconButton/index.js';
+
 export { Input } from './components/Input/index.js';
 export type { InputProps, InputSize, InputType } from './components/Input/index.js';
+
+export { InputGroup } from './components/InputGroup/index.js';
+export type { InputGroupProps } from './components/InputGroup/index.js';
 
 export {
   Kanban,
@@ -81,6 +87,9 @@ export type {
 export { Label } from './components/Label/index.js';
 export type { LabelProps } from './components/Label/index.js';
 
+export { Link } from './components/Link/index.js';
+export type { LinkProps } from './components/Link/index.js';
+
 export { Menu, MenuItem, MenuList, MenuSeparator, MenuTrigger } from './components/Menu/index.js';
 export type {
   MenuItemProps,
@@ -91,7 +100,11 @@ export type {
 } from './components/Menu/index.js';
 
 export { Radio, RadioGroup } from './components/RadioGroup/index.js';
-export type { RadioGroupProps, RadioProps } from './components/RadioGroup/index.js';
+export type {
+  RadioGroupProps,
+  RadioGroupVariant,
+  RadioProps,
+} from './components/RadioGroup/index.js';
 
 export { Select } from './components/Select/index.js';
 export type { SelectProps, SelectSize } from './components/Select/index.js';

@@ -193,6 +193,8 @@ export const primitives = {
         ],
         $type: 'fontFamily',
       },
+      /** Titles of dialogs and cards. Follows `sans` until a theme changes it. */
+      heading: { $value: '{font.family.sans}', $type: 'fontFamily' },
       mono: {
         $value: [
           'ui-monospace',
@@ -220,6 +222,7 @@ export const primitives = {
       medium: { $value: 500, $type: 'fontWeight' },
       semibold: { $value: 600, $type: 'fontWeight' },
       bold: { $value: 700, $type: 'fontWeight' },
+      heading: { $value: 600, $type: 'fontWeight' },
     },
     lineHeight: {
       tight: { $value: 1.25, $type: 'number' },

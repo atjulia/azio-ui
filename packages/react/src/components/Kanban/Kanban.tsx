@@ -17,8 +17,8 @@ export interface KanbanLabels {
   moveDown: string;
   /** Lido pelo leitor de tela depois de mover, como "Revisar contrato: Concluído, 1 de 3". */
   moved: (result: { card: string; column: string; position: number; total: number }) => string;
-  /** Texto de uma coluna sem cartões. */
-  empty: string;
+  /** Shown in a column with no cards. */
+  empty: ReactNode;
 }
 
 export type KanbanVariant = 'contained' | 'plain';
@@ -37,6 +37,13 @@ export interface KanbanProps<Card extends { id: string }> extends Omit<
   getCardLabel: (card: Card) => string;
   renderCard: (card: Card) => ReactNode;
   labels: KanbanLabels;
+  /**
+   * Replaces the title and the count of a column. The column is still announced by its `title`; keep
+   * a heading here if people navigate the page by headings.
+   */
+  renderColumnHeader?: (column: KanbanColumn<Card>) => ReactNode;
+  /** Goes after the cards and stays in view when the column scrolls, such as an "Add" button. */
+  renderColumnFooter?: (column: KanbanColumn<Card>) => ReactNode;
   /** `plain` tira a moldura das colunas: os cartões ficam direto sobre a página. */
   variant?: KanbanVariant;
   /** Nível do título das colunas na página. */
@@ -55,6 +62,9 @@ interface DropTarget {
  *
  * É controlado: guarde as colunas no estado e atualize em `onChange`. Para uma lista sem etapas, use
  * uma lista comum.
+ *
+ * To customize it: `renderColumnHeader`, `renderColumnFooter`, `variant`, the tokens of your theme and
+ * the `--azio-kanban-column-width` CSS variable.
  *
  * Em `renderCard`, use `KanbanCard` para o visual pronto, ou o seu próprio conteúdo.
  *
@@ -76,6 +86,8 @@ export function Kanban<Card extends { id: string }>({
   getCardLabel,
   renderCard,
   labels,
+  renderColumnHeader,
+  renderColumnFooter,
   variant = 'contained',
   headingLevel = 3,
   className,
@@ -177,7 +189,9 @@ export function Kanban<Card extends { id: string }>({
           return (
             <section
               key={column.id}
-              aria-labelledby={titleId}
+              {...(renderColumnHeader
+                ? { 'aria-label': column.title }
+                : { 'aria-labelledby': titleId })}
               className="azio-kanban__column"
               data-over={isTarget || undefined}
               onDragOver={(event) => handleDragOver(event, column.id)}
@@ -191,14 +205,20 @@ export function Kanban<Card extends { id: string }>({
               }}
             >
               <header className="azio-kanban__header">
-                <Heading id={titleId} className="azio-kanban__title">
-                  {column.title}
-                </Heading>
-                <span className="azio-kanban__count">{column.cards.length}</span>
+                {renderColumnHeader ? (
+                  renderColumnHeader(column)
+                ) : (
+                  <>
+                    <Heading id={titleId} className="azio-kanban__title">
+                      {column.title}
+                    </Heading>
+                    <span className="azio-kanban__count">{column.cards.length}</span>
+                  </>
+                )}
               </header>
 
               {column.cards.length === 0 ? (
-                <p className="azio-kanban__empty">{labels.empty}</p>
+                <div className="azio-kanban__empty">{labels.empty}</div>
               ) : (
                 // `role`: sem marcadores, o Safari deixa de tratar como lista.
                 // eslint-disable-next-line jsx-a11y/no-redundant-roles
@@ -292,6 +312,9 @@ export function Kanban<Card extends { id: string }>({
                     );
                   })}
                 </ul>
+              )}
+              {renderColumnFooter && (
+                <div className="azio-kanban__footer">{renderColumnFooter(column)}</div>
               )}
             </section>
           );

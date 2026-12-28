@@ -19,6 +19,8 @@ interface RadioGroupContextValue {
 
 const RadioGroupContext = createContext<RadioGroupContextValue | null>(null);
 
+export type RadioGroupVariant = 'list' | 'card' | 'chip' | 'segmented';
+
 export interface RadioGroupProps extends Omit<FieldsetProps, 'name' | 'role' | 'defaultValue'> {
   /** Nome no envio do formulário. Opcional: sem ele, um nome único é gerado. */
   name?: string;
@@ -27,6 +29,14 @@ export interface RadioGroupProps extends Omit<FieldsetProps, 'name' | 'role' | '
   /** Valor inicial (não controlado). */
   defaultValue?: string;
   onValueChange?: (value: string) => void;
+  /**
+   * How the options look. The behavior is the same in all of them.
+   * - `list`: one per line, for most forms.
+   * - `card`: bordered, for options with a description.
+   * - `chip`: short options that wrap.
+   * - `segmented`: 2 to 4 short options side by side, such as a view switch.
+   */
+  variant?: RadioGroupVariant;
   /** Exige a escolha de uma opção. O `Legend` mostra o indicador. */
   required?: boolean;
 }
@@ -52,6 +62,9 @@ export function RadioGroup({
   onValueChange,
   required = false,
   invalid = false,
+  variant = 'list',
+  onKeyDown,
+  onPointerDown,
   ...props
 }: RadioGroupProps) {
   const generatedName = useId();
@@ -66,6 +79,16 @@ export function RadioGroup({
       <FieldsetRoot
         {...props}
         role="radiogroup"
+        data-variant={variant}
+        // In Safari, a radio reached with the arrow keys does not match `:focus-visible`.
+        onKeyDown={(event) => {
+          event.currentTarget.dataset['keyboard'] = '';
+          onKeyDown?.(event);
+        }}
+        onPointerDown={(event) => {
+          delete event.currentTarget.dataset['keyboard'];
+          onPointerDown?.(event);
+        }}
         required={required}
         invalid={invalid}
         aria-required={required || undefined}

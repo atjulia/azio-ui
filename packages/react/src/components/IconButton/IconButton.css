@@ -1,0 +1,7 @@
+@layer azio.components {
+  .azio-button.azio-icon-button {
+    flex: none;
+    inline-size: var(--_height);
+    padding: 0;
+  }
+}

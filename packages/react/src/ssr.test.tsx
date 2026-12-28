@@ -23,13 +23,16 @@ const {
   FieldDescription,
   FieldError,
   Fieldset,
+  IconButton,
   Input,
+  InputGroup,
   Kanban,
   KanbanCard,
   KanbanCardHeader,
   KanbanCardRow,
   KanbanCardTitle,
   Label,
+  Link,
   Legend,
   Menu,
   MenuItem,
@@ -84,6 +87,13 @@ const examples: Record<string, React.ReactElement> = {
       submitCount={1}
     />
   ),
+  IconButton: <IconButton label="Close" />,
+  InputGroup: (
+    <InputGroup>
+      <Input aria-label="Search" />
+    </InputGroup>
+  ),
+  Link: <Link href="/help">Help</Link>,
   Field: (
     <Field invalid required>
       <Label>Nome</Label>

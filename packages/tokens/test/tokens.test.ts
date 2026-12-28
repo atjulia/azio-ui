@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { contrastPairs } from '../src/contrast.ts';
 import { cssValue, cssVarName } from '../src/css.ts';
 import { primitives } from '../src/primitives.ts';
 import { flatten, resolveTokens, resolveValue } from '../src/resolve.ts';
@@ -87,7 +88,7 @@ describe('saída CSS', () => {
 /**
  * Acessibilidade como requisito: os pares de cor que os componentes usam juntos precisam
  * passar no WCAG 2.2 AA em todos os temas. Ao criar um token semântico novo de texto ou
- * borda, adicione o par aqui.
+ * borda, adicione o par em `src/contrast.ts`.
  */
 describe('contraste WCAG AA', () => {
   const luminance = (hex: string) => {
@@ -103,60 +104,21 @@ describe('contraste WCAG AA', () => {
     return (high! + 0.05) / (low! + 0.05);
   };
 
-  const TEXT = 4.5; // texto normal
-  const NON_TEXT = 3; // bordas de controles, indicador de foco (WCAG 1.4.11)
-
-  type Pair = [foreground: string, background: string, minimum: number];
-
-  /** Tudo que fica sobre a página precisa passar em todas as superfícies. */
-  const onSurfaces = (foreground: string, minimum: number): Pair[] =>
-    ['canvas', 'surface', 'subtle', 'floating'].map((bg) => [
-      foreground,
-      `color.bg.${bg}`,
-      minimum,
-    ]);
-
-  /** Texto sobre um preenchimento, em repouso, hover e pressionado. */
-  const onFill = (foreground: string, background: string): Pair[] =>
-    ['default', 'hover', 'active'].map((state) => [foreground, `${background}.${state}`, TEXT]);
-
-  const pairs: Pair[] = [
-    ...onSurfaces('color.text.default', TEXT),
-    ...onSurfaces('color.text.subtle', TEXT),
-    ...onSurfaces('color.text.accent', TEXT),
-    ...onSurfaces('color.text.danger', TEXT),
-    ...onSurfaces('color.text.success', TEXT),
-    ...onSurfaces('color.text.warning', TEXT),
-    ...Object.keys(themes.light.color.text.category).flatMap((name) => [
-      ...onSurfaces(`color.text.category.${name}`, TEXT),
-      ...onSurfaces(`color.bg.category.${name}`, NON_TEXT),
-    ]),
-    ...onSurfaces('color.border.strong', NON_TEXT),
-    ...onSurfaces('color.border.danger', NON_TEXT),
-    ...onSurfaces('color.border.accent', NON_TEXT),
-    ...onSurfaces('color.border.focus', NON_TEXT),
-    ...onFill('color.text.onAction', 'color.bg.action'),
-    ...onFill('color.text.default', 'color.bg.neutral'),
-    ...onFill('color.text.onDanger', 'color.bg.danger'),
-    // Título do ErrorSummary.
-    ...onFill('color.text.default', 'color.bg.danger'),
-    // Fundos de status, com o destaque e com o texto comum do Alert.
-    ['color.text.onSuccess', 'color.bg.success', TEXT],
-    ['color.text.default', 'color.bg.success', TEXT],
-    ['color.text.onWarning', 'color.bg.warning', TEXT],
-    ['color.text.default', 'color.bg.warning', TEXT],
-    ['color.text.onInverse', 'color.bg.inverse', TEXT],
-    // A marca de Checkbox, Radio e Switch.
-    ['color.text.onAccent', 'color.bg.accent', NON_TEXT],
-  ];
-
   for (const name of themeNames) {
     const values = resolveTokens(themes[name], primitives);
-    const hexOf = (path: string) => (values[path] as ColorValue).hex;
+    const hexOf = (path: string) => (values[`color.${path}`] as ColorValue).hex;
 
-    it.each(pairs)(`[${name}] %s sobre %s ≥ %d:1`, (foreground, background, minimum) => {
+    it.each(contrastPairs)(`[${name}] %s sobre %s ≥ %d:1`, (foreground, background, minimum) => {
       const ratio = contrast(hexOf(foreground), hexOf(background));
       expect(ratio).toBeGreaterThanOrEqual(minimum);
     });
   }
+
+  it('every category has its pairs', () => {
+    const covered = new Set(contrastPairs.map(([foreground]) => foreground));
+    for (const name of Object.keys(themes.light.color.text.category)) {
+      expect(covered).toContain(`text.category.${name}`);
+      expect(covered).toContain(`bg.category.${name}`);
+    }
+  });
 });
