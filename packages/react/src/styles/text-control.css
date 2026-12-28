@@ -42,6 +42,13 @@
     --_font-size: var(--azio-font-size-md);
   }
 
+  /* No toque, 16 px em todos os tamanhos: com menos, o Safari do iPhone amplia a página ao focar. */
+  @media (pointer: coarse) {
+    .azio-text-control {
+      font-size: var(--azio-font-size-md);
+    }
+  }
+
   .azio-text-control::placeholder {
     color: var(--azio-color-text-subtle);
     opacity: 1;
