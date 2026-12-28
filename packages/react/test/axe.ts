@@ -2,14 +2,14 @@ import axe from 'axe-core';
 import { animationsSettled } from './motion.js';
 
 /**
- * Roda o axe-core num container e devolve as violações, num formato legível no diff do
- * teste. Uso: `expect(await axeViolations(container)).toEqual([])`.
+ * Runs axe-core on a container and returns the violations, in a format that reads well in the test
+ * diff. Usage: `expect(await axeViolations(container)).toEqual([])`.
  *
- * Contraste de cor não é verificável no jsdom (não há layout). Ative `contrast` só nos testes
- * de navegador.
+ * Color contrast cannot be checked in jsdom (there is no layout). Turn `contrast` on only in
+ * browser tests.
  */
 export async function axeViolations(container: Element, { contrast = false } = {}) {
-  // Durante uma entrada, a opacidade parcial muda o contraste.
+  // During an entrance, partial opacity changes the contrast.
   if (contrast) await animationsSettled();
 
   const results = await axe.run(container, {

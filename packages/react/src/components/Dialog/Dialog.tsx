@@ -30,7 +30,7 @@ const DialogContext = createContext<DialogContextValue | null>(null);
 
 function useDialogContext(component: string): DialogContextValue {
   const context = useContext(DialogContext);
-  if (!context) throw new Error(`${component} precisa estar dentro de um Dialog.`);
+  if (!context) throw new Error(`${component} must be inside a Dialog.`);
   return context;
 }
 
@@ -38,40 +38,40 @@ export type DialogSize = 'sm' | 'md' | 'lg';
 
 export interface DialogProps extends ComponentPropsWithRef<'dialog'> {
   /**
-   * Abre o diálogo como modal (controlado). Atualize o estado em `onClose`. Sem esta prop, o
-   * estado fica no DOM: abra com `ref.current.showModal()`.
+   * Opens the dialog as a modal (controlled). Update the state in `onClose`. Without this prop,
+   * the state lives in the DOM: open it with `ref.current.showModal()`.
    */
   open?: boolean;
   /**
-   * Chamado depois que o diálogo fecha por ação da pessoa: Esc, `DialogClose`, clique no fundo
-   * ou `<form method="dialog">`. No modo controlado, precisa levar `open` para `false`.
+   * Called after the user closes the dialog: Esc, `DialogClose`, a click on the backdrop or
+   * `<form method="dialog">`. In controlled mode, it has to set `open` to `false`.
    */
   onClose?: ComponentPropsWithRef<'dialog'>['onClose'];
   /**
-   * O que fecha o diálogo além dos botões.
-   * - `closerequest` (padrão): Esc, ou o gesto de voltar no celular.
-   * - `any`: também o clique no fundo. Evite em formulários: perde-se o que foi digitado.
-   * - `none`: só os botões. Use quando a decisão é obrigatória, e ofereça sempre uma saída.
+   * What closes the dialog besides the buttons.
+   * - `closerequest` (default): Esc, or the back gesture on a phone.
+   * - `any`: also a click on the backdrop. Avoid it in forms: what was typed is lost.
+   * - `none`: only the buttons. Use it when a decision is required, and always offer a way out.
    */
   closedby?: 'any' | 'closerequest' | 'none';
-  /** Largura máxima. Em telas menores, ocupa a largura disponível. */
+  /** Maximum width. On smaller screens, it takes the available width. */
   size?: DialogSize;
 }
 
 /**
- * Janela modal: interrompe a tarefa para uma decisão ou uma entrada curta. Usa o `<dialog>`
- * nativo, que prende o foco, bloqueia a página ao fundo e devolve o foco ao fechar.
+ * A modal window: it interrupts the task for a decision or a short input. It uses the native
+ * `<dialog>`, which traps the focus, blocks the page behind it and returns the focus on close.
  *
- * O foco inicial vai para o primeiro elemento focável. Em ações destrutivas, coloque o botão
- * de cancelar primeiro. Para confirmações urgentes, use `role="alertdialog"`.
+ * The initial focus goes to the first focusable element. In destructive actions, put the cancel
+ * button first. For urgent confirmations, use `role="alertdialog"`.
  *
  * ```tsx
  * <Dialog open={open} onClose={() => setOpen(false)}>
- *   <DialogTitle>Excluir projeto?</DialogTitle>
- *   <DialogDescription>Esta ação não pode ser desfeita.</DialogDescription>
+ *   <DialogTitle>Delete project?</DialogTitle>
+ *   <DialogDescription>This action cannot be undone.</DialogDescription>
  *   <DialogActions>
- *     <DialogClose>Cancelar</DialogClose>
- *     <Button variant="danger" onClick={handleDelete}>Excluir</Button>
+ *     <DialogClose>Cancel</DialogClose>
+ *     <Button variant="danger" onClick={handleDelete}>Delete</Button>
  *   </DialogActions>
  * </Dialog>
  * ```
@@ -92,7 +92,7 @@ export function Dialog({
   useImperativeHandle(ref, () => dialogRef.current!, []);
   useClosedByFallback(dialogRef, closedby);
 
-  // `open` não vai para o atributo: `<dialog open>` abre sem ser modal.
+  // `open` does not go to the attribute: `<dialog open>` opens without being modal.
   useLayoutEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog || open === undefined || open === dialog.open) return;
@@ -100,7 +100,7 @@ export function Dialog({
     else dialog.close();
   }, [open]);
 
-  // Se for desmontado aberto, fechar antes devolve o foco a quem abriu.
+  // If it unmounts while open, closing it first returns the focus to the opener.
   useLayoutEffect(() => {
     const dialog = dialogRef.current;
     return () => dialog?.close();
@@ -131,18 +131,18 @@ export function Dialog({
         aria-labelledby={ariaLabelledBy ?? (hasTitle ? titleId : undefined)}
         aria-describedby={cx(ariaDescribedBy, hasDescription && descriptionId) || undefined}
         onClose={(event) => {
-          // O React propaga `close` de um diálogo aninhado; o pai não deve reagir.
+          // React propagates `close` from a nested dialog; the parent must not react.
           if (event.target !== event.currentTarget) return;
-          // Fechado pela aplicação (`open` virou `false`), ou já reaberto quando o evento,
-          // que é assíncrono, chegou (acontece no StrictMode): não foi ação da pessoa.
+          // Closed by the application (`open` became `false`), or already reopened when the event,
+          // which is async, arrived (it happens in StrictMode): the user did not do it.
           if (open === false || event.currentTarget.open) return;
           onClose?.(event);
         }}
         onFocus={(event) => {
           onFocus?.(event);
-          // O Safari não rola até um campo coberto pelo rodapé fixo (ver `scroll-margin` no CSS).
-          // Só no foco visível: rolar no clique tiraria o alvo de baixo do cursor. O jsdom não
-          // tem `scrollIntoView`.
+          // Safari does not scroll to a field covered by the sticky footer (see `scroll-margin` in
+          // the CSS). Only on visible focus: scrolling on click would move the target from under
+          // the cursor. jsdom has no `scrollIntoView`.
           if (event.target !== event.currentTarget && event.target.matches(':focus-visible')) {
             event.target.scrollIntoView?.({ block: 'nearest' });
           }
@@ -156,7 +156,7 @@ export function Dialog({
 
 export type DialogTitleProps = ComponentPropsWithRef<'h2'>;
 
-/** Título do diálogo e seu nome acessível. Sem ele, passe `aria-label` ao `Dialog`. */
+/** The title of the dialog and its accessible name. Without it, pass `aria-label` to `Dialog`. */
 export function DialogTitle({ className, children, ...props }: DialogTitleProps) {
   const { titleId, setHasTitle } = useDialogContext('DialogTitle');
   useRegister(setHasTitle);
@@ -170,7 +170,7 @@ export function DialogTitle({ className, children, ...props }: DialogTitleProps)
 
 export type DialogDescriptionProps = ComponentPropsWithRef<'p'>;
 
-/** Texto lido junto com o título quando o diálogo abre. Mantenha curto. */
+/** Text read along with the title when the dialog opens. Keep it short. */
 export function DialogDescription({ className, ...props }: DialogDescriptionProps) {
   const { descriptionId, setHasDescription } = useDialogContext('DialogDescription');
   useRegister(setHasDescription);
@@ -180,14 +180,14 @@ export function DialogDescription({ className, ...props }: DialogDescriptionProp
 
 export type DialogActionsProps = ComponentPropsWithRef<'div'>;
 
-/** Botões do diálogo, alinhados ao fim. */
+/** The buttons of the dialog, aligned to the end. */
 export function DialogActions({ className, ...props }: DialogActionsProps) {
   return <div {...props} className={cx('azio-dialog-actions', className)} />;
 }
 
 export type DialogCloseProps = ButtonProps;
 
-/** Botão que fecha o diálogo. `event.preventDefault()` no `onClick` impede o fechamento. */
+/** A button that closes the dialog. `event.preventDefault()` in `onClick` keeps it open. */
 export function DialogClose({ variant = 'secondary', onClick, ...props }: DialogCloseProps) {
   const { close } = useDialogContext('DialogClose');
 

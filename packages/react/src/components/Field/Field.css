@@ -6,7 +6,7 @@
     min-inline-size: 0;
   }
 
-  /* Controle na primeira coluna; rótulo, descrição e erro na segunda. */
+  /* Control in the first column; label, description and error in the second. */
   .azio-field[data-orientation='horizontal'] {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
@@ -23,7 +23,7 @@
     grid-column: 1;
   }
 
-  /* Primeira linha do rótulo com a mesma altura do controle. */
+  /* First line of the label with the same height as the control. */
   .azio-field[data-orientation='horizontal'] > .azio-label {
     line-height: var(--azio-space-5);
   }

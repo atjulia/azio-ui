@@ -8,14 +8,14 @@ import type { FloatingSide } from '../../utils/trackPosition.js';
 import '../../styles/floating.css';
 import './Tooltip.css';
 
-/** Espera antes de mostrar no hover, para não piscar quando o ponteiro só passa. */
+/** Wait before showing on hover, to avoid a flash when the pointer is only passing by. */
 const SHOW_DELAY = 150;
-/** Tempo para o ponteiro atravessar do elemento até o tooltip (WCAG 1.4.13). */
+/** Time for the pointer to cross from the element to the tooltip (WCAG 1.4.13). */
 const HIDE_DELAY = 150;
-/** Depois de um tooltip, o próximo abre sem espera durante este tempo. */
+/** After a tooltip, the next one opens without waiting during this time. */
 const SKIP_DELAY = 300;
 
-/** Só um tooltip fica aberto por vez na página. */
+/** Only one tooltip is open at a time on the page. */
 let hideCurrent: (() => void) | null = null;
 let lastHiddenAt = -Infinity;
 
@@ -28,21 +28,21 @@ export interface TooltipProps extends Omit<
   ComponentPropsWithRef<'span'>,
   'content' | 'children' | 'id' | 'role' | 'popover'
 > {
-  /** Texto curto. Nada interativo: o tooltip não recebe foco. */
+  /** Short text. Nothing interactive: the tooltip does not get focus. */
   content: ReactNode;
-  /** Um único elemento focável, que repasse as props recebidas ao DOM. */
+  /** A single focusable element that passes the props it receives on to the DOM. */
   children: ReactElement<TriggerProps>;
   /**
-   * O que o texto é para o leitor de tela.
-   * - `description` (padrão): complementa o nome do elemento.
-   * - `label`: é o próprio nome. Use em botões só com ícone, no lugar de `aria-label`.
+   * What the text is to the screen reader.
+   * - `description` (default): adds to the name of the element.
+   * - `label`: it is the name itself. Use it on icon-only buttons, instead of `aria-label`.
    */
   type?: 'description' | 'label';
-  /** Lado preferido. Vai para o oposto quando não cabe. */
+  /** Preferred side. Goes to the opposite one when it does not fit. */
   side?: FloatingSide;
 }
 
-/** Abre e fecha um tooltip, com as esperas. Fora do React: nada disso muda a renderização. */
+/** Opens and closes a tooltip, with the waits. Outside React: none of this changes the rendering. */
 function createController() {
   let timer: ReturnType<typeof setTimeout> | undefined;
   let close: (() => void) | null = null;
@@ -55,15 +55,15 @@ function createController() {
   const show = (trigger: HTMLElement, tooltip: HTMLElement | null) => {
     clearTimeout(timer);
     if (close || !tooltip || !trigger.isConnected) return;
-    // O tooltip cobriria o menu. E, ao fechar o menu, o navegador devolve o foco ao botão antes de
-    // terminar: abrir outro popover nesse instante é um erro.
+    // The tooltip would cover the menu. And, when the menu closes, the browser returns the focus to the
+    // button before finishing: opening another popover at that moment is an error.
     if (trigger.matches('[aria-haspopup][aria-expanded="true"]')) return;
 
     hideCurrent?.();
     tooltip.showPopover({ source: trigger });
     const stopTracking = trackPosition(tooltip, trigger);
 
-    // Na captura e cancelado: dentro de um Dialog, o primeiro Esc fecha só o tooltip.
+    // In the capture phase and canceled: inside a Dialog, the first Esc closes only the tooltip.
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return;
       event.preventDefault();
@@ -101,12 +101,12 @@ function createController() {
 }
 
 /**
- * Texto de apoio que aparece no hover e no foco do teclado. Não aparece no toque: nunca ponha nele
- * algo que a pessoa precise para concluir a tarefa. Botões com `disabled` não o mostram, porque
- * não recebem foco nem eventos.
+ * Supporting text that appears on hover and on keyboard focus. It does not appear on touch: never put
+ * in it something people need to complete the task. Buttons with `disabled` do not show it, because
+ * they get no focus or events.
  *
  * ```tsx
- * <Tooltip content="Copiar link" type="label">
+ * <Tooltip content="Copy link" type="label">
  *   <Button variant="ghost"><CopyIcon /></Button>
  * </Tooltip>
  * ```
@@ -124,7 +124,7 @@ export function Tooltip({
 }: TooltipProps) {
   const id = `azio-tooltip-${useId()}`;
   const [controller] = useState(createController);
-  // Em estado, e não em ref, porque os eventos vão para outro elemento via `cloneElement`.
+  // In state, not in a ref, because the events go to another element through `cloneElement`.
   const [tooltip, setTooltip] = useState<HTMLSpanElement | null>(null);
   useImperativeHandle(ref, () => tooltip!, [tooltip]);
   useEffect(() => controller.hide, [controller]);
@@ -140,7 +140,7 @@ export function Tooltip({
     },
     onPointerLeave: (event) => {
       own.onPointerLeave?.(event);
-      // Quem chegou pelo teclado continua vendo o texto enquanto o foco estiver ali.
+      // People who got here by keyboard keep seeing the text while the focus is there.
       if (!event.currentTarget.matches(':focus-visible')) controller.hideSoon();
     },
     onFocus: (event) => {

@@ -3,7 +3,7 @@ import type { StorybookConfig } from '@storybook/react-vite';
 import { mergeConfig } from 'vite';
 
 const config: StorybookConfig = {
-  // Stories de componentes ficam junto do componente; docs gerais (Foundations) ficam aqui.
+  // Component stories live next to the component; general docs (Foundations) live here.
   stories: [
     '../src/**/*.mdx',
     '../src/**/*.stories.tsx',
@@ -11,8 +11,8 @@ const config: StorybookConfig = {
   ],
   addons: ['@storybook/addon-docs', '@storybook/addon-a11y'],
   framework: '@storybook/react-vite',
-  // Os exemplos importam `@azio-ui/react` como quem consome o pacote, mas com o código-fonte: as
-  // mudanças aparecem na hora, sem build.
+  // Examples import `@azio-ui/react` the way a consumer of the package does, but from the source:
+  // changes show up right away, without a build.
   viteFinal: (config) =>
     mergeConfig(config, {
       resolve: {

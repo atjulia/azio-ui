@@ -1,4 +1,4 @@
-/** Junta classes CSS ignorando valores falsos. Evita a dependência de `clsx` para 3 linhas. */
+/** Joins CSS classes, ignoring falsy values. Avoids depending on `clsx` for 3 lines. */
 export function cx(...values: Array<string | false | null | undefined>): string {
   return values.filter(Boolean).join(' ');
 }

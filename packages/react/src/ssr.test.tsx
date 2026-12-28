@@ -54,38 +54,34 @@ const {
   Tooltip,
 } = azio;
 
-/** Cada componente no servidor, sem `window` nem `document`. Inclua aqui cada componente novo. */
+/** Each component on the server, without `window` or `document`. Add each new component here. */
 const examples: Record<string, React.ReactElement> = {
   Accordion: (
     <Accordion exclusive>
       <AccordionItem open>
-        <AccordionTitle>Título</AccordionTitle>
-        <AccordionContent>Conteúdo</AccordionContent>
+        <AccordionTitle>Title</AccordionTitle>
+        <AccordionContent>Content</AccordionContent>
       </AccordionItem>
     </Accordion>
   ),
   Alert: (
     <Alert variant="warning">
-      <AlertTitle>Título</AlertTitle>
+      <AlertTitle>Title</AlertTitle>
     </Alert>
   ),
-  Badge: <Badge>Pago</Badge>,
-  Button: <Button loading>Salvar</Button>,
+  Badge: <Badge>Paid</Badge>,
+  Button: <Button loading>Save</Button>,
   Dialog: (
     <Dialog open>
-      <DialogTitle>Título</DialogTitle>
-      <DialogDescription>Descrição</DialogDescription>
+      <DialogTitle>Title</DialogTitle>
+      <DialogDescription>Description</DialogDescription>
       <DialogActions>
-        <DialogClose>Fechar</DialogClose>
+        <DialogClose>Close</DialogClose>
       </DialogActions>
     </Dialog>
   ),
   ErrorSummary: (
-    <ErrorSummary
-      title="Corrija"
-      errors={[{ fieldId: 'a', message: 'Informe.' }]}
-      submitCount={1}
-    />
+    <ErrorSummary title="Fix" errors={[{ fieldId: 'a', message: 'Required.' }]} submitCount={1} />
   ),
   IconButton: <IconButton label="Close" />,
   InputGroup: (
@@ -96,52 +92,52 @@ const examples: Record<string, React.ReactElement> = {
   Link: <Link href="/help">Help</Link>,
   Field: (
     <Field invalid required>
-      <Label>Nome</Label>
+      <Label>Name</Label>
       <Input />
-      <FieldDescription>Ajuda</FieldDescription>
-      <FieldError>Informe o nome.</FieldError>
+      <FieldDescription>Help</FieldDescription>
+      <FieldError>Enter your name.</FieldError>
     </Field>
   ),
   Fieldset: (
     <Fieldset>
-      <Legend>Grupo</Legend>
+      <Legend>Group</Legend>
       <Checkbox indeterminate />
       <Switch defaultChecked />
       <Textarea />
-      <Select placeholder="Selecione" />
+      <Select placeholder="Select" />
     </Fieldset>
   ),
   KanbanCard: (
     <KanbanCard color="cyan">
-      <KanbanCardHeader>Lazer</KanbanCardHeader>
-      <KanbanCardTitle>Viagem</KanbanCardTitle>
+      <KanbanCardHeader>Leisure</KanbanCardHeader>
+      <KanbanCardTitle>Trip</KanbanCardTitle>
       <StepProgress steps={[{ total: 2, done: 1 }]} />
-      <KanbanCardRow variant="subtle" end="Até 4 mar">
-        1 de 2 tarefas
+      <KanbanCardRow variant="subtle" end="By Mar 4">
+        1 of 2 tasks
       </KanbanCardRow>
     </KanbanCard>
   ),
-  StepProgress: <StepProgress label="1 de 2 tarefas" steps={[{ total: 2, done: 1 }]} />,
+  StepProgress: <StepProgress label="1 of 2 tasks" steps={[{ total: 2, done: 1 }]} />,
   Kanban: (
     <Kanban
-      label="Tarefas"
-      columns={[{ id: 'a', title: 'A fazer', cards: [{ id: '1' }] }]}
+      label="Tasks"
+      columns={[{ id: 'a', title: 'To do', cards: [{ id: '1' }] }]}
       onChange={() => {}}
       getCardLabel={({ id }) => id}
       renderCard={({ id }) => id}
       labels={{
         move: String,
         moveTo: String,
-        moveUp: 'Cima',
-        moveDown: 'Baixo',
+        moveUp: 'Up',
+        moveDown: 'Down',
         moved: () => '',
-        empty: 'Vazia',
+        empty: 'Empty',
       }}
     />
   ),
   Menu: (
     <Menu>
-      <MenuTrigger>Ações</MenuTrigger>
+      <MenuTrigger>Actions</MenuTrigger>
       <MenuList>
         <MenuItem>Item</MenuItem>
         <MenuSeparator />
@@ -150,33 +146,33 @@ const examples: Record<string, React.ReactElement> = {
   ),
   RadioGroup: (
     <RadioGroup defaultValue="a">
-      <Legend>Plano</Legend>
+      <Legend>Plan</Legend>
       <Radio value="a" />
     </RadioGroup>
   ),
-  Spinner: <Spinner label="Carregando" />,
+  Spinner: <Spinner label="Loading" />,
   Tabs: (
     <Tabs defaultValue="a">
       <TabList>
         <Tab value="a">A</Tab>
       </TabList>
-      <TabPanel value="a">Painel</TabPanel>
+      <TabPanel value="a">Panel</TabPanel>
     </Tabs>
   ),
-  Toaster: <Toaster label="Notificações" closeLabel="Fechar" />,
+  Toaster: <Toaster label="Notifications" closeLabel="Close" />,
   Tooltip: (
-    <Tooltip content="Dica">
-      <button>Salvar</button>
+    <Tooltip content="Tip">
+      <button>Save</button>
     </Tooltip>
   ),
 };
 
-it.each(Object.entries(examples))('%s renderiza no servidor', (_, element) => {
+it.each(Object.entries(examples))('%s renders on the server', (_, element) => {
   expect(typeof document).toBe('undefined');
   expect(renderToString(element)).toContain('azio-');
 });
 
-it('todo componente exportado está nos exemplos', () => {
+it('every exported component is in the examples', () => {
   const used = new Set<unknown>();
   const visit = (node: unknown): void => {
     if (Array.isArray(node)) return node.forEach(visit);

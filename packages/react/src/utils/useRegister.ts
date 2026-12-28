@@ -3,8 +3,8 @@
 import { useLayoutEffect } from 'react';
 
 /**
- * Avisa o componente pai que este elemento está montado. Serve para o pai só referenciar em
- * `aria-describedby`/`aria-labelledby` ids que existem.
+ * Tells the parent component that this element is mounted. It lets the parent reference in
+ * `aria-describedby`/`aria-labelledby` only ids that exist.
  */
 export function useRegister(register: ((present: boolean) => void) | undefined) {
   useLayoutEffect(() => {

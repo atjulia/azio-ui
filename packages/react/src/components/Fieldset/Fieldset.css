@@ -10,7 +10,7 @@
   }
 
   .azio-legend {
-    /* O `gap` do fieldset não se aplica ao legend. */
+    /* The `gap` of the fieldset does not apply to the legend. */
     margin-block-end: var(--azio-space-3);
     padding: 0;
     color: var(--azio-color-text);

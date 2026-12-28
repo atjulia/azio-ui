@@ -6,7 +6,7 @@ import { installPopoverStub } from '../../../test/popover.js';
 import { Menu, MenuItem, MenuList, MenuTrigger } from './Menu.js';
 import type { MenuItemProps, MenuListProps, MenuTriggerProps } from './Menu.js';
 
-/** A lógica do Menu, com `popover` simulado. O comportamento real está em `Menu.browser.test.tsx`. */
+/** The logic of Menu, with a simulated `popover`. The real behavior is in `Menu.browser.test.tsx`. */
 const { isOpen } = installPopoverStub();
 
 interface ExampleProps {
@@ -18,12 +18,12 @@ interface ExampleProps {
 const setup = ({ trigger, list, item }: ExampleProps = {}) => {
   render(
     <Menu>
-      <MenuTrigger {...trigger}>Ações</MenuTrigger>
+      <MenuTrigger {...trigger}>Actions</MenuTrigger>
       <MenuList {...list}>
-        <MenuItem {...item}>Renomear</MenuItem>
-        <MenuItem>Duplicar</MenuItem>
-        <MenuItem disabled>Mover</MenuItem>
-        <MenuItem>Remover</MenuItem>
+        <MenuItem {...item}>Rename</MenuItem>
+        <MenuItem>Duplicate</MenuItem>
+        <MenuItem disabled>Move</MenuItem>
+        <MenuItem>Remove</MenuItem>
         <MenuItem>Índice</MenuItem>
       </MenuList>
     </Menu>,
@@ -31,7 +31,7 @@ const setup = ({ trigger, list, item }: ExampleProps = {}) => {
   return userEvent.setup();
 };
 
-const button = () => screen.getByText('Ações');
+const button = () => screen.getByText('Actions');
 const menu = () => screen.getByRole('menu', { hidden: true });
 const item = (name: string) => screen.getByText(name);
 const opened = () => waitFor(() => expect(button()).toHaveAttribute('aria-expanded', 'true'));
@@ -43,67 +43,67 @@ const openWith = async (user: ReturnType<typeof userEvent.setup>, key = '{ArrowD
   await opened();
 };
 
-describe('Menu, interação', () => {
+describe('Menu, interaction', () => {
   it.each([
-    ['{Enter}', 'Renomear'],
-    ['{ArrowDown}', 'Renomear'],
+    ['{Enter}', 'Rename'],
+    ['{ArrowDown}', 'Rename'],
     ['{ArrowUp}', 'Índice'],
-  ])('%s abre com o foco em %s', async (key, name) => {
+  ])('%s opens with the focus on %s', async (key, name) => {
     await openWith(setup(), key);
     expect(item(name)).toHaveFocus();
   });
 
-  it('pelo ponteiro, abre com o foco na lista, sem item em destaque', async () => {
+  it('with the pointer, opens with the focus on the list and no item highlighted', async () => {
     const user = setup();
     await user.click(button());
     await opened();
     expect(menu()).toHaveFocus();
   });
 
-  it('setas dão a volta e passam pelo desabilitado; Home e End vão às pontas', async () => {
+  it('arrows wrap around and go through the disabled item; Home and End go to the ends', async () => {
     const user = setup();
     await openWith(user);
     for (const [key, name] of [
       ['{ArrowUp}', 'Índice'],
-      ['{ArrowDown}', 'Renomear'],
-      ['{ArrowDown}{ArrowDown}', 'Mover'],
+      ['{ArrowDown}', 'Rename'],
+      ['{ArrowDown}{ArrowDown}', 'Move'],
       ['{End}', 'Índice'],
-      ['{Home}', 'Renomear'],
+      ['{Home}', 'Rename'],
     ] as const) {
       await user.keyboard(key);
       expect(item(name)).toHaveFocus();
     }
   });
 
-  it('digitar vai ao item; a letra repetida percorre os que começam com ela', async () => {
+  it('typing goes to the item; a repeated letter goes through the ones that start with it', async () => {
     const user = setup();
     await openWith(user);
     await user.keyboard('r');
-    expect(item('Remover')).toHaveFocus();
+    expect(item('Remove')).toHaveFocus();
     await user.keyboard('r');
-    expect(item('Renomear')).toHaveFocus();
+    expect(item('Rename')).toHaveFocus();
   });
 
-  it('letras seguidas formam uma palavra; depois de uma pausa, começa outra', async () => {
+  it('letters in a row form a word; after a pause, another one starts', async () => {
     const user = setup();
     await openWith(user);
     await user.keyboard('rem');
-    expect(item('Remover')).toHaveFocus();
+    expect(item('Remove')).toHaveFocus();
     await new Promise((resolve) => setTimeout(resolve, 550));
     await user.keyboard('d');
-    expect(item('Duplicar')).toHaveFocus();
+    expect(item('Duplicate')).toHaveFocus();
   });
 
-  it('digitar ignora acentos e atalhos com modificador', async () => {
+  it('typing ignores accents and shortcuts with a modifier', async () => {
     const user = setup();
     await openWith(user);
     await user.keyboard('{Control>}i{/Control}');
-    expect(item('Renomear')).toHaveFocus();
+    expect(item('Rename')).toHaveFocus();
     await user.keyboard('i');
     expect(item('Índice')).toHaveFocus();
   });
 
-  it('acionar um item chama onClick, fecha e devolve o foco', async () => {
+  it('activating an item calls onClick, closes and returns the focus', async () => {
     const onClick = vi.fn();
     const user = setup({ item: { onClick } });
     await openWith(user);
@@ -113,7 +113,7 @@ describe('Menu, interação', () => {
     expect(button()).toHaveFocus();
   });
 
-  it('item desabilitado não age nem fecha', async () => {
+  it('a disabled item does not act or close', async () => {
     const onClick = vi.fn();
     const user = setup({ item: { disabled: true, onClick } });
     await openWith(user);
@@ -122,14 +122,14 @@ describe('Menu, interação', () => {
     expect(isOpen(menu())).toBe(true);
   });
 
-  it('preventDefault no onClick do item mantém o menu aberto', async () => {
+  it('preventDefault in the onClick of the item keeps the menu open', async () => {
     const user = setup({ item: { onClick: (event) => event.preventDefault() } });
     await openWith(user);
     await user.keyboard('{Enter}');
     expect(isOpen(menu())).toBe(true);
   });
 
-  it('Tab fecha', async () => {
+  it('Tab closes', async () => {
     const user = setup();
     await openWith(user);
     await user.tab();
@@ -137,24 +137,24 @@ describe('Menu, interação', () => {
     expect(isOpen(menu())).toBe(false);
   });
 
-  it('o ponteiro destaca o item e, ao sair, devolve o foco à lista; o toque não destaca', async () => {
+  it('the pointer highlights the item and, on leaving, returns the focus to the list; touch does not highlight', async () => {
     const onPointerMove = vi.fn();
     const onPointerLeave = vi.fn();
     const user = setup({ item: { onPointerMove }, list: { onPointerLeave } });
     await user.click(button());
     await opened();
 
-    fireEvent.pointerMove(item('Renomear'), { pointerType: 'touch' });
+    fireEvent.pointerMove(item('Rename'), { pointerType: 'touch' });
     expect(menu()).toHaveFocus();
-    fireEvent.pointerMove(item('Renomear'), { pointerType: 'mouse' });
-    expect(item('Renomear')).toHaveFocus();
+    fireEvent.pointerMove(item('Rename'), { pointerType: 'mouse' });
+    expect(item('Rename')).toHaveFocus();
     fireEvent.pointerLeave(menu());
     expect(menu()).toHaveFocus();
     expect(onPointerMove).toHaveBeenCalledTimes(2);
     expect(onPointerLeave).toHaveBeenCalledOnce();
   });
 
-  it('preventDefault no onKeyDown do botão ou da lista desliga as teclas do Menu', async () => {
+  it('preventDefault in the onKeyDown of the button or the list turns off the Menu keys', async () => {
     const onKeyDown = vi.fn((event: React.KeyboardEvent) => event.preventDefault());
     const user = setup({ trigger: { onKeyDown }, list: { onKeyDown } });
     button().focus();
@@ -168,7 +168,7 @@ describe('Menu, interação', () => {
     expect(onKeyDown).toHaveBeenCalledTimes(2);
   });
 
-  it('repassa refs e eventos do botão e da lista', async () => {
+  it('passes on refs and events of the button and the list', async () => {
     const triggerRef = createRef<HTMLButtonElement>();
     const listRef = createRef<HTMLDivElement>();
     const onClick = vi.fn();

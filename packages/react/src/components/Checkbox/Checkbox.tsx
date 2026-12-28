@@ -8,26 +8,26 @@ import '../../styles/choice-control.css';
 import './Checkbox.css';
 
 export interface CheckboxProps extends Omit<ComponentPropsWithRef<'input'>, 'type' | 'size'> {
-  /** Estado inválido. Dentro de um `Field`, prefira `invalid` no Field. */
+  /** Invalid state. Inside a `Field`, prefer `invalid` on the Field. */
   invalid?: boolean;
   /**
-   * Estado misto, para um "selecionar todos" com seleção parcial. É só apresentação: o valor
-   * enviado no formulário continua sendo o de `checked`.
+   * Mixed state, for a "select all" with a partial selection. It is only visual: the value
+   * submitted with the form is still the one from `checked`.
    */
   indeterminate?: boolean;
 }
 
 /**
- * Liga ou desliga uma opção. Use com `Label` em um `Field orientation="horizontal"`, ou passe
- * `aria-label`. Para várias opções relacionadas, agrupe em um `Fieldset`.
+ * Turns an option on or off. Use it with a `Label` in a `Field orientation="horizontal"`, or pass
+ * `aria-label`. For several related options, group them in a `Fieldset`.
  */
 export function Checkbox({ indeterminate = false, className, ref, ...props }: CheckboxProps) {
   const controlProps = useFieldControl(props);
   const inputRef = useRef<HTMLInputElement>(null);
   useImperativeHandle(ref, () => inputRef.current!, []);
 
-  // `indeterminate` só existe como propriedade do DOM, e o navegador a limpa a cada clique.
-  // Por isso é reaplicada em toda renderização, sem lista de dependências.
+  // `indeterminate` only exists as a DOM property, and the browser clears it on every click.
+  // So it is reapplied on every render, with no dependency list.
   useLayoutEffect(() => {
     if (inputRef.current) inputRef.current.indeterminate = indeterminate;
   });

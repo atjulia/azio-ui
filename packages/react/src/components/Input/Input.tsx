@@ -6,8 +6,8 @@ import { useFieldControl } from '../Field/useFieldControl.js';
 import '../../styles/text-control.css';
 
 /**
- * Tipos de entrada de texto. Checkbox, radio, arquivo, cor e faixa terão componentes próprios:
- * comportamento e acessibilidade deles são diferentes.
+ * Text input types. Checkbox, radio, file, color and range will have their own components: their
+ * behavior and accessibility are different.
  */
 export type InputType =
   | 'text'
@@ -27,21 +27,21 @@ export type InputSize = 'sm' | 'md' | 'lg';
 
 export interface InputProps extends Omit<ComponentPropsWithRef<'input'>, 'type' | 'size'> {
   type?: InputType;
-  /** Altura, alinhada aos tamanhos do Button para compor na mesma linha. */
+  /** Height, aligned with the Button sizes so they fit on the same line. */
   size?: InputSize;
   /**
-   * Estado inválido. Dentro de um `Field`, prefira `invalid` no Field: ele também mostra
-   * o `FieldError`.
+   * Invalid state. Inside a `Field`, prefer `invalid` on the Field: it also shows the
+   * `FieldError`.
    */
   invalid?: boolean;
 }
 
 /**
- * Campo de texto de uma linha. Precisa de um nome acessível: use dentro de um `Field` com
- * `Label` (recomendado), ou passe `aria-label`/`aria-labelledby`.
+ * A single-line text field. It needs an accessible name: use it inside a `Field` with a `Label`
+ * (recommended), or pass `aria-label`/`aria-labelledby`.
  *
- * Dentro de um `Field`, recebe automaticamente `id`, `aria-describedby`, `aria-invalid`,
- * `required` e `disabled`. Props explícitas têm precedência; `aria-describedby` é combinado.
+ * Inside a `Field`, it automatically gets `id`, `aria-describedby`, `aria-invalid`, `required` and
+ * `disabled`. Explicit props win; `aria-describedby` is merged.
  */
 export function Input({ type = 'text', size = 'md', className, ...props }: InputProps) {
   const controlProps = useFieldControl(props);

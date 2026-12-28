@@ -1,5 +1,5 @@
 @layer azio.components {
-  /* Tamanho e cor vêm do texto ao redor. */
+  /* Size and color come from the surrounding text. */
   .azio-spinner {
     flex: none;
     inline-size: 1.25em;
@@ -24,7 +24,7 @@
     }
   }
 
-  /* Sem giro, mas ainda com sinal de atividade. */
+  /* No spinning, but still a sign of activity. */
   @media (prefers-reduced-motion: reduce) {
     .azio-spinner {
       animation: azio-spinner-pulse 2s ease-in-out infinite;

@@ -1,6 +1,6 @@
 import type { Decorator, Preview } from '@storybook/react-vite';
 import { LucideProvider } from 'lucide-react';
-// Mesmo CSS base que o pacote publica: ordem das camadas + tokens.
+// Same base CSS that the package publishes: layer order + tokens.
 import '../../../packages/react/src/styles/base.css';
 import './preview.css';
 import { applyTheme, ThemedDocsContainer } from './ThemedDocsContainer.tsx';
@@ -8,7 +8,7 @@ import { applyTheme, ThemedDocsContainer } from './ThemedDocsContainer.tsx';
 const withRoot: Decorator = (Story, context) => {
   applyTheme(context.globals['theme'] as string);
   return (
-    // O que a página "Ícones" recomenda pôr na raiz da aplicação.
+    // What the "Ícones" page recommends putting at the root of the application.
     <LucideProvider size={16} strokeWidth={2.25}>
       <Story />
     </LucideProvider>
@@ -40,7 +40,7 @@ const preview: Preview = {
     docs: { container: ThemedDocsContainer },
     controls: { expanded: true },
     a11y: {
-      // Violações de acessibilidade aparecem como erro no painel, não só como aviso.
+      // Accessibility violations show up as errors in the panel, not just as warnings.
       test: 'error',
     },
   },

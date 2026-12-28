@@ -16,10 +16,10 @@ const options = (
 const select = () => screen.getByRole<HTMLSelectElement>('combobox');
 
 describe('Select', () => {
-  it('escolhe uma opção e dispara onChange (não controlado)', async () => {
+  it('chooses an option and fires onChange (uncontrolled)', async () => {
     const onChange = vi.fn();
     render(
-      <Select aria-label="Estado" defaultValue="sc" onChange={onChange}>
+      <Select aria-label="State" defaultValue="sc" onChange={onChange}>
         {options}
       </Select>,
     );
@@ -29,9 +29,9 @@ describe('Select', () => {
     expect(onChange).toHaveBeenCalledOnce();
   });
 
-  it('funciona controlado', async () => {
+  it('works controlled', async () => {
     render(
-      <Select aria-label="Estado" value="sc" onChange={() => {}}>
+      <Select aria-label="State" value="sc" onChange={() => {}}>
         {options}
       </Select>,
     );
@@ -39,66 +39,66 @@ describe('Select', () => {
     expect(select()).toHaveValue('sc');
   });
 
-  it('recebe do Field o rótulo, a descrição e os estados', async () => {
+  it('gets the label, the description and the states from the Field', async () => {
     const { container } = render(
       <Field invalid required>
-        <Label>Estado</Label>
-        <Select placeholder="Selecione">{options}</Select>
-        <FieldDescription>Da empresa.</FieldDescription>
-        <FieldError>Escolha o estado.</FieldError>
+        <Label>State</Label>
+        <Select placeholder="Select one">{options}</Select>
+        <FieldDescription>Of the company.</FieldDescription>
+        <FieldError>Choose the state.</FieldError>
       </Field>,
     );
-    expect(screen.getByRole('combobox', { name: 'Estado' })).toBe(select());
-    expect(select()).toHaveAccessibleDescription('Da empresa. Escolha o estado.');
+    expect(screen.getByRole('combobox', { name: 'State' })).toBe(select());
+    expect(select()).toHaveAccessibleDescription('Of the company. Choose the state.');
     expect(select()).toBeRequired();
     expect(select()).toBeInvalid();
     expect(await axeViolations(container)).toEqual([]);
   });
 
-  it('placeholder obrigatório começa escolhido, não vale como resposta e sai da lista', async () => {
+  it('required placeholder starts chosen, does not count as an answer and leaves the list', async () => {
     render(
-      <Select aria-label="Estado" placeholder="Selecione" required>
+      <Select aria-label="State" placeholder="Select one" required>
         {options}
       </Select>,
     );
-    expect(select()).toHaveDisplayValue('Selecione');
+    expect(select()).toHaveDisplayValue('Select one');
     expect(select().validity.valueMissing).toBe(true);
-    expect(screen.getByText('Selecione')).toHaveAttribute('hidden');
+    expect(screen.getByText('Select one')).toHaveAttribute('hidden');
     await userEvent.selectOptions(select(), 'sp');
     expect(select().validity.valid).toBe(true);
   });
 
-  it('placeholder opcional continua na lista, para desfazer a escolha', async () => {
+  it('optional placeholder stays in the list, to undo the choice', async () => {
     render(
-      <Select aria-label="Estado" placeholder="Selecione" defaultValue="sp">
+      <Select aria-label="State" placeholder="Select one" defaultValue="sp">
         {options}
       </Select>,
     );
     expect(select()).toHaveValue('sp');
-    expect(screen.getByText('Selecione')).not.toHaveAttribute('hidden');
-    await userEvent.selectOptions(select(), 'Selecione');
+    expect(screen.getByText('Select one')).not.toHaveAttribute('hidden');
+    await userEvent.selectOptions(select(), 'Select one');
     expect(select()).toHaveValue('');
   });
 
-  it('envia o valor e volta ao inicial no reset do formulário', async () => {
+  it('submits the value and goes back to the initial one on form reset', async () => {
     render(
       <form>
-        <Select aria-label="Estado" name="estado" placeholder="Selecione" required>
+        <Select aria-label="State" name="state" placeholder="Select one" required>
           {options}
         </Select>
       </form>,
     );
     const form = select().form!;
     await userEvent.selectOptions(select(), 'sp');
-    expect(new FormData(form).get('estado')).toBe('sp');
+    expect(new FormData(form).get('state')).toBe('sp');
     form.reset();
-    expect(select()).toHaveDisplayValue('Selecione');
+    expect(select()).toHaveDisplayValue('Select one');
   });
 
-  it('repassa a ref ao select e className ao contêiner', () => {
+  it('forwards the ref to the select and className to the container', () => {
     const ref = createRef<HTMLSelectElement>();
     render(
-      <Select aria-label="Estado" ref={ref} className="custom">
+      <Select aria-label="State" ref={ref} className="custom">
         {options}
       </Select>,
     );
@@ -106,7 +106,7 @@ describe('Select', () => {
     expect(select().parentElement).toHaveClass('azio-select', 'custom');
   });
 
-  it('sem nome acessível, o axe acusa', async () => {
+  it('without an accessible name, axe reports it', async () => {
     const { container } = render(<Select>{options}</Select>);
     const violations = await axeViolations(container);
     expect(violations.map(({ id }) => id)).toContain('select-name');

@@ -8,40 +8,40 @@ import { Label } from '../Label/index.js';
 import { Textarea } from './Textarea.js';
 
 describe('Textarea', () => {
-  it('aceita várias linhas e usa rows=3 por padrão', async () => {
+  it('accepts several lines and uses rows=3 by default', async () => {
     const user = userEvent.setup();
-    render(<Textarea aria-label="Mensagem" />);
-    const textarea = screen.getByRole('textbox', { name: 'Mensagem' });
-    await user.type(textarea, 'linha 1{Enter}linha 2');
-    expect(textarea).toHaveValue('linha 1\nlinha 2');
+    render(<Textarea aria-label="Message" />);
+    const textarea = screen.getByRole('textbox', { name: 'Message' });
+    await user.type(textarea, 'line 1{Enter}line 2');
+    expect(textarea).toHaveValue('line 1\nline 2');
     expect(textarea).toHaveAttribute('rows', '3');
   });
 
-  it('recebe do Field as mesmas ligações que o Input', () => {
+  it('gets the same connections from the Field as the Input', () => {
     render(
       <Field invalid required>
-        <Label>Mensagem</Label>
+        <Label>Message</Label>
         <Textarea />
-        <FieldDescription>Até 500 caracteres.</FieldDescription>
-        <FieldError>Escreva uma mensagem.</FieldError>
+        <FieldDescription>Up to 500 characters.</FieldDescription>
+        <FieldError>Write a message.</FieldError>
       </Field>,
     );
-    const textarea = screen.getByRole('textbox', { name: 'Mensagem' });
+    const textarea = screen.getByRole('textbox', { name: 'Message' });
     expect(textarea).toBeRequired();
     expect(textarea).toHaveAttribute('aria-invalid', 'true');
-    expect(textarea).toHaveAccessibleDescription('Até 500 caracteres. Escreva uma mensagem.');
+    expect(textarea).toHaveAccessibleDescription('Up to 500 characters. Write a message.');
   });
 
-  it('desabilitado, não recebe foco', async () => {
+  it('does not get focus when disabled', async () => {
     const user = userEvent.setup();
-    render(<Textarea aria-label="Mensagem" disabled />);
+    render(<Textarea aria-label="Message" disabled />);
     await user.tab();
     expect(screen.getByRole('textbox')).not.toHaveFocus();
   });
 
-  it('repassa a ref, combina className e não tem violações de acessibilidade', async () => {
+  it('forwards the ref, merges className and has no accessibility violations', async () => {
     const ref = createRef<HTMLTextAreaElement>();
-    const { container } = render(<Textarea aria-label="Mensagem" ref={ref} className="custom" />);
+    const { container } = render(<Textarea aria-label="Message" ref={ref} className="custom" />);
     expect(ref.current).toHaveClass('azio-textarea', 'custom');
     expect(await axeViolations(container)).toEqual([]);
   });

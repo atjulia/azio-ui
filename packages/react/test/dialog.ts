@@ -1,11 +1,11 @@
 /**
- * O jsdom não implementa `showModal`/`close`. Este substituto cobre só o que os testes de
- * unidade precisam: o atributo `open` e o evento `close` assíncrono, como no navegador. Foco,
- * Esc, fundo inerte e camada superior são do navegador e não são testáveis aqui.
+ * jsdom does not implement `showModal`/`close`. This stand-in covers only what the unit tests need:
+ * the `open` attribute and the asynchronous `close` event, as in the browser. Focus, Esc, the inert
+ * background and the top layer belong to the browser and cannot be tested here.
  */
 export function installDialogStub() {
   HTMLDialogElement.prototype.showModal = function () {
-    if (this.open) throw new DOMException('já aberto', 'InvalidStateError');
+    if (this.open) throw new DOMException('already open', 'InvalidStateError');
     this.setAttribute('open', '');
   };
   HTMLDialogElement.prototype.close = function () {

@@ -2,12 +2,12 @@ import { primitives, resolveTokens, themes } from '@azio-ui/tokens';
 import type { ColorValue } from '@azio-ui/tokens';
 import { create } from 'storybook/theming';
 
-/** Opção "Tema" da barra: `system`, `light` ou `dark`. */
+/** The "Tema" option in the toolbar: `system`, `light` or `dark`. */
 export const isDark = (theme: unknown) =>
   theme === 'dark' ||
   (theme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
 
-/** O Storybook manipula as cores em JS, então recebe os valores finais em vez das CSS vars. */
+/** Storybook manipulates colors in JS, so it gets the final values instead of the CSS vars. */
 function fromTokens(base: 'light' | 'dark') {
   const tokens = resolveTokens(themes[base], primitives);
   const color = (path: string) => (tokens[`color.${path}`] as ColorValue).hex;
@@ -36,5 +36,5 @@ function fromTokens(base: 'light' | 'dark') {
 
 const storybookThemes = { light: fromTokens('light'), dark: fromTokens('dark') };
 
-/** Tema da interface do Storybook equivalente ao tema do Azio. */
+/** Theme of the Storybook interface that matches the Azio theme. */
 export const storybookTheme = (theme: unknown) => storybookThemes[isDark(theme) ? 'dark' : 'light'];

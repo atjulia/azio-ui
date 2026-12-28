@@ -9,13 +9,13 @@ const urlTheme = () =>
   /(?:^|;)theme:(\w+)/.exec(new URLSearchParams(location.search).get('globals') ?? '')?.[1] ??
   'system';
 
-/** Aplica o tema no `<html>`: as páginas de documentação sem story também precisam dele. */
+/** Applies the theme to `<html>`: documentation pages without a story need it too. */
 export function applyTheme(theme: string) {
   if (theme === 'system') delete document.documentElement.dataset['theme'];
   else document.documentElement.dataset['theme'] = theme;
 }
 
-/** Páginas de documentação no tema escolhido. Por padrão, o Storybook as deixa sempre claras. */
+/** Documentation pages in the chosen theme. By default, Storybook always keeps them light. */
 export function ThemedDocsContainer(props: DocsContainerProps) {
   const [theme, setTheme] = useState(urlTheme);
 

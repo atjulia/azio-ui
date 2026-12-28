@@ -1,5 +1,5 @@
 @layer azio.components {
-  /* Aparência e estados: `styles/choice-control.css`. Layout do grupo: `Fieldset.css`. */
+  /* Look and states: `styles/choice-control.css`. Layout of the group: `Fieldset.css`. */
   .azio-radio {
     border-radius: var(--azio-radius-full);
   }
@@ -11,8 +11,8 @@
   }
 
   /*
-   * A opção escolhida ganha um tom, além da marca. O espaço interno existe em todas, para nada se
-   * mover ao trocar de opção; o `gap` do grupo já separa uma da outra.
+   * The chosen option gets a tint, besides the mark. All of them have the padding, so nothing moves
+   * when the option changes; the `gap` of the group already separates them.
    */
   .azio-field:where(:has(> .azio-radio)) {
     padding: var(--azio-space-2) var(--azio-space-3);

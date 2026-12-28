@@ -1,7 +1,7 @@
 @layer azio.components {
   /*
-   * Propriedades privadas (--_*) concentram o que muda entre variantes e tamanhos.
-   * As regras de layout ficam num lugar só; variantes só trocam valores.
+   * Private properties (--_*) gather what changes between variants and sizes.
+   * Layout rules live in a single place; variants only swap values.
    */
   .azio-button {
     --_bg: transparent;
@@ -22,7 +22,7 @@
     padding-block: 0;
     padding-inline: var(--_padding-x);
     margin: 0;
-    /* Transparente, mas presente: fica visível no modo de alto contraste (forced-colors). */
+    /* Transparent, but present: it becomes visible in high contrast mode (forced-colors). */
     border: 1px solid transparent;
     border-radius: var(--azio-radius-md);
     background-color: var(--_bg);
@@ -40,7 +40,7 @@
     transition-timing-function: var(--azio-easing-standard);
   }
 
-  /* Variantes */
+  /* Variants */
   .azio-button[data-variant='primary'] {
     --_bg: var(--azio-color-bg-action);
     --_bg-hover: var(--azio-color-bg-action-hover);
@@ -61,9 +61,9 @@
     --_bg-active: var(--azio-color-bg-neutral-active);
   }
 
-  /* `ghost` usa os valores padrão. */
+  /* `ghost` uses the default values. */
 
-  /* Tamanhos (sm = 32 px, acima do mínimo de 24 px do WCAG 2.5.8) */
+  /* Sizes (sm = 32 px, above the 24 px minimum of WCAG 2.5.8) */
   .azio-button[data-size='sm'] {
     --_height: var(--azio-space-8);
     --_padding-x: var(--azio-space-3);
@@ -75,14 +75,14 @@
     --_font-size: var(--azio-font-size-md);
   }
 
-  /* Estados. Hover só em dispositivos com hover real, para não "grudar" no toque. */
+  /* States. Hover only on devices with real hover, so it does not "stick" on touch. */
   @media (hover: hover) {
     .azio-button:hover:not(:disabled) {
       background-color: var(--_bg-hover);
     }
   }
 
-  /* Enquanto o menu que ele abriu está à vista. */
+  /* While the menu it opened is visible. */
   .azio-button[aria-expanded='true'] {
     background-color: var(--_bg-hover);
   }
@@ -103,11 +103,11 @@
     cursor: not-allowed;
   }
 
-  /* O conteúdo continua ocupando espaço, para o botão não mudar de largura. */
+  /* The content still takes up space, so the button does not change width. */
   .azio-button[data-loading] {
     color: transparent;
     cursor: progress;
-    /* A troca do conteúdo pelo Spinner é imediata: os dois não podem se sobrepor. */
+    /* The swap from content to Spinner is immediate: the two must not overlap. */
     transition: none;
   }
 
@@ -147,7 +147,7 @@
       border-color: GrayText;
     }
 
-    /* O navegador ignora o texto transparente: o Spinner fica ao lado, não por cima. */
+    /* The browser ignores the transparent text: the Spinner goes beside it, not on top. */
     .azio-button__spinner {
       position: static;
       margin: 0;

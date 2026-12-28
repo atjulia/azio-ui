@@ -12,114 +12,114 @@ import { ErrorSummary } from './ErrorSummary.js';
 import type { ErrorSummaryProps } from './ErrorSummary.js';
 
 const ERRORS = [
-  { fieldId: 'email', message: 'Informe um e-mail válido.' },
-  { fieldId: 'plano', message: 'Escolha um plano.' },
+  { fieldId: 'email', message: 'Enter a valid email.' },
+  { fieldId: 'plan', message: 'Choose a plan.' },
 ];
 
 function Form(props: Partial<ErrorSummaryProps>) {
   return (
     <>
-      <ErrorSummary title="Corrija 2 campos" errors={ERRORS} submitCount={0} {...props} />
+      <ErrorSummary title="Fix 2 fields" errors={ERRORS} submitCount={0} {...props} />
       <Field id="email">
-        <Label>E-mail</Label>
+        <Label>Email</Label>
         <Input />
       </Field>
-      <RadioGroup id="plano">
-        <Legend>Plano</Legend>
+      <RadioGroup id="plan">
+        <Legend>Plan</Legend>
         <Field orientation="horizontal">
-          <Radio value="mensal" disabled />
-          <Label>Mensal</Label>
+          <Radio value="monthly" disabled />
+          <Label>Monthly</Label>
         </Field>
         <Field orientation="horizontal">
-          <Radio value="anual" />
-          <Label>Anual</Label>
+          <Radio value="yearly" />
+          <Label>Yearly</Label>
         </Field>
       </RadioGroup>
     </>
   );
 }
 
-const summary = () => screen.getByRole('group', { name: 'Corrija 2 campos' });
+const summary = () => screen.getByRole('group', { name: 'Fix 2 fields' });
 
 describe('ErrorSummary', () => {
-  it('não renderiza nada sem erros', () => {
-    const { container } = render(<ErrorSummary title="Corrija" errors={[]} submitCount={1} />);
+  it('renders nothing without errors', () => {
+    const { container } = render(<ErrorSummary title="Fix" errors={[]} submitCount={1} />);
     expect(container).toBeEmptyDOMElement();
   });
 
-  it('não recebe foco antes do primeiro envio', () => {
+  it('does not get focus before the first submit', () => {
     render(<Form />);
     expect(document.body).toHaveFocus();
   });
 
-  it('recebe foco a cada envio com erros, mesmo que sejam os mesmos', () => {
+  it('gets focus on every submit with errors, even if they are the same', () => {
     const { rerender } = render(<Form errors={[]} />);
     rerender(<Form submitCount={1} />);
     expect(summary()).toHaveFocus();
 
-    screen.getByLabelText('E-mail').focus();
+    screen.getByLabelText('Email').focus();
     rerender(<Form submitCount={2} />);
     expect(summary()).toHaveFocus();
   });
 
-  it('não tira o foco do campo quando os erros mudam sem envio', () => {
+  it('does not take the focus from the field when the errors change without a submit', () => {
     const { rerender } = render(<Form errors={[]} submitCount={1} />);
-    screen.getByLabelText('E-mail').focus();
+    screen.getByLabelText('Email').focus();
     rerender(<Form submitCount={1} />);
-    expect(screen.getByLabelText('E-mail')).toHaveFocus();
+    expect(screen.getByLabelText('Email')).toHaveFocus();
   });
 
-  it('leva ao campo sem mudar a URL', async () => {
+  it('goes to the field without changing the URL', async () => {
     render(<Form />);
-    await userEvent.click(screen.getByRole('link', { name: 'Informe um e-mail válido.' }));
-    expect(screen.getByLabelText('E-mail')).toHaveFocus();
+    await userEvent.click(screen.getByRole('link', { name: 'Enter a valid email.' }));
+    expect(screen.getByLabelText('Email')).toHaveFocus();
     expect(location.hash).toBe('');
   });
 
-  it('em um grupo, leva ao primeiro controle habilitado', async () => {
+  it('in a group, goes to the first enabled control', async () => {
     render(<Form />);
-    await userEvent.click(screen.getByRole('link', { name: 'Escolha um plano.' }));
-    expect(screen.getByLabelText('Anual')).toHaveFocus();
+    await userEvent.click(screen.getByRole('link', { name: 'Choose a plan.' }));
+    expect(screen.getByLabelText('Yearly')).toHaveFocus();
   });
 
-  it('repassa ref, className e atributos', () => {
+  it('forwards ref, className and attributes', () => {
     const ref = createRef<HTMLDivElement>();
-    render(<Form ref={ref} className="meu" data-testid="resumo" />);
-    expect(ref.current).toBe(screen.getByTestId('resumo'));
-    expect(ref.current).toHaveClass('azio-error-summary', 'meu');
+    render(<Form ref={ref} className="custom" data-testid="summary" />);
+    expect(ref.current).toBe(screen.getByTestId('summary'));
+    expect(ref.current).toHaveClass('azio-error-summary', 'custom');
   });
 
-  it('não tem violações de acessibilidade', async () => {
+  it('has no accessibility violations', async () => {
     const { container } = render(<Form />);
     expect(await axeViolations(container)).toEqual([]);
   });
 
-  it('leva a um controle sem rótulo associado', async () => {
+  it('goes to a control without an associated label', async () => {
     render(
       <>
         <ErrorSummary
-          title="Corrija"
-          errors={[{ fieldId: 'busca', message: 'Informe a busca.' }]}
+          title="Fix"
+          errors={[{ fieldId: 'search', message: 'Enter a search.' }]}
           submitCount={0}
         />
-        <input id="busca" aria-label="Busca" />
+        <input id="search" aria-label="Search" />
       </>,
     );
     await userEvent.click(screen.getByRole('link'));
-    expect(screen.getByLabelText('Busca')).toHaveFocus();
+    expect(screen.getByLabelText('Search')).toHaveFocus();
   });
 
-  it('se o campo não existe, o link continua sendo um link comum', () => {
+  it('if the field does not exist, the link is still a regular link', () => {
     render(
       <ErrorSummary
-        title="Corrija"
-        errors={[{ fieldId: 'sumiu', message: 'Informe.' }]}
+        title="Fix"
+        errors={[{ fieldId: 'missing', message: 'Enter it.' }]}
         submitCount={0}
       />,
     );
     const link = screen.getByRole('link');
-    expect(link).toHaveAttribute('href', '#sumiu');
-    // `fireEvent` devolve `false` quando alguém chama `preventDefault`.
+    expect(link).toHaveAttribute('href', '#missing');
+    // `fireEvent` returns `false` when something calls `preventDefault`.
     expect(fireEvent.click(link)).toBe(true);
   });
 });

@@ -10,14 +10,14 @@ export function isAlias(value: Token['$value']): value is TokenAlias {
   return typeof value === 'string' && ALIAS_PATTERN.test(value);
 }
 
-/** Caminho referenciado por um alias: `{color.blue.600}` → `['color', 'blue', '600']`. */
+/** Path that an alias refers to: `{color.blue.600}` → `['color', 'blue', '600']`. */
 export function aliasPath(alias: TokenAlias): string[] {
   const match = ALIAS_PATTERN.exec(alias);
-  if (!match?.[1]) throw new Error(`Alias inválido: ${alias}`);
+  if (!match?.[1]) throw new Error(`Invalid alias: ${alias}`);
   return match[1].split('.');
 }
 
-/** Achata uma árvore de tokens em uma lista, na ordem de declaração. */
+/** Flattens a token tree into a list, in declaration order. */
 export function flatten(group: TokenGroup, prefix: string[] = []): FlatToken[] {
   return Object.entries(group).flatMap(([key, node]) => {
     const path = [...prefix, key];
@@ -35,8 +35,8 @@ export function getToken(group: TokenGroup, path: string[]): Token | undefined {
 }
 
 /**
- * Resolve um valor seguindo a cadeia de aliases até um valor bruto. `source` é a árvore
- * onde os aliases são procurados (normalmente os primitivos).
+ * Resolves a value by following the chain of aliases to a raw value. `source` is the tree where
+ * aliases are looked up (usually the primitives).
  */
 export function resolveValue(
   value: Token['$value'],
@@ -47,17 +47,17 @@ export function resolveValue(
 
   const path = aliasPath(value);
   const key = path.join('.');
-  if (seen.includes(key)) throw new Error(`Alias circular: ${[...seen, key].join(' → ')}`);
+  if (seen.includes(key)) throw new Error(`Circular alias: ${[...seen, key].join(' → ')}`);
 
   const target = getToken(source, path);
-  if (!target) throw new Error(`Alias não encontrado: ${value}`);
+  if (!target) throw new Error(`Alias not found: ${value}`);
 
   return resolveValue(target.$value, source, [...seen, key]);
 }
 
 /**
- * Valores brutos de um conjunto de tokens, indexados pelo caminho com pontos.
- * Útil para plataformas sem CSS vars (React Native) e para testes.
+ * Raw values of a set of tokens, indexed by dotted path.
+ * Useful for platforms without CSS vars (React Native) and for tests.
  */
 export function resolveTokens(group: TokenGroup, source: TokenGroup): Record<string, RawValue> {
   return Object.fromEntries(

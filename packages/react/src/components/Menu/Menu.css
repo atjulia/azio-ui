@@ -1,5 +1,5 @@
 @layer azio.components {
-  /* Posição e animação: `styles/floating.css`; superfície: `styles/raised.css`. */
+  /* Position and animation: `styles/floating.css`; surface: `styles/raised.css`. */
   .azio-menu {
     --_padding: var(--azio-space-1);
 
@@ -23,7 +23,7 @@
     margin: 0;
     padding: var(--azio-space-1) var(--azio-space-2);
     border: 0;
-    /* Concêntrico com o canto do menu. */
+    /* Concentric with the corner of the menu. */
     border-radius: calc(var(--azio-radius-md) - var(--_padding));
     background-color: transparent;
     color: inherit;
@@ -34,7 +34,7 @@
     user-select: none;
   }
 
-  /* Ícone: acompanha o texto sem competir com ele. */
+  /* Icon: goes with the text without competing with it. */
   .azio-menu-item > svg {
     flex: none;
     color: var(--azio-color-text-subtle);
@@ -48,7 +48,7 @@
     color: var(--azio-color-text-danger);
   }
 
-  /* O ponteiro também move o foco: há um só item em destaque. */
+  /* The pointer also moves the focus: only one item is highlighted. */
   .azio-menu-item:focus {
     outline: none;
     background-color: var(--azio-color-bg-neutral);

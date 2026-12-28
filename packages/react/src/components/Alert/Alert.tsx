@@ -7,23 +7,23 @@ import './Alert.css';
 export type AlertVariant = 'neutral' | 'success' | 'warning' | 'danger';
 
 export interface AlertProps extends ComponentPropsWithRef<'div'> {
-  /** Define a cor e o ícone. O texto precisa fazer sentido sem eles. */
+  /** Sets the color and the icon. The text has to make sense without them. */
   variant?: AlertVariant;
 }
 
 /**
- * Mensagem em destaque que fica na página, junto do conteúdo a que se refere.
+ * Highlighted message that stays on the page, next to the content it refers to.
  *
- * Por padrão, não é anunciado pelo leitor de tela: isso é certo quando ele já vem com a página. Se
- * aparecer depois de uma ação, passe `role="alert"` para um problema urgente. Para o resto, renderize
- * o Alert dentro de um elemento com `role="status"` que já estava na página.
+ * By default, screen readers do not announce it: that is right when it comes with the page. If it
+ * appears after an action, pass `role="alert"` for an urgent problem. For the rest, render the
+ * Alert inside an element with `role="status"` that was already on the page.
  *
- * Para erros de um formulário, use `FieldError` e `ErrorSummary`.
+ * For form errors, use `FieldError` and `ErrorSummary`.
  *
  * ```tsx
  * <Alert variant="warning">
- *   <AlertTitle>Seu plano vence amanhã</AlertTitle>
- *   Renove para não perder o acesso aos relatórios.
+ *   <AlertTitle>Your plan expires tomorrow</AlertTitle>
+ *   Renew to keep your access to reports.
  * </Alert>
  * ```
  */
@@ -38,7 +38,7 @@ export function Alert({ variant = 'neutral', className, children, ...props }: Al
 
 export type AlertTitleProps = ComponentPropsWithRef<'p'>;
 
-/** Título opcional. Não é um cabeçalho, para não alterar a estrutura de títulos da página. */
+/** Optional title. It is not a heading, so it does not change the heading structure of the page. */
 export function AlertTitle({ className, ...props }: AlertTitleProps) {
   return <p {...props} className={cx('azio-alert-title', className)} />;
 }

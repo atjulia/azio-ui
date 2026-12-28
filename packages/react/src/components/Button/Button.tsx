@@ -8,36 +8,36 @@ export type ButtonSize = 'sm' | 'md' | 'lg';
 
 export interface ButtonProps extends ComponentPropsWithRef<'button'> {
   /**
-   * Ênfase visual.
-   * - `primary`: a ação principal do contexto. Use no máximo um por região.
-   * - `secondary`: ações alternativas.
-   * - `ghost`: ações de baixa ênfase, como em barras de ferramentas.
-   * - `danger`: ação principal destrutiva, como confirmar uma exclusão. O texto do botão
-   *   precisa dizer o que acontece: a cor sozinha não informa.
+   * Visual emphasis.
+   * - `primary`: the main action of the context. Use at most one per region.
+   * - `secondary`: alternative actions.
+   * - `ghost`: low-emphasis actions, as in toolbars.
+   * - `danger`: a destructive main action, such as confirming a deletion. The button text has to
+   *   say what happens: color alone does not inform.
    */
   variant?: ButtonVariant;
-  /** Altura e espaçamento. Todos os tamanhos respeitam a área de toque mínima do WCAG 2.2. */
+  /** Height and spacing. Every size meets the minimum touch target of WCAG 2.2. */
   size?: ButtonSize;
   /**
-   * A ação está em andamento: mostra um Spinner no lugar do conteúdo e ignora cliques e envios do
-   * formulário. O botão mantém a largura, o nome acessível e, ao contrário de `disabled`, o foco.
-   * O leitor de tela não é avisado do resultado: anuncie-o em um elemento com `role="status"`.
+   * The action is in progress: shows a Spinner in place of the content and ignores clicks and form
+   * submissions. The button keeps its width, its accessible name and, unlike `disabled`, focus.
+   * Screen readers are not told the result: announce it in an element with `role="status"`.
    */
   loading?: boolean;
 }
 
-/** Cancela também o envio do formulário, inclusive o disparado por Enter em um campo. */
+/** Also cancels form submission, including the one triggered by Enter in a field. */
 function ignoreClick(event: MouseEvent) {
   event.preventDefault();
   event.stopPropagation();
 }
 
 /**
- * Dispara uma ação. Para navegar, use um link: botão e link têm semânticas diferentes
- * para leitores de tela e teclado.
+ * Triggers an action. To navigate, use a link: buttons and links have different semantics
+ * for screen readers and the keyboard.
  *
- * `type` é `"button"` por padrão (o padrão do HTML, `"submit"`, causa envios acidentais
- * de formulário). Passe `type="submit"` explicitamente quando for o caso.
+ * `type` is `"button"` by default (the HTML default, `"submit"`, causes accidental form
+ * submissions). Pass `type="submit"` explicitly when that is what you need.
  */
 export function Button({
   variant = 'primary',
@@ -51,7 +51,7 @@ export function Button({
   return (
     <button
       {...props}
-      // Só durante o carregamento: sem função própria, o Button pode vir de um Server Component.
+      // Only while loading: without a function of its own, Button can come from a Server Component.
       {...(loading && { 'aria-disabled': true, onClick: ignoreClick })}
       type={type}
       className={cx('azio-button', className)}

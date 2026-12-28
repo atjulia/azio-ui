@@ -7,23 +7,23 @@ import { useFieldState } from '../Field/useFieldState.js';
 import './Fieldset.css';
 
 export interface FieldsetProps extends ComponentPropsWithRef<'fieldset'> {
-  /** Marca o grupo como inválido e mostra o `FieldError` do grupo. */
+  /** Marks the group as invalid and shows the `FieldError` of the group. */
   invalid?: boolean;
 }
 
 /**
- * Agrupa controles relacionados sob um nome comum (`Legend`), que o leitor de tela anuncia ao
- * entrar no grupo. `FieldDescription` e `FieldError` diretamente dentro dele descrevem o grupo
- * inteiro. `disabled` desabilita todos os controles.
+ * Groups related controls under a common name (`Legend`), which screen readers announce on
+ * entering the group. `FieldDescription` and `FieldError` directly inside it describe the whole
+ * group. `disabled` disables all the controls.
  *
- * Para escolher uma única opção, use `RadioGroup`.
+ * To choose a single option, use `RadioGroup`.
  *
  * ```tsx
  * <Fieldset>
- *   <Legend>Notificações</Legend>
+ *   <Legend>Notifications</Legend>
  *   <Field orientation="horizontal">
  *     <Checkbox name="email" />
- *     <Label>E-mail</Label>
+ *     <Label>Email</Label>
  *   </Field>
  * </Fieldset>
  * ```
@@ -36,7 +36,7 @@ export interface FieldsetRootProps extends FieldsetProps {
   required?: boolean;
 }
 
-/** Base interna do `Fieldset` e do `RadioGroup`. `required` só tem semântica no segundo. */
+/** Internal base of `Fieldset` and `RadioGroup`. `required` only has semantics in the latter. */
 export function FieldsetRoot({
   id,
   invalid = false,
@@ -65,7 +65,7 @@ export function FieldsetRoot({
 
 export type LegendProps = ComponentPropsWithRef<'legend'>;
 
-/** Nome do grupo. Precisa ser o primeiro filho direto do `Fieldset` ou do `RadioGroup`. */
+/** Name of the group. It must be the first direct child of the `Fieldset` or `RadioGroup`. */
 export function Legend({ className, children, ...props }: LegendProps) {
   const group = useFieldContext();
 

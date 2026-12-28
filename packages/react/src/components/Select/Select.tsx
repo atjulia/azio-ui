@@ -9,33 +9,33 @@ import './Select.css';
 export type SelectSize = 'sm' | 'md' | 'lg';
 
 export interface SelectProps extends Omit<ComponentPropsWithRef<'select'>, 'size' | 'multiple'> {
-  /** Altura, alinhada aos tamanhos do Input e do Button. */
+  /** Height, aligned with the Input and Button sizes. */
   size?: SelectSize;
-  /** Estado inválido. Dentro de um `Field`, prefira `invalid` no Field. */
+  /** Invalid state. Inside a `Field`, prefer `invalid` on the Field. */
   invalid?: boolean;
   /**
-   * Texto enquanto nada foi escolhido (valor `""`). Se o campo é obrigatório, sai da lista; se é
-   * opcional, continua nela, para a pessoa poder desfazer a escolha. Não substitui o `Label`.
+   * Text while nothing is chosen (value `""`). If the field is required, it leaves the list; if it
+   * is optional, it stays there, so the user can undo the choice. It does not replace the `Label`.
    */
   placeholder?: string;
 }
 
 /**
- * Escolha de um valor em uma lista fechada, com o `<select>` nativo: no celular, abre o seletor do
- * sistema. As opções são `<option>` e `<optgroup>`. Precisa de um nome acessível: use dentro de um
- * `Field` com `Label`, ou passe `aria-label`.
+ * A choice of one value from a fixed list, with the native `<select>`: on a phone, it opens the
+ * system picker. The options are `<option>` and `<optgroup>`. It needs an accessible name: use it
+ * inside a `Field` with a `Label`, or pass `aria-label`.
  *
- * No computador, a lista aberta tem o visual do Menu onde o navegador permite (Chrome, Edge e Safari
- * recentes); nos demais, é a do sistema.
+ * On a computer, the open list looks like the Menu where the browser allows it (recent Chrome, Edge
+ * and Safari); in the others, it is the system one.
  *
- * Com até cinco opções, prefira `RadioGroup`, que mostra todas. Para ações, use `Menu`.
+ * With up to five options, prefer `RadioGroup`, which shows them all. For actions, use `Menu`.
  *
- * `className` e `style` vão para o contêiner, que define a largura; o resto, para o `<select>`.
+ * `className` and `style` go to the container, which sets the width; the rest, to the `<select>`.
  *
  * ```tsx
  * <Field required>
- *   <Label>Estado</Label>
- *   <Select name="estado" placeholder="Selecione">
+ *   <Label>State</Label>
+ *   <Select name="state" placeholder="Select one">
  *     <option value="sc">Santa Catarina</option>
  *     <option value="sp">São Paulo</option>
  *   </Select>

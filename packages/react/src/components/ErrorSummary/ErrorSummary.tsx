@@ -6,31 +6,31 @@ import { cx } from '../../utils/cx.js';
 import './ErrorSummary.css';
 
 export interface ErrorSummaryItem {
-  /** O `id` passado ao `Field`, `Fieldset` ou `RadioGroup` com erro. */
+  /** The `id` passed to the `Field`, `Fieldset` or `RadioGroup` with the error. */
   fieldId: string;
-  /** O mesmo texto do `FieldError` do campo. */
+  /** The same text as the `FieldError` of the field. */
   message: ReactNode;
 }
 
 export interface ErrorSummaryProps extends Omit<ComponentPropsWithRef<'div'>, 'title'> {
-  /** O que aconteceu e o que fazer, como "Corrija 2 campos para continuar". */
+  /** What happened and what to do, such as "Fix 2 fields to continue". */
   title: ReactNode;
-  /** Erros na ordem dos campos na tela. Com a lista vazia, nada é renderizado. */
+  /** Errors in the order of the fields on the screen. With an empty list, nothing is rendered. */
   errors: readonly ErrorSummaryItem[];
   /**
-   * Quantas vezes o formulário foi enviado. Quando muda e há erros, o resumo recebe o foco.
-   * Atualize junto com `errors`: em validação assíncrona, só depois da resposta.
+   * How many times the form was submitted. When it changes and there are errors, the summary gets
+   * the focus. Update it together with `errors`: in async validation, only after the response.
    */
   submitCount: number;
 }
 
 /**
- * Leva o foco ao campo. O link nativo não serve: ele mudaria a URL, o que interfere em rotas por
- * hash, e deixaria o rótulo fora da tela.
+ * Moves the focus to the field. The native link does not work here: it would change the URL, which
+ * interferes with hash routes, and leave the label off screen.
  */
 function focusField(fieldId: string): boolean {
   const target = document.getElementById(fieldId);
-  // Um grupo não recebe foco: vai para o primeiro controle dele.
+  // A group does not get focus: it goes to its first control.
   const control =
     target instanceof HTMLFieldSetElement
       ? target.querySelector<HTMLElement>(':is(input, select, textarea, button):enabled')
@@ -41,23 +41,23 @@ function focusField(fieldId: string): boolean {
     target instanceof HTMLFieldSetElement
       ? target.querySelector('legend')
       : (target as HTMLInputElement).labels?.[0];
-  // O jsdom não tem `scrollIntoView`.
+  // jsdom has no `scrollIntoView`.
   (name ?? control).scrollIntoView?.({ block: 'center' });
   control.focus({ preventScroll: true });
   return true;
 }
 
 /**
- * Lista os erros de um formulário depois do envio, com um link para cada campo. Coloque-o no
- * início do formulário e mantenha o `FieldError` em cada campo. Vale a pena em formulários longos;
- * com um ou dois campos, basta levar o foco ao primeiro erro.
+ * Lists the errors of a form after it is submitted, with a link to each field. Put it at the start
+ * of the form and keep the `FieldError` in each field. It is worth it in long forms; with one or
+ * two fields, moving the focus to the first error is enough.
  *
  * ```tsx
  * <ErrorSummary
- *   title="Corrija 2 campos para continuar"
+ *   title="Fix 2 fields to continue"
  *   errors={[
- *     { fieldId: 'nome', message: 'Informe o nome.' },
- *     { fieldId: 'email', message: 'Informe um e-mail válido.' },
+ *     { fieldId: 'name', message: 'Enter the name.' },
+ *     { fieldId: 'email', message: 'Enter a valid email.' },
  *   ]}
  *   submitCount={submitCount}
  * />
@@ -77,12 +77,12 @@ export function ErrorSummary({
   const hasErrors = errors.length > 0;
   useImperativeHandle(ref, () => summaryRef.current!);
 
-  // Só no envio: se os erros mudarem durante a digitação, o foco fica onde está.
+  // Only on submit: if the errors change while typing, the focus stays where it is.
   useEffect(() => {
     const summary = summaryRef.current;
     if (submitCount === 0 || !summary) return;
     summary.focus();
-    // O WebKit não rola até um elemento focado por código.
+    // WebKit does not scroll to an element focused by code.
     summary.scrollIntoView?.({ block: 'nearest' });
   }, [submitCount]);
 

@@ -19,7 +19,7 @@
     font-size: var(--azio-font-size-sm);
     line-height: var(--azio-font-line-height-normal);
 
-    /* Entrada e saída. `allow-discrete` mantém o diálogo visível até a saída terminar. */
+    /* Enter and exit. `allow-discrete` keeps the dialog visible until the exit ends. */
     opacity: 0;
     translate: 0 var(--azio-space-2);
     scale: 0.98;
@@ -68,13 +68,13 @@
     }
   }
 
-  /* O foco vai para o próprio diálogo quando não há nada focável dentro dele. */
+  /* The focus goes to the dialog itself when there is nothing focusable inside it. */
   .azio-dialog:focus-visible {
     outline: 2px solid var(--azio-color-border-focus);
     outline-offset: 2px;
   }
 
-  /* Trava a rolagem da página ao fundo. */
+  /* Locks the scroll of the page behind it. */
   :root:has(.azio-dialog:modal) {
     overflow: hidden;
   }
@@ -99,13 +99,13 @@
     justify-content: flex-end;
     gap: var(--azio-space-2);
     /*
-     * Fixo no rodapé, ocupando também o espaço interno do diálogo. Em conteúdo longo, as ações
-     * ficam sempre à vista, e o foco inicial em um botão não rola o diálogo até o fim.
+     * Sticks to the bottom, covering the dialog padding too. With long content, the actions are
+     * always in view, and the initial focus on a button does not scroll the dialog to the end.
      */
     position: sticky;
     inset-block-end: calc(-1 * var(--_padding));
     margin-inline: calc(-1 * var(--_padding));
-    /* A margem deixa espaço para o contorno de foco do elemento logo acima. */
+    /* The margin leaves room for the focus outline of the element right above. */
     margin-block: var(--azio-space-2) calc(-1 * var(--_padding));
     padding: var(--_padding);
     padding-block-start: var(--azio-space-4);
@@ -113,8 +113,8 @@
   }
 
   /*
-   * Um campo que recebe foco rola para acima do rodapé fixo, não para trás dele. O Safari só
-   * respeita esta margem na rolagem pedida pelo `onFocus` do Dialog.
+   * A field that gets focus scrolls to above the sticky footer, not behind it. Safari only
+   * respects this margin in the scroll requested by the `onFocus` of the Dialog.
    */
   .azio-dialog:has(.azio-dialog-actions) :not(.azio-dialog-actions, .azio-dialog-actions *) {
     scroll-margin-block-end: calc(var(--azio-space-10) + 3 * var(--_padding));

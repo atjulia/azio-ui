@@ -13,7 +13,7 @@
 
   .azio-alert__icon {
     flex: none;
-    /* Centraliza na primeira linha do texto. */
+    /* Centers on the first line of text. */
     block-size: calc(1em * var(--azio-font-line-height-normal));
     color: var(--_fg);
   }

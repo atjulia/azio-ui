@@ -1,5 +1,5 @@
 @layer azio.components {
-  /* Base visual dos controles de texto (Input, Select, Textarea). */
+  /* Visual base of the text controls (Input, Select, Textarea). */
   .azio-text-control {
     --_padding-x: var(--azio-space-3);
     --_font-size: var(--azio-font-size-sm);
@@ -23,7 +23,7 @@
     transition-timing-function: var(--azio-easing-standard);
   }
 
-  /* Uma linha (Input, Select): as mesmas alturas do Button. */
+  /* Single line (Input, Select): the same heights as Button. */
   .azio-text-control[data-size] {
     --_height: var(--azio-space-10);
 
@@ -42,7 +42,7 @@
     --_font-size: var(--azio-font-size-md);
   }
 
-  /* No toque, 16 px em todos os tamanhos: com menos, o Safari do iPhone amplia a página ao focar. */
+  /* On touch, 16 px in every size: with less, Safari on iPhone zooms the page on focus. */
   @media (pointer: coarse) {
     .azio-text-control {
       font-size: var(--azio-font-size-md);
@@ -54,7 +54,7 @@
     opacity: 1;
   }
 
-  /* Estados */
+  /* States */
   @media (hover: hover) {
     .azio-text-control:hover {
       --_border: var(--azio-color-text-subtle);

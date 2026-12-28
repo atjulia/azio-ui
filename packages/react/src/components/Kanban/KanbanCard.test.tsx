@@ -4,16 +4,16 @@ import { axeViolations } from '../../../test/axe.js';
 import { KanbanCard, KanbanCardHeader, KanbanCardRow, KanbanCardTitle } from './KanbanCard.js';
 
 describe('KanbanCard', () => {
-  it('compõe as peças com qualquer conteúdo, na ordem dada', async () => {
+  it('composes the parts with any content, in the given order', async () => {
     const { container } = render(
       <KanbanCard color="cyan">
         <KanbanCardTitle>
-          <a href="/viagem">Viagem</a>
+          <a href="/trip">Trip</a>
         </KanbanCardTitle>
-        <KanbanCardHeader>Lazer</KanbanCardHeader>
-        <KanbanCardRow end={<button type="button">Abrir</button>}>
-          <svg role="img" aria-label="Em andamento" />
-          Renovar o passaporte
+        <KanbanCardHeader>Leisure</KanbanCardHeader>
+        <KanbanCardRow end={<button type="button">Open</button>}>
+          <svg role="img" aria-label="In progress" />
+          Renew the passport
         </KanbanCardRow>
         <hr />
       </KanbanCard>,
@@ -26,15 +26,15 @@ describe('KanbanCard', () => {
       'DIV',
       'HR',
     ]);
-    expect(screen.getByRole('link', { name: 'Viagem' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Abrir' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Trip' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Open' })).toBeInTheDocument();
     expect(await axeViolations(container)).toEqual([]);
   });
 
-  it('a linha sem `end` não cria um espaço vazio', () => {
-    render(<KanbanCardRow data-testid="linha">Ana</KanbanCardRow>);
-    expect(screen.getByTestId('linha').children).toHaveLength(1);
-    expect(screen.getByTestId('linha')).toHaveAttribute('data-variant', 'default');
+  it('a row without `end` does not create an empty space', () => {
+    render(<KanbanCardRow data-testid="row">Ana</KanbanCardRow>);
+    expect(screen.getByTestId('row').children).toHaveLength(1);
+    expect(screen.getByTestId('row')).toHaveAttribute('data-variant', 'default');
   });
 
   it.each([
@@ -42,20 +42,20 @@ describe('KanbanCard', () => {
     ['KanbanCardHeader', KanbanCardHeader, 'azio-kanban-card-header'],
     ['KanbanCardTitle', KanbanCardTitle, 'azio-kanban-card-title'],
     ['KanbanCardRow', KanbanCardRow, 'azio-kanban-card-row'],
-  ] as const)('%s repassa ref, className e atributos', (_name, Part, className) => {
+  ] as const)('%s passes on ref, className and attributes', (_name, Part, className) => {
     let node: HTMLElement | null = null;
     render(
       <Part
         ref={(element: HTMLElement | null) => {
           node = element;
         }}
-        className="minha"
-        data-testid="peca"
+        className="custom"
+        data-testid="part"
       >
-        Texto
+        Text
       </Part>,
     );
-    expect(screen.getByTestId('peca')).toBe(node);
-    expect(node).toHaveClass(className, 'minha');
+    expect(screen.getByTestId('part')).toBe(node);
+    expect(node).toHaveClass(className, 'custom');
   });
 });

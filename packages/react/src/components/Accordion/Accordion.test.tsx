@@ -9,12 +9,12 @@ function Example(props: AccordionProps) {
   return (
     <Accordion {...props}>
       <AccordionItem open>
-        <AccordionTitle>Um</AccordionTitle>
-        <AccordionContent>Conteúdo um</AccordionContent>
+        <AccordionTitle>One</AccordionTitle>
+        <AccordionContent>Content one</AccordionContent>
       </AccordionItem>
       <AccordionItem>
-        <AccordionTitle>Dois</AccordionTitle>
-        <AccordionContent>Conteúdo dois</AccordionContent>
+        <AccordionTitle>Two</AccordionTitle>
+        <AccordionContent>Content two</AccordionContent>
       </AccordionItem>
     </Accordion>
   );
@@ -24,12 +24,12 @@ const names = (container: Element) =>
   Array.from(container.querySelectorAll('details'), (item) => item.getAttribute('name'));
 
 describe('Accordion', () => {
-  it('por padrão, os itens são independentes', () => {
+  it('by default, items are independent', () => {
     const { container } = render(<Example />);
     expect(names(container)).toEqual([null, null]);
   });
 
-  it('exclusivo, os itens de cada Accordion têm um nome só deles', () => {
+  it('when exclusive, the items of each Accordion share a name of their own', () => {
     const { container } = render(
       <>
         <Example exclusive />
@@ -43,21 +43,21 @@ describe('Accordion', () => {
     expect(c).not.toBe(a);
   });
 
-  it('repassa ref, className e atributos', () => {
+  it('forwards ref, className and attributes', () => {
     const ref = createRef<HTMLDetailsElement>();
     render(
-      <AccordionItem ref={ref} className="meu" id="item">
-        <AccordionTitle className="titulo">Sozinho</AccordionTitle>
-        <AccordionContent className="conteudo">Texto</AccordionContent>
+      <AccordionItem ref={ref} className="custom" id="item">
+        <AccordionTitle className="title">Alone</AccordionTitle>
+        <AccordionContent className="content">Text</AccordionContent>
       </AccordionItem>,
     );
-    expect(ref.current).toHaveClass('azio-accordion-item', 'meu');
+    expect(ref.current).toHaveClass('azio-accordion-item', 'custom');
     expect(ref.current).toHaveAttribute('id', 'item');
-    expect(screen.getByText('Sozinho')).toHaveClass('azio-accordion-title', 'titulo');
-    expect(screen.getByText('Texto')).toHaveClass('azio-accordion-content', 'conteudo');
+    expect(screen.getByText('Alone')).toHaveClass('azio-accordion-title', 'title');
+    expect(screen.getByText('Text')).toHaveClass('azio-accordion-content', 'content');
   });
 
-  it('não tem violações de acessibilidade', async () => {
+  it('has no accessibility violations', async () => {
     const { container } = render(<Example />);
     expect(await axeViolations(container)).toEqual([]);
   });

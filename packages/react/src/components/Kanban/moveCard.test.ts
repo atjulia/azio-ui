@@ -11,12 +11,12 @@ const order = (result: ReturnType<typeof moveCard>) =>
 
 describe('moveCard', () => {
   it.each([
-    ['para o início de outra coluna', '1', 'b', 0, '23|14|', 0],
-    ['para o fim de outra coluna', '1', 'b', 1, '23|41|', 1],
-    ['para uma coluna vazia', '2', 'c', 0, '13|4|2', 0],
-    ['para baixo na mesma coluna', '1', 'a', 2, '213|4|', 1],
-    ['para o fim da mesma coluna', '1', 'a', 3, '231|4|', 2],
-    ['para cima na mesma coluna', '3', 'a', 0, '312|4|', 0],
+    ['to the start of another column', '1', 'b', 0, '23|14|', 0],
+    ['to the end of another column', '1', 'b', 1, '23|41|', 1],
+    ['to an empty column', '2', 'c', 0, '13|4|2', 0],
+    ['down in the same column', '1', 'a', 2, '213|4|', 1],
+    ['to the end of the same column', '1', 'a', 3, '231|4|', 2],
+    ['up in the same column', '3', 'a', 0, '312|4|', 0],
   ])('%s', (_, card, to, before, expected, index) => {
     const result = moveCard(board, card, to, before);
     expect(order(result)).toBe(expected);
@@ -24,15 +24,15 @@ describe('moveCard', () => {
   });
 
   it.each([
-    ['antes de si mesmo', '2', 'a', 1],
-    ['logo depois de si mesmo', '2', 'a', 2],
-    ['cartão que não existe', '9', 'a', 0],
-    ['coluna que não existe', '1', 'z', 0],
-  ])('não muda nada: %s', (_, card, to, before) => {
+    ['before itself', '2', 'a', 1],
+    ['right after itself', '2', 'a', 2],
+    ['card that does not exist', '9', 'a', 0],
+    ['column that does not exist', '1', 'z', 0],
+  ])('changes nothing: %s', (_, card, to, before) => {
     expect(moveCard(board, card, to, before)).toBeNull();
   });
 
-  it('não altera os dados recebidos nem copia as colunas que não mudaram', () => {
+  it('does not change the data it receives or copy the columns that did not change', () => {
     const before = structuredClone(board);
     const result = moveCard(board, '1', 'b', 0);
     expect(board).toEqual(before);

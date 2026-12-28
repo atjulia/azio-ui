@@ -4,18 +4,18 @@ import './Spinner.css';
 
 export interface SpinnerProps extends Omit<ComponentPropsWithRef<'svg'>, 'children'> {
   /**
-   * O que está carregando, como "Carregando pedidos". Obrigatório na prática quando não há texto
-   * visível ao lado; com texto, omita, para o leitor de tela não repetir.
+   * What is loading, such as "Loading orders". Required in practice when there is no visible text
+   * beside it; with text, omit it, so screen readers do not repeat it.
    */
   label?: string;
 }
 
 /**
- * Indica uma espera curta, sem duração conhecida. O tamanho e a cor acompanham o texto ao redor:
- * para mudá-los, use `font-size` e `color`.
+ * Indicates a short wait of unknown duration. Size and color follow the surrounding text: to change
+ * them, use `font-size` and `color`.
  *
- * Ele não anuncia nada sozinho. Para avisar o leitor de tela, coloque-o com um texto dentro de um
- * elemento com `role="status"` que já estava na página.
+ * It announces nothing on its own. To tell screen readers, put it with some text inside an element
+ * with `role="status"` that was already on the page.
  */
 export function Spinner({ label, className, ...props }: SpinnerProps) {
   const accessibility = label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true };

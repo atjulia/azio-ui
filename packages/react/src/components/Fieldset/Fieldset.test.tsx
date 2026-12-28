@@ -10,56 +10,56 @@ import type { FieldsetProps } from './Fieldset.js';
 function Notifications(props: FieldsetProps) {
   return (
     <Fieldset {...props}>
-      <Legend>Notificações</Legend>
+      <Legend>Notifications</Legend>
       <Field orientation="horizontal">
         <Checkbox />
-        <Label>E-mail</Label>
-        <FieldDescription>Um resumo por dia.</FieldDescription>
+        <Label>Email</Label>
+        <FieldDescription>One summary a day.</FieldDescription>
       </Field>
       <Field orientation="horizontal">
         <Checkbox />
         <Label>SMS</Label>
       </Field>
-      <FieldDescription>Você pode mudar depois.</FieldDescription>
-      <FieldError>Escolha ao menos uma.</FieldError>
+      <FieldDescription>You can change this later.</FieldDescription>
+      <FieldError>Choose at least one.</FieldError>
     </Fieldset>
   );
 }
 
 describe('Fieldset', () => {
-  it('nomeia o grupo pelo Legend', () => {
+  it('names the group by the Legend', () => {
     render(<Notifications />);
-    expect(screen.getByRole('group', { name: 'Notificações' })).toBeInTheDocument();
+    expect(screen.getByRole('group', { name: 'Notifications' })).toBeInTheDocument();
   });
 
-  it('separa a descrição do grupo da descrição de cada controle', () => {
+  it('keeps the description of the group apart from the description of each control', () => {
     render(<Notifications invalid />);
     expect(screen.getByRole('group')).toHaveAccessibleDescription(
-      'Você pode mudar depois. Escolha ao menos uma.',
+      'You can change this later. Choose at least one.',
     );
-    expect(screen.getByRole('checkbox', { name: 'E-mail' })).toHaveAccessibleDescription(
-      'Um resumo por dia.',
+    expect(screen.getByRole('checkbox', { name: 'Email' })).toHaveAccessibleDescription(
+      'One summary a day.',
     );
     expect(screen.getByRole('checkbox', { name: 'SMS' })).not.toHaveAttribute('aria-describedby');
   });
 
-  it('só mostra o erro do grupo quando inválido', () => {
+  it('only shows the error of the group when invalid', () => {
     render(<Notifications />);
-    expect(screen.queryByText('Escolha ao menos uma.')).not.toBeInTheDocument();
+    expect(screen.queryByText('Choose at least one.')).not.toBeInTheDocument();
   });
 
-  it('disabled desabilita os controles e marca os rótulos', () => {
+  it('disabled disables the controls and marks the labels', () => {
     render(<Notifications disabled />);
     for (const checkbox of screen.getAllByRole('checkbox')) expect(checkbox).toBeDisabled();
-    expect(screen.getByText('E-mail')).toHaveAttribute('data-disabled');
+    expect(screen.getByText('Email')).toHaveAttribute('data-disabled');
   });
 
-  it('controles soltos no grupo não herdam o id nem a descrição do grupo', () => {
+  it('loose controls in the group do not inherit its id or description', () => {
     render(
-      <Fieldset id="grupo">
-        <Legend>Notificações</Legend>
-        <Checkbox aria-label="E-mail" />
-        <FieldDescription>Você pode mudar depois.</FieldDescription>
+      <Fieldset id="group">
+        <Legend>Notifications</Legend>
+        <Checkbox aria-label="Email" />
+        <FieldDescription>You can change this later.</FieldDescription>
       </Fieldset>,
     );
     expect(screen.getByRole('checkbox')).not.toHaveAttribute('id');
@@ -67,7 +67,7 @@ describe('Fieldset', () => {
   });
 
   it.each([{}, { invalid: true }, { disabled: true }])(
-    'não tem violações de acessibilidade: %o',
+    'has no accessibility violations: %o',
     async (props) => {
       const { container } = render(<Notifications {...props} />);
       expect(await axeViolations(container)).toEqual([]);

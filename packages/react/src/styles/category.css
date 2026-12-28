@@ -1,4 +1,4 @@
-/* Cores de categoria: distinguem assuntos, sem indicar situação. O que está dentro herda. */
+/* Category colors: they tell subjects apart, without indicating status. What is inside inherits. */
 @layer azio.components {
   .azio-category[data-color='blue'] {
     --_category-text: var(--azio-color-text-category-blue);

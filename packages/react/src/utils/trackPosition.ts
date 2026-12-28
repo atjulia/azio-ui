@@ -4,9 +4,9 @@ export type FloatingAlign = 'start' | 'center' | 'end';
 const direction = (element: Element) => getComputedStyle(element).direction;
 
 /**
- * O CSS de `styles/floating.css` posiciona sozinho, salvo em dois casos: navegadores sem
- * `position-area` completo e o Firefox, que erra quando a direção do texto do trecho difere da
- * direção da página.
+ * The CSS in `styles/floating.css` does the positioning alone, except in two cases: browsers
+ * without full `position-area` support and Firefox, which gets it wrong when the text direction of
+ * the section differs from the direction of the page.
  */
 function cssPositions(anchor: Element) {
   return (
@@ -22,7 +22,7 @@ function place(floating: HTMLElement, anchor: Element) {
   const rtl = direction(anchor) === 'rtl';
   const vertical = side === 'top' || side === 'bottom';
 
-  // O espaço até a âncora vem do CSS; aqui ele passa a fazer parte da coordenada.
+  // The gap to the anchor comes from CSS; here it becomes part of the coordinate.
   style.margin = '';
   const { marginTop, marginLeft } = getComputedStyle(floating);
   const gap = parseFloat(vertical ? marginTop : marginLeft);
@@ -31,7 +31,7 @@ function place(floating: HTMLElement, anchor: Element) {
   const { offsetWidth: width, offsetHeight: height } = floating;
   const { clientWidth, clientHeight } = document.documentElement;
 
-  /** Do lado pedido, ou do oposto quando só lá cabe. */
+  /** On the requested side, or on the opposite one when it only fits there. */
   const beside = (start: number, end: number, size: number, limit: number, before: boolean) => {
     const positions = [start - gap - size, end + gap];
     const [preferred, opposite] = before ? positions : positions.reverse();
@@ -61,15 +61,15 @@ function place(floating: HTMLElement, anchor: Element) {
 }
 
 /**
- * Mantém uma camada aberta junto da âncora quando o CSS não consegue. Devolve a função que para
- * de acompanhar. Pode ser removido quando os dois casos acima deixarem de existir.
+ * Keeps an open layer next to its anchor when CSS cannot. Returns the function that stops the
+ * tracking. Can be removed once the two cases above no longer exist.
  */
 export function trackPosition(floating: HTMLElement, anchor: Element): () => void {
   if (cssPositions(anchor)) return () => {};
 
   const update = () => place(floating, anchor);
   update();
-  // Captura: a rolagem de um contêiner interno também move a âncora.
+  // Capture: scrolling an inner container also moves the anchor.
   window.addEventListener('scroll', update, { capture: true, passive: true });
   window.addEventListener('resize', update);
   return () => {

@@ -5,26 +5,26 @@ import type { ComponentPropsWithRef } from 'react';
 import { cx } from '../../utils/cx.js';
 import './Accordion.css';
 
-/** `name` comum dos itens, que faz o navegador manter só um aberto. */
+/** `name` shared by the items, which makes the browser keep only one open. */
 const AccordionContext = createContext<string | undefined>(undefined);
 
 export interface AccordionProps extends ComponentPropsWithRef<'div'> {
   /**
-   * Abrir um item fecha os outros. Evite quando a pessoa pode querer comparar conteúdos: fechar
-   * algo que ela abriu atrapalha.
+   * Opening an item closes the others. Avoid it when people may want to compare content: closing
+   * something they opened gets in the way.
    */
   exclusive?: boolean;
 }
 
 /**
- * Seções que abrem e fecham, sobre o `<details>` nativo: teclado, leitor de tela e busca na página
- * vêm do navegador. Não esconda aqui algo de que todos precisam.
+ * Sections that open and close, built on the native `<details>`: keyboard, screen reader and find
+ * in page support come from the browser. Do not hide here something that everyone needs.
  *
  * ```tsx
  * <Accordion>
  *   <AccordionItem open>
- *     <AccordionTitle>Como cancelo?</AccordionTitle>
- *     <AccordionContent>Em Configurações, escolha Plano.</AccordionContent>
+ *     <AccordionTitle>How do I cancel?</AccordionTitle>
+ *     <AccordionContent>In Settings, choose Plan.</AccordionContent>
  *   </AccordionItem>
  * </Accordion>
  * ```
@@ -40,13 +40,13 @@ export function Accordion({ exclusive = false, className, ...props }: AccordionP
 
 export interface AccordionItemProps extends Omit<ComponentPropsWithRef<'details'>, 'name'> {
   /**
-   * Abre ou fecha o item quando muda. A pessoa continua podendo alterná-lo; para acompanhar, use
-   * `onToggle` e leia `event.currentTarget.open`.
+   * Opens or closes the item when it changes. People can still toggle it; to keep track, use
+   * `onToggle` and read `event.currentTarget.open`.
    */
   open?: boolean;
 }
 
-/** Uma seção. Também funciona sozinha, fora de um `Accordion`. */
+/** A section. Also works alone, outside an `Accordion`. */
 export function AccordionItem({ className, ...props }: AccordionItemProps) {
   const name = useContext(AccordionContext);
   return <details {...props} name={name} className={cx('azio-accordion-item', className)} />;
@@ -54,7 +54,7 @@ export function AccordionItem({ className, ...props }: AccordionItemProps) {
 
 export type AccordionTitleProps = ComponentPropsWithRef<'summary'>;
 
-/** O que abre a seção. Precisa ser o primeiro filho do `AccordionItem`, sem links nem botões. */
+/** What opens the section. Must be the first child of `AccordionItem`, with no links or buttons. */
 export function AccordionTitle({ className, children, ...props }: AccordionTitleProps) {
   return (
     <summary {...props} className={cx('azio-accordion-title', className)}>

@@ -9,16 +9,16 @@ import { animationsSettled } from '../../../test/motion.js';
 import { Tooltip } from './Tooltip.js';
 import type { TooltipProps } from './Tooltip.js';
 
-function Example({ name = 'Botão', ...props }: Partial<TooltipProps> & { name?: string }) {
+function Example({ name = 'Button', ...props }: Partial<TooltipProps> & { name?: string }) {
   return (
-    <Tooltip content={`Dica de ${name}`} {...props}>
+    <Tooltip content={`Tip for ${name}`} {...props}>
       <Button>{name}</Button>
     </Tooltip>
   );
 }
 
-const button = (name = 'Botão') => screen.getByRole('button', { name });
-const tip = (name = 'Botão') => screen.getByText(`Dica de ${name}`);
+const button = (name = 'Button') => screen.getByRole('button', { name });
+const tip = (name = 'Button') => screen.getByText(`Tip for ${name}`);
 const isOpen = (name?: string) => tip(name).matches(':popover-open');
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 const outside = () => page.elementLocator(document.documentElement);
@@ -31,13 +31,13 @@ async function focusByKeyboard() {
 
 beforeEach(async () => {
   await hoverOut();
-  // Passa do tempo em que o próximo tooltip abriria sem espera.
+  // Goes past the time when the next tooltip would open without waiting.
   await wait(350);
 });
 afterEach(() => vi.restoreAllMocks());
 
-describe('Tooltip no navegador', () => {
-  it('no hover, espera antes de abrir e fecha ao sair', async () => {
+describe('Tooltip in the browser', () => {
+  it('on hover, waits before opening and closes on leaving', async () => {
     render(<Example />);
     await userEvent.hover(button());
     expect(isOpen()).toBe(false);
@@ -46,7 +46,7 @@ describe('Tooltip no navegador', () => {
     await waitFor(() => expect(isOpen()).toBe(false));
   });
 
-  it('continua aberto com o ponteiro sobre ele', async () => {
+  it('stays open with the pointer over it', async () => {
     render(<Example />);
     await userEvent.hover(button());
     await waitFor(() => expect(isOpen()).toBe(true));
@@ -55,7 +55,7 @@ describe('Tooltip no navegador', () => {
     expect(isOpen()).toBe(true);
   });
 
-  it('abre no foco do teclado; Esc fecha sem tirar o foco', async () => {
+  it('opens on keyboard focus; Esc closes without moving the focus', async () => {
     render(<Example />);
     await focusByKeyboard();
     expect(isOpen()).toBe(true);
@@ -64,10 +64,10 @@ describe('Tooltip no navegador', () => {
     expect(button()).toHaveFocus();
   });
 
-  it('num diálogo, o primeiro Esc fecha só o tooltip', async () => {
+  it('in a dialog, the first Esc closes only the tooltip', async () => {
     render(
-      <Dialog open aria-label="Aviso">
-        <Button>Primeiro</Button>
+      <Dialog open aria-label="Notice">
+        <Button>First</Button>
         <Example />
       </Dialog>,
     );
@@ -79,7 +79,7 @@ describe('Tooltip no navegador', () => {
     expect(document.querySelector('dialog')).toHaveAttribute('open');
   });
 
-  it('clicar fecha e não reabre', async () => {
+  it('clicking closes and does not reopen', async () => {
     render(<Example />);
     await userEvent.hover(button());
     await waitFor(() => expect(isOpen()).toBe(true));
@@ -88,7 +88,7 @@ describe('Tooltip no navegador', () => {
     expect(isOpen()).toBe(false);
   });
 
-  it('o vizinho abre sem espera, e só um fica aberto', async () => {
+  it('the neighbor opens without waiting, and only one stays open', async () => {
     render(
       <div style={{ paddingTop: 80 }}>
         <Example name="A" />
@@ -102,7 +102,7 @@ describe('Tooltip no navegador', () => {
     expect([isOpen('A'), isOpen('B')]).toEqual([false, true]);
   });
 
-  it('desmontar aberto não deixa o Esc preso', async () => {
+  it('unmounting while open does not leave Esc captured', async () => {
     const { unmount } = render(<Example />);
     await focusByKeyboard();
     unmount();
@@ -111,11 +111,11 @@ describe('Tooltip no navegador', () => {
     expect(event.defaultPrevented).toBe(false);
   });
 
-  /** Os mesmos casos com o CSS e com a alternativa em JavaScript. */
+  /** The same cases with the CSS and with the JavaScript fallback. */
   describe.each([
     ['CSS', true],
     ['JavaScript', false],
-  ])('posição por %s', (_, native) => {
+  ])('position with %s', (_, native) => {
     beforeEach(() => {
       if (!native) vi.spyOn(CSS, 'supports').mockReturnValue(false);
     });
@@ -136,53 +136,53 @@ describe('Tooltip no navegador', () => {
     }
     const center = (rect: DOMRect) => rect.left + rect.width / 2;
 
-    it('acima, centralizado', async () => {
+    it('above, centered', async () => {
       const { anchor, box } = await boxes({}, { left: 300, top: 200 });
       expect(box.bottom).toBeCloseTo(anchor.top - 8, 0);
       expect(center(box)).toBeCloseTo(center(anchor), 0);
     });
 
-    it('sem espaço acima, vai para baixo', async () => {
+    it('with no space above, goes below', async () => {
       const { anchor, box } = await boxes({}, { left: 300, top: 0 });
       expect(box.top).toBeCloseTo(anchor.bottom + 8, 0);
     });
 
-    it('perto da borda, não sai da tela', async () => {
-      const { box } = await boxes({ content: 'Dica de Botão' }, { left: 0, top: 200 });
+    it('near the edge, does not leave the screen', async () => {
+      const { box } = await boxes({ content: 'Tip for Button' }, { left: 0, top: 200 });
       expect(box.left).toBeGreaterThanOrEqual(0);
     });
 
-    it.each(['ltr', 'rtl'])('side="end" segue a direção do texto em %s', async (dir) => {
+    it.each(['ltr', 'rtl'])('side="end" follows the text direction in %s', async (dir) => {
       const { anchor, box } = await boxes({ side: 'end' }, { left: 300, top: 200 }, dir);
       if (dir === 'ltr') expect(box.left).toBeCloseTo(anchor.right + 8, 0);
       else expect(box.right).toBeCloseTo(anchor.left - 8, 0);
     });
   });
 
-  describe('no botão de um menu', () => {
+  describe('on the button of a menu', () => {
     const setup = () => {
       render(
         <div style={{ padding: 80 }}>
           <Menu>
-            <Tooltip content="Mais ações" type="label">
+            <Tooltip content="More actions" type="label">
               <MenuTrigger>…</MenuTrigger>
             </Tooltip>
-            <MenuList aria-label="Mais ações">
-              <MenuItem>Copiar</MenuItem>
+            <MenuList aria-label="More actions">
+              <MenuItem>Copy</MenuItem>
             </MenuList>
           </Menu>
         </div>,
       );
       return {
         trigger: screen.getByRole('button'),
-        tip: screen.getByText('Mais ações'),
-        item: screen.getByText('Copiar'),
+        tip: screen.getByText('More actions'),
+        item: screen.getByText('Copy'),
       };
     };
 
-    // Ao fechar, o navegador devolve o foco ao botão antes de terminar, e recusa abrir outro popover.
+    // On close, the browser returns the focus to the button before finishing, and refuses to open another popover.
     it.each(['{Enter}', '{Escape}'])(
-      '%s fecha o menu sem erro e sem abrir o tooltip',
+      '%s closes the menu without an error and without opening the tooltip',
       async (key) => {
         const errors = vi.fn((event: ErrorEvent) => event.preventDefault());
         window.addEventListener('error', errors);
@@ -200,7 +200,7 @@ describe('Tooltip no navegador', () => {
       },
     );
 
-    it('com o menu aberto, o ponteiro no botão não abre o tooltip por cima', async () => {
+    it('with the menu open, the pointer on the button does not open the tooltip on top', async () => {
       const { trigger, tip } = setup();
       await userEvent.click(trigger);
       await waitFor(() => expect(trigger).toHaveAttribute('aria-expanded', 'true'));

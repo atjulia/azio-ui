@@ -1,23 +1,23 @@
 export interface KanbanColumn<Card extends { id: string }> {
   id: string;
   title: string;
-  /** Na ordem em que aparecem. */
+  /** In the order they appear. */
   cards: readonly Card[];
 }
 
 export interface KanbanMove<Card extends { id: string }> {
   card: Card;
-  /** Coluna de origem. */
+  /** Source column. */
   from: string;
-  /** Coluna de destino. Igual a `from` quando só a ordem mudou. */
+  /** Target column. Same as `from` when only the order changed. */
   to: string;
-  /** Posição final na coluna de destino, a partir de 0. */
+  /** Final position in the target column, starting at 0. */
   index: number;
 }
 
 /**
- * Tira o cartão de onde está e o põe antes do que hoje ocupa `before` na coluna de destino.
- * Devolve `null` se nada mudaria.
+ * Takes the card from where it is and puts it before the one currently at `before` in the target column.
+ * Returns `null` if nothing would change.
  */
 export function moveCard<Card extends { id: string }>(
   columns: readonly KanbanColumn<Card>[],
@@ -31,7 +31,7 @@ export function moveCard<Card extends { id: string }>(
 
   const current = source.cards.findIndex(({ id }) => id === cardId);
   const card = source.cards[current]!;
-  // Na mesma coluna, a saída do cartão puxa os seguintes uma posição.
+  // In the same column, taking the card out moves the following ones up one position.
   const index = source === target && current < before ? before - 1 : before;
   if (source === target && index === current) return null;
 

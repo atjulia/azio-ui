@@ -9,33 +9,33 @@ import './Field.css';
 
 export interface FieldProps extends ComponentPropsWithRef<'div'> {
   /**
-   * `id` do controle do campo. Opcional: sem ele, um id é gerado. Passe o id aqui, e não no
-   * Input, para que o Label continue associado.
+   * `id` of the control in the field. Optional: without it, an id is generated. Pass the id here,
+   * not on the Input, so the Label stays associated.
    */
   id?: string;
-  /** Marca o campo como inválido: o controle recebe `aria-invalid` e o `FieldError` aparece. */
+  /** Marks the field as invalid: the control gets `aria-invalid` and the `FieldError` appears. */
   invalid?: boolean;
-  /** Campo obrigatório: o controle recebe `required` e o Label mostra o indicador. */
+  /** Required field: the control gets `required` and the Label shows the indicator. */
   required?: boolean;
-  /** Desabilita o controle. Dentro de um grupo (`Fieldset`, `RadioGroup`), herda o do grupo. */
+  /** Disables the control. Inside a group (`Fieldset`, `RadioGroup`), it follows the group. */
   disabled?: boolean;
   /**
-   * `vertical` para campos de texto; `horizontal` para controles com o rótulo ao lado
-   * (Checkbox, Radio). A descrição e o erro ficam alinhados ao rótulo.
+   * `vertical` for text fields; `horizontal` for controls with the label beside them
+   * (Checkbox, Radio). The description and the error align with the label.
    */
   orientation?: 'vertical' | 'horizontal';
 }
 
 /**
- * Agrupa um controle de formulário com seu rótulo, descrição e mensagem de erro, e faz as
- * ligações de acessibilidade (`htmlFor`, `aria-describedby`, `aria-invalid`, `required`)
- * automaticamente.
+ * Groups a form control with its label, description and error message, and wires up the
+ * accessibility attributes (`htmlFor`, `aria-describedby`, `aria-invalid`, `required`)
+ * automatically.
  *
  * ```tsx
  * <Field invalid={!!error} required>
- *   <Label>E-mail</Label>
+ *   <Label>Email</Label>
  *   <Input type="email" />
- *   <FieldDescription>Usado para recuperar a senha.</FieldDescription>
+ *   <FieldDescription>Used to recover your password.</FieldDescription>
  *   <FieldError>{error}</FieldError>
  * </Field>
  * ```
@@ -75,7 +75,7 @@ export function Field({
 
 export type FieldDescriptionProps = ComponentPropsWithRef<'p'>;
 
-/** Texto de apoio do campo, lido pelo leitor de tela junto com o controle. */
+/** Help text of the field, read by screen readers along with the control. */
 export function FieldDescription({ className, ...props }: FieldDescriptionProps) {
   const field = useFieldContext();
   useRegister(field?.setHasDescription);
@@ -92,8 +92,8 @@ export function FieldDescription({ className, ...props }: FieldDescriptionProps)
 export type FieldErrorProps = ComponentPropsWithRef<'p'>;
 
 /**
- * Mensagem de erro do campo. Dentro de um `Field`, só é renderizada quando o campo está
- * `invalid` — pode ficar sempre no JSX. É lida pelo leitor de tela junto com o controle.
+ * Error message of the field. Inside a `Field`, it only renders when the field is `invalid`, so it
+ * can always stay in the JSX. Screen readers read it along with the control.
  */
 export function FieldError(props: FieldErrorProps) {
   const field = useFieldContext();

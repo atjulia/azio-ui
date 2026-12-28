@@ -1,7 +1,7 @@
 name: Publicar no npm
 
-# À mão: Actions → Publicar no npm → Run workflow. A versão fica em espera no npm até ser aprovada (ADR 0026).
-# O npm confere o nome deste arquivo: se mudar aqui, mude também em cada pacote no npm.
+# By hand: Actions → Publicar no npm → Run workflow. The version waits on npm until it is approved (ADR 0026).
+# npm checks the name of this file: if it changes here, change it in each package on npm too.
 on:
   workflow_dispatch:
 
@@ -49,7 +49,7 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-  # Só esta etapa pode se identificar no npm. Por isso ela não instala nem executa nada do projeto.
+  # Only this job can identify itself to npm. That is why it installs and runs nothing from the project.
   stage:
     name: Enviar para a área de espera
     needs: pack
@@ -58,7 +58,7 @@ jobs:
     permissions:
       id-token: write
     steps:
-      # O `npm stage` vem com o npm 11.15 ou mais novo, que o Node 24 já traz.
+      # `npm stage` comes with npm 11.15 or newer, which Node 24 already ships.
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -68,6 +68,6 @@ jobs:
         with:
           name: packages
           path: packages
-      # O de tokens vai primeiro: o de React depende dele.
+      # Tokens goes first: the React package depends on it.
       - run: npm stage publish ./packages/tokens.tgz
       - run: npm stage publish ./packages/react.tgz

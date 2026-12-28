@@ -7,39 +7,42 @@ import { Button } from '../Button/index.js';
 import { Input } from '../Input/index.js';
 import { Select } from './Select.js';
 
-describe('Select no navegador', () => {
-  it.each(['sm', 'md', 'lg'] as const)('tamanho %s: mesma altura do Input e do Button', (size) => {
-    render(
-      <div style={{ display: 'flex' }}>
-        <Select aria-label="Estado" size={size}>
-          <option>Santa Catarina</option>
-        </Select>
-        <Input aria-label="Cidade" size={size} />
-        <Button size={size}>Buscar</Button>
-      </div>,
-    );
-    const heights = ['combobox', 'textbox', 'button'].map(
-      (role) => screen.getByRole(role).getBoundingClientRect().height,
-    );
-    expect(new Set(heights).size).toBe(1);
-  });
+describe('Select in the browser', () => {
+  it.each(['sm', 'md', 'lg'] as const)(
+    'size %s: same height as the Input and the Button',
+    (size) => {
+      render(
+        <div style={{ display: 'flex' }}>
+          <Select aria-label="State" size={size}>
+            <option>Santa Catarina</option>
+          </Select>
+          <Input aria-label="City" size={size} />
+          <Button size={size}>Search</Button>
+        </div>,
+      );
+      const heights = ['combobox', 'textbox', 'button'].map(
+        (role) => screen.getByRole(role).getBoundingClientRect().height,
+      );
+      expect(new Set(heights).size).toBe(1);
+    },
+  );
 
-  it('uma opção longa não estoura a largura disponível', () => {
+  it('a long option does not overflow the available width', () => {
     render(
       <div style={{ inlineSize: 200 }}>
-        <Select aria-label="Opção">
-          <option>{'Texto muito longo '.repeat(20)}</option>
+        <Select aria-label="Option">
+          <option>{'A very long text '.repeat(20)}</option>
         </Select>
       </div>,
     );
     expect(screen.getByRole('combobox').getBoundingClientRect().width).toBe(200);
   });
 
-  it.each(['ltr', 'rtl'])('o espaço da seta fica no fim da linha em %s', (dir) => {
+  it.each(['ltr', 'rtl'])('the room for the arrow is at the end of the line in %s', (dir) => {
     render(
       <div dir={dir}>
-        <Select aria-label="Opção">
-          <option>Uma</option>
+        <Select aria-label="Option">
+          <option>One</option>
         </Select>
       </div>,
     );
@@ -48,9 +51,9 @@ describe('Select no navegador', () => {
     expect(parseFloat(end)).toBeGreaterThan(parseFloat(start));
   });
 
-  it('o texto provisório tem a cor de texto secundário até haver escolha', () => {
+  it('the placeholder has the secondary text color until there is a choice', () => {
     render(
-      <Select aria-label="Estado" placeholder="Selecione">
+      <Select aria-label="State" placeholder="Select one">
         <option value="sc">Santa Catarina</option>
       </Select>,
     );
@@ -65,11 +68,11 @@ describe('Select no navegador', () => {
   });
 });
 
-// O Firefox ainda abre a lista do sistema, que o teste não alcança.
-describe.runIf(CSS.supports('appearance', 'base-select'))('Lista estilizada do Select', () => {
+// Firefox still opens the system list, which the test cannot reach.
+describe.runIf(CSS.supports('appearance', 'base-select'))('Styled list of the Select', () => {
   const Example = ({ onChange }: { onChange?: () => void }) => (
-    <Select aria-label="Estado" placeholder="Selecione" required onChange={onChange}>
-      <optgroup label="Sul">
+    <Select aria-label="State" placeholder="Select one" required onChange={onChange}>
+      <optgroup label="South">
         <option value="pr">Paraná</option>
         <option value="rs" disabled>
           Rio Grande do Sul
@@ -79,7 +82,7 @@ describe.runIf(CSS.supports('appearance', 'base-select'))('Lista estilizada do S
     </Select>
   );
 
-  it('abre no clique, com a largura do campo, e a escolha chega ao formulário', async () => {
+  it('opens on click, with the width of the field, and the choice reaches the form', async () => {
     const onChange = vi.fn();
     render(<Example onChange={onChange} />);
     const select = screen.getByRole<HTMLSelectElement>('combobox');
@@ -98,14 +101,14 @@ describe.runIf(CSS.supports('appearance', 'base-select'))('Lista estilizada do S
     expect(onChange).toHaveBeenCalledOnce();
   });
 
-  it('em campo obrigatório, o texto provisório não aparece na lista', async () => {
+  it('in a required field, the placeholder does not appear in the list', async () => {
     render(<Example />);
     await userEvent.click(screen.getByRole('combobox'));
-    const provisional = screen.getByText('Selecione', { selector: 'option' });
+    const provisional = screen.getByText('Select one', { selector: 'option' });
     expect(provisional.getBoundingClientRect().height).toBe(0);
   });
 
-  it('pelo teclado, as setas pulam a opção indisponível, e Enter escolhe', async () => {
+  it('with the keyboard, the arrows skip the unavailable option, and Enter chooses', async () => {
     render(<Example />);
     const select = screen.getByRole<HTMLSelectElement>('combobox');
     await userEvent.click(select);
@@ -115,7 +118,7 @@ describe.runIf(CSS.supports('appearance', 'base-select'))('Lista estilizada do S
     expect(select.matches(':open')).toBe(false);
   });
 
-  it.each(['light', 'dark'])('aberta no tema %s, passa no axe', async (theme) => {
+  it.each(['light', 'dark'])('open in the %s theme, passes axe', async (theme) => {
     document.documentElement.dataset['theme'] = theme;
     const { container } = render(
       <main style={{ background: 'var(--azio-color-bg-canvas)' }}>

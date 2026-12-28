@@ -1,14 +1,14 @@
 import type { TokenAlias, TokenGroup, TokenOf } from './types.ts';
 
 /**
- * Tokens semânticos: descrevem INTENÇÃO (fundo de destaque, texto secundário), não aparência.
- * São a única camada que os componentes consomem. Todo tema precisa definir exatamente as
- * mesmas chaves — garantido pelo tipo `Theme` e pelos testes.
+ * Semantic tokens: they describe INTENT (accent background, secondary text), not appearance.
+ * They are the only layer that components consume. Every theme has to define exactly the same
+ * keys — ensured by the `Theme` type and by the tests.
  *
- * Ação e estado têm cores separadas: `action` (neutra) é o que se pode fazer; `accent` (azul) é
- * o que está selecionado, focado ou é link. Um botão nunca usa `accent`.
+ * Action and state have separate colors: `action` (neutral) is what people can do; `accent` (blue)
+ * is what is selected, focused or a link. A button never uses `accent`.
  *
- * O segmento `default` é omitido no nome da CSS var: `color.bg.action.default` →
+ * The `default` segment is omitted from the CSS var name: `color.bg.action.default` →
  * `--azio-color-bg-action`.
  */
 
@@ -20,19 +20,19 @@ const light = {
     bg: {
       canvas: ref('{color.neutral.50}'),
       surface: ref('{color.white}'),
-      /** O que flutua sobre a página: Menu, lista do Select, Toast. */
+      /** What floats above the page: Menu, the Select list, Toast. */
       floating: ref('{color.white}'),
       subtle: ref('{color.neutral.100}'),
       disabled: ref('{color.neutral.100}'),
       overlay: ref('{color.scrim}'),
-      /** Contraste máximo com a página: informação passageira, como o Tooltip. */
+      /** Maximum contrast with the page: passing information, such as the Tooltip. */
       inverse: ref('{color.neutral.900}'),
       action: {
         default: ref('{color.neutral.900}'),
         hover: ref('{color.neutral.800}'),
         active: ref('{color.neutral.700}'),
       },
-      // Um passo além de `subtle`: ações secundárias aparecem também sobre superfícies sutis.
+      // One step beyond `subtle`: secondary actions also appear on subtle surfaces.
       neutral: {
         default: ref('{color.neutral.150}'),
         hover: ref('{color.neutral.200}'),
@@ -46,7 +46,7 @@ const light = {
         hover: ref('{color.red.150}'),
         active: ref('{color.red.200}'),
       },
-      /** Traço ou ponto de uma categoria. Não é fundo para texto. */
+      /** Line or dot of a category. Not a background for text. */
       category: {
         blue: ref('{color.blue.500}'),
         cyan: ref('{color.cyan.500}'),
@@ -70,7 +70,7 @@ const light = {
       danger: ref('{color.red.600}'),
       success: ref('{color.green.700}'),
       warning: ref('{color.amber.800}'),
-      /** Distingue assuntos, sem dizer se algo vai bem ou mal. Sem vermelho, que é de `danger`. */
+      /** Tells subjects apart, not whether things go well or badly. No red: that is `danger`. */
       category: {
         blue: ref('{color.blue.800}'),
         cyan: ref('{color.cyan.700}'),
@@ -86,7 +86,7 @@ const light = {
       accent: ref('{color.blue.600}'),
       focus: ref('{color.blue.600}'),
       danger: ref('{color.red.600}'),
-      /** Só decorativo: não tem contraste para indicar um controle. */
+      /** Decorative only: it does not have the contrast to indicate a control. */
       floating: ref('{color.hairline.dark}'),
     },
   },
@@ -95,7 +95,7 @@ const light = {
   },
 } satisfies TokenGroup;
 
-/** Todo tema tem a mesma forma do tema claro. */
+/** Every theme has the same shape as the light theme. */
 export type Theme = typeof light;
 
 const dark: Theme = {

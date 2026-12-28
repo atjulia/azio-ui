@@ -8,18 +8,18 @@ import { Label } from '../Label/index.js';
 import { Checkbox } from './Checkbox.js';
 
 describe('Checkbox', () => {
-  it('alterna por clique no rótulo e pela tecla Espaço', async () => {
+  it('toggles by clicking the label and with the Space key', async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
     render(
       <Field orientation="horizontal">
         <Checkbox onChange={onChange} />
-        <Label>Aceito os termos</Label>
+        <Label>I accept the terms</Label>
       </Field>,
     );
-    const checkbox = screen.getByRole('checkbox', { name: 'Aceito os termos' });
+    const checkbox = screen.getByRole('checkbox', { name: 'I accept the terms' });
 
-    await user.click(screen.getByText('Aceito os termos'));
+    await user.click(screen.getByText('I accept the terms'));
     expect(checkbox).toBeChecked();
 
     checkbox.focus();
@@ -28,28 +28,28 @@ describe('Checkbox', () => {
     expect(onChange).toHaveBeenCalledTimes(2);
   });
 
-  it('recebe obrigatório, inválido e erro do Field', () => {
+  it('gets required, invalid and the error from the Field', () => {
     render(
       <Field orientation="horizontal" invalid required>
         <Checkbox />
-        <Label>Aceito os termos</Label>
-        <FieldError>Aceite para continuar.</FieldError>
+        <Label>I accept the terms</Label>
+        <FieldError>Accept to continue.</FieldError>
       </Field>,
     );
-    const checkbox = screen.getByRole('checkbox', { name: 'Aceito os termos' });
+    const checkbox = screen.getByRole('checkbox', { name: 'I accept the terms' });
     expect(checkbox).toBeRequired();
     expect(checkbox).toHaveAttribute('aria-invalid', 'true');
-    expect(checkbox).toHaveAccessibleDescription('Aceite para continuar.');
+    expect(checkbox).toHaveAccessibleDescription('Accept to continue.');
   });
 
-  it('desabilitado, não alterna', async () => {
+  it('does not toggle when disabled', async () => {
     const user = userEvent.setup();
-    render(<Checkbox aria-label="Opção" disabled />);
+    render(<Checkbox aria-label="Option" disabled />);
     await user.click(screen.getByRole('checkbox'));
     expect(screen.getByRole('checkbox')).not.toBeChecked();
   });
 
-  it('"selecionar todos": o estado misto acompanha a seleção', async () => {
+  it('"select all": the mixed state follows the selection', async () => {
     const user = userEvent.setup();
 
     function SelectAll() {
@@ -58,7 +58,7 @@ describe('Checkbox', () => {
       return (
         <>
           <Checkbox
-            aria-label="Todos"
+            aria-label="All"
             checked={count === 2}
             indeterminate={count === 1}
             onChange={(e) => setSelected({ a: e.target.checked, b: e.target.checked })}
@@ -73,7 +73,7 @@ describe('Checkbox', () => {
     }
 
     render(<SelectAll />);
-    const all = screen.getByRole('checkbox', { name: 'Todos' });
+    const all = screen.getByRole('checkbox', { name: 'All' });
     expect(all).toBePartiallyChecked();
 
     await user.click(all);
@@ -84,12 +84,12 @@ describe('Checkbox', () => {
     expect(all).toBePartiallyChecked();
   });
 
-  it('reaplica o estado misto quando o clique não muda a prop', async () => {
+  it('reapplies the mixed state when the click does not change the prop', async () => {
     const user = userEvent.setup();
 
     function AlwaysMixed() {
       const [, setClicks] = useState(0);
-      return <Checkbox aria-label="Misto" indeterminate onChange={() => setClicks((n) => n + 1)} />;
+      return <Checkbox aria-label="Mixed" indeterminate onChange={() => setClicks((n) => n + 1)} />;
     }
 
     render(<AlwaysMixed />);
@@ -97,7 +97,7 @@ describe('Checkbox', () => {
     expect(screen.getByRole('checkbox')).toBePartiallyChecked();
   });
 
-  it('aceita ref em objeto e em função, e combina className', () => {
+  it('accepts object and function refs, and merges className', () => {
     const objectRef = createRef<HTMLInputElement>();
     const callbackRef = vi.fn();
     render(
@@ -111,12 +111,12 @@ describe('Checkbox', () => {
     expect(callbackRef).toHaveBeenCalledWith(screen.getByRole('checkbox', { name: 'B' }));
   });
 
-  it('não tem violações de acessibilidade', async () => {
+  it('has no accessibility violations', async () => {
     const { container } = render(
       <Field orientation="horizontal" invalid required>
         <Checkbox indeterminate />
-        <Label>Aceito os termos</Label>
-        <FieldError>Aceite para continuar.</FieldError>
+        <Label>I accept the terms</Label>
+        <FieldError>Accept to continue.</FieldError>
       </Field>,
     );
     expect(await axeViolations(container)).toEqual([]);

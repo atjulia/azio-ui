@@ -15,13 +15,13 @@ function LongForm({ submitCount }: { submitCount: number }) {
   return (
     <>
       <ErrorSummary
-        title="Corrija 1 campo"
-        errors={submitCount ? [{ fieldId: 'cidade', message: 'Informe a cidade.' }] : []}
+        title="Fix 1 field"
+        errors={submitCount ? [{ fieldId: 'city', message: 'Enter the city.' }] : []}
         submitCount={submitCount}
       />
       <div style={{ blockSize: 1500 }} />
-      <Field id="cidade">
-        <Label>Cidade</Label>
+      <Field id="city">
+        <Label>City</Label>
         <Input />
       </Field>
       <div style={{ blockSize: 1500 }} />
@@ -29,19 +29,19 @@ function LongForm({ submitCount }: { submitCount: number }) {
   );
 }
 
-it('o envio rola até o resumo, e o link rola até o campo com o rótulo à vista', async () => {
+it('submitting scrolls to the summary, and the link scrolls to the field with its label in view', async () => {
   const { rerender } = render(<LongForm submitCount={0} />);
   window.scrollTo(0, document.documentElement.scrollHeight);
 
   rerender(<LongForm submitCount={1} />);
-  const summary = screen.getByRole('group', { name: 'Corrija 1 campo' });
+  const summary = screen.getByRole('group', { name: 'Fix 1 field' });
   expect(summary).toHaveFocus();
   expect(inView(summary)).toBe(true);
 
-  screen.getByRole('link', { name: 'Informe a cidade.' }).focus();
+  screen.getByRole('link', { name: 'Enter the city.' }).focus();
   await userEvent.keyboard('{Enter}');
-  expect(screen.getByLabelText('Cidade')).toHaveFocus();
-  expect(inView(screen.getByText('Cidade'))).toBe(true);
-  expect(inView(screen.getByLabelText('Cidade'))).toBe(true);
+  expect(screen.getByLabelText('City')).toHaveFocus();
+  expect(inView(screen.getByText('City'))).toBe(true);
+  expect(inView(screen.getByLabelText('City'))).toBe(true);
   expect(location.hash).toBe('');
 });

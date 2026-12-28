@@ -1,4 +1,4 @@
-// Precisa vir primeiro: define a ordem das camadas CSS antes do CSS dos componentes.
+// Has to come first: it sets the order of the CSS layers before the component CSS.
 import './styles/base.css';
 
 export {

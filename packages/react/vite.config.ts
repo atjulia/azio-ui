@@ -6,8 +6,8 @@ import { playwright } from '@vitest/browser-playwright';
 import { defineConfig } from 'vitest/config';
 
 /**
- * No macOS, o Firefox cria pastas no diretório do usuário mesmo com um perfil temporário. Com um
- * diretório próprio, os testes não tocam no Firefox pessoal nem dependem de permissão para isso.
+ * On macOS, Firefox creates folders in the user's home directory even with a temporary profile.
+ * With a directory of their own, the tests do not touch the personal Firefox or need permission to.
  */
 function isolatedFirefox() {
   const home = resolve(import.meta.dirname, 'node_modules/.cache/firefox-home');
@@ -22,14 +22,14 @@ export default defineConfig({
     lib: {
       entry: 'src/index.ts',
       formats: ['es'],
-      // Todo o CSS dos componentes sai num único arquivo: `@azio-ui/react/styles.css`.
+      // All component CSS goes into a single file: `@azio-ui/react/styles.css`.
       cssFileName: 'styles',
     },
     cssCodeSplit: false,
     rollupOptions: {
       external: [/^react($|\/)/, /^react-dom($|\/)/],
       output: {
-        // Um arquivo por módulo: tree-shaking previsível no consumidor.
+        // One file per module: predictable tree-shaking for the consumer.
         preserveModules: true,
         preserveModulesRoot: 'src',
         entryFileNames: '[name].js',
@@ -38,7 +38,7 @@ export default defineConfig({
   },
   test: {
     coverage: {
-      // O V8 só mede o Chromium; o Istanbul soma os unitários e os três navegadores.
+      // V8 only measures Chromium; Istanbul adds up the unit tests and the three browsers.
       provider: 'istanbul',
       include: ['src/**/*.{ts,tsx}'],
       exclude: ['**/*.stories.tsx', '**/*.test.tsx', '**/index.ts'],
@@ -56,7 +56,7 @@ export default defineConfig({
         },
       },
       {
-        // O que só existe no navegador: foco, teclado, camada superior, layout e contraste.
+        // What only exists in the browser: focus, keyboard, top layer, layout and contrast.
         extends: true,
         test: {
           name: 'browser',

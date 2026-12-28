@@ -5,26 +5,26 @@ import { axeViolations } from '../../../test/axe.js';
 import { Badge } from './Badge.js';
 
 describe('Badge', () => {
-  it('é neutro por padrão', () => {
-    render(<Badge>Rascunho</Badge>);
-    expect(screen.getByText('Rascunho')).toHaveAttribute('data-variant', 'neutral');
+  it('is neutral by default', () => {
+    render(<Badge>Draft</Badge>);
+    expect(screen.getByText('Draft')).toHaveAttribute('data-variant', 'neutral');
   });
 
-  it('repassa variante, ref, className e atributos', () => {
+  it('forwards variant, ref, className and attributes', () => {
     const ref = createRef<HTMLSpanElement>();
     render(
-      <Badge ref={ref} variant="danger" className="meu" title="Venceu ontem">
-        Vencido
+      <Badge ref={ref} variant="danger" className="custom" title="Was due yesterday">
+        Overdue
       </Badge>,
     );
-    expect(ref.current).toBe(screen.getByText('Vencido'));
-    expect(ref.current).toHaveClass('azio-badge', 'meu');
+    expect(ref.current).toBe(screen.getByText('Overdue'));
+    expect(ref.current).toHaveClass('azio-badge', 'custom');
     expect(ref.current).toHaveAttribute('data-variant', 'danger');
-    expect(ref.current).toHaveAttribute('title', 'Venceu ontem');
+    expect(ref.current).toHaveAttribute('title', 'Was due yesterday');
   });
 
-  it('não tem violações de acessibilidade', async () => {
-    const { container } = render(<Badge variant="success">Pago</Badge>);
+  it('has no accessibility violations', async () => {
+    const { container } = render(<Badge variant="success">Paid</Badge>);
     expect(await axeViolations(container)).toEqual([]);
   });
 });

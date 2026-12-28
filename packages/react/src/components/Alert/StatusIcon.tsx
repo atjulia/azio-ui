@@ -24,7 +24,7 @@ const ICONS = {
   ),
 } satisfies Record<string, ReactNode>;
 
-/** Ícone decorativo de cada variante de status. Interno: usado por Alert e Toast. */
+/** Decorative icon of each status variant. Internal: used by Alert and Toast. */
 export function StatusIcon({
   variant,
   className,

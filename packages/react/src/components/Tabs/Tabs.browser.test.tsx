@@ -5,14 +5,14 @@ import { pressTab } from '../../../test/keyboard.js';
 import { animationsSettled } from '../../../test/motion.js';
 import { Tab, TabList, TabPanel, Tabs } from './Tabs.js';
 
-const VALUES = Array.from({ length: 12 }, (_, index) => `Seção ${index + 1}`);
+const VALUES = Array.from({ length: 12 }, (_, index) => `Section ${index + 1}`);
 
 function Example({ width = 300 }: { width?: number }) {
   return (
     <>
-      <button>Antes</button>
-      <Tabs defaultValue="Seção 1" style={{ inlineSize: width }}>
-        <TabList aria-label="Seções">
+      <button>Before</button>
+      <Tabs defaultValue="Section 1" style={{ inlineSize: width }}>
+        <TabList aria-label="Sections">
           {VALUES.map((value) => (
             <Tab key={value} value={value}>
               {value}
@@ -21,7 +21,7 @@ function Example({ width = 300 }: { width?: number }) {
         </TabList>
         {VALUES.map((value) => (
           <TabPanel key={value} value={value}>
-            Conteúdo
+            Content
           </TabPanel>
         ))}
       </Tabs>
@@ -35,37 +35,37 @@ afterEach(() => {
   document.documentElement.dir = '';
 });
 
-describe('Tabs no navegador', () => {
-  it('Tab entra na aba selecionada e segue para o painel', async () => {
+describe('Tabs in the browser', () => {
+  it('the Tab key enters the selected tab and goes on to the panel', async () => {
     render(<Example />);
-    await userEvent.click(tab('Seção 2'));
-    screen.getByRole('button', { name: 'Antes' }).focus();
+    await userEvent.click(tab('Section 2'));
+    screen.getByRole('button', { name: 'Before' }).focus();
     await pressTab();
-    expect(tab('Seção 2')).toHaveFocus();
+    expect(tab('Section 2')).toHaveFocus();
     await pressTab();
     expect(screen.getByRole('tabpanel')).toHaveFocus();
   });
 
-  it('a seta aponta para a aba que está daquele lado em RTL', async () => {
+  it('the arrow points to the tab on that side in RTL', async () => {
     document.documentElement.dir = 'rtl';
     render(<Example />);
-    tab('Seção 1').focus();
+    tab('Section 1').focus();
     await userEvent.keyboard('{ArrowLeft}');
-    expect(tab('Seção 2')).toHaveFocus();
+    expect(tab('Section 2')).toHaveFocus();
   });
 
-  it('traz para a parte visível a aba escolhida pelo teclado', async () => {
+  it('brings the tab chosen by keyboard into view', async () => {
     render(<Example />);
     const list = screen.getByRole('tablist').getBoundingClientRect();
-    tab('Seção 1').focus();
+    tab('Section 1').focus();
     await userEvent.keyboard('{End}');
-    const last = tab('Seção 12').getBoundingClientRect();
+    const last = tab('Section 12').getBoundingClientRect();
     expect(last.right).toBeLessThanOrEqual(list.right + 1);
     expect(last.left).toBeGreaterThanOrEqual(list.left - 1);
   });
 
-  it('a linha desliza até a aba escolhida e para embaixo dela', async () => {
-    // Sem âncora no navegador, cada aba tem a própria linha.
+  it('the line slides to the chosen tab and stops under it', async () => {
+    // If the browser has no anchors, each tab has its own line.
     if (!CSS.supports('anchor-scope: all')) return;
     render(<Example width={700} />);
     const list = screen.getByRole('tablist');
@@ -73,11 +73,11 @@ describe('Tabs no navegador', () => {
       const { left, width } = getComputedStyle(list, '::after');
       return { left: parseFloat(left), width: parseFloat(width) };
     };
-    // `offsetLeft` arredonda; a linha, não.
+    // `offsetLeft` rounds; the line does not.
     const near = (value: number, expected: number) =>
       expect(Math.abs(value - expected)).toBeLessThanOrEqual(1);
-    const target = tab('Seção 4');
-    near(line().left, tab('Seção 1').offsetLeft);
+    const target = tab('Section 4');
+    near(line().left, tab('Section 1').offsetLeft);
 
     await userEvent.click(target);
     await animationsSettled();

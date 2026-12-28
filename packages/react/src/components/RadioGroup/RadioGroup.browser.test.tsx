@@ -9,26 +9,26 @@ import { Label } from '../Label/index.js';
 import { Radio, RadioGroup } from './RadioGroup.js';
 import type { RadioGroupVariant } from './RadioGroup.js';
 
-// No macOS, o Tab do Safari só para em campos de texto; Option+Tab para em todos os controles.
+// On macOS, Tab in Safari only stops at text fields; Option+Tab stops at every control.
 const TAB = server.browser === 'webkit' ? '{Alt>}{Tab}{/Alt}' : '{Tab}';
 
-describe('RadioGroup no navegador', () => {
-  it('Tab entra na opção marcada, as setas mudam a seleção e o Tab sai do grupo', async () => {
+describe('RadioGroup in the browser', () => {
+  it('Tab enters at the checked option, the arrows change the selection and Tab leaves the group', async () => {
     render(
       <>
-        <Input aria-label="Antes" />
+        <Input aria-label="Before" />
         <RadioGroup defaultValue="b">
-          <Legend>Opções</Legend>
+          <Legend>Options</Legend>
           <Radio value="a" aria-label="A" />
           <Radio value="b" aria-label="B" />
           <Radio value="c" aria-label="C" />
         </RadioGroup>
-        <Input aria-label="Depois" />
+        <Input aria-label="After" />
       </>,
     );
     const radio = (name: string) => screen.getByRole('radio', { name });
 
-    screen.getByRole('textbox', { name: 'Antes' }).focus();
+    screen.getByRole('textbox', { name: 'Before' }).focus();
     await userEvent.keyboard(TAB);
     expect(radio('B')).toHaveFocus();
 
@@ -37,10 +37,10 @@ describe('RadioGroup no navegador', () => {
     expect(radio('C')).toBeChecked();
 
     await userEvent.keyboard(TAB);
-    expect(screen.getByRole('textbox', { name: 'Depois' })).toHaveFocus();
+    expect(screen.getByRole('textbox', { name: 'After' })).toHaveFocus();
   });
 
-  it('obrigatório sem escolha impede o envio do formulário', async () => {
+  it('required without a choice blocks the form submit', async () => {
     let submitted = false;
     render(
       <form
@@ -50,10 +50,10 @@ describe('RadioGroup no navegador', () => {
         }}
       >
         <RadioGroup required>
-          <Legend>Opções</Legend>
+          <Legend>Options</Legend>
           <Radio value="a" aria-label="A" />
         </RadioGroup>
-        <Button type="submit">Enviar</Button>
+        <Button type="submit">Submit</Button>
       </form>,
     );
     await userEvent.click(screen.getByRole('button'));

@@ -10,27 +10,27 @@ import { KanbanCard, KanbanCardHeader, KanbanCardTitle } from './KanbanCard.js';
 type Card = { id: string; title: string };
 
 const labels: KanbanLabels = {
-  move: (card) => `Mover ${card}`,
-  moveTo: (column) => `Mover para ${column}`,
-  moveUp: 'Mover para cima',
-  moveDown: 'Mover para baixo',
-  moved: ({ card, column, position, total }) => `${card}: ${column}, ${position} de ${total}`,
-  empty: 'Vazia',
+  move: (card) => `Move ${card}`,
+  moveTo: (column) => `Move to ${column}`,
+  moveUp: 'Move up',
+  moveDown: 'Move down',
+  moved: ({ card, column, position, total }) => `${card}: ${column}, ${position} of ${total}`,
+  empty: 'Empty',
 };
 
 function Example({ onMove }: { onMove?: KanbanProps<Card>['onChange'] }) {
   const [columns, setColumns] = useState<KanbanProps<Card>['columns']>([
     {
       id: 'a',
-      title: 'A fazer',
-      cards: ['Um', 'Dois', 'Três'].map((title) => ({ id: title, title })),
+      title: 'To do',
+      cards: ['One', 'Two', 'Three'].map((title) => ({ id: title, title })),
     },
-    { id: 'b', title: 'Fazendo', cards: [{ id: 'Quatro', title: 'Quatro' }] },
-    { id: 'c', title: 'Feito', cards: [] },
+    { id: 'b', title: 'Doing', cards: [{ id: 'Four', title: 'Four' }] },
+    { id: 'c', title: 'Done', cards: [] },
   ]);
   return (
     <Kanban
-      label="Tarefas"
+      label="Tasks"
       columns={columns}
       onChange={(next, move) => {
         setColumns(next);
@@ -50,9 +50,9 @@ const cardsOf = (name: string) =>
   );
 const card = (title: string) =>
   screen.getByText(title, { selector: 'p' }).closest<HTMLElement>('li')!;
-const mover = (title: string) => screen.getByRole('button', { name: `Mover ${title}` });
+const mover = (title: string) => screen.getByRole('button', { name: `Move ${title}` });
 
-/** Solta no quarto de cima ou no de baixo do alvo. */
+/** Drops on the top or the bottom quarter of the target. */
 const drag = (source: HTMLElement, target: HTMLElement, at: 'top' | 'bottom' = 'top') => {
   const { width, height } = target.getBoundingClientRect();
   return userEvent.dragAndDrop(source, target, {
@@ -60,91 +60,91 @@ const drag = (source: HTMLElement, target: HTMLElement, at: 'top' | 'bottom' = '
   });
 };
 
-describe('Kanban no navegador', () => {
-  it('arrasta para outra coluna, no lugar indicado', async () => {
+describe('Kanban in the browser', () => {
+  it('drags to another column, to the indicated place', async () => {
     const onMove = vi.fn();
     render(<Example onMove={onMove} />);
-    await drag(card('Um'), card('Quatro'), 'bottom');
-    expect(cardsOf('A fazer')).toEqual(['Dois', 'Três']);
-    expect(cardsOf('Fazendo')).toEqual(['Quatro', 'Um']);
+    await drag(card('One'), card('Four'), 'bottom');
+    expect(cardsOf('To do')).toEqual(['Two', 'Three']);
+    expect(cardsOf('Doing')).toEqual(['Four', 'One']);
     expect(onMove).toHaveBeenCalledOnce();
     expect(onMove.mock.calls[0]![1]).toMatchObject({ from: 'a', to: 'b', index: 1 });
-    expect(screen.getByRole('status')).toHaveTextContent('Um: Fazendo, 2 de 2');
+    expect(screen.getByRole('status')).toHaveTextContent('One: Doing, 2 of 2');
     expect(document.querySelector('[data-dragging], [data-drop], [data-over]')).toBeNull();
   });
 
-  it('arrasta para uma coluna vazia, em qualquer altura dela', async () => {
+  it('drags to an empty column, at any height of it', async () => {
     render(<Example />);
-    const { height } = column('A fazer').getBoundingClientRect();
-    expect(column('Feito').getBoundingClientRect().height).toBeCloseTo(height, 0);
-    await drag(card('Dois'), column('Feito'), 'bottom');
-    expect(cardsOf('Feito')).toEqual(['Dois']);
+    const { height } = column('To do').getBoundingClientRect();
+    expect(column('Done').getBoundingClientRect().height).toBeCloseTo(height, 0);
+    await drag(card('Two'), column('Done'), 'bottom');
+    expect(cardsOf('Done')).toEqual(['Two']);
   });
 
-  it('reordena na mesma coluna; soltar no mesmo lugar não muda nada', async () => {
+  it('reorders in the same column; dropping in the same place changes nothing', async () => {
     const onMove = vi.fn();
     render(<Example onMove={onMove} />);
-    await drag(card('Três'), card('Um'));
-    expect(cardsOf('A fazer')).toEqual(['Três', 'Um', 'Dois']);
-    await drag(card('Um'), card('Dois'));
-    expect(cardsOf('A fazer')).toEqual(['Três', 'Um', 'Dois']);
+    await drag(card('Three'), card('One'));
+    expect(cardsOf('To do')).toEqual(['Three', 'One', 'Two']);
+    await drag(card('One'), card('Two'));
+    expect(cardsOf('To do')).toEqual(['Three', 'One', 'Two']);
     expect(onMove).toHaveBeenCalledOnce();
   });
 
-  it('arrasta também pelo botão, que mostra a alça', async () => {
+  it('also drags by the button, which shows the handle', async () => {
     render(<Example />);
-    await drag(mover('Um'), column('Feito'));
-    expect(cardsOf('Feito')).toEqual(['Um']);
+    await drag(mover('One'), column('Done'));
+    expect(cardsOf('Done')).toEqual(['One']);
   });
 
-  it('ignora o que é arrastado de fora', async () => {
+  it('ignores what is dragged from outside', async () => {
     const onMove = vi.fn();
     render(
       <>
-        <div draggable>Fora</div>
+        <div draggable>Outside</div>
         <Example onMove={onMove} />
       </>,
     );
-    await drag(screen.getByText('Fora'), card('Quatro'));
+    await drag(screen.getByText('Outside'), card('Four'));
     expect(onMove).not.toHaveBeenCalled();
   });
 
-  it('pelo teclado, o menu move, anuncia e mantém o foco no cartão', async () => {
+  it('from the keyboard, the menu moves, announces and keeps the focus on the card', async () => {
     render(<Example />);
-    mover('Um').focus();
+    mover('One').focus();
     await userEvent.keyboard('{Enter}');
-    await vi.waitFor(() => expect(document.activeElement).toHaveTextContent('Mover para Fazendo'));
+    await vi.waitFor(() => expect(document.activeElement).toHaveTextContent('Move to Doing'));
     await userEvent.keyboard('{Enter}');
-    expect(cardsOf('Fazendo')).toEqual(['Um', 'Quatro']);
-    expect(mover('Um')).toHaveFocus();
-    expect(screen.getByRole('status')).toHaveTextContent('Um: Fazendo, 1 de 2');
+    expect(cardsOf('Doing')).toEqual(['One', 'Four']);
+    expect(mover('One')).toHaveFocus();
+    expect(screen.getByRole('status')).toHaveTextContent('One: Doing, 1 of 2');
   });
 
   it.each([
-    ['Mover para baixo', 'Um', ['Dois', 'Um', 'Três']],
-    ['Mover para cima', 'Três', ['Um', 'Três', 'Dois']],
-  ])('%s troca com o vizinho', async (action, title, expected) => {
+    ['Move down', 'One', ['Two', 'One', 'Three']],
+    ['Move up', 'Three', ['One', 'Three', 'Two']],
+  ])('%s swaps with the neighbor', async (action, title, expected) => {
     render(<Example />);
     await userEvent.click(mover(title));
     await userEvent.click(within(card(title)).getByRole('menuitem', { name: action }));
-    expect(cardsOf('A fazer')).toEqual(expected);
+    expect(cardsOf('To do')).toEqual(expected);
     expect(mover(title)).toHaveFocus();
   });
 
-  it('nas pontas, a ordem que não faz sentido fica indisponível', async () => {
+  it('at the ends, the move that makes no sense is unavailable', async () => {
     render(<Example />);
-    await userEvent.click(mover('Um'));
-    const item = (name: string) => within(card('Um')).getByRole('menuitem', { name });
-    expect(item('Mover para cima')).toHaveAttribute('aria-disabled', 'true');
-    expect(item('Mover para baixo')).not.toHaveAttribute('aria-disabled');
+    await userEvent.click(mover('One'));
+    const item = (name: string) => within(card('One')).getByRole('menuitem', { name });
+    expect(item('Move up')).toHaveAttribute('aria-disabled', 'true');
+    expect(item('Move down')).not.toHaveAttribute('aria-disabled');
   });
 
-  it('com KanbanCard, o botão aparece ao passar o mouse e ao receber o foco', async () => {
+  it('with KanbanCard, the button appears on hover and on focus', async () => {
     render(
       <Kanban
         variant="plain"
-        label="Projetos"
-        columns={[{ id: 'a', title: 'A', cards: [{ id: 'Um' }, { id: 'Dois' }] }]}
+        label="Projects"
+        columns={[{ id: 'a', title: 'A', cards: [{ id: 'One' }, { id: 'Two' }] }]}
         onChange={() => {}}
         getCardLabel={({ id }) => id}
         renderCard={({ id }) => (
@@ -156,21 +156,21 @@ describe('Kanban no navegador', () => {
         labels={labels}
       />,
     );
-    const opacity = () => getComputedStyle(mover('Um')).opacity;
-    await userEvent.hover(mover('Dois'));
+    const opacity = () => getComputedStyle(mover('One')).opacity;
+    await userEvent.hover(mover('Two'));
     expect(opacity()).toBe('0');
-    await userEvent.hover(screen.getByText('Um'));
+    await userEvent.hover(screen.getByText('One'));
     expect(opacity()).toBe('1');
-    await userEvent.hover(mover('Dois'));
-    mover('Um').focus();
+    await userEvent.hover(mover('Two'));
+    mover('One').focus();
     expect(opacity()).toBe('1');
 
-    // O botão não rouba largura: a linha vai de uma borda interna à outra.
+    // The button takes no width: the line goes from one inner edge to the other.
     const track = document.querySelector('.azio-step-progress')!.getBoundingClientRect();
-    expect(track.right).toBeGreaterThanOrEqual(mover('Um').getBoundingClientRect().right - 10);
+    expect(track.right).toBeGreaterThanOrEqual(mover('One').getBoundingClientRect().right - 10);
   });
 
-  it('o que está no cartão segue a cor dele', () => {
+  it('what is in the card follows its color', () => {
     render(
       <>
         {(['pink', 'teal'] as const).map((color) => (
@@ -223,7 +223,7 @@ describe('Kanban no navegador', () => {
     expect(onAdd).toHaveBeenCalledWith('a');
   });
 
-  it('em tela estreita, só o quadro rola na horizontal', async () => {
+  it('on a narrow screen, only the board scrolls horizontally', async () => {
     await page.viewport(360, 500);
     const { container } = render(<Example />);
     const board = container.querySelector('.azio-kanban')!;

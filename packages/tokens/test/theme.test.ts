@@ -17,7 +17,7 @@ const contrast = (a: string, b: string) => {
   return (high! + 0.05) / (low! + 0.05);
 };
 
-/** `{ 'bg-action': [claro, escuro] }` */
+/** `{ 'bg-action': [light, dark] }` */
 const read = (css: string) =>
   Object.fromEntries(
     Array.from(css.matchAll(/--azio-color-([\w-]+): light-dark\((#\w{6}), (#\w{6})\)/g)).map(
@@ -25,47 +25,50 @@ const read = (css: string) =>
     ),
   );
 
-// Toda a gama, inclusive os extremos: de 51 em 51 por canal.
+// The whole range, including the extremes: in steps of 51 per channel.
 const steps = ['00', '33', '66', '99', 'cc', 'ff'];
 const colors = steps.flatMap((r) => steps.flatMap((g) => steps.map((b) => `#${r}${g}${b}`)));
 
 describe('createThemeCss', () => {
-  it.each(['light', 'dark'] as const)('no tema %s, qualquer cor passa no contraste', (theme) => {
-    const values = resolveTokens(themes[theme], primitives);
-    const surfaces = ['canvas', 'surface', 'floating', 'subtle'].map(
-      (name) => (values[`color.bg.${name}`] as ColorValue).hex,
-    );
-    const failures: string[] = [];
-    for (const color of colors) {
-      const css = read(createThemeCss({ action: color, accent: color }));
-      const check = (name: string, other: string, minimum: number) => {
-        if (contrast(css[name]![theme], other) < minimum) failures.push(`${color}: ${name}`);
-      };
-      for (const state of ['bg-action', 'bg-action-hover', 'bg-action-active'])
-        check(state, css['text-on-action']![theme], 4.5);
-      for (const surface of surfaces) {
-        check('text-accent', surface, 4.5);
-        check('border-focus', surface, 3);
-        check('border-accent', surface, 3);
+  it.each(['light', 'dark'] as const)(
+    'in the %s theme, any color passes the contrast check',
+    (theme) => {
+      const values = resolveTokens(themes[theme], primitives);
+      const surfaces = ['canvas', 'surface', 'floating', 'subtle'].map(
+        (name) => (values[`color.bg.${name}`] as ColorValue).hex,
+      );
+      const failures: string[] = [];
+      for (const color of colors) {
+        const css = read(createThemeCss({ action: color, accent: color }));
+        const check = (name: string, other: string, minimum: number) => {
+          if (contrast(css[name]![theme], other) < minimum) failures.push(`${color}: ${name}`);
+        };
+        for (const state of ['bg-action', 'bg-action-hover', 'bg-action-active'])
+          check(state, css['text-on-action']![theme], 4.5);
+        for (const surface of surfaces) {
+          check('text-accent', surface, 4.5);
+          check('border-focus', surface, 3);
+          check('border-accent', surface, 3);
+        }
+        check('bg-accent', '#ffffff', 3);
       }
-      check('bg-accent', '#ffffff', 3);
-    }
-    expect(failures).toEqual([]);
-  });
+      expect(failures).toEqual([]);
+    },
+  );
 
-  it('mantém a cor quando ela já tem contraste', () => {
+  it('keeps the color when it already has contrast', () => {
     const css = read(createThemeCss({ action: '#6d28d9', accent: '#6d28d9' }));
     expect(css['bg-action']!.light).toBe('#6d28d9');
     expect(css['text-accent']!.light).toBe('#6d28d9');
   });
 
-  it('usa texto escuro sobre cores claras', () => {
+  it('uses dark text on light colors', () => {
     const css = read(createThemeCss({ action: '#facc15' }));
     expect(css['bg-action']!.light).toBe('#facc15');
     expect(css['text-on-action']!.light).toBe('#000000');
   });
 
-  it('só declara o que foi pedido, com variáveis que existem', () => {
+  it('declares only what was asked for, with variables that exist', () => {
     expect(createThemeCss({})).toBe('');
     expect(Object.keys(read(createThemeCss({ accent: '#6d28d9' }))).sort()).toEqual([
       'bg-accent',
@@ -75,7 +78,7 @@ describe('createThemeCss', () => {
     ]);
   });
 
-  it.each(['red', '#fff', '#7c3aed; } body { display: none', ''])('recusa %j', (value) => {
+  it.each(['red', '#fff', '#7c3aed; } body { display: none', ''])('rejects %j', (value) => {
     expect(() => createThemeCss({ action: value })).toThrow(/#rrggbb/);
   });
 });

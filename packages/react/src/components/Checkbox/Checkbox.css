@@ -1,5 +1,5 @@
 @layer azio.components {
-  /* Aparência e estados: `styles/choice-control.css`. */
+  /* Look and states: `styles/choice-control.css`. */
   .azio-checkbox {
     border-radius: var(--azio-radius-sm);
   }
@@ -11,7 +11,7 @@
   }
 
   .azio-checkbox:indeterminate::before {
-    /* Os mesmos seis pontos do ✓: um se transforma no outro. */
+    /* The same six points as the ✓: one morphs into the other. */
     clip-path: polygon(8% 42%, 8% 58%, 50% 58%, 92% 58%, 92% 42%, 50% 42%);
   }
 }

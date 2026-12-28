@@ -30,7 +30,7 @@
     cursor: pointer;
   }
 
-  /* O Safari usa um pseudoelemento próprio para a seta. */
+  /* Safari uses its own pseudo-element for the arrow. */
   .azio-accordion-title::-webkit-details-marker {
     display: none;
   }
@@ -71,7 +71,7 @@
     animation: azio-accordion-reveal var(--azio-duration-slow) var(--azio-easing-standard);
   }
 
-  /* A altura só é animada onde o CSS anima até a altura automática. */
+  /* The height is only animated where CSS can animate to an automatic height. */
   @supports (interpolate-size: allow-keywords) {
     .azio-accordion-item {
       interpolate-size: allow-keywords;

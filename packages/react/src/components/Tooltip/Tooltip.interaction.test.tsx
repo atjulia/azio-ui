@@ -4,27 +4,27 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vites
 import { installPopoverStub } from '../../../test/popover.js';
 import { Tooltip } from './Tooltip.js';
 
-/** As esperas do Tooltip, com `popover` simulado. O resto está em `Tooltip.browser.test.tsx`. */
+/** The waits of Tooltip, with a simulated `popover`. The rest is in `Tooltip.browser.test.tsx`. */
 const { isOpen } = installPopoverStub();
 const wait = (ms: number) => act(() => void vi.advanceTimersByTime(ms));
 
-// Um relógio só: o Tooltip lembra quando o último fechou, e ele não pode voltar no tempo.
+// A single clock: Tooltip remembers when the last one closed, and the clock cannot go back in time.
 beforeAll(() => void vi.useFakeTimers());
 afterAll(() => void vi.useRealTimers());
-// Passa do tempo em que um tooltip abre sem espera por causa do anterior.
+// Goes past the time when a tooltip opens without waiting because of the previous one.
 beforeEach(() => wait(1000));
 
-const button = (name = 'Salvar') => screen.getByText(name);
-const tip = (text = 'Dica') => screen.getByText(text);
+const button = (name = 'Save') => screen.getByText(name);
+const tip = (text = 'Tip') => screen.getByText(text);
 const setup = (own: React.ComponentProps<'button'> = {}) =>
   render(
-    <Tooltip content="Dica">
-      <button {...own}>Salvar</button>
+    <Tooltip content="Tip">
+      <button {...own}>Save</button>
     </Tooltip>,
   );
 
-describe('Tooltip, interação', () => {
-  it('abre depois de 150 ms sob o ponteiro', () => {
+describe('Tooltip, interaction', () => {
+  it('opens after 150 ms under the pointer', () => {
     setup();
     fireEvent.pointerEnter(button());
     wait(149);
@@ -33,7 +33,7 @@ describe('Tooltip, interação', () => {
     expect(isOpen(tip())).toBe(true);
   });
 
-  it('não abre se o ponteiro só passar, nem no toque', () => {
+  it('does not open if the pointer only passes by, or on touch', () => {
     setup();
     fireEvent.pointerEnter(button());
     wait(100);
@@ -46,7 +46,7 @@ describe('Tooltip, interação', () => {
     expect(isOpen(tip())).toBe(false);
   });
 
-  it('fica aberto enquanto o ponteiro está nele e fecha quando sai', () => {
+  it('stays open while the pointer is on it and closes when it leaves', () => {
     setup();
     fireEvent.pointerEnter(button());
     wait(150);
@@ -60,7 +60,7 @@ describe('Tooltip, interação', () => {
     expect(isOpen(tip())).toBe(false);
   });
 
-  it('abre na hora com o foco e fecha ao perdê-lo', () => {
+  it('opens right away on focus and closes on losing it', () => {
     setup();
     act(() => button().focus());
     expect(isOpen(tip())).toBe(true);
@@ -68,7 +68,7 @@ describe('Tooltip, interação', () => {
     expect(isOpen(tip())).toBe(false);
   });
 
-  it('Esc fecha e é consumido; as outras teclas passam', () => {
+  it('Esc closes and is consumed; the other keys go through', () => {
     setup();
     act(() => button().focus());
     expect(fireEvent.keyDown(button(), { key: 'a' })).toBe(true);
@@ -78,13 +78,13 @@ describe('Tooltip, interação', () => {
     expect(fireEvent.keyDown(button(), { key: 'Escape' })).toBe(true);
   });
 
-  it('logo depois de um, o vizinho abre sem espera, e só um fica aberto', () => {
+  it('right after one, the neighbor opens without waiting, and only one stays open', () => {
     render(
       <>
-        <Tooltip content="Dica A">
+        <Tooltip content="Tip A">
           <button>A</button>
         </Tooltip>
-        <Tooltip content="Dica B">
+        <Tooltip content="Tip B">
           <button>B</button>
         </Tooltip>
       </>,
@@ -92,11 +92,11 @@ describe('Tooltip, interação', () => {
     fireEvent.pointerEnter(button('A'));
     wait(150);
     fireEvent.pointerEnter(button('B'));
-    expect(isOpen(tip('Dica A'))).toBe(false);
-    expect(isOpen(tip('Dica B'))).toBe(true);
+    expect(isOpen(tip('Tip A'))).toBe(false);
+    expect(isOpen(tip('Tip B'))).toBe(true);
   });
 
-  it('mantém os eventos que o elemento já tinha, e o clique fecha', () => {
+  it('keeps the events the element already had, and a click closes', () => {
     const own = {
       onPointerEnter: vi.fn(),
       onPointerLeave: vi.fn(),
@@ -116,7 +116,7 @@ describe('Tooltip, interação', () => {
     for (const handler of Object.values(own)) expect(handler).toHaveBeenCalledOnce();
   });
 
-  it('desmontado durante a espera, não tenta abrir', () => {
+  it('unmounted during the wait, does not try to open', () => {
     const { unmount } = setup();
     fireEvent.pointerEnter(button());
     const element = tip();
@@ -125,26 +125,26 @@ describe('Tooltip, interação', () => {
     expect(isOpen(element)).toBe(false);
   });
 
-  it('repassa ref, className e eventos do próprio tooltip', () => {
+  it('passes on ref, className and events of the tooltip itself', () => {
     const ref = createRef<HTMLSpanElement>();
     const onPointerEnter = vi.fn();
     const onPointerLeave = vi.fn();
     render(
       <Tooltip
         ref={ref}
-        content="Dica"
+        content="Tip"
         side="end"
-        className="meu"
+        className="custom"
         onPointerEnter={onPointerEnter}
         onPointerLeave={onPointerLeave}
       >
-        <button>Salvar</button>
+        <button>Save</button>
       </Tooltip>,
     );
     fireEvent.pointerEnter(tip());
     fireEvent.pointerLeave(tip());
     expect(ref.current).toBe(tip());
-    expect(tip()).toHaveClass('azio-tooltip', 'meu');
+    expect(tip()).toHaveClass('azio-tooltip', 'custom');
     expect(tip()).toHaveAttribute('data-side', 'end');
     expect(onPointerEnter).toHaveBeenCalledOnce();
     expect(onPointerLeave).toHaveBeenCalledOnce();

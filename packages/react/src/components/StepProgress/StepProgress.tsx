@@ -5,10 +5,10 @@ import '../../styles/category.css';
 import './StepProgress.css';
 
 export interface ProgressStep {
-  /** Tamanho da etapa, em qualquer unidade. O trecho dela na linha é proporcional. */
+  /** Size of the step, in any unit. Its stretch of the line is proportional. */
   total: number;
   done: number;
-  /** Destaca uma etapa que já começou, mas ainda não tem nada pronto. */
+  /** Highlights a step that has started but has nothing done yet. */
   active?: boolean;
 }
 
@@ -18,22 +18,22 @@ export interface StepProgressProps extends Omit<
 > {
   steps: readonly ProgressStep[];
   /**
-   * O progresso em palavras, como "4 de 14 tarefas". Omita só se esse texto já estiver ao lado: sem
-   * ele, o leitor de tela ignora a linha.
+   * The progress in words, such as "4 of 14 tasks". Leave it out only if that text is already next to
+   * it: without it, the screen reader ignores the line.
    */
   label?: string;
-  /** Sem ela, usa a cor de quem está em volta, como o `KanbanCard`, ou a de destaque. */
+  /** Without it, uses the color of what surrounds it, such as `KanbanCard`, or the accent color. */
   color?: CategoryColor;
 }
 
 const isDone = ({ done, total }: ProgressStep) => total > 0 && done >= total;
 
 /**
- * Progresso dividido em etapas: um ponto no começo de cada uma e outro no fim. Só mostra, não navega
- * entre etapas.
+ * Progress split into steps: a dot at the start of each one and another at the end. It only shows, it
+ * does not navigate between steps.
  *
  * ```tsx
- * <StepProgress label="4 de 6 tarefas" steps={[{ total: 3, done: 3 }, { total: 3, done: 1 }]} />
+ * <StepProgress label="4 of 6 tasks" steps={[{ total: 3, done: 3 }, { total: 3, done: 1 }]} />
  * ```
  */
 export function StepProgress({ steps, label, color, className, ...props }: StepProgressProps) {
@@ -48,7 +48,7 @@ export function StepProgress({ steps, label, color, className, ...props }: StepP
         const done = Math.min(Math.max(step.done, 0), step.total);
         const state = isDone(step) ? 'done' : done > 0 || step.active ? 'active' : undefined;
         return (
-          // As etapas não têm identidade própria: a posição é o que as distingue.
+          // Steps have no identity of their own: the position is what tells them apart.
           <span key={index} className="azio-step-progress__step" style={{ flexGrow: step.total }}>
             <span className="azio-step-progress__dot" data-state={state} />
             <span className="azio-step-progress__line">

@@ -28,9 +28,9 @@ interface MenuContextValue {
   setOpen: (open: boolean) => void;
   triggerRef: RefObject<HTMLButtonElement | null>;
   listRef: RefObject<HTMLDivElement | null>;
-  /** O que recebe o foco na próxima abertura. `list`: a lista, sem item em destaque. */
+  /** What gets the focus the next time it opens. `list`: the list, with no item highlighted. */
   initialFocusRef: RefObject<InitialFocus>;
-  /** Fecha e devolve o foco ao botão. */
+  /** Closes and returns the focus to the button. */
   close: () => void;
 }
 
@@ -38,7 +38,7 @@ const MenuContext = createContext<MenuContextValue | null>(null);
 
 function useMenuContext(component: string): MenuContextValue {
   const context = useContext(MenuContext);
-  if (!context) throw new Error(`${component} precisa estar dentro de um Menu.`);
+  if (!context) throw new Error(`${component} must be inside a Menu.`);
   return context;
 }
 
@@ -47,16 +47,16 @@ export interface MenuProps {
 }
 
 /**
- * Botão que abre uma lista de ações. Para escolher um valor de formulário, use um select ou
- * `RadioGroup`; para navegação do site, use uma lista de links.
+ * Button that opens a list of actions. To choose a form value, use a select or `RadioGroup`; for site
+ * navigation, use a list of links.
  *
  * ```tsx
  * <Menu>
- *   <MenuTrigger>Ações</MenuTrigger>
+ *   <MenuTrigger>Actions</MenuTrigger>
  *   <MenuList>
- *     <MenuItem onClick={rename}>Renomear</MenuItem>
+ *     <MenuItem onClick={rename}>Rename</MenuItem>
  *     <MenuSeparator />
- *     <MenuItem variant="danger" onClick={remove}>Excluir</MenuItem>
+ *     <MenuItem variant="danger" onClick={remove}>Delete</MenuItem>
  *   </MenuList>
  * </Menu>
  * ```
@@ -90,7 +90,7 @@ export function Menu({ children }: MenuProps) {
 
 export type MenuTriggerProps = Omit<ButtonProps, 'id' | 'type' | 'popoverTarget'>;
 
-/** Botão que abre o menu. Só com ícone, precisa de `aria-label` ou de um `Tooltip` com `label`. */
+/** Button that opens the menu. With only an icon, it needs `aria-label` or a `Tooltip` with `label`. */
 export function MenuTrigger({
   variant = 'secondary',
   onClick,
@@ -108,13 +108,13 @@ export function MenuTrigger({
       ref={triggerRef}
       id={triggerId}
       variant={variant}
-      // Abre e fecha sem JavaScript, e faz deste botão a âncora do menu.
+      // Opens and closes without JavaScript, and makes this button the anchor of the menu.
       popoverTarget={listId}
       aria-haspopup="menu"
       aria-expanded={open}
       onClick={(event) => {
         onClick?.(event);
-        // Enter, Espaço e leitores de tela geram um clique com `detail` 0.
+        // Enter, Space and screen readers produce a click with `detail` 0.
         initialFocusRef.current = event.detail === 0 ? 'first' : 'list';
       }}
       onKeyDown={(event) => {
@@ -129,7 +129,7 @@ export function MenuTrigger({
   );
 }
 
-/** Sem acentos nem maiúsculas, para a busca por digitação. */
+/** Without accents or capitals, for typeahead. */
 const normalize = (text: string | null) =>
   (text ?? '')
     .normalize('NFD')
@@ -140,18 +140,18 @@ const normalize = (text: string | null) =>
 const itemsOf = (list: HTMLElement) =>
   Array.from(list.querySelectorAll<HTMLElement>('[role="menuitem"]'));
 
-/** Pausa que encerra a palavra digitada. */
+/** Pause that ends the typed word. */
 const TYPEAHEAD_TIMEOUT = 500;
 
 export interface MenuListProps extends Omit<
   ComponentPropsWithRef<'div'>,
   'id' | 'role' | 'popover'
 > {
-  /** Borda do botão com que o menu se alinha. Inverte quando não cabe. */
+  /** Edge of the button that the menu aligns with. Flips when it does not fit. */
   align?: 'start' | 'end';
 }
 
-/** A lista de ações. O nome acessível vem do botão; passe `aria-label` para trocá-lo. */
+/** The list of actions. The accessible name comes from the button; pass `aria-label` to change it. */
 export function MenuList({
   align = 'start',
   className,
@@ -187,7 +187,7 @@ export function MenuList({
       case 'End':
         return focusAt(-1);
       case 'Tab':
-        // Sem `preventDefault`: com o foco de volta no botão, o Tab segue dali.
+        // No `preventDefault`: with the focus back on the button, Tab goes on from there.
         return close();
     }
 
@@ -199,7 +199,7 @@ export function MenuList({
     typed.text = (expired ? '' : typed.text) + normalize(event.key);
     typed.at = event.timeStamp;
 
-    // A mesma letra repetida percorre os itens que começam com ela.
+    // The same letter repeated goes through the items that start with it.
     const repeated = typed.text.split('').every((letter) => letter === typed.text[0]);
     const query = repeated ? typed.text[0]! : typed.text;
     const from = repeated ? current + 1 : Math.max(current, 0);
@@ -235,7 +235,7 @@ export function MenuList({
           (target || list).focus({ preventScroll: true });
           initialFocusRef.current = 'first';
         } else if (document.activeElement === document.body) {
-          // Fechado com o foco no menu: sem isto, ele se perderia.
+          // Closed with the focus in the menu: without this, it would be lost.
           trigger?.focus({ preventScroll: true });
         }
       }}
@@ -245,7 +245,7 @@ export function MenuList({
       }}
       onPointerLeave={(event) => {
         onPointerLeave?.(event);
-        // Ao fechar, o ponteiro também "sai": o foco já voltou para o botão.
+        // On close, the pointer also "leaves": the focus has already returned to the button.
         if (event.currentTarget.contains(document.activeElement)) {
           event.currentTarget.focus({ preventScroll: true });
         }
@@ -261,13 +261,13 @@ export interface MenuItemProps extends Omit<
   ComponentPropsWithRef<'button'>,
   'type' | 'role' | 'tabIndex'
 > {
-  /** `danger` para ações destrutivas. O texto precisa dizer o que acontece. */
+  /** `danger` for destructive actions. The text has to say what happens. */
   variant?: 'default' | 'danger';
-  /** Impede a ação, mas o item continua alcançável pelo teclado e é lido como indisponível. */
+  /** Blocks the action, but the item can still be reached by keyboard and is read as unavailable. */
   disabled?: boolean;
 }
 
-/** Uma ação. O menu fecha depois do `onClick`; `event.preventDefault()` o mantém aberto. */
+/** An action. The menu closes after `onClick`; `event.preventDefault()` keeps it open. */
 export function MenuItem({
   variant = 'default',
   disabled = false,
@@ -304,7 +304,7 @@ export function MenuItem({
 
 export type MenuSeparatorProps = ComponentPropsWithRef<'hr'>;
 
-/** Linha entre grupos de ações. */
+/** Line between groups of actions. */
 export function MenuSeparator({ className, ...props }: MenuSeparatorProps) {
   return <hr {...props} className={cx('azio-menu-separator', className)} />;
 }

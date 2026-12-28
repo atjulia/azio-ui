@@ -9,13 +9,13 @@ import type { KanbanColumn, KanbanMove } from './moveCard.js';
 import './Kanban.css';
 
 export interface KanbanLabels {
-  /** Nome do botão de mover, como "Mover Revisar contrato". */
+  /** Name of the move button, such as "Move Review contract". */
   move: (card: string) => string;
-  /** Como "Mover para Concluído". */
+  /** Such as "Move to Done". */
   moveTo: (column: string) => string;
   moveUp: string;
   moveDown: string;
-  /** Lido pelo leitor de tela depois de mover, como "Revisar contrato: Concluído, 1 de 3". */
+  /** Read by the screen reader after a move, such as "Review contract: Done, 1 of 3". */
   moved: (result: { card: string; column: string; position: number; total: number }) => string;
   /** Shown in a column with no cards. */
   empty: ReactNode;
@@ -27,13 +27,13 @@ export interface KanbanProps<Card extends { id: string }> extends Omit<
   ComponentPropsWithRef<'div'>,
   'onChange' | 'children' | 'role' | 'aria-label'
 > {
-  /** Nome do quadro para o leitor de tela. */
+  /** Name of the board for the screen reader. */
   label: string;
-  /** Colunas e cartões, na ordem. Os `id` dos cartões são únicos no quadro inteiro. */
+  /** Columns and cards, in order. Card `id`s are unique across the whole board. */
   columns: readonly KanbanColumn<Card>[];
-  /** Recebe as colunas já com o cartão no novo lugar, e o que mudou. */
+  /** Receives the columns with the card already in its new place, and what changed. */
   onChange: (columns: KanbanColumn<Card>[], move: KanbanMove<Card>) => void;
-  /** Nome curto do cartão, usado nos textos de `labels`. */
+  /** Short name of the card, used in the `labels` texts. */
   getCardLabel: (card: Card) => string;
   renderCard: (card: Card) => ReactNode;
   labels: KanbanLabels;
@@ -44,33 +44,33 @@ export interface KanbanProps<Card extends { id: string }> extends Omit<
   renderColumnHeader?: (column: KanbanColumn<Card>) => ReactNode;
   /** Goes after the cards and stays in view when the column scrolls, such as an "Add" button. */
   renderColumnFooter?: (column: KanbanColumn<Card>) => ReactNode;
-  /** `plain` tira a moldura das colunas: os cartões ficam direto sobre a página. */
+  /** `plain` removes the frame of the columns: the cards sit directly on the page. */
   variant?: KanbanVariant;
-  /** Nível do título das colunas na página. */
+  /** Heading level of the column titles on the page. */
   headingLevel?: 2 | 3 | 4 | 5 | 6;
 }
 
 interface DropTarget {
   column: string;
-  /** O cartão entra antes do que hoje está nesta posição. */
+  /** The card goes before the one currently at this position. */
   before: number;
 }
 
 /**
- * Quadro de cartões em colunas. A pessoa arrasta o cartão, ou usa o botão dele para escolher aonde
- * mover: é o caminho do teclado, do leitor de tela e de quem não consegue arrastar.
+ * Board of cards in columns. People drag the card, or use its button to choose where to move it: that
+ * is the way for the keyboard, the screen reader and anyone who cannot drag.
  *
- * É controlado: guarde as colunas no estado e atualize em `onChange`. Para uma lista sem etapas, use
- * uma lista comum.
+ * It is controlled: keep the columns in state and update them in `onChange`. For a list without
+ * stages, use a regular list.
  *
  * To customize it: `renderColumnHeader`, `renderColumnFooter`, `variant`, the tokens of your theme and
  * the `--azio-kanban-column-width` CSS variable.
  *
- * Em `renderCard`, use `KanbanCard` para o visual pronto, ou o seu próprio conteúdo.
+ * In `renderCard`, use `KanbanCard` for the ready-made look, or your own content.
  *
  * ```tsx
  * <Kanban
- *   label="Tarefas"
+ *   label="Tasks"
  *   columns={columns}
  *   onChange={setColumns}
  *   getCardLabel={(task) => task.title}
@@ -103,11 +103,11 @@ export function Kanban<Card extends { id: string }>({
   const [announcement, setAnnouncement] = useState('');
   const [dragging, setDragging] = useState<string | null>(null);
   const [dropTarget, setDropTarget] = useState<DropTarget | null>(null);
-  // Vale já no primeiro evento, antes do próximo render. Vazio: o que se arrasta não é daqui.
+  // Valid from the first event, before the next render. Empty: what is being dragged is not ours.
   const draggingRef = useRef<string | null>(null);
   const pressedRef = useRef<Element | null>(null);
 
-  // Ao mudar de lugar, o cartão perde o foco: ele volta para o botão de quem moveu pelo menu.
+  // A card loses focus when it changes place: after a move from the menu, focus returns to its button.
   const refocusRef = useRef<string | null>(null);
   useLayoutEffect(() => {
     const cardId = refocusRef.current;
@@ -147,7 +147,7 @@ export function Kanban<Card extends { id: string }>({
 
   const handleDragOver = (event: DragEvent<HTMLElement>, column: string) => {
     if (draggingRef.current === null) return;
-    // Sem isto, o navegador não deixa soltar aqui.
+    // Without this, the browser does not allow dropping here.
     event.preventDefault();
     event.dataTransfer.dropEffect = 'move';
     const cards = Array.from(event.currentTarget.querySelectorAll('.azio-kanban__card'));
@@ -161,7 +161,7 @@ export function Kanban<Card extends { id: string }>({
     );
   };
 
-  // Onde o cartão já está, não há o que indicar.
+  // Where the card already is, there is nothing to indicate.
   const changes =
     dragging !== null &&
     dropTarget !== null &&
@@ -200,7 +200,7 @@ export function Kanban<Card extends { id: string }>({
                 if (cardId === null) return;
                 event.preventDefault();
                 if (dropTarget) move(cardId, dropTarget.column, dropTarget.before);
-                // O cartão muda de lugar na página, e aí o `dragend` pode não vir.
+                // The card changes place on the page, and then `dragend` may not come.
                 endDrag();
               }}
             >
@@ -220,7 +220,7 @@ export function Kanban<Card extends { id: string }>({
               {column.cards.length === 0 ? (
                 <div className="azio-kanban__empty">{labels.empty}</div>
               ) : (
-                // `role`: sem marcadores, o Safari deixa de tratar como lista.
+                // `role`: without markers, Safari stops treating it as a list.
                 // eslint-disable-next-line jsx-a11y/no-redundant-roles
                 <ul role="list" className="azio-kanban__list">
                   {column.cards.map((card, index) => {
@@ -235,7 +235,7 @@ export function Kanban<Card extends { id: string }>({
                           : undefined;
 
                     return (
-                      // O arrastar é um atalho: o menu faz o mesmo pelo teclado.
+                      // Dragging is a shortcut: the menu does the same from the keyboard.
 
                       <li
                         key={card.id}
@@ -248,18 +248,18 @@ export function Kanban<Card extends { id: string }>({
                           pressedRef.current = event.target as Element;
                         }}
                         onDragStart={(event) => {
-                          // Um link ou uma imagem dentro do cartão tem o próprio arrastar.
+                          // A link or an image inside the card has its own dragging.
                           if (event.target !== event.currentTarget) return;
-                          // Nos campos e no menu aberto, o gesto é de selecionar.
+                          // In fields and in the open menu, the gesture is for selecting.
                           if (pressedRef.current?.closest('input, textarea, select, [popover]')) {
                             event.preventDefault();
                             return;
                           }
                           event.dataTransfer.effectAllowed = 'move';
-                          // O Firefox só arrasta se houver dados.
+                          // Firefox only drags if there is data.
                           event.dataTransfer.setData('text/plain', cardLabel);
                           draggingRef.current = card.id;
-                          // Depois que o navegador fotografa o cartão, que ainda está inteiro.
+                          // After the browser takes its picture of the card, which is still intact.
                           requestAnimationFrame(() => setDragging(draggingRef.current));
                         }}
                         onDragEnd={endDrag}

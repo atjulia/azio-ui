@@ -3,46 +3,46 @@ import { describe, expect, it } from 'vitest';
 import { axeViolations } from '../../../test/axe.js';
 import { Menu, MenuItem, MenuList, MenuSeparator, MenuTrigger } from './Menu.js';
 
-/** Abrir, fechar, foco e teclado são testados em `Menu.browser.test.tsx`. */
+/** Opening, closing, focus and keyboard are tested in `Menu.browser.test.tsx`. */
 describe('Menu', () => {
-  it('liga o botão à lista e nomeia a lista pelo botão', async () => {
+  it('links the button to the list and names the list after the button', async () => {
     const { container } = render(
       <Menu>
-        <MenuTrigger>Ações</MenuTrigger>
+        <MenuTrigger>Actions</MenuTrigger>
         <MenuList>
-          <MenuItem>Renomear</MenuItem>
+          <MenuItem>Rename</MenuItem>
           <MenuSeparator />
-          <MenuItem disabled>Mover</MenuItem>
+          <MenuItem disabled>Move</MenuItem>
         </MenuList>
       </Menu>,
     );
-    const trigger = screen.getByRole('button', { name: 'Ações' });
+    const trigger = screen.getByRole('button', { name: 'Actions' });
     const list = screen.getByRole('menu', { hidden: true });
     expect(list).toHaveAttribute('aria-labelledby', trigger.id);
     expect(trigger).toHaveAttribute('aria-haspopup', 'menu');
     expect(trigger).toHaveAttribute('aria-expanded', 'false');
     expect(trigger).toHaveAttribute('popovertarget', list.id);
-    expect(screen.getByRole('menuitem', { name: 'Mover', hidden: true })).toHaveAttribute(
+    expect(screen.getByRole('menuitem', { name: 'Move', hidden: true })).toHaveAttribute(
       'aria-disabled',
       'true',
     );
     expect(await axeViolations(container)).toEqual([]);
   });
 
-  it('aria-label da lista substitui o nome do botão', () => {
+  it('aria-label on the list replaces the name of the button', () => {
     render(
       <Menu>
         <MenuTrigger>⋯</MenuTrigger>
-        <MenuList aria-label="Mais ações">
-          <MenuItem>Copiar</MenuItem>
+        <MenuList aria-label="More actions">
+          <MenuItem>Copy</MenuItem>
         </MenuList>
       </Menu>,
     );
-    // Fechada, a lista não tem nome calculável: basta não competir com o `aria-label`.
+    // While closed, the list has no computable name: it is enough not to compete with `aria-label`.
     expect(screen.getByRole('menu', { hidden: true })).not.toHaveAttribute('aria-labelledby');
   });
 
-  it('fora de um Menu, falha com mensagem clara', () => {
-    expect(() => render(<MenuItem>Solto</MenuItem>)).toThrow(/dentro de um Menu/);
+  it('outside a Menu, fails with a clear message', () => {
+    expect(() => render(<MenuItem>Loose</MenuItem>)).toThrow(/inside a Menu/);
   });
 });

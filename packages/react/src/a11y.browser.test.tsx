@@ -54,17 +54,17 @@ import {
   Tooltip,
 } from './index.js';
 
-/** Todos os componentes, com o CSS real. Inclua aqui cada componente novo. */
+/** Every component, with the real CSS. Add each new component here. */
 function Gallery() {
   return (
     <main style={{ background: 'var(--azio-color-bg-canvas)' }}>
       {(['neutral', 'success', 'warning', 'danger'] as const).map((variant) => (
         <Alert key={variant} variant={variant}>
-          <AlertTitle>Título</AlertTitle>
-          Mensagem <Badge variant={variant}>Situação</Badge>
+          <AlertTitle>Title</AlertTitle>
+          Message <Badge variant={variant}>Status</Badge>
         </Alert>
       ))}
-      <Spinner label="Carregando" />
+      <Spinner label="Loading" />
       <p>
         See the <Link href="#help">help</Link> page.
       </p>
@@ -90,92 +90,92 @@ function Gallery() {
       ))}
       <Accordion>
         <AccordionItem open>
-          <AccordionTitle>Aberto</AccordionTitle>
-          <AccordionContent>Conteúdo</AccordionContent>
+          <AccordionTitle>Open</AccordionTitle>
+          <AccordionContent>Content</AccordionContent>
         </AccordionItem>
         <AccordionItem>
-          <AccordionTitle>Fechado</AccordionTitle>
-          <AccordionContent>Conteúdo</AccordionContent>
+          <AccordionTitle>Closed</AccordionTitle>
+          <AccordionContent>Content</AccordionContent>
         </AccordionItem>
       </Accordion>
       <Tabs defaultValue="a">
-        <TabList aria-label="Seções">
-          <Tab value="a">Selecionada</Tab>
-          <Tab value="b">Outra</Tab>
+        <TabList aria-label="Sections">
+          <Tab value="a">Selected</Tab>
+          <Tab value="b">Other</Tab>
         </TabList>
-        <TabPanel value="a">Painel A</TabPanel>
-        <TabPanel value="b">Painel B</TabPanel>
+        <TabPanel value="a">Panel A</TabPanel>
+        <TabPanel value="b">Panel B</TabPanel>
       </Tabs>
-      <Button>Primário</Button>
-      <Button variant="secondary">Secundário</Button>
-      <Button loading>Salvando</Button>
+      <Button>Primary</Button>
+      <Button variant="secondary">Secondary</Button>
+      <Button loading>Saving</Button>
       <Button variant="ghost">Ghost</Button>
-      <Button variant="danger">Excluir</Button>
+      <Button variant="danger">Delete</Button>
       <ErrorSummary
-        title="Corrija 1 campo para continuar"
-        errors={[{ fieldId: 'nome', message: 'Informe o nome.' }]}
+        title="Fix 1 field to continue"
+        errors={[{ fieldId: 'name', message: 'Enter your name.' }]}
         submitCount={1}
       />
-      <Field id="nome" invalid required>
-        <Label>Nome</Label>
-        <Input placeholder="Seu nome" />
-        <FieldDescription>Como no documento.</FieldDescription>
-        <FieldError>Informe o nome.</FieldError>
+      <Field id="name" invalid required>
+        <Label>Name</Label>
+        <Input placeholder="Your name" />
+        <FieldDescription>As on your ID.</FieldDescription>
+        <FieldError>Enter your name.</FieldError>
       </Field>
       <Field>
-        <Label>Mensagem</Label>
-        <Textarea placeholder="Escreva aqui" />
+        <Label>Message</Label>
+        <Textarea placeholder="Write here" />
       </Field>
       <Field>
-        <Label>Estado</Label>
-        <Select placeholder="Selecione">
+        <Label>State</Label>
+        <Select placeholder="Select">
           <option value="sc">Santa Catarina</option>
         </Select>
       </Field>
       <Fieldset>
-        <Legend>Preferências</Legend>
+        <Legend>Preferences</Legend>
         <Field orientation="horizontal">
           <Checkbox defaultChecked />
-          <Label>Novidades</Label>
+          <Label>News</Label>
         </Field>
         <Field orientation="horizontal">
           <Switch defaultChecked />
-          <Label>Modo compacto</Label>
+          <Label>Compact mode</Label>
         </Field>
       </Fieldset>
       <RadioGroup invalid required>
-        <Legend>Plano</Legend>
+        <Legend>Plan</Legend>
         <Field orientation="horizontal">
-          <Radio value="mensal" />
-          <Label>Mensal</Label>
+          <Radio value="monthly" />
+          <Label>Monthly</Label>
         </Field>
-        <FieldError>Escolha um plano.</FieldError>
+        <FieldError>Choose a plan.</FieldError>
       </RadioGroup>
       <Kanban
-        label="Tarefas"
+        label="Tasks"
         columns={[
-          { id: 'a', title: 'A fazer', cards: [{ id: 'Um' }, { id: 'Dois' }] },
-          { id: 'b', title: 'Feito', cards: [] },
+          { id: 'a', title: 'To do', cards: [{ id: 'One' }, { id: 'Two' }] },
+          { id: 'b', title: 'Done', cards: [] },
         ]}
         onChange={() => {}}
         getCardLabel={({ id }) => id}
         renderCard={({ id }) => id}
         labels={{
-          move: (card) => `Mover ${card}`,
-          moveTo: (column) => `Mover para ${column}`,
-          moveUp: 'Mover para cima',
-          moveDown: 'Mover para baixo',
+          move: (card) => `Move ${card}`,
+          moveTo: (column) => `Move to ${column}`,
+          moveUp: 'Move up',
+          moveDown: 'Move down',
           moved: () => '',
-          empty: 'Nenhuma tarefa.',
+          empty: 'No tasks.',
         }}
       />
       {(['blue', 'cyan', 'teal', 'green', 'orange', 'pink'] as const).map((color) => (
         <KanbanCard key={color} color={color}>
-          <KanbanCardHeader>Lazer</KanbanCardHeader>
-          <KanbanCardTitle>Viagem</KanbanCardTitle>
+          <KanbanCardHeader>Leisure</KanbanCardHeader>
+          <KanbanCardTitle>Trip</KanbanCardTitle>
           <StepProgress steps={[{ total: 2, done: 1 }]} />
-          <KanbanCardRow variant="subtle" end="Até 4 mar">
-            1 de 2 tarefas
+          <KanbanCardRow variant="subtle" end="By Mar 4">
+            1 of 2 tasks
           </KanbanCardRow>
         </KanbanCard>
       ))}
@@ -183,41 +183,41 @@ function Gallery() {
   );
 }
 
-describe.each(['light', 'dark'])('acessibilidade no tema %s, com contraste', (theme) => {
-  it('componentes na página', async () => {
+describe.each(['light', 'dark'])('accessibility in the %s theme, with contrast', (theme) => {
+  it('components on the page', async () => {
     document.documentElement.dataset['theme'] = theme;
     const { container } = render(<Gallery />);
     expect(await axeViolations(container, { contrast: true })).toEqual([]);
   });
 
-  it('diálogo aberto', async () => {
+  it('open dialog', async () => {
     document.documentElement.dataset['theme'] = theme;
     const { container } = render(
       <Dialog open>
-        <DialogTitle>Excluir projeto?</DialogTitle>
-        <DialogDescription>Esta ação não pode ser desfeita.</DialogDescription>
+        <DialogTitle>Delete project?</DialogTitle>
+        <DialogDescription>This action cannot be undone.</DialogDescription>
         <DialogActions>
-          <DialogClose>Cancelar</DialogClose>
-          <Button variant="danger">Excluir</Button>
+          <DialogClose>Cancel</DialogClose>
+          <Button variant="danger">Delete</Button>
         </DialogActions>
       </Dialog>,
     );
     expect(await axeViolations(container, { contrast: true })).toEqual([]);
   });
 
-  it('menu e tooltip abertos', async () => {
+  it('open menu and tooltip', async () => {
     document.documentElement.dataset['theme'] = theme;
     const { container } = render(
       <main style={{ padding: 80 }}>
         <Menu>
-          <Tooltip content="Opções do projeto">
-            <MenuTrigger>Ações</MenuTrigger>
+          <Tooltip content="Project options">
+            <MenuTrigger>Actions</MenuTrigger>
           </Tooltip>
           <MenuList>
-            <MenuItem>Renomear</MenuItem>
-            <MenuItem disabled>Mover</MenuItem>
+            <MenuItem>Rename</MenuItem>
+            <MenuItem disabled>Move</MenuItem>
             <MenuSeparator />
-            <MenuItem variant="danger">Excluir</MenuItem>
+            <MenuItem variant="danger">Delete</MenuItem>
           </MenuList>
         </Menu>
       </main>,
@@ -227,13 +227,13 @@ describe.each(['light', 'dark'])('acessibilidade no tema %s, com contraste', (th
     expect(await axeViolations(container, { contrast: true })).toEqual([]);
   });
 
-  it('toasts à vista', async () => {
+  it('visible toasts', async () => {
     document.documentElement.dataset['theme'] = theme;
-    const { container } = render(<Toaster label="Notificações" closeLabel="Fechar" />);
+    const { container } = render(<Toaster label="Notifications" closeLabel="Close" />);
     act(() => {
-      toast('Link copiado.', { action: { label: 'Desfazer', onClick: () => {} } });
-      toast('Alterações salvas.', { variant: 'success' });
-      toast('Sem conexão.', { variant: 'warning' });
+      toast('Link copied.', { action: { label: 'Undo', onClick: () => {} } });
+      toast('Changes saved.', { variant: 'success' });
+      toast('No connection.', { variant: 'warning' });
     });
     expect(await axeViolations(container, { contrast: true })).toEqual([]);
     act(clearToasts);

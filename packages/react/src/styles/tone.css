@@ -1,10 +1,10 @@
-/* Fundo tingido e cor de destaque dos componentes de status (Alert, Badge). */
+/* Tinted background and highlight color of the status components (Alert, Badge). */
 @layer azio.components {
   .azio-tone {
     --_bg: var(--azio-color-bg-neutral);
     --_fg: var(--azio-color-text);
 
-    /* Transparente, mas presente: fica visível no modo de alto contraste (forced-colors). */
+    /* Transparent, but present: it becomes visible in high contrast mode (forced-colors). */
     border: 1px solid transparent;
     background-color: var(--_bg);
   }

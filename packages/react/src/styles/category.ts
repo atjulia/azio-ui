@@ -1,2 +1,2 @@
-/** Distingue assuntos, sem indicar situação: para isso, use as variantes de `Badge` e `Alert`. */
+/** Tells subjects apart, without indicating status: for that, use `Badge` and `Alert` variants. */
 export type CategoryColor = 'blue' | 'cyan' | 'teal' | 'green' | 'orange' | 'pink';

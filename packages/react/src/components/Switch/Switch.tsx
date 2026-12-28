@@ -10,16 +10,16 @@ export interface SwitchProps extends Omit<
   ComponentPropsWithRef<'input'>,
   'type' | 'size' | 'role'
 > {
-  /** Estado inválido. Dentro de um `Field`, prefira `invalid` no Field. */
+  /** Invalid state. Inside a `Field`, prefer `invalid` on the Field. */
   invalid?: boolean;
 }
 
 /**
- * Liga ou desliga uma configuração com efeito imediato. Se a escolha só vale depois de enviar
- * o formulário, use `Checkbox`.
+ * Turns a setting on or off with immediate effect. If the choice only applies after submitting the
+ * form, use `Checkbox`.
  *
- * Use com `Label` em um `Field orientation="horizontal"`, ou passe `aria-label`. O rótulo não
- * deve mudar com o estado: o leitor de tela já anuncia "ativado" ou "desativado".
+ * Use it with a `Label` in a `Field orientation="horizontal"`, or pass `aria-label`. The label
+ * should not change with the state: screen readers already announce "on" or "off".
  */
 export function Switch({ className, ...props }: SwitchProps) {
   const controlProps = useFieldControl(props);

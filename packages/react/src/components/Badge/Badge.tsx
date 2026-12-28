@@ -6,12 +6,12 @@ import './Badge.css';
 export type BadgeVariant = 'neutral' | 'success' | 'warning' | 'danger';
 
 export interface BadgeProps extends ComponentPropsWithRef<'span'> {
-  /** Reforça o significado do texto. A cor sozinha não informa: escreva "Vencido", não "3". */
+  /** Reinforces the meaning of the text. Color alone does not inform: write "Overdue", not "3". */
   variant?: BadgeVariant;
 }
 
 /**
- * Situação ou categoria de um item, em uma ou duas palavras. Não é interativo: para uma ação, use
+ * Status or category of an item, in one or two words. It is not interactive: for an action, use
  * `Button`.
  */
 export function Badge({ variant = 'neutral', className, ...props }: BadgeProps) {

@@ -1,12 +1,12 @@
 import { vi } from 'vitest';
 
 /**
- * O jsdom não implementa `popover`. Este substituto cobre só o que os testes de unidade precisam:
- * abrir, fechar, o botão com `popovertarget` e o evento `toggle` assíncrono. Camada superior, posição e
- * fechamento por clique fora são do navegador e não são testáveis aqui.
+ * jsdom does not implement `popover`. This stand-in covers only what the unit tests need: opening,
+ * closing, the button with `popovertarget` and the asynchronous `toggle` event. The top layer,
+ * position and closing on an outside click belong to the browser and cannot be tested here.
  */
 export function installPopoverStub() {
-  // `trackPosition` não age quando o CSS posiciona.
+  // `trackPosition` does nothing when CSS does the positioning.
   vi.stubGlobal('CSS', { supports: () => true });
 
   const opened = new WeakSet<Element>();
@@ -14,7 +14,7 @@ export function installPopoverStub() {
     if (opened.has(element) === open) return;
     if (open) opened.add(element);
     else opened.delete(element);
-    // Para o jsdom, todo `popover` está oculto, e o que está oculto não recebe foco.
+    // To jsdom, every `popover` is hidden, and what is hidden does not receive focus.
     element.style.display = open ? 'block' : '';
     const newState = open ? 'open' : 'closed';
     queueMicrotask(() => element.dispatchEvent(Object.assign(new Event('toggle'), { newState })));
@@ -26,7 +26,7 @@ export function installPopoverStub() {
   HTMLElement.prototype.hidePopover = function () {
     toggle(this, false);
   };
-  // Depois do React, como no navegador: a ação padrão vem depois dos eventos.
+  // After React, as in the browser: the default action comes after the events.
   window.addEventListener('click', (event) => {
     const button = (event.target as Element).closest('[popovertarget]');
     const target = button && document.getElementById(button.getAttribute('popovertarget')!);

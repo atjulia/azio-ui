@@ -12,27 +12,27 @@ function DarkMode(props: FieldProps) {
   return (
     <Field orientation="horizontal" {...props}>
       <Switch />
-      <Label>Modo escuro</Label>
-      <FieldDescription>Vale para todos os dispositivos.</FieldDescription>
-      <FieldError>Não foi possível salvar.</FieldError>
+      <Label>Dark mode</Label>
+      <FieldDescription>Applies to all devices.</FieldDescription>
+      <FieldError>Could not save.</FieldError>
     </Field>
   );
 }
 
 describe('Switch', () => {
-  it('é exposto como switch, com nome e descrição do Field', () => {
+  it('is exposed as a switch, with the name and description from the Field', () => {
     render(<DarkMode />);
-    const control = screen.getByRole('switch', { name: 'Modo escuro' });
+    const control = screen.getByRole('switch', { name: 'Dark mode' });
     expect(control).not.toBeChecked();
-    expect(control).toHaveAccessibleDescription('Vale para todos os dispositivos.');
+    expect(control).toHaveAccessibleDescription('Applies to all devices.');
   });
 
-  it('alterna por clique no rótulo e pela tecla Espaço', async () => {
+  it('toggles by clicking the label and with the Space key', async () => {
     const user = userEvent.setup();
     render(<DarkMode />);
     const control = screen.getByRole('switch');
 
-    await user.click(screen.getByText('Modo escuro'));
+    await user.click(screen.getByText('Dark mode'));
     expect(control).toBeChecked();
 
     control.focus();
@@ -40,41 +40,39 @@ describe('Switch', () => {
     expect(control).not.toBeChecked();
   });
 
-  it('controlado: só muda se checked mudar', async () => {
+  it('controlled: only changes if checked changes', async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
-    render(<Switch aria-label="Modo escuro" checked={false} onChange={onChange} />);
+    render(<Switch aria-label="Dark mode" checked={false} onChange={onChange} />);
     await user.click(screen.getByRole('switch'));
     expect(onChange).toHaveBeenCalledOnce();
     expect(screen.getByRole('switch')).not.toBeChecked();
   });
 
-  it('inválido: recebe aria-invalid e o erro do Field', () => {
+  it('invalid: gets aria-invalid and the error from the Field', () => {
     render(<DarkMode invalid />);
     const control = screen.getByRole('switch');
     expect(control).toHaveAttribute('aria-invalid', 'true');
-    expect(control).toHaveAccessibleDescription(
-      'Vale para todos os dispositivos. Não foi possível salvar.',
-    );
+    expect(control).toHaveAccessibleDescription('Applies to all devices. Could not save.');
   });
 
-  it('desabilitado, não alterna', async () => {
+  it('does not toggle when disabled', async () => {
     const user = userEvent.setup();
     render(<DarkMode disabled />);
-    await user.click(screen.getByText('Modo escuro'));
+    await user.click(screen.getByText('Dark mode'));
     expect(screen.getByRole('switch')).toBeDisabled();
     expect(screen.getByRole('switch')).not.toBeChecked();
   });
 
-  it('repassa a ref e combina className', () => {
+  it('forwards the ref and merges className', () => {
     const ref = createRef<HTMLInputElement>();
-    render(<Switch aria-label="Modo escuro" ref={ref} className="custom" />);
+    render(<Switch aria-label="Dark mode" ref={ref} className="custom" />);
     expect(ref.current).toBe(screen.getByRole('switch'));
     expect(ref.current).toHaveClass('azio-switch', 'custom');
   });
 
   it.each([{}, { invalid: true }, { disabled: true }])(
-    'não tem violações de acessibilidade: %o',
+    'has no accessibility violations: %o',
     async (props) => {
       const { container } = render(<DarkMode {...props} />);
       expect(await axeViolations(container)).toEqual([]);

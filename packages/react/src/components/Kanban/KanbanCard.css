@@ -52,7 +52,7 @@
     flex: none;
   }
 
-  /* A altura de uma linha mantém o ícone na primeira, quando o texto quebra. */
+  /* The height of one line keeps the icon on the first one when the text wraps. */
   .azio-kanban-card-row__start > svg {
     flex: none;
     align-self: flex-start;
@@ -60,7 +60,7 @@
     color: var(--_category-text, var(--azio-color-text-subtle));
   }
 
-  /* O botão de mover sai do fluxo, e a linha de progresso ocupa a largura toda. */
+  /* The move button leaves the flow, and the progress line takes the full width. */
   .azio-kanban__card:has(> .azio-kanban__content > .azio-kanban-card) {
     padding: var(--azio-space-3) var(--azio-space-4);
   }
@@ -75,7 +75,7 @@
     inset-inline-end: var(--azio-space-2);
   }
 
-  /* Com mouse, ele aparece ao passar sobre o cartão ou ao receber o foco. No toque, fica sempre. */
+  /* With a mouse, it appears when the card is hovered or focused. On touch, it is always there. */
   @media (hover: hover) and (pointer: fine) {
     .azio-kanban__card:not(:hover, :focus-within)
       > .azio-kanban__content:has(> .azio-kanban-card)

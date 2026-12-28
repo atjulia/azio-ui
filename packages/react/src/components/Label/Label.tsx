@@ -8,15 +8,15 @@ import './Label.css';
 export type LabelProps = ComponentPropsWithRef<'label'>;
 
 /**
- * Rótulo de um controle de formulário. Dentro de um `Field`, associa-se ao controle
- * automaticamente e mostra o indicador de obrigatório; fora dele, use `htmlFor`.
+ * Label of a form control. Inside a `Field`, it associates with the control automatically and
+ * shows the required indicator; outside it, use `htmlFor`.
  *
- * O indicador `*` é só visual (`aria-hidden`): o leitor de tela já anuncia "obrigatório"
- * a partir do atributo `required` do controle.
+ * The `*` indicator is only visual (`aria-hidden`): screen readers already announce "required"
+ * from the `required` attribute of the control.
  */
 export function Label({ className, children, htmlFor, ...props }: LabelProps) {
   const context = useFieldContext();
-  // Um grupo é nomeado pelo Legend, não por um Label.
+  // A group is named by the Legend, not by a Label.
   const field = context?.kind === 'control' ? context : null;
 
   return (

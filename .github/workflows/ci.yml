@@ -4,13 +4,13 @@ on:
   push:
     branches: [main]
   pull_request:
-  # O fluxo de publicação repete estas verificações.
+  # The publish workflow repeats these checks.
   workflow_call:
 
 permissions:
   contents: read
 
-# Um push novo cancela a execução anterior do mesmo PR. Na main, todas terminam.
+# A new push cancels the previous run of the same PR. On main, every run finishes.
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -47,7 +47,7 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      # `--with-deps` instala também as bibliotecas de sistema que o Linux não traz.
+      # `--with-deps` also installs the system libraries that Linux does not ship.
       - run: pnpm test:browser:install --with-deps
       - run: pnpm --filter @azio-ui/tokens build
       - run: pnpm test:browser

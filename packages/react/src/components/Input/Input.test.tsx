@@ -6,17 +6,17 @@ import { axeViolations } from '../../../test/axe.js';
 import { Input } from './Input.js';
 
 describe('Input', () => {
-  it('renderiza um campo de texto com type="text" e tamanho md por padrão', () => {
-    render(<Input aria-label="Nome" />);
-    const input = screen.getByRole('textbox', { name: 'Nome' });
+  it('renders a text field with type="text" and size md by default', () => {
+    render(<Input aria-label="Name" />);
+    const input = screen.getByRole('textbox', { name: 'Name' });
     expect(input).toHaveAttribute('type', 'text');
     expect(input).toHaveAttribute('data-size', 'md');
   });
 
-  it('aceita digitação e dispara onChange (não controlado)', async () => {
+  it('accepts typing and fires onChange (uncontrolled)', async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
-    render(<Input aria-label="Nome" onChange={onChange} />);
+    render(<Input aria-label="Name" onChange={onChange} />);
 
     await user.type(screen.getByRole('textbox'), 'Ana');
 
@@ -24,29 +24,29 @@ describe('Input', () => {
     expect(onChange).toHaveBeenCalledTimes(3);
   });
 
-  it('funciona controlado', () => {
-    render(<Input aria-label="Nome" value="Fixo" onChange={() => {}} />);
-    expect(screen.getByRole('textbox')).toHaveValue('Fixo');
+  it('works controlled', () => {
+    render(<Input aria-label="Name" value="Fixed" onChange={() => {}} />);
+    expect(screen.getByRole('textbox')).toHaveValue('Fixed');
   });
 
-  it('invalid fora de um Field marca aria-invalid', () => {
-    render(<Input aria-label="Nome" invalid />);
+  it('invalid outside a Field sets aria-invalid', () => {
+    render(<Input aria-label="Name" invalid />);
     expect(screen.getByRole('textbox')).toHaveAttribute('aria-invalid', 'true');
   });
 
-  it('não emite aria-invalid="false"', () => {
-    render(<Input aria-label="Nome" invalid={false} />);
+  it('does not output aria-invalid="false"', () => {
+    render(<Input aria-label="Name" invalid={false} />);
     expect(screen.getByRole('textbox')).not.toHaveAttribute('aria-invalid');
   });
 
-  it('respeita aria-invalid passado diretamente', () => {
-    render(<Input aria-label="Nome" aria-invalid="grammar" />);
+  it('respects aria-invalid passed directly', () => {
+    render(<Input aria-label="Name" aria-invalid="grammar" />);
     expect(screen.getByRole('textbox')).toHaveAttribute('aria-invalid', 'grammar');
   });
 
-  it('desabilitado não recebe foco nem digitação', async () => {
+  it('does not get focus or typing when disabled', async () => {
     const user = userEvent.setup();
-    render(<Input aria-label="Nome" disabled />);
+    render(<Input aria-label="Name" disabled />);
     const input = screen.getByRole('textbox');
 
     await user.type(input, 'Ana');
@@ -55,19 +55,19 @@ describe('Input', () => {
     expect(input).toHaveValue('');
   });
 
-  it('repassa a ref e combina className', () => {
+  it('forwards the ref and merges className', () => {
     const ref = createRef<HTMLInputElement>();
-    render(<Input aria-label="Nome" ref={ref} className="custom" />);
+    render(<Input aria-label="Name" ref={ref} className="custom" />);
     expect(ref.current).toBe(screen.getByRole('textbox'));
     expect(ref.current).toHaveClass('azio-input', 'custom');
   });
 
-  it('não tem violações de acessibilidade com nome acessível', async () => {
-    const { container } = render(<Input aria-label="Nome" />);
+  it('has no accessibility violations with an accessible name', async () => {
+    const { container } = render(<Input aria-label="Name" />);
     expect(await axeViolations(container)).toEqual([]);
   });
 
-  it('sem nome acessível, o axe acusa — Input sozinho precisa de rótulo', async () => {
+  it('without an accessible name, axe reports it: an Input on its own needs a label', async () => {
     const { container } = render(<Input />);
     const violations = await axeViolations(container);
     expect(violations.map((violation) => violation.id)).toContain('label');

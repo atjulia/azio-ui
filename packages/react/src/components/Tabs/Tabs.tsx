@@ -15,24 +15,24 @@ const TabsContext = createContext<TabsContextValue | null>(null);
 
 function useTabsContext(component: string): TabsContextValue {
   const context = useContext(TabsContext);
-  if (!context) throw new Error(`${component} precisa estar dentro de um Tabs.`);
+  if (!context) throw new Error(`${component} must be inside a Tabs.`);
   return context;
 }
 
-/** `aria-controls` separa ids por espaço, então o valor é codificado. */
+/** `aria-controls` separates ids by spaces, so the value is encoded. */
 const partId = (id: string, part: 'tab' | 'panel', value: string) =>
   `${id}-${part}-${encodeURIComponent(value)}`;
 
-/** Sempre há uma aba selecionada: sem ela, o teclado não teria por onde entrar na lista. */
+/** There is always a selected tab: without it, the keyboard would have no way into the list. */
 type TabsSelection =
   | {
-      /** Aba selecionada (controlado). */
+      /** Selected tab (controlled). */
       value: string;
       defaultValue?: never;
     }
   | {
       value?: never;
-      /** Aba selecionada no início (não controlado). */
+      /** Initially selected tab (uncontrolled). */
       defaultValue: string;
     };
 
@@ -42,18 +42,18 @@ export type TabsProps = Omit<ComponentPropsWithRef<'div'>, 'defaultValue'> &
   };
 
 /**
- * Alterna entre conteúdos do mesmo nível, um por vez. Para mudar de página ou de URL, use links.
+ * Switches between contents of the same level, one at a time. To change the page or the URL, use links.
  *
- * O Tab entra na aba selecionada e segue para o conteúdo; as setas, Home e End trocam de aba.
+ * The Tab key enters the selected tab and goes on to the content; arrows, Home and End switch tabs.
  *
  * ```tsx
- * <Tabs defaultValue="geral">
- *   <TabList aria-label="Configurações">
- *     <Tab value="geral">Geral</Tab>
- *     <Tab value="equipe">Equipe</Tab>
+ * <Tabs defaultValue="general">
+ *   <TabList aria-label="Settings">
+ *     <Tab value="general">General</Tab>
+ *     <Tab value="team">Team</Tab>
  *   </TabList>
- *   <TabPanel value="geral">…</TabPanel>
- *   <TabPanel value="equipe">…</TabPanel>
+ *   <TabPanel value="general">…</TabPanel>
+ *   <TabPanel value="team">…</TabPanel>
  * </Tabs>
  * ```
  */
@@ -82,7 +82,7 @@ export function Tabs({ value, defaultValue, onValueChange, className, ...props }
   );
 }
 
-/** Aba de destino da tecla, ou `undefined` se a tecla não navega. */
+/** Target tab of the key, or `undefined` if the key does not navigate. */
 function tabForKey({ key, currentTarget, target }: KeyboardEvent<HTMLElement>) {
   const tabs = Array.from(
     currentTarget.querySelectorAll<HTMLElement>('[role="tab"]:not(:disabled)'),
@@ -106,25 +106,25 @@ function tabForKey({ key, currentTarget, target }: KeyboardEvent<HTMLElement>) {
 
 export type TabListProps = ComponentPropsWithRef<'div'>;
 
-/** Lista de abas. Dê um nome a ela com `aria-label` ou `aria-labelledby`. */
+/** List of tabs. Name it with `aria-label` or `aria-labelledby`. */
 export function TabList({ className, onKeyDown, ...props }: TabListProps) {
   return (
     <div
       {...props}
       role="tablist"
-      // O Firefox põe toda área que rola na ordem do Tab; aqui, só a aba selecionada deve estar.
+      // Firefox puts every scrolling area in the Tab order; here, only the selected tab should be in it.
       tabIndex={-1}
       className={cx('azio-tab-list', className)}
       onKeyDown={(event) => {
         onKeyDown?.(event);
-        // Com modificador, a tecla é do navegador: Alt+← volta a página.
+        // With a modifier, the key belongs to the browser: Alt+← goes back a page.
         if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
         const tab = tabForKey(event);
         if (!tab) return;
         event.preventDefault();
         tab.focus();
         tab.click();
-        // Quando as abas não cabem na largura. O jsdom não tem `scrollIntoView`.
+        // For when the tabs do not fit the width. jsdom has no `scrollIntoView`.
         tab.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
       }}
     />
@@ -132,7 +132,7 @@ export function TabList({ className, onKeyDown, ...props }: TabListProps) {
 }
 
 export interface TabProps extends Omit<ComponentPropsWithRef<'button'>, 'value' | 'type'> {
-  /** Liga a aba ao `TabPanel` de mesmo valor. */
+  /** Links the tab to the `TabPanel` with the same value. */
   value: string;
 }
 
@@ -161,13 +161,13 @@ export function Tab({ value, className, onClick, ...props }: TabProps) {
 export interface TabPanelProps extends ComponentPropsWithRef<'div'> {
   value: string;
   /**
-   * O painel recebe foco para quem usa teclado chegar a um conteúdo só de texto. Se ele começa com
-   * um campo ou botão, passe `-1`.
+   * The panel gets focus so that keyboard users can reach text-only content. If it starts with a field
+   * or button, pass `-1`.
    */
   tabIndex?: number;
 }
 
-/** Conteúdo de uma aba. Fica montado enquanto oculto: o que foi digitado nele não se perde. */
+/** Content of a tab. It stays mounted while hidden: what was typed in it is not lost. */
 export function TabPanel({ value, tabIndex = 0, className, ...props }: TabPanelProps) {
   const { id, selected } = useTabsContext('TabPanel');
 

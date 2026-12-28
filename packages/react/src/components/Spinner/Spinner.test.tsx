@@ -5,26 +5,26 @@ import { axeViolations } from '../../../test/axe.js';
 import { Spinner } from './Spinner.js';
 
 describe('Spinner', () => {
-  it('com label, tem nome acessível', () => {
-    render(<Spinner label="Carregando pedidos" />);
-    expect(screen.getByRole('img', { name: 'Carregando pedidos' })).toBeInTheDocument();
+  it('with a label, has an accessible name', () => {
+    render(<Spinner label="Loading orders" />);
+    expect(screen.getByRole('img', { name: 'Loading orders' })).toBeInTheDocument();
   });
 
-  it('sem label, é decorativo', () => {
+  it('without a label, is decorative', () => {
     const { container } = render(<Spinner />);
     expect(container.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
     expect(screen.queryByRole('img')).not.toBeInTheDocument();
   });
 
-  it('repassa ref, className e atributos', () => {
+  it('forwards ref, className and attributes', () => {
     const ref = createRef<SVGSVGElement>();
-    render(<Spinner ref={ref} className="meu" data-testid="espera" />);
-    expect(ref.current).toBe(screen.getByTestId('espera'));
-    expect(ref.current).toHaveClass('azio-spinner', 'meu');
+    render(<Spinner ref={ref} className="custom" data-testid="wait" />);
+    expect(ref.current).toBe(screen.getByTestId('wait'));
+    expect(ref.current).toHaveClass('azio-spinner', 'custom');
   });
 
-  it('não tem violações de acessibilidade', async () => {
-    const { container } = render(<Spinner label="Carregando" />);
+  it('has no accessibility violations', async () => {
+    const { container } = render(<Spinner label="Loading" />);
     expect(await axeViolations(container)).toEqual([]);
   });
 });

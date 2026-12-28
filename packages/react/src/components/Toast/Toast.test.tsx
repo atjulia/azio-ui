@@ -6,7 +6,7 @@ import type { ToasterProps } from './Toaster.js';
 import { clearToasts, toast } from './toastStore.js';
 
 const setup = (props: Partial<ToasterProps> = {}) =>
-  render(<Toaster label="Notificações" closeLabel="Fechar" {...props} />);
+  render(<Toaster label="Notifications" closeLabel="Close" {...props} />);
 
 const show = (...args: Parameters<typeof toast>) => {
   let dismiss = () => {};
@@ -16,9 +16,9 @@ const show = (...args: Parameters<typeof toast>) => {
   return dismiss;
 };
 const wait = (ms: number) => act(() => void vi.advanceTimersByTime(ms));
-// O jsdom não implementa popover: para ele, a região está sempre oculta e sem nome acessível.
-const region = () => screen.getByLabelText('Notificações');
-/** O que está oculto não recebe foco, nem no jsdom. */
+// jsdom does not implement popover: to it, the region is always hidden and has no accessible name.
+const region = () => screen.getByLabelText('Notifications');
+/** What is hidden does not get focus, not even in jsdom. */
 const reveal = () => void (region().style.display = 'block');
 const messages = () =>
   Array.from(region().querySelectorAll('.azio-toast__message'), (node) => node.textContent);
@@ -30,55 +30,55 @@ afterEach(() => {
 });
 
 describe('Toast', () => {
-  it('aparece embaixo, no fim, por padrão', () => {
+  it('appears at the bottom, at the end, by default', () => {
     setup();
     expect(region()).toHaveAttribute('data-position', 'bottom-end');
   });
 
-  it('some em 6 segundos', () => {
+  it('disappears in 6 seconds', () => {
     setup();
-    show('Salvo.');
+    show('Saved.');
     wait(5999);
-    expect(messages()).toEqual(['Salvo.']);
+    expect(messages()).toEqual(['Saved.']);
     wait(1);
     expect(messages()).toEqual([]);
   });
 
-  it('com ação, fica até ser fechado', () => {
+  it('with an action, stays until it is closed', () => {
     setup();
     const onClick = vi.fn();
-    show('Arquivado.', { action: { label: 'Desfazer', onClick } });
+    show('Archived.', { action: { label: 'Undo', onClick } });
     wait(60_000);
-    expect(messages()).toEqual(['Arquivado.']);
+    expect(messages()).toEqual(['Archived.']);
 
-    fireEvent.click(screen.getByText('Desfazer'));
+    fireEvent.click(screen.getByText('Undo'));
     expect(onClick).toHaveBeenCalledOnce();
     expect(messages()).toEqual([]);
   });
 
-  it('com o ponteiro em cima ou a aba oculta, a contagem para e depois recomeça', () => {
+  it('with the pointer over it or the tab hidden, the countdown stops and then starts again', () => {
     setup();
-    show('Salvo.');
+    show('Saved.');
     wait(5000);
     fireEvent.pointerMove(region());
     wait(60_000);
-    expect(messages()).toEqual(['Salvo.']);
+    expect(messages()).toEqual(['Saved.']);
     fireEvent.pointerLeave(region());
 
     const hidden = vi.spyOn(document, 'hidden', 'get').mockReturnValue(true);
     fireEvent(document, new Event('visibilitychange'));
     wait(60_000);
-    expect(messages()).toEqual(['Salvo.']);
+    expect(messages()).toEqual(['Saved.']);
     hidden.mockRestore();
     fireEvent(document, new Event('visibilitychange'));
 
     wait(5999);
-    expect(messages()).toEqual(['Salvo.']);
+    expect(messages()).toEqual(['Saved.']);
     wait(1);
     expect(messages()).toEqual([]);
   });
 
-  it('empilha todos, com o mais novo na frente, e nenhum espera a vez', () => {
+  it('stacks all of them, with the newest in front, and none waits its turn', () => {
     setup();
     for (const message of ['1', '2', '3', '4', '5']) show(message);
     expect(messages()).toEqual(['5', '4', '3', '2', '1']);
@@ -91,7 +91,7 @@ describe('Toast', () => {
     expect(messages()).toEqual([]);
   });
 
-  it('o ponteiro abre a pilha; no toque, ela só fecha com um toque fora', () => {
+  it('the pointer opens the stack; on touch, it only closes with a touch outside', () => {
     setup();
     show('1');
     show('2');
@@ -107,80 +107,80 @@ describe('Toast', () => {
     expect(region()).not.toHaveAttribute('data-expanded');
   });
 
-  it('a função devolvida fecha o Toast', () => {
+  it('the returned function closes the Toast', () => {
     setup();
-    const dismiss = show('Enviando…');
+    const dismiss = show('Sending…');
     act(dismiss);
     expect(messages()).toEqual([]);
   });
 
-  it('anuncia o texto em uma região que já existia, e só uma vez', () => {
+  it('announces the text in a region that already existed, and only once', () => {
     setup();
     const status = screen.getByRole('status');
     expect(status).toBeEmptyDOMElement();
-    show('Arquivado.', { action: { label: 'Desfazer', onClick: () => {} } });
+    show('Archived.', { action: { label: 'Undo', onClick: () => {} } });
     expect(screen.getByRole('status')).toBe(status);
-    expect(status).toHaveTextContent('Arquivado. Desfazer');
+    expect(status).toHaveTextContent('Archived. Undo');
     wait(1000);
     expect(status).toBeEmptyDOMElement();
-    expect(messages()).toEqual(['Arquivado.']);
+    expect(messages()).toEqual(['Archived.']);
   });
 
-  it('não tem violações de acessibilidade', async () => {
+  it('has no accessibility violations', async () => {
     vi.useRealTimers();
     const { container } = setup();
-    show('Salvo.', { variant: 'success' });
+    show('Saved.', { variant: 'success' });
     expect(await axeViolations(container)).toEqual([]);
   });
 
-  it('Esc fecha o que tem o foco; o foco vai para outro e depois volta', () => {
-    render(<button>Página</button>);
+  it('Esc closes the one with the focus; the focus goes to another and then returns', () => {
+    render(<button>Page</button>);
     setup();
     reveal();
-    const page = screen.getByText('Página');
-    const action = { label: 'Agir', onClick: () => {} };
-    show('Um', { action });
-    show('Dois', { action });
+    const page = screen.getByText('Page');
+    const action = { label: 'Act', onClick: () => {} };
+    show('One', { action });
+    show('Two', { action });
     const item = (message: string) => screen.getByText(message, { selector: 'p' }).closest('li')!;
 
     act(() => page.focus());
-    act(() => item('Dois').querySelector('button')!.focus());
+    act(() => item('Two').querySelector('button')!.focus());
     expect(region()).toHaveAttribute('data-expanded');
     fireEvent.keyDown(document.activeElement!, { key: 'a' });
-    expect(messages()).toEqual(['Dois', 'Um']);
+    expect(messages()).toEqual(['Two', 'One']);
 
     fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
-    expect(messages()).toEqual(['Um']);
-    expect(item('Um')).toContainElement(document.activeElement as HTMLElement);
+    expect(messages()).toEqual(['One']);
+    expect(item('One')).toContainElement(document.activeElement as HTMLElement);
     fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
     expect(page).toHaveFocus();
     expect(region()).not.toHaveAttribute('data-expanded');
   });
 
-  it('o foco nele para a contagem, que volta quando o foco sai', () => {
+  it('focus on it stops the countdown, which resumes when the focus leaves', () => {
     setup();
     reveal();
-    show('Salvo.');
-    const close = screen.getByLabelText('Fechar');
+    show('Saved.');
+    const close = screen.getByLabelText('Close');
     act(() => close.focus());
     wait(60_000);
-    expect(messages()).toEqual(['Salvo.']);
+    expect(messages()).toEqual(['Saved.']);
     act(() => close.blur());
     wait(6000);
     expect(messages()).toEqual([]);
   });
 
-  it('o botão de fechar fecha só o seu', () => {
+  it('the close button closes only its own', () => {
     setup();
-    show('Um');
-    show('Dois');
-    fireEvent.click(screen.getAllByLabelText('Fechar')[1]!);
-    expect(messages()).toEqual(['Dois']);
+    show('One');
+    show('Two');
+    fireEvent.click(screen.getAllByLabelText('Close')[1]!);
+    expect(messages()).toEqual(['Two']);
   });
 
-  it('mostra o que foi pedido antes de o Toaster entrar na página', () => {
-    show('Cedo.');
+  it('shows what was requested before the Toaster was on the page', () => {
+    show('Early.');
     setup();
-    expect(messages()).toEqual(['Cedo.']);
+    expect(messages()).toEqual(['Early.']);
   });
 });

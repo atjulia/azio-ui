@@ -1,7 +1,7 @@
 @layer azio.components {
   /*
-   * Camadas flutuantes (Tooltip, Menu). O `popover` as põe acima de tudo; a âncora é quem abriu
-   * (âncora implícita). `self-*` segue a direção do texto da própria camada.
+   * Floating layers (Tooltip, Menu). `popover` puts them above everything; the anchor is whatever
+   * opened them (implicit anchor). `self-*` follows the text direction of the layer itself.
    */
   .azio-floating {
     position: fixed;
@@ -21,7 +21,7 @@
     white-space: normal;
     cursor: default;
 
-    /* Cresce a partir de quem abriu. */
+    /* Grows from whatever opened it. */
     opacity: 0;
     scale: 0.96;
     transition-property: opacity, scale, overlay, display;

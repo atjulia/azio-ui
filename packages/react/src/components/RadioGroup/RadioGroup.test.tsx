@@ -12,17 +12,17 @@ import type { RadioGroupProps } from './RadioGroup.js';
 function Plans(props: RadioGroupProps) {
   return (
     <RadioGroup {...props}>
-      <Legend>Plano</Legend>
+      <Legend>Plan</Legend>
       <Field orientation="horizontal">
-        <Radio value="mensal" />
-        <Label>Mensal</Label>
+        <Radio value="monthly" />
+        <Label>Monthly</Label>
       </Field>
       <Field orientation="horizontal">
-        <Radio value="anual" />
-        <Label>Anual</Label>
-        <FieldDescription>Dois meses grátis.</FieldDescription>
+        <Radio value="yearly" />
+        <Label>Yearly</Label>
+        <FieldDescription>Two months free.</FieldDescription>
       </Field>
-      <FieldError>Escolha um plano.</FieldError>
+      <FieldError>Choose a plan.</FieldError>
     </RadioGroup>
   );
 }
@@ -30,107 +30,107 @@ function Plans(props: RadioGroupProps) {
 const radio = (name: string) => screen.getByRole('radio', { name });
 
 describe('RadioGroup', () => {
-  it('é um radiogroup nomeado pelo Legend, sem o "*" no nome', () => {
+  it('is a radiogroup named by the Legend, without the "*" in the name', () => {
     render(<Plans required />);
-    const group = screen.getByRole('radiogroup', { name: 'Plano' });
+    const group = screen.getByRole('radiogroup', { name: 'Plan' });
     expect(group).toHaveAttribute('aria-required', 'true');
-    expect(radio('Mensal')).toBeRequired();
+    expect(radio('Monthly')).toBeRequired();
   });
 
-  it('não controlado: parte do defaultValue e avisa a mudança', async () => {
+  it('uncontrolled: starts from defaultValue and reports the change', async () => {
     const user = userEvent.setup();
     const onValueChange = vi.fn();
-    render(<Plans defaultValue="mensal" onValueChange={onValueChange} />);
-    expect(radio('Mensal')).toBeChecked();
+    render(<Plans defaultValue="monthly" onValueChange={onValueChange} />);
+    expect(radio('Monthly')).toBeChecked();
 
-    await user.click(screen.getByText('Anual'));
+    await user.click(screen.getByText('Yearly'));
 
-    expect(radio('Anual')).toBeChecked();
-    expect(radio('Mensal')).not.toBeChecked();
-    expect(onValueChange).toHaveBeenCalledExactlyOnceWith('anual');
+    expect(radio('Yearly')).toBeChecked();
+    expect(radio('Monthly')).not.toBeChecked();
+    expect(onValueChange).toHaveBeenCalledExactlyOnceWith('yearly');
   });
 
-  it('controlado: a seleção só muda se o valor mudar', async () => {
+  it('controlled: the selection only changes if the value changes', async () => {
     const user = userEvent.setup();
     const onValueChange = vi.fn();
-    render(<Plans value="mensal" onValueChange={onValueChange} />);
-    await user.click(radio('Anual'));
-    expect(onValueChange).toHaveBeenCalledWith('anual');
-    expect(radio('Mensal')).toBeChecked();
+    render(<Plans value="monthly" onValueChange={onValueChange} />);
+    await user.click(radio('Yearly'));
+    expect(onValueChange).toHaveBeenCalledWith('yearly');
+    expect(radio('Monthly')).toBeChecked();
   });
 
-  it('controlado: null é nenhuma opção selecionada', async () => {
+  it('controlled: null means no option selected', async () => {
     const user = userEvent.setup();
     function Controlled() {
       const [value, setValue] = useState<string | null>(null);
       return <Plans value={value} onValueChange={setValue} />;
     }
     render(<Controlled />);
-    expect(radio('Mensal')).not.toBeChecked();
-    expect(radio('Anual')).not.toBeChecked();
-    await user.click(radio('Anual'));
-    expect(radio('Anual')).toBeChecked();
+    expect(radio('Monthly')).not.toBeChecked();
+    expect(radio('Yearly')).not.toBeChecked();
+    await user.click(radio('Yearly'));
+    expect(radio('Yearly')).toBeChecked();
   });
 
-  it('teclado: Tab entra na opção marcada e as setas mudam a seleção', async () => {
+  it('keyboard: Tab enters at the checked option and the arrows change the selection', async () => {
     const user = userEvent.setup();
-    render(<Plans defaultValue="mensal" />);
+    render(<Plans defaultValue="monthly" />);
     await user.tab();
-    expect(radio('Mensal')).toHaveFocus();
+    expect(radio('Monthly')).toHaveFocus();
     await user.keyboard('{ArrowDown}');
-    expect(radio('Anual')).toHaveFocus();
-    expect(radio('Anual')).toBeChecked();
+    expect(radio('Yearly')).toHaveFocus();
+    expect(radio('Yearly')).toBeChecked();
   });
 
-  it('dois grupos sem name não interferem entre si', async () => {
+  it('two groups without a name do not interfere with each other', async () => {
     const user = userEvent.setup();
     render(
       <>
-        <Plans defaultValue="mensal" />
+        <Plans defaultValue="monthly" />
         <Plans />
       </>,
     );
-    await user.click(screen.getAllByRole('radio', { name: 'Anual' })[1]!);
-    expect(screen.getAllByRole('radio', { name: 'Mensal' })[0]).toBeChecked();
+    await user.click(screen.getAllByRole('radio', { name: 'Yearly' })[1]!);
+    expect(screen.getAllByRole('radio', { name: 'Monthly' })[0]).toBeChecked();
   });
 
-  it('participa do envio e do reset do formulário', async () => {
+  it('takes part in the form submit and reset', async () => {
     const user = userEvent.setup();
     render(
       <form data-testid="form">
-        <Plans name="plano" defaultValue="mensal" />
+        <Plans name="plan" defaultValue="monthly" />
       </form>,
     );
     const form = screen.getByTestId<HTMLFormElement>('form');
-    await user.click(radio('Anual'));
-    expect(new FormData(form).get('plano')).toBe('anual');
+    await user.click(radio('Yearly'));
+    expect(new FormData(form).get('plan')).toBe('yearly');
     form.reset();
-    expect(new FormData(form).get('plano')).toBe('mensal');
+    expect(new FormData(form).get('plan')).toBe('monthly');
   });
 
-  it('inválido: o grupo recebe aria-invalid e o erro; os radios, não', () => {
+  it('invalid: the group gets aria-invalid and the error; the radios do not', () => {
     render(<Plans invalid />);
     const group = screen.getByRole('radiogroup');
     expect(group).toHaveAttribute('aria-invalid', 'true');
-    expect(group).toHaveAccessibleDescription('Escolha um plano.');
-    expect(radio('Mensal')).not.toHaveAttribute('aria-invalid');
-    expect(radio('Anual')).toHaveAccessibleDescription('Dois meses grátis.');
+    expect(group).toHaveAccessibleDescription('Choose a plan.');
+    expect(radio('Monthly')).not.toHaveAttribute('aria-invalid');
+    expect(radio('Yearly')).toHaveAccessibleDescription('Two months free.');
   });
 
-  it('disabled desabilita todas as opções', () => {
+  it('disabled disables all the options', () => {
     render(<Plans disabled />);
-    expect(radio('Mensal')).toBeDisabled();
-    expect(radio('Anual')).toBeDisabled();
+    expect(radio('Monthly')).toBeDisabled();
+    expect(radio('Yearly')).toBeDisabled();
   });
 
-  it('Radio fora de um RadioGroup falha com mensagem clara', () => {
+  it('Radio outside a RadioGroup fails with a clear message', () => {
     const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
-    expect(() => render(<Radio value="a" />)).toThrow(/dentro de um RadioGroup/);
+    expect(() => render(<Radio value="a" />)).toThrow(/inside a RadioGroup/);
     consoleError.mockRestore();
   });
 
   it.each([{}, { invalid: true, required: true }, { disabled: true }])(
-    'não tem violações de acessibilidade: %o',
+    'has no accessibility violations: %o',
     async (props) => {
       const { container } = render(<Plans {...props} />);
       expect(await axeViolations(container)).toEqual([]);

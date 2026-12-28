@@ -1,7 +1,8 @@
 @layer azio.components {
   /*
-   * Aparência, estados e alturas: `styles/text-control.css`. O contêiner existe só para a seta: um
-   * `<select>` não aceita `::after`, e uma imagem de fundo não segue o tema nem a direção do texto.
+   * Look, states and heights: `styles/text-control.css`. The container exists only for the arrow: a
+   * `<select>` does not accept `::after`, and a background image does not follow the theme or the
+   * text direction.
    */
   .azio-select {
     display: inline-grid;
@@ -24,19 +25,19 @@
     margin-inline-end: var(--azio-space-3);
     background-color: var(--azio-color-text-subtle);
     clip-path: polygon(8% 34%, 18% 24%, 50% 56%, 82% 24%, 92% 34%, 50% 76%);
-    /* O clique na seta abre a lista. */
+    /* A click on the arrow opens the list. */
     pointer-events: none;
     transition: rotate var(--azio-duration-normal) var(--azio-easing-standard);
   }
 
-  /* Onde o navegador informa que a lista está aberta. */
+  /* Where the browser tells that the list is open. */
   .azio-select:has(> :open)::after {
     rotate: 180deg;
   }
 
   .azio-select__control {
     appearance: none;
-    /* Espaço da seta: a margem, a largura dela e uma folga. */
+    /* Room for the arrow: its margin, its width and a gap. */
     padding-inline-end: calc(var(--azio-space-3) * 2 + var(--azio-space-2));
     text-overflow: ellipsis;
     cursor: pointer;
@@ -46,7 +47,7 @@
     color: var(--azio-color-text-subtle);
   }
 
-  /* Na lista aberta, as opções não herdam a cor do texto provisório. */
+  /* In the open list, the options do not inherit the placeholder color. */
   .azio-select__control :where(option:enabled, optgroup:enabled) {
     color: var(--azio-color-text);
   }
@@ -60,8 +61,8 @@
   }
 
   /*
-   * Lista aberta. O elemento continua sendo o `<select>` nativo; onde o navegador deixa estilizar a
-   * lista, ela fica igual ao Menu. No toque e no alto contraste, vale a do sistema.
+   * Open list. The element is still the native `<select>`; where the browser allows styling the
+   * list, it looks like the Menu. On touch and in high contrast, the system one is used.
    */
   @supports (appearance: base-select) {
     @media (hover: hover) and (pointer: fine) and (forced-colors: none) {
@@ -76,7 +77,7 @@
         overflow: hidden;
       }
 
-      /* A seta do Azio já está no contêiner. */
+      /* The Azio arrow is already in the container. */
       .azio-select__control::picker-icon {
         display: none;
       }
@@ -88,7 +89,7 @@
         margin-block: var(--azio-space-1);
         padding: var(--azio-space-1);
         overscroll-behavior: contain;
-        /* Os valores de `styles/raised.css`. */
+        /* The values from `styles/raised.css`. */
         border: 1px solid var(--azio-color-border-floating);
         border-radius: var(--azio-radius-md);
         background-color: var(--azio-color-bg-floating);
@@ -142,7 +143,7 @@
         color: var(--azio-color-text-subtle);
       }
 
-      /* A marca vai para o fim da linha: os textos começam alinhados. */
+      /* The mark goes to the end of the line: the texts start aligned. */
       .azio-select__control option::checkmark {
         content: '';
         flex: none;

@@ -1,10 +1,10 @@
 @layer azio.components {
-  /* Aparência e estados: `styles/text-control.css`. */
+  /* Look and states: `styles/text-control.css`. */
   .azio-textarea {
     display: block;
     min-block-size: var(--azio-space-10);
     padding-block: var(--azio-space-2);
-    /* Só na vertical: na horizontal, o campo sairia do layout do formulário. */
+    /* Vertical only: horizontally, the field would break out of the form layout. */
     resize: vertical;
   }
 

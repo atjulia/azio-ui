@@ -11,14 +11,14 @@ function Example({ children, ...props }: DialogProps) {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button onClick={() => setOpen(true)}>Abrir</Button>
+      <Button onClick={() => setOpen(true)}>Open</Button>
       <Dialog {...props} open={open} onClose={() => setOpen(false)}>
-        <DialogTitle>Título</DialogTitle>
-        <DialogDescription>Descrição.</DialogDescription>
+        <DialogTitle>Title</DialogTitle>
+        <DialogDescription>Description.</DialogDescription>
         {children}
         <DialogActions>
-          <DialogClose>Cancelar</DialogClose>
-          <Button>Confirmar</Button>
+          <DialogClose>Cancel</DialogClose>
+          <Button>Confirm</Button>
         </DialogActions>
       </Dialog>
     </>
@@ -28,9 +28,9 @@ function Example({ children, ...props }: DialogProps) {
 const dialog = () => document.querySelector('dialog')!;
 const button = (name: string) => screen.getByRole('button', { name });
 
-/** Abre pelo teclado: no Safari, o clique não dá foco ao botão. */
+/** Opens with the keyboard: in Safari, a click does not focus the button. */
 async function open() {
-  button('Abrir').focus();
+  button('Open').focus();
   await userEvent.keyboard('{Enter}');
   await waitFor(() => expect(dialog()).toHaveAttribute('open'));
   await Promise.all(
@@ -40,7 +40,7 @@ async function open() {
   );
 }
 
-/** Tempo para um fechamento indevido acontecer, antes de afirmar que não aconteceu. */
+/** Time for an unwanted close to happen, before asserting that it did not. */
 const settle = () => new Promise((resolve) => setTimeout(resolve, 100));
 
 const clickAt = (x: number, y: number) =>
@@ -49,17 +49,17 @@ const clickAt = (x: number, y: number) =>
     force: true,
   });
 
-describe('Dialog no navegador', () => {
-  it('abre como modal, com o foco no primeiro botão', async () => {
+describe('Dialog in the browser', () => {
+  it('opens as a modal, with the focus on the first button', async () => {
     render(<Example />);
     await open();
     expect(dialog().matches(':modal')).toBe(true);
-    expect(button('Cancelar')).toHaveFocus();
+    expect(button('Cancel')).toHaveFocus();
   });
 
-  it('o elemento ao fundo não recebe foco enquanto está aberto', async () => {
+  it('the element behind it does not get focus while it is open', async () => {
     render(<Example />);
-    const opener = button('Abrir');
+    const opener = button('Open');
     await open();
     for (let i = 0; i < 5; i++) {
       await userEvent.keyboard('{Tab}');
@@ -69,39 +69,39 @@ describe('Dialog no navegador', () => {
     expect(opener).not.toHaveFocus();
   });
 
-  it('Esc fecha, devolve o foco a quem abriu e permite reabrir', async () => {
+  it('Esc closes it, returns the focus to the opener and allows reopening', async () => {
     render(<Example />);
     await open();
     await userEvent.keyboard('{Escape}');
     await waitFor(() => expect(dialog()).not.toHaveAttribute('open'));
-    expect(button('Abrir')).toHaveFocus();
+    expect(button('Open')).toHaveFocus();
     await open();
     expect(dialog()).toHaveAttribute('open');
   });
 
-  it('desmontar aberto devolve o foco', async () => {
+  it('unmounting while open returns the focus', async () => {
     function Unmounting() {
       const [mounted, setMounted] = useState(false);
       return (
         <>
-          <Button onClick={() => setMounted(true)}>Abrir</Button>
+          <Button onClick={() => setMounted(true)}>Open</Button>
           {mounted && (
-            <Dialog open aria-label="Aviso">
-              <Button onClick={() => setMounted(false)}>Remover</Button>
+            <Dialog open aria-label="Notice">
+              <Button onClick={() => setMounted(false)}>Remove</Button>
             </Dialog>
           )}
         </>
       );
     }
     render(<Unmounting />);
-    button('Abrir').focus();
+    button('Open').focus();
     await userEvent.keyboard('{Enter}');
-    await waitFor(() => expect(button('Remover')).toHaveFocus());
+    await waitFor(() => expect(button('Remove')).toHaveFocus());
     await userEvent.keyboard('{Enter}');
-    await waitFor(() => expect(button('Abrir')).toHaveFocus());
+    await waitFor(() => expect(button('Open')).toHaveFocus());
   });
 
-  it('trava a rolagem da página só enquanto aberto', async () => {
+  it('locks the page scroll only while open', async () => {
     render(<Example />);
     const overflow = () => getComputedStyle(document.documentElement).overflowY;
     expect(overflow()).toBe('visible');
@@ -111,27 +111,27 @@ describe('Dialog no navegador', () => {
     await waitFor(() => expect(overflow()).toBe('visible'));
   });
 
-  it('conteúdo longo abre no início, com as ações visíveis', async () => {
+  it('long content opens at the top, with the actions visible', async () => {
     render(
       <Example>
         {Array.from({ length: 40 }, (_, i) => (
-          <p key={i}>Parágrafo {i}</p>
+          <p key={i}>Paragraph {i}</p>
         ))}
       </Example>,
     );
     await open();
     expect(dialog().scrollTop).toBe(0);
-    expect(button('Cancelar').getBoundingClientRect().bottom).toBeLessThanOrEqual(
+    expect(button('Cancel').getBoundingClientRect().bottom).toBeLessThanOrEqual(
       dialog().getBoundingClientRect().bottom,
     );
   });
 
-  it('campo focado nunca fica atrás do rodapé fixo', async () => {
+  it('a focused field is never behind the sticky footer', async () => {
     render(
       <Example>
         {Array.from({ length: 15 }, (_, i) => (
           <p key={i}>
-            <Input aria-label={`Campo ${i}`} />
+            <Input aria-label={`Field ${i}`} />
           </p>
         ))}
       </Example>,
@@ -139,7 +139,7 @@ describe('Dialog no navegador', () => {
     await open();
     const footer = document.querySelector('.azio-dialog-actions')!;
     for (let i = 0; i < 15; i++) {
-      const input = screen.getByRole('textbox', { name: `Campo ${i}` });
+      const input = screen.getByRole('textbox', { name: `Field ${i}` });
       expect(input).toHaveFocus();
       expect(input.getBoundingClientRect().bottom).toBeLessThan(footer.getBoundingClientRect().top);
       await userEvent.keyboard('{Tab}');
@@ -147,14 +147,14 @@ describe('Dialog no navegador', () => {
   });
 
   describe.each([
-    ['nativo', false],
-    ['alternativo', true],
+    ['native', false],
+    ['fallback', true],
   ])('closedby %s', (_, withoutSupport) => {
     const original = Object.getOwnPropertyDescriptor(HTMLDialogElement.prototype, 'closedBy');
 
     function setup() {
       if (!withoutSupport) return;
-      // Simula um navegador sem o atributo: some a propriedade, e o valor não chega ao DOM.
+      // Simulates a browser without the attribute: no property, and no value reaching the DOM.
       delete (HTMLDialogElement.prototype as { closedBy?: string }).closedBy;
       const setAttribute = Element.prototype.setAttribute;
       vi.spyOn(HTMLDialogElement.prototype, 'setAttribute').mockImplementation(function (
@@ -171,7 +171,7 @@ describe('Dialog no navegador', () => {
       if (original) Object.defineProperty(HTMLDialogElement.prototype, 'closedBy', original);
     });
 
-    it('padrão: o clique no fundo não fecha', async () => {
+    it('default: a click on the backdrop does not close it', async () => {
       setup();
       render(<Example />);
       await open();
@@ -180,7 +180,7 @@ describe('Dialog no navegador', () => {
       expect(dialog()).toHaveAttribute('open');
     });
 
-    it('any: fecha com clique no fundo, mas não no espaço interno', async () => {
+    it('any: closes with a click on the backdrop, but not on the padding', async () => {
       setup();
       render(<Example closedby="any" />);
       await open();
@@ -192,7 +192,7 @@ describe('Dialog no navegador', () => {
       await waitFor(() => expect(dialog()).not.toHaveAttribute('open'));
     });
 
-    it('none: Esc repetido não fecha', async () => {
+    it('none: repeated Esc does not close it', async () => {
       setup();
       render(<Example closedby="none" />);
       await open();

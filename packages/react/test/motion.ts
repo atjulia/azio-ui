@@ -1,6 +1,6 @@
 const nextFrame = () => new Promise(requestAnimationFrame);
 
-/** Transições e animações em curso. O Spinner não tem fim, então não entra na conta. */
+/** Transitions and animations in progress. The Spinner never ends, so it does not count. */
 const running = () =>
   document
     .getAnimations()
@@ -10,10 +10,10 @@ const running = () =>
     );
 
 /**
- * Espera o movimento em curso terminar.
+ * Waits for the motion in progress to finish.
  *
- * Em máquinas lentas, ele pode começar só no quadro seguinte à mudança: por isso espera um quadro
- * antes de olhar, e olha de novo até não haver nada.
+ * On slow machines, it may only start in the frame after the change: that is why this waits a frame
+ * before looking, and looks again until there is nothing left.
  */
 export async function animationsSettled() {
   for (;;) {

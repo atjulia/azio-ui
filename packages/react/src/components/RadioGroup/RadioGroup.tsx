@@ -22,11 +22,11 @@ const RadioGroupContext = createContext<RadioGroupContextValue | null>(null);
 export type RadioGroupVariant = 'list' | 'card' | 'chip' | 'segmented';
 
 export interface RadioGroupProps extends Omit<FieldsetProps, 'name' | 'role' | 'defaultValue'> {
-  /** Nome no envio do formulário. Opcional: sem ele, um nome único é gerado. */
+  /** Name in the form submit. Optional: without it, a unique name is generated. */
   name?: string;
-  /** Valor selecionado (controlado). Use `null` para nenhuma opção selecionada. */
+  /** Selected value (controlled). Use `null` for no option selected. */
   value?: string | null;
-  /** Valor inicial (não controlado). */
+  /** Initial value (uncontrolled). */
   defaultValue?: string;
   onValueChange?: (value: string) => void;
   /**
@@ -37,20 +37,20 @@ export interface RadioGroupProps extends Omit<FieldsetProps, 'name' | 'role' | '
    * - `segmented`: 2 to 4 short options side by side, such as a view switch.
    */
   variant?: RadioGroupVariant;
-  /** Exige a escolha de uma opção. O `Legend` mostra o indicador. */
+  /** Requires choosing an option. The `Legend` shows the indicator. */
   required?: boolean;
 }
 
 /**
- * Escolha de uma única opção entre várias. As setas mudam a opção e o Tab entra e sai do grupo,
- * como nos radios nativos.
+ * A choice of a single option among several. The arrows change the option and Tab enters and leaves
+ * the group, as in native radios.
  *
  * ```tsx
- * <RadioGroup name="plano" defaultValue="mensal">
- *   <Legend>Plano</Legend>
+ * <RadioGroup name="plan" defaultValue="monthly">
+ *   <Legend>Plan</Legend>
  *   <Field orientation="horizontal">
- *     <Radio value="mensal" />
- *     <Label>Mensal</Label>
+ *     <Radio value="monthly" />
+ *     <Label>Monthly</Label>
  *   </Field>
  * </RadioGroup>
  * ```
@@ -105,13 +105,13 @@ export interface RadioProps extends Omit<
   value: string;
 }
 
-/** Uma opção do `RadioGroup`. Nome, seleção e obrigatoriedade vêm do grupo. */
+/** An option of the `RadioGroup`. Name, selection and `required` come from the group. */
 export function Radio({ value, className, onChange, ...props }: RadioProps) {
   const group = useContext(RadioGroupContext);
-  if (!group) throw new Error('Radio precisa estar dentro de um RadioGroup.');
+  if (!group) throw new Error('Radio must be inside a RadioGroup.');
 
   const controlProps = useFieldControl(props);
-  // O estado fica no DOM quando não controlado: assim o reset do formulário funciona.
+  // The state lives in the DOM when uncontrolled: that way the form reset works.
   const selection =
     group.value === undefined
       ? { defaultChecked: group.defaultValue === value }
@@ -125,7 +125,7 @@ export function Radio({ value, className, onChange, ...props }: RadioProps) {
       name={group.name}
       value={value}
       required={group.required}
-      // `aria-invalid` não é válido em role="radio"; quem o recebe é o grupo.
+      // `aria-invalid` is not valid on role="radio"; the group gets it instead.
       aria-invalid={undefined}
       onChange={(event) => {
         onChange?.(event);

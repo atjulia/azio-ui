@@ -1,6 +1,6 @@
 /*
- * Ordem das camadas do Azio. Estilos do consumidor fora de camadas sempre vencem,
- * sem precisar de !important.
+ * Order of the Azio layers. Consumer styles outside layers always win,
+ * without needing !important.
  */
 @layer azio.tokens, azio.components;
 

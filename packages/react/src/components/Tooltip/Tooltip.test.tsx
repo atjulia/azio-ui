@@ -4,31 +4,31 @@ import { axeViolations } from '../../../test/axe.js';
 import { Button } from '../Button/index.js';
 import { Tooltip } from './Tooltip.js';
 
-/** Abrir, fechar e posicionar são testados em `Tooltip.browser.test.tsx`. */
+/** Opening, closing and positioning are tested in `Tooltip.browser.test.tsx`. */
 describe('Tooltip', () => {
-  it('descreve o elemento, somando-se à descrição que ele já tem', async () => {
+  it('describes the element, adding to the description it already has', async () => {
     const { container } = render(
       <>
-        <p id="ajuda">Ajuda.</p>
-        <Tooltip content="Todos verão.">
-          <Button aria-describedby="ajuda">Compartilhar</Button>
+        <p id="help">Help.</p>
+        <Tooltip content="Everyone will see it.">
+          <Button aria-describedby="help">Share</Button>
         </Tooltip>
       </>,
     );
-    const button = screen.getByRole('button', { name: 'Compartilhar' });
-    expect(button).toHaveAccessibleDescription('Ajuda. Todos verão.');
+    const button = screen.getByRole('button', { name: 'Share' });
+    expect(button).toHaveAccessibleDescription('Help. Everyone will see it.');
     expect(await axeViolations(container)).toEqual([]);
   });
 
-  it('com type="label", dá nome a um botão só com ícone', async () => {
+  it('with type="label", names an icon-only button', async () => {
     const { container } = render(
-      <Tooltip content="Fechar" type="label">
+      <Tooltip content="Close" type="label">
         <Button>
           <svg aria-hidden="true" />
         </Button>
       </Tooltip>,
     );
-    const button = screen.getByRole('button', { name: 'Fechar' });
+    const button = screen.getByRole('button', { name: 'Close' });
     expect(button).not.toHaveAttribute('aria-describedby');
     expect(await axeViolations(container)).toEqual([]);
   });

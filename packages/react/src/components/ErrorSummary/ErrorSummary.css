@@ -1,7 +1,7 @@
 @layer azio.components {
   .azio-error-summary {
     padding: var(--azio-space-4);
-    /* Transparente, mas presente: fica visível no modo de alto contraste (forced-colors). */
+    /* Transparent, but present: it becomes visible in high contrast mode (forced-colors). */
     border: 1px solid transparent;
     border-radius: var(--azio-radius-lg);
     background-color: var(--azio-color-bg-danger);
@@ -52,7 +52,7 @@
   }
 
   .azio-error-summary__link {
-    /* Área de toque mínima de 24 px (WCAG 2.5.8). */
+    /* Minimum touch target of 24 px (WCAG 2.5.8). */
     display: inline-block;
     padding-block: calc(var(--azio-space-1) / 2);
     border-radius: var(--azio-radius-sm);

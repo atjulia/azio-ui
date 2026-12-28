@@ -3,15 +3,15 @@
 export type ToastVariant = 'neutral' | 'success' | 'warning' | 'danger';
 
 export interface ToastAction {
-  /** Verbo curto, como "Desfazer". */
+  /** Short verb, such as "Undo". */
   label: string;
-  /** O Toast fecha em seguida. */
+  /** The Toast closes right after. */
   onClick: () => void;
 }
 
 export interface ToastOptions {
   variant?: ToastVariant;
-  /** Com uma ação, o Toast fica na tela até ser fechado. */
+  /** With an action, the Toast stays on screen until it is closed. */
   action?: ToastAction;
 }
 
@@ -19,13 +19,13 @@ export interface ToastData extends ToastOptions {
   id: number;
   message: string;
   variant: ToastVariant;
-  /** O leitor de tela já recebeu o texto. */
+  /** The screen reader has already received the text. */
   announced: boolean;
-  /** Fechado, mas ainda na tela até a animação de saída terminar. */
+  /** Closed, but still on screen until the exit animation ends. */
   leaving: boolean;
 }
 
-// Fora do React: `toast()` pode ser chamado de qualquer lugar, como uma resposta de rede.
+// Outside React: `toast()` can be called from anywhere, such as a network response.
 let toasts: readonly ToastData[] = [];
 let nextId = 0;
 const listeners = new Set<() => void>();
@@ -50,7 +50,7 @@ const patch = (id: number, changes: Partial<ToastData>) =>
 
 export const markAnnounced = (id: number) => patch(id, { announced: true });
 
-/** Começa a saída. Quem remove é o `Toaster`, quando a animação termina. */
+/** Starts the exit. `Toaster` is what removes it, when the animation ends. */
 export const dismissToast = (id: number) => patch(id, { leaving: true });
 
 export const removeToast = (id: number) => update(toasts.filter((item) => item.id !== id));
@@ -58,14 +58,14 @@ export const removeToast = (id: number) => update(toasts.filter((item) => item.i
 export const clearToasts = () => update(EMPTY);
 
 /**
- * Mostra uma mensagem temporária e devolve a função que a fecha. Precisa de um `Toaster` na página.
+ * Shows a temporary message and returns the function that closes it. Needs a `Toaster` on the page.
  *
- * Use para confirmar algo que a pessoa acabou de fazer. Ela pode não ver: um erro que exige
- * correção vai em um `Alert` ou no próprio campo.
+ * Use it to confirm something the person just did. They may not see it: an error that needs fixing
+ * goes in an `Alert` or in the field itself.
  *
  * ```tsx
- * toast('Alterações salvas.', { variant: 'success' });
- * toast('Projeto arquivado.', { action: { label: 'Desfazer', onClick: restore } });
+ * toast('Changes saved.', { variant: 'success' });
+ * toast('Project archived.', { action: { label: 'Undo', onClick: restore } });
  * ```
  */
 export function toast(

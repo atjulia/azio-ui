@@ -9,7 +9,7 @@
   .azio-tab-list {
     display: flex;
     gap: var(--azio-space-1);
-    /* Muitas abas: a lista rola, e as setas trazem a aba para a parte visível. */
+    /* Many tabs: the list scrolls, and the arrows bring the tab into view. */
     overflow-x: auto;
     scrollbar-width: none;
     border-block-end: 1px solid var(--azio-color-border);
@@ -40,7 +40,7 @@
     color: var(--azio-color-text);
   }
 
-  /* Borda, e não fundo: continua visível no modo de alto contraste (forced-colors). */
+  /* Border, not background: it stays visible in high contrast mode (forced-colors). */
   .azio-tab[aria-selected='true']::after {
     content: '';
     position: absolute;
@@ -50,8 +50,8 @@
   }
 
   /*
-   * A linha desliza até a aba escolhida. É uma só, da lista, ancorada na aba selecionada; sem
-   * âncora no navegador, vale a linha de cada aba, acima.
+   * The line slides to the chosen tab. There is only one, on the list, anchored to the selected tab;
+   * if the browser has no anchors, the line of each tab, above, applies.
    */
   @supports (anchor-scope: all) {
     .azio-tab-list {
@@ -88,7 +88,7 @@
     }
   }
 
-  /* Para dentro: a lista que rola cortaria o contorno. */
+  /* Inwards: the scrolling list would cut off the outline. */
   .azio-tab:focus-visible {
     outline: 2px solid var(--azio-color-border-focus);
     outline-offset: -2px;

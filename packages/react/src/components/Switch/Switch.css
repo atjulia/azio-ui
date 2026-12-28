@@ -1,11 +1,11 @@
 @layer azio.components {
-  /* Estados e foco: `styles/choice-control.css`. Aqui, o trilho e o botão deslizante. */
+  /* States and focus: `styles/choice-control.css`. Here, the track and the thumb. */
   .azio-switch {
     --_thumb: var(--azio-space-3);
 
     justify-content: start;
     inline-size: var(--azio-space-10);
-    /* Mesma folga em volta do botão nos quatro lados, descontando a borda de 1px. */
+    /* Same gap around the thumb on all four sides, minus the 1px border. */
     padding-inline: calc((var(--azio-space-5) - var(--_thumb)) / 2 - 1px);
     border-radius: var(--azio-radius-full);
   }
@@ -32,7 +32,7 @@
       var(--azio-easing-spring), var(--azio-easing-standard), var(--azio-easing-standard);
   }
 
-  /* Pressionado, o botão estica na direção para onde vai; o trilho fica parado. */
+  /* When pressed, the thumb stretches in the direction it will go; the track stays still. */
   .azio-switch:where(:enabled:active) {
     scale: none;
   }
@@ -42,8 +42,8 @@
   }
 
   /*
-   * Percurso: largura do trilho menos a altura (o botão e as folgas ocupam um quadrado).
-   * `inset-inline-start` em vez de `translate`, que não acompanha a direção do texto (RTL).
+   * Travel: track width minus its height (the thumb and the gaps take up a square).
+   * `inset-inline-start` instead of `translate`, which does not follow the text direction (RTL).
    */
   .azio-switch:where(:checked)::before {
     inset-inline-start: calc(var(--azio-space-10) - var(--azio-space-5));
@@ -60,8 +60,8 @@
   }
 
   /*
-   * O navegador não tem um switch nativo para o alto contraste (cairia em um checkbox
-   * esticado), então o desenho é mantido com as cores do sistema.
+   * The browser has no native switch for high contrast (it would fall back to a stretched
+   * checkbox), so the drawing is kept with the system colors.
    */
   @media (forced-colors: active) {
     .azio-switch {

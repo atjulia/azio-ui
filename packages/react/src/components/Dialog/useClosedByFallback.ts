@@ -6,8 +6,8 @@ import type { ComponentPropsWithRef, RefObject } from 'react';
 type ClosedBy = ComponentPropsWithRef<'dialog'>['closedby'];
 
 /**
- * Reproduz `closedby` nos navegadores que ainda não o implementam. Onde há suporte, não faz
- * nada. Pode ser removido quando o atributo estiver em todos os navegadores suportados.
+ * Reproduces `closedby` in browsers that do not implement it yet. Where it is supported, it does
+ * nothing. It can be removed once the attribute is in every supported browser.
  */
 export function useClosedByFallback(ref: RefObject<HTMLDialogElement | null>, closedBy: ClosedBy) {
   useEffect(() => {
@@ -18,8 +18,8 @@ export function useClosedByFallback(ref: RefObject<HTMLDialogElement | null>, cl
       const preventCancel = (event: Event) => {
         if (event.target === dialog) event.preventDefault();
       };
-      // O Chrome ignora o cancelamento de `cancel` no segundo Esc seguido; barrar a tecla
-      // cobre esse caso.
+      // Chrome ignores the cancellation of `cancel` on the second Esc in a row; blocking the key
+      // covers that case.
       const preventEscape = (event: KeyboardEvent) => {
         if (event.key === 'Escape') event.preventDefault();
       };
@@ -32,8 +32,8 @@ export function useClosedByFallback(ref: RefObject<HTMLDialogElement | null>, cl
     }
 
     if (closedBy === 'any') {
-      // O clique no fundo tem o próprio dialog como alvo; as coordenadas o distinguem de um
-      // clique no espaço interno.
+      // A click on the backdrop has the dialog itself as its target; the coordinates tell it apart
+      // from a click on the padding.
       const isBackdrop = (event: MouseEvent) => {
         const box = dialog.getBoundingClientRect();
         const inside =
@@ -43,7 +43,8 @@ export function useClosedByFallback(ref: RefObject<HTMLDialogElement | null>, cl
           event.clientY <= box.bottom;
         return event.target === dialog && !inside;
       };
-      // O gesto precisa começar e terminar no fundo: selecionar texto e soltar fora não fecha.
+      // The gesture has to start and end on the backdrop: selecting text and releasing outside does
+      // not close it.
       let startedOnBackdrop = false;
       const onPointerDown = (event: PointerEvent) => {
         startedOnBackdrop = isBackdrop(event);

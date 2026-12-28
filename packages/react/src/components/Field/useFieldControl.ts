@@ -12,13 +12,13 @@ interface ControlProps extends Pick<AriaAttributes, 'aria-describedby' | 'aria-i
 }
 
 /**
- * Liga um controle ao `Field` mais próximo (ADR 0007). Recebe as props do controle e devolve
- * as que vão para o elemento nativo: props explícitas vencem o Field, e `aria-describedby` é
- * combinado. Fora de um `Field`, as props passam sem alteração.
+ * Connects a control to the nearest `Field` (ADR 0007). Takes the props of the control and returns
+ * the ones for the native element: explicit props win over the Field, and `aria-describedby` is
+ * merged. Outside a `Field`, the props pass through unchanged.
  */
 export function useFieldControl<Props extends ControlProps>({ invalid, ...props }: Props) {
   const context = useFieldContext();
-  // Dentro de um grupo sem Field próprio, o id e a descrição são do grupo, não do controle.
+  // In a group without its own Field, the id and description belong to the group, not the control.
   const field = context?.kind === 'control' ? context : null;
 
   return {

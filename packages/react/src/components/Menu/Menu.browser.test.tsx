@@ -15,22 +15,22 @@ function Example({
 }: MenuListProps & { onAction?: (event: React.MouseEvent) => void }) {
   return (
     <Menu>
-      <MenuTrigger>Ações</MenuTrigger>
+      <MenuTrigger>Actions</MenuTrigger>
       <MenuList {...props}>
-        <MenuItem onClick={onAction}>Renomear</MenuItem>
-        <MenuItem onClick={onAction}>Duplicar</MenuItem>
+        <MenuItem onClick={onAction}>Rename</MenuItem>
+        <MenuItem onClick={onAction}>Duplicate</MenuItem>
         <MenuItem disabled onClick={onAction}>
-          Mover
+          Move
         </MenuItem>
         <MenuSeparator />
-        <MenuItem onClick={onAction}>Remover</MenuItem>
+        <MenuItem onClick={onAction}>Remove</MenuItem>
         <MenuItem onClick={onAction}>Índice</MenuItem>
       </MenuList>
     </Menu>
   );
 }
 
-const trigger = () => screen.getByRole('button', { name: 'Ações' });
+const trigger = () => screen.getByRole('button', { name: 'Actions' });
 const list = () => screen.getByRole('menu', { hidden: true });
 const item = (name: string) => screen.getByRole('menuitem', { name });
 const isOpen = () => list().matches(':popover-open');
@@ -45,46 +45,46 @@ async function openWith(key: string) {
 
 afterEach(() => vi.restoreAllMocks());
 
-describe('Menu no navegador', () => {
+describe('Menu in the browser', () => {
   it.each([
-    ['Enter', 'Renomear'],
-    ['ArrowDown', 'Renomear'],
+    ['Enter', 'Rename'],
+    ['ArrowDown', 'Rename'],
     ['ArrowUp', 'Índice'],
-  ])('%s abre com o foco em %s', async (key, name) => {
+  ])('%s opens with the focus on %s', async (key, name) => {
     render(<Example />);
     await openWith(key);
     expect(item(name)).toHaveFocus();
   });
 
-  it('setas dão a volta e passam por itens desabilitados; Home e End vão às pontas', async () => {
+  it('arrows wrap around and go through disabled items; Home and End go to the ends', async () => {
     render(<Example />);
     await openWith('Enter');
     await userEvent.keyboard('{ArrowUp}');
     expect(item('Índice')).toHaveFocus();
     await userEvent.keyboard('{ArrowDown}');
-    expect(item('Renomear')).toHaveFocus();
+    expect(item('Rename')).toHaveFocus();
     await userEvent.keyboard('{ArrowDown}{ArrowDown}');
-    expect(item('Mover')).toHaveFocus();
+    expect(item('Move')).toHaveFocus();
     await userEvent.keyboard('{End}');
     expect(item('Índice')).toHaveFocus();
     await userEvent.keyboard('{Home}');
-    expect(item('Renomear')).toHaveFocus();
+    expect(item('Rename')).toHaveFocus();
   });
 
-  it('digitar vai ao item: palavra, letra repetida e sem acento', async () => {
+  it('typing goes to the item: word, repeated letter and no accent', async () => {
     render(<Example />);
     await openWith('Enter');
     await userEvent.keyboard('rem');
-    expect(item('Remover')).toHaveFocus();
+    expect(item('Remove')).toHaveFocus();
     await new Promise((resolve) => setTimeout(resolve, 550));
     await userEvent.keyboard('i');
     expect(item('Índice')).toHaveFocus();
     await new Promise((resolve) => setTimeout(resolve, 550));
     await userEvent.keyboard('rr');
-    expect(item('Remover')).toHaveFocus();
+    expect(item('Remove')).toHaveFocus();
   });
 
-  it('Esc fecha, devolve o foco e permite reabrir', async () => {
+  it('Esc closes, returns the focus and allows reopening', async () => {
     render(<Example />);
     await openWith('Enter');
     await userEvent.keyboard('{Escape}');
@@ -94,59 +94,62 @@ describe('Menu no navegador', () => {
     expect(isOpen()).toBe(true);
   });
 
-  it('Tab fecha e segue para o próximo elemento', async () => {
+  it('Tab closes and goes on to the next element', async () => {
     render(
       <>
         <Example />
-        <input aria-label="Depois" />
+        <input aria-label="After" />
       </>,
     );
     await openWith('Enter');
     await userEvent.keyboard('{Tab}');
     await closed();
-    expect(screen.getByLabelText('Depois')).toHaveFocus();
+    expect(screen.getByLabelText('After')).toHaveFocus();
   });
 
-  it.each(['Enter', ' '])('a tecla "%s" escolhe o item, fecha e devolve o foco', async (key) => {
-    const onAction = vi.fn();
-    render(<Example onAction={onAction} />);
-    await openWith('Enter');
-    await userEvent.keyboard(key === 'Enter' ? '{Enter}' : ' ');
-    await closed();
-    expect(onAction).toHaveBeenCalledOnce();
-    expect(trigger()).toHaveFocus();
-  });
+  it.each(['Enter', ' '])(
+    'the "%s" key chooses the item, closes and returns the focus',
+    async (key) => {
+      const onAction = vi.fn();
+      render(<Example onAction={onAction} />);
+      await openWith('Enter');
+      await userEvent.keyboard(key === 'Enter' ? '{Enter}' : ' ');
+      await closed();
+      expect(onAction).toHaveBeenCalledOnce();
+      expect(trigger()).toHaveFocus();
+    },
+  );
 
-  it('item desabilitado não age nem fecha', async () => {
+  it('a disabled item does not act or close', async () => {
     const onAction = vi.fn();
     render(<Example onAction={onAction} />);
     await openWith('Enter');
     await userEvent.keyboard('m{Enter}');
-    expect(item('Mover')).toHaveFocus();
+    expect(item('Move')).toHaveFocus();
     expect(onAction).not.toHaveBeenCalled();
     expect(isOpen()).toBe(true);
   });
 
-  it('preventDefault no onClick mantém o menu aberto', async () => {
+  it('preventDefault in onClick keeps the menu open', async () => {
     render(<Example onAction={(event) => event.preventDefault()} />);
     await openWith('Enter');
     await userEvent.keyboard('{Enter}');
     expect(isOpen()).toBe(true);
   });
 
-  it('pelo ponteiro: abre sem destaque, o item sob ele ganha foco e o clique no botão fecha', async () => {
+  it('with the pointer: opens with no highlight, the item under it gets the focus and a click on the button closes', async () => {
     render(<Example />);
     await userEvent.click(trigger());
     await opened();
     expect(list()).toHaveFocus();
-    await userEvent.hover(item('Duplicar'));
-    expect(item('Duplicar')).toHaveFocus();
+    await userEvent.hover(item('Duplicate'));
+    expect(item('Duplicate')).toHaveFocus();
     await userEvent.click(trigger());
     await closed();
     expect(isOpen()).toBe(false);
   });
 
-  it('clicar fora fecha', async () => {
+  it('clicking outside closes', async () => {
     render(<Example />);
     await userEvent.click(trigger());
     await opened();
@@ -156,9 +159,9 @@ describe('Menu no navegador', () => {
     await closed();
   });
 
-  it('dentro de um diálogo, Esc fecha só o menu', async () => {
+  it('inside a dialog, Esc closes only the menu', async () => {
     render(
-      <Dialog open aria-label="Projeto">
+      <Dialog open aria-label="Project">
         <Example />
       </Dialog>,
     );
@@ -168,14 +171,14 @@ describe('Menu no navegador', () => {
     expect(document.querySelector('dialog')).toHaveAttribute('open');
   });
 
-  it('um item pode abrir um diálogo, que ao fechar devolve o foco ao botão', async () => {
+  it('an item can open a dialog, which returns the focus to the button on close', async () => {
     function Page() {
       const [open, setOpen] = useState(false);
       return (
         <>
           <Example onAction={() => setOpen(true)} />
-          <Dialog open={open} onClose={() => setOpen(false)} aria-label="Confirmação">
-            <DialogClose>Cancelar</DialogClose>
+          <Dialog open={open} onClose={() => setOpen(false)} aria-label="Confirmation">
+            <DialogClose>Cancel</DialogClose>
           </Dialog>
         </>
       );
@@ -183,31 +186,31 @@ describe('Menu no navegador', () => {
     render(<Page />);
     await openWith('Enter');
     await userEvent.keyboard('{Enter}');
-    await waitFor(() => expect(screen.getByRole('button', { name: 'Cancelar' })).toHaveFocus());
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Cancel' })).toHaveFocus());
     await userEvent.keyboard('{Enter}');
     await waitFor(() => expect(trigger()).toHaveFocus());
   });
 
-  it('com Tooltip no mesmo botão, abrir o menu fecha o tooltip', async () => {
+  it('with a Tooltip on the same button, opening the menu closes the tooltip', async () => {
     render(
       <div style={{ paddingTop: 80 }}>
         <Menu>
-          <Tooltip content="Ações" type="label">
+          <Tooltip content="Actions" type="label">
             <MenuTrigger>…</MenuTrigger>
           </Tooltip>
-          <MenuList aria-label="Ações">
-            <MenuItem>Copiar</MenuItem>
+          <MenuList aria-label="Actions">
+            <MenuItem>Copy</MenuItem>
           </MenuList>
         </Menu>
       </div>,
     );
-    const tooltip = screen.getByText('Ações');
+    const tooltip = screen.getByText('Actions');
     await pressTab();
     expect(tooltip.matches(':popover-open')).toBe(true);
     await userEvent.keyboard('{Enter}');
     await opened();
     expect(tooltip.matches(':popover-open')).toBe(false);
-    expect(item('Copiar')).toHaveFocus();
+    expect(item('Copy')).toHaveFocus();
     expect(list().getBoundingClientRect().top).toBeCloseTo(
       trigger().getBoundingClientRect().bottom + 4,
       0,
@@ -217,7 +220,7 @@ describe('Menu no navegador', () => {
   describe.each([
     ['CSS', true],
     ['JavaScript', false],
-  ])('posição por %s', (_, native) => {
+  ])('position with %s', (_, native) => {
     async function boxes(style: React.CSSProperties, props: MenuListProps = {}, dir = 'ltr') {
       if (!native) vi.spyOn(CSS, 'supports').mockReturnValue(false);
       render(
@@ -235,18 +238,18 @@ describe('Menu no navegador', () => {
       ['end', 'ltr', 'right'],
       ['start', 'rtl', 'right'],
       ['end', 'rtl', 'left'],
-    ] as const)('align="%s" em %s alinha pela borda %s', async (align, dir, edge) => {
+    ] as const)('align="%s" in %s aligns to the %s edge', async (align, dir, edge) => {
       const { anchor, box } = await boxes({ left: 350, top: 100 }, { align }, dir);
       expect(box.top).toBeCloseTo(anchor.bottom + 4, 0);
       expect(box[edge]).toBeCloseTo(anchor[edge], 0);
     });
 
-    it('sem espaço abaixo, abre acima', async () => {
+    it('with no space below, opens above', async () => {
       const { anchor, box } = await boxes({ left: 300, top: 440 });
       expect(box.bottom).toBeCloseTo(anchor.top - 4, 0);
     });
 
-    it('acompanha o botão na rolagem', async () => {
+    it('follows the button on scroll', async () => {
       await boxes({ left: 300, top: 100, height: 2000 });
       window.scrollTo(0, 60);
       await waitFor(() =>

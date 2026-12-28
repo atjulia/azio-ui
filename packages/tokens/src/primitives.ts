@@ -1,11 +1,11 @@
 import type { ColorValue, ShadowLayer, TokenGroup, TokenOf } from './types.ts';
 
 /**
- * Primitivos: a paleta e as escalas brutas. Componentes NUNCA consomem cores primitivas
- * diretamente — apenas tokens semânticos (ver `semantic.ts`). É isso que permite temas.
+ * Primitives: the raw palette and scales. Components NEVER consume primitive colors directly —
+ * only semantic tokens (see `semantic.ts`). That is what makes themes possible.
  */
 
-/** `#rrggbb` → valor de cor do DTCG. */
+/** `#rrggbb` → DTCG color value. */
 const colorValue = (hex: string, alpha?: number): ColorValue => {
   const channel = (start: number) =>
     Number((parseInt(hex.slice(start, start + 2), 16) / 255).toFixed(4));
@@ -28,7 +28,7 @@ const ms = (value: number): TokenOf<'duration'> => ({
   $value: { value, unit: 'ms' },
   $type: 'duration',
 });
-/** Sombra vertical: a luz vem sempre de cima. */
+/** Vertical shadow: light always comes from above. */
 const shadowLayer = (y: number, blur: number, spread: number, alpha: number): ShadowLayer => ({
   color: colorValue('#0a0a0c', alpha),
   offsetX: { value: 0, unit: 'px' },
@@ -44,9 +44,9 @@ export const primitives = {
   color: {
     white: color('#ffffff'),
     black: color('#000000'),
-    /** Película sobre a página enquanto um diálogo está aberto. */
+    /** Film over the page while a dialog is open. */
     scrim: color('#0a0a0c', 0.5),
-    /** Contorno translúcido: acompanha qualquer fundo sem virar uma linha marcada. */
+    /** Translucent outline: goes with any background without turning into a hard line. */
     hairline: {
       dark: color('#0a0a0c', 0.08),
       light: color('#ffffff', 0.1),
@@ -121,7 +121,7 @@ export const primitives = {
       900: '#763a0f',
       950: '#3a2408',
     }),
-    // Só os passos que as categorias usam.
+    // Only the steps that categories use.
     cyan: scale({
       300: '#5cc3ee',
       400: '#22a5da',
@@ -142,7 +142,7 @@ export const primitives = {
     }),
   },
 
-  /** Escala de 4 px. A chave é o multiplicador: `space.4` = 16 px. */
+  /** 4 px scale. The key is the multiplier: `space.4` = 16 px. */
   space: {
     0: px(0),
     1: px(4),
@@ -157,7 +157,7 @@ export const primitives = {
     16: px(64),
   },
 
-  /** Quanto maior a superfície, maior o raio: marcação (sm), controle (md), contêiner (lg). */
+  /** The larger the surface, the larger the radius: mark (sm), control (md), container (lg). */
   radius: {
     none: px(0),
     sm: px(6),
@@ -166,13 +166,13 @@ export const primitives = {
     full: px(9999),
   },
 
-  /** Uma camada curta firma o contorno; a longa dá a distância. */
+  /** A short layer firms up the outline; the long one gives the distance. */
   shadow: {
     soft: {
       $value: [shadowLayer(1, 2, 0, 0.06), shadowLayer(8, 24, -6, 0.16)],
       $type: 'shadow',
     },
-    /** Sobre fundo escuro, a sombra só aparece se for bem mais forte. */
+    /** On a dark background, the shadow only shows if it is much stronger. */
     deep: {
       $value: [shadowLayer(1, 2, 0, 0.4), shadowLayer(8, 24, -6, 0.7)],
       $type: 'shadow',
@@ -232,18 +232,18 @@ export const primitives = {
   },
 
   duration: {
-    /** Mudança de estado: cor, borda. */
+    /** Change of state: color, border. */
     fast: ms(120),
-    /** Mudança de posição, entrada e saída. */
+    /** Change of position, entrance and exit. */
     normal: ms(160),
-    /** Movimento com `easing.spring`, que precisa de tempo para assentar. */
+    /** Motion with `easing.spring`, which needs time to settle. */
     slow: ms(240),
   },
 
   easing: {
-    /** Começa rápido e assenta devagar: a resposta parece imediata. */
+    /** Starts fast and settles slowly: the response feels immediate. */
     standard: { $value: [0.3, 0.7, 0.2, 1], $type: 'cubicBezier' },
-    /** Passa um pouco do ponto e volta. Só em peças pequenas que respondem a um toque. */
+    /** Overshoots a little and comes back. Only on small parts that respond to a touch. */
     spring: { $value: [0.34, 1.56, 0.64, 1], $type: 'cubicBezier' },
   },
 } satisfies TokenGroup;

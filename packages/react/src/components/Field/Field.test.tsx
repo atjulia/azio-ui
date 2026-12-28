@@ -9,30 +9,30 @@ import { Field, FieldDescription, FieldError } from './Field.js';
 import type { FieldProps } from './Field.js';
 
 function EmailField(props: FieldProps & { description?: boolean; error?: string }) {
-  const { description = true, error = 'Informe um e-mail válido.', ...fieldProps } = props;
+  const { description = true, error = 'Enter a valid email.', ...fieldProps } = props;
   return (
     <Field {...fieldProps}>
-      <Label>E-mail</Label>
+      <Label>Email</Label>
       <Input type="email" />
-      {description && <FieldDescription>Usado para recuperar a senha.</FieldDescription>}
+      {description && <FieldDescription>Used to recover your password.</FieldDescription>}
       <FieldError>{error}</FieldError>
     </Field>
   );
 }
 
 describe('Field', () => {
-  it('associa o Label ao controle sem ids manuais', () => {
+  it('ties the Label to the control without manual ids', () => {
     render(<EmailField />);
-    expect(screen.getByLabelText('E-mail')).toBe(screen.getByRole('textbox'));
+    expect(screen.getByLabelText('Email')).toBe(screen.getByRole('textbox'));
   });
 
-  it('usa o id passado ao Field como id do controle', () => {
+  it('uses the id passed to the Field as the id of the control', () => {
     render(<EmailField id="email" />);
     expect(screen.getByRole('textbox')).toHaveAttribute('id', 'email');
-    expect(screen.getByLabelText('E-mail')).toHaveAttribute('id', 'email');
+    expect(screen.getByLabelText('Email')).toHaveAttribute('id', 'email');
   });
 
-  it('gera ids únicos para campos diferentes', () => {
+  it('generates unique ids for different fields', () => {
     render(
       <>
         <EmailField />
@@ -44,79 +44,79 @@ describe('Field', () => {
     expect(first?.id).not.toBe(second?.id);
   });
 
-  it('liga a descrição ao controle via aria-describedby', () => {
+  it('ties the description to the control through aria-describedby', () => {
     render(<EmailField />);
     expect(screen.getByRole('textbox')).toHaveAccessibleDescription(
-      'Usado para recuperar a senha.',
+      'Used to recover your password.',
     );
   });
 
-  it('não referencia descrição ausente em aria-describedby', () => {
+  it('does not reference a missing description in aria-describedby', () => {
     render(<EmailField description={false} />);
     expect(screen.getByRole('textbox')).not.toHaveAttribute('aria-describedby');
   });
 
-  it('atualiza aria-describedby quando a descrição sai da árvore', () => {
+  it('updates aria-describedby when the description leaves the tree', () => {
     const { rerender } = render(<EmailField />);
     expect(screen.getByRole('textbox')).toHaveAttribute('aria-describedby');
     rerender(<EmailField description={false} />);
     expect(screen.getByRole('textbox')).not.toHaveAttribute('aria-describedby');
   });
 
-  it('não mostra o FieldError enquanto o campo é válido', () => {
+  it('does not show the FieldError while the field is valid', () => {
     render(<EmailField />);
-    expect(screen.queryByText('Informe um e-mail válido.')).not.toBeInTheDocument();
+    expect(screen.queryByText('Enter a valid email.')).not.toBeInTheDocument();
     expect(screen.getByRole('textbox')).not.toHaveAttribute('aria-invalid');
   });
 
-  it('quando inválido, marca aria-invalid e inclui o erro na descrição acessível', () => {
+  it('when invalid, sets aria-invalid and includes the error in the accessible description', () => {
     render(<EmailField invalid />);
     const input = screen.getByRole('textbox');
     expect(input).toHaveAttribute('aria-invalid', 'true');
     expect(input).toHaveAccessibleDescription(
-      'Usado para recuperar a senha. Informe um e-mail válido.',
+      'Used to recover your password. Enter a valid email.',
     );
   });
 
-  it('obrigatório: o controle recebe required e o "*" não entra no nome acessível', () => {
+  it('required: the control gets required and the "*" stays out of the accessible name', () => {
     render(<EmailField required />);
-    const input = screen.getByRole('textbox', { name: 'E-mail' });
+    const input = screen.getByRole('textbox', { name: 'Email' });
     expect(input).toBeRequired();
     expect(screen.getByText('*')).toHaveAttribute('aria-hidden', 'true');
   });
 
-  it('desabilitado: propaga para o controle', () => {
+  it('disabled: propagates to the control', () => {
     render(<EmailField disabled />);
     expect(screen.getByRole('textbox')).toBeDisabled();
   });
 
-  it('props explícitas do Input têm precedência sobre o Field', () => {
+  it('explicit props on the Input win over the Field', () => {
     render(
       <Field disabled>
-        <Label>Nome</Label>
+        <Label>Name</Label>
         <Input disabled={false} />
       </Field>,
     );
     expect(screen.getByRole('textbox')).toBeEnabled();
   });
 
-  it('combina o aria-describedby do consumidor com o do Field', () => {
+  it('merges the aria-describedby of the consumer with the one of the Field', () => {
     render(
       <>
-        <p id="extra">Dica externa.</p>
+        <p id="extra">External hint.</p>
         <Field>
-          <Label>Nome</Label>
+          <Label>Name</Label>
           <Input aria-describedby="extra" />
-          <FieldDescription>Como no documento.</FieldDescription>
+          <FieldDescription>As on your ID.</FieldDescription>
         </Field>
       </>,
     );
     expect(screen.getByRole('textbox')).toHaveAccessibleDescription(
-      'Dica externa. Como no documento.',
+      'External hint. As on your ID.',
     );
   });
 
-  it('fluxo de validação: o erro aparece e some conforme o estado', async () => {
+  it('validation flow: the error appears and disappears with the state', async () => {
     const user = userEvent.setup();
 
     function Form() {
@@ -124,9 +124,9 @@ describe('Field', () => {
       const invalid = value.length > 0 && !value.includes('@');
       return (
         <Field invalid={invalid}>
-          <Label>E-mail</Label>
+          <Label>Email</Label>
           <Input value={value} onChange={(event) => setValue(event.target.value)} />
-          <FieldError>Informe um e-mail válido.</FieldError>
+          <FieldError>Enter a valid email.</FieldError>
         </Field>
       );
     }
@@ -135,33 +135,33 @@ describe('Field', () => {
     const input = screen.getByRole('textbox');
 
     await user.type(input, 'ana');
-    expect(input).toHaveAccessibleDescription('Informe um e-mail válido.');
+    expect(input).toHaveAccessibleDescription('Enter a valid email.');
 
-    await user.type(input, '@exemplo.com');
+    await user.type(input, '@example.com');
     expect(input).not.toHaveAttribute('aria-invalid');
     expect(input).not.toHaveAttribute('aria-describedby');
   });
 
   it.each([
-    ['válido', {}],
-    ['inválido', { invalid: true }],
-    ['obrigatório', { required: true }],
-    ['desabilitado', { disabled: true }],
-  ])('campo %s não tem violações de acessibilidade', async (_, props) => {
+    ['valid', {}],
+    ['invalid', { invalid: true }],
+    ['required', { required: true }],
+    ['disabled', { disabled: true }],
+  ])('%s field has no accessibility violations', async (_, props) => {
     const { container } = render(<EmailField {...props} />);
     expect(await axeViolations(container)).toEqual([]);
   });
 
-  it('descrição e erro funcionam fora de um Field, com o próprio id', () => {
+  it('description and error work outside a Field, with their own id', () => {
     render(
       <>
-        <input aria-label="Nome" aria-describedby="ajuda erro" />
-        <FieldDescription id="ajuda">Como no documento.</FieldDescription>
-        <FieldError id="erro">Informe o nome.</FieldError>
+        <input aria-label="Name" aria-describedby="help error" />
+        <FieldDescription id="help">As on your ID.</FieldDescription>
+        <FieldError id="error">Enter the name.</FieldError>
       </>,
     );
     expect(screen.getByRole('textbox')).toHaveAccessibleDescription(
-      'Como no documento. Informe o nome.',
+      'As on your ID. Enter the name.',
     );
   });
 });

@@ -10,7 +10,7 @@ interface FieldStateOptions extends Pick<
   id: string | undefined;
 }
 
-/** Ids e registro de descrição/erro, comuns ao `Field` e ao `Fieldset`. */
+/** Ids and description/error registration, shared by `Field` and `Fieldset`. */
 export function useFieldState({
   kind,
   id,

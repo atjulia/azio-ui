@@ -16,32 +16,33 @@ import type { ToastData } from './toastStore.js';
 import '../../styles/raised.css';
 import './Toast.css';
 
-/** Cartões à vista na pilha fechada: o mais novo e as bordas dos seguintes. */
+/** Cards in view in the closed stack: the newest one and the edges of the next ones. */
 const STACK_SIZE = 3;
 const DURATION = 6000;
-/** Tempo para o leitor de tela captar o texto antes de ele sair da região de anúncio. */
+/** Time for the screen reader to pick up the text before it leaves the announcement region. */
 const ANNOUNCE_TIME = 1000;
 
 export type ToastPosition = `${'top' | 'bottom'}-${'start' | 'center' | 'end'}`;
 
 export interface ToasterProps {
-  /** Nome da região para o leitor de tela, como "Notificações". */
+  /** Name of the region for the screen reader, such as "Notifications". */
   label: string;
-  /** Nome do botão de fechar, como "Fechar". */
+  /** Name of the close button, such as "Close". */
   closeLabel: string;
-  /** Onde os Toasts aparecem. No alto, cuide para não cobrirem as ações da página. Em telas estreitas, é sempre embaixo, na largura toda. */
+  /** Where the Toasts appear. At the top, make sure they do not cover the actions of the page. On narrow screens, it is always at the bottom, at full width. */
   position?: ToastPosition;
 }
 
 /**
- * Onde os Toasts aparecem. Coloque um só, na raiz da aplicação, e chame `toast()` de qualquer lugar.
+ * Where the Toasts appear. Place only one, at the root of the application, and call `toast()` from
+ * anywhere.
  *
- * Eles se empilham, com o mais novo na frente; o ponteiro, o toque ou o foco abre a pilha. Cada um some
- * em 6 segundos, salvo se tiver uma ação, e a contagem para enquanto a pilha estiver aberta ou a aba do
- * navegador não for a atual.
+ * They stack, with the newest in front; the pointer, a touch or the focus opens the stack. Each one
+ * disappears in 6 seconds, unless it has an action, and the countdown stops while the stack is open or
+ * the browser tab is not the current one.
  *
  * ```tsx
- * <Toaster label="Notificações" closeLabel="Fechar" />
+ * <Toaster label="Notifications" closeLabel="Close" />
  * ```
  */
 export function Toaster({ label, closeLabel, position = 'bottom-end' }: ToasterProps) {
@@ -49,7 +50,7 @@ export function Toaster({ label, closeLabel, position = 'bottom-end' }: ToasterP
   const newestFirst = toasts.toReversed();
   const newestId = newestFirst[0]?.id;
   const staying = newestFirst.filter(({ leaving }) => !leaving);
-  // O da frente define a altura da pilha. Se só resta um saindo, é ele.
+  // The front one sets the height of the stack. If only one is left and it is leaving, it is that one.
   const front = staying[0] ?? newestFirst[0];
 
   const regionRef = useRef<HTMLDivElement>(null);
@@ -59,7 +60,7 @@ export function Toaster({ label, closeLabel, position = 'bottom-end' }: ToasterP
   const pageHidden = usePageHidden();
   const expanded = hovered || focused;
 
-  // O Toast sob o ponteiro pode sair da página, e aí o navegador não avisa que o ponteiro saiu dele.
+  // The Toast under the pointer may leave the page, and then the browser does not report that the pointer left it.
   useEffect(() => {
     if (!hovered) return;
     const onPointer = ({ target }: PointerEvent) => {
@@ -75,8 +76,8 @@ export function Toaster({ label, closeLabel, position = 'bottom-end' }: ToasterP
 
   useSlide(regionRef);
 
-  // Camada superior: acima de tudo, sem `z-index`. Reabrir põe os Toasts à frente de um diálogo
-  // modal aberto depois. O jsdom não tem popover.
+  // Top layer: above everything, without `z-index`. Reopening puts the Toasts in front of a modal
+  // dialog opened later. jsdom has no popover.
   useEffect(() => {
     const region = regionRef.current;
     if (!region?.showPopover) return;
@@ -87,11 +88,11 @@ export function Toaster({ label, closeLabel, position = 'bottom-end' }: ToasterP
   }, [newestId]);
 
   const close = (id: number) => {
-    // O elemento sai da página sem avisar que perdeu o foco.
+    // The element leaves the page without reporting that it lost the focus.
     setFocused(false);
     if (staying.length === 1) setHovered(false);
 
-    // Quem fechou pelo teclado continua no próximo Toast ou volta para onde estava.
+    // People who closed it by keyboard go on to the next Toast or return to where they were.
     const item = document.activeElement?.closest('.azio-toast');
     if (item && regionRef.current?.contains(item)) {
       const byKeyboard = document.activeElement?.matches(':focus-visible');
@@ -110,7 +111,7 @@ export function Toaster({ label, closeLabel, position = 'bottom-end' }: ToasterP
 
   return (
     <>
-      {/* Só o texto: na lista visível, o leitor de tela leria também os botões. */}
+      {/* Only the text: in the visible list, the screen reader would also read the buttons. */}
       <div role="status" className="azio-toaster__announcer">
         {toasts
           .filter(({ announced, leaving }) => !announced && !leaving)
@@ -129,12 +130,12 @@ export function Toaster({ label, closeLabel, position = 'bottom-end' }: ToasterP
         onPointerMove={() => setHovered(true)}
         onPointerDown={() => setHovered(true)}
         onPointerLeave={(event) => {
-          // No toque, o ponteiro "sai" ao levantar o dedo: a pilha fecha com um toque fora.
+          // On touch, the pointer "leaves" when the finger lifts: the stack closes with a touch outside.
           if (event.pointerType !== 'touch') setHovered(false);
         }}
         onFocus={(event) => {
           if (isOutside(event)) returnFocusRef.current = event.relatedTarget as HTMLElement | null;
-          // Só pelo teclado: um clique em fechar não deve prender a pilha aberta.
+          // Only by keyboard: a click on close must not hold the stack open.
           setFocused(event.target.matches(':focus-visible'));
         }}
         onBlur={(event) => {
@@ -159,7 +160,7 @@ export function Toaster({ label, closeLabel, position = 'bottom-end' }: ToasterP
   );
 }
 
-/** Quando a pilha abre, fecha ou perde um Toast, os outros deslizam até o novo lugar em vez de saltar. */
+/** When the stack opens, closes or loses a Toast, the others slide to their new place instead of jumping. */
 function useSlide(regionRef: RefObject<HTMLElement | null>) {
   const topsRef = useRef(new Map<Element, number>());
 
@@ -171,12 +172,12 @@ function useSlide(regionRef: RefObject<HTMLElement | null>) {
     const listTop = list.getBoundingClientRect().top;
 
     for (const item of list.querySelectorAll<HTMLElement>('.azio-toast')) {
-      // `offsetTop` ignora as animações em curso.
+      // `offsetTop` ignores running animations.
       const top = listTop + item.offsetTop;
       tops.set(item, top);
       const distance = (previous.get(item) ?? top) - top;
       if (!distance) continue;
-      // Vem do CSS: segue os tokens, e é zero com `prefers-reduced-motion`.
+      // Comes from the CSS: it follows the tokens, and is zero with `prefers-reduced-motion`.
       const { transitionDuration, transitionTimingFunction } = getComputedStyle(item);
       const duration = parseFloat(transitionDuration) * 1000;
       if (!duration) continue;
@@ -202,7 +203,7 @@ function usePageHidden() {
 
 interface ToastItemProps {
   toast: ToastData;
-  /** Lugar na pilha, a partir da frente. Além de `STACK_SIZE`, fica oculto atrás dos outros. */
+  /** Place in the stack, from the front. Beyond `STACK_SIZE`, it is hidden behind the others. */
   depth: number;
   front: boolean;
   paused: boolean;
@@ -220,7 +221,7 @@ function ToastItem({ toast, depth, front, paused, closeLabel, onClose }: ToastIt
     return () => clearTimeout(timer);
   }, [id]);
 
-  // Sai da página quando a animação termina, ou já, se não houver animação (o jsdom não tem).
+  // Leaves the page when the animation ends, or right away if there is no animation (jsdom has none).
   useLayoutEffect(() => {
     if (!leaving) return;
     const animations = itemRef.current?.getAnimations?.() ?? [];
@@ -231,7 +232,7 @@ function ToastItem({ toast, depth, front, paused, closeLabel, onClose }: ToastIt
       );
   }, [id, leaving]);
 
-  // Depois de uma pausa, o tempo recomeça do zero.
+  // After a pause, the time starts again from zero.
   useEffect(() => {
     if (paused || persistent) return;
     const timer = setTimeout(() => dismissToast(id), DURATION);
@@ -239,7 +240,7 @@ function ToastItem({ toast, depth, front, paused, closeLabel, onClose }: ToastIt
   }, [id, paused, persistent]);
 
   return (
-    // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- Esc nos botões dele
+    // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- Esc on its buttons
     <li
       ref={itemRef}
       inert={leaving}

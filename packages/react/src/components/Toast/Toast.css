@@ -1,5 +1,5 @@
 @layer azio.components {
-  /* Visível só para o leitor de tela. */
+  /* Visible only to the screen reader. */
   .azio-toaster__announcer {
     position: absolute;
     inline-size: 1px;
@@ -10,7 +10,7 @@
     white-space: nowrap;
   }
 
-  /* Sempre aberta, mesmo vazia; os cliques passam por ela. */
+  /* Always open, even when empty; clicks go through it. */
   .azio-toaster {
     position: fixed;
     inset: auto;
@@ -24,7 +24,7 @@
     pointer-events: none;
   }
 
-  /* Aberta, a pilha pode passar da altura da tela. */
+  /* When open, the stack can be taller than the screen. */
   .azio-toaster[data-expanded] {
     max-block-size: 100dvb;
     overflow-y: auto;
@@ -32,7 +32,7 @@
   }
 
   .azio-toaster[data-position^='top'] {
-    /* Para onde aparecem as bordas dos cartões de trás: 1 para baixo, -1 para cima. */
+    /* Where the edges of the cards behind show: 1 for below, -1 for above. */
     --_peek: 1;
 
     inset-block-start: 0;
@@ -57,7 +57,7 @@
     inset-inline-end: 0;
   }
 
-  /* O mais novo vem primeiro no HTML e fica sempre junto da borda. */
+  /* The newest comes first in the HTML and always stays next to the edge. */
   .azio-toaster__list {
     position: relative;
     isolation: isolate;
@@ -73,12 +73,12 @@
     flex-direction: column-reverse;
   }
 
-  /* Os espaços entre os Toasts também contam: sem isto, a pilha fecharia ao passar por eles. */
+  /* The gaps between the Toasts also count: without this, the stack would close when crossing them. */
   .azio-toaster[data-expanded] > .azio-toaster__list {
     pointer-events: auto;
   }
 
-  /* Superfície: `styles/raised.css`. */
+  /* Surface: `styles/raised.css`. */
   .azio-toast {
     --_enter: calc(-1 * var(--azio-space-2));
 
@@ -91,7 +91,7 @@
     min-block-size: var(--azio-space-12);
     padding-block: var(--azio-space-2);
     padding-inline: var(--azio-space-4) var(--azio-space-2);
-    /* Concêntrico com o canto dos botões. */
+    /* Concentric with the corner of the buttons. */
     border-radius: var(--azio-radius-lg);
     font-family: var(--azio-font-family-sans);
     font-size: var(--azio-font-size-sm);
@@ -116,8 +116,8 @@
   }
 
   /*
-   * Pilha fechada: os de trás ficam do tamanho do da frente, um pouco menores e deslocados, só com a
-   * borda à vista. `transform`, porque `translate` e `scale` já animam a entrada e a saída.
+   * Closed stack: the ones behind take the size of the front one, slightly smaller and shifted, with
+   * only the edge in view. `transform`, because `translate` and `scale` already animate entry and exit.
    */
   .azio-toaster:not([data-expanded]) .azio-toast {
     transform: translateY(calc(var(--_depth) * var(--_peek) * var(--azio-space-2)))
@@ -140,7 +140,7 @@
     pointer-events: none;
   }
 
-  /* Fechado: fora do alcance do ponteiro, do teclado e do leitor de tela. */
+  /* Closed: out of reach of the pointer, the keyboard and the screen reader. */
   .azio-toaster .azio-toaster__list > .azio-toast[inert] {
     z-index: 1;
     opacity: 0;
@@ -181,7 +181,7 @@
     color: var(--azio-color-text-subtle);
   }
 
-  /* No celular, embaixo e na largura toda: ao alcance do polegar. */
+  /* On a phone, at the bottom and at full width: within reach of the thumb. */
   @media (width < 40rem) {
     .azio-toaster[data-position] {
       --_peek: -1;

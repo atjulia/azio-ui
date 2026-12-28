@@ -1,11 +1,11 @@
-/* Fundo e texto do canvas seguem o tema ativo. */
+/* The canvas background and text follow the active theme. */
 body {
   background-color: var(--azio-color-bg-canvas);
   color: var(--azio-color-text);
   font-family: var(--azio-font-family-sans);
 }
 
-/* Nas páginas de documentação, as amostras usam o fundo do Azio, não o do Storybook. */
+/* On documentation pages, samples use the Azio background, not the Storybook one. */
 .sbdocs-preview .docs-story {
   background-color: var(--azio-color-bg-canvas);
   color: var(--azio-color-text);
