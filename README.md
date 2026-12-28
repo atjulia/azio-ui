@@ -64,6 +64,14 @@ As decisões e seus motivos estão em [`docs/adr/`](docs/adr/).
 Mudança que afeta quem usa os pacotes leva um registro: `pnpm changeset` pergunta o tipo e pede o texto do
 histórico. Os dois pacotes têm sempre a mesma versão. Em `0.x`, uma mudança que quebra é `minor`.
 
+Para publicar:
+
+1. Rode `pnpm changeset version`, confira os `CHANGELOG.md` e envie para a `main`.
+2. No GitHub, em **Actions → Publicar no npm**, clique em **Run workflow**.
+3. No npm, em **Staged Packages**, aprove `@azio-ui/tokens` e depois `@azio-ui/react`.
+
+Se só um dos pacotes chegar à área de espera, rejeite-o no npm antes de rodar de novo.
+
 ## Licença
 
 [MIT](LICENSE)

@@ -1,0 +1,73 @@
+name: Publicar no npm
+
+# À mão: Actions → Publicar no npm → Run workflow. A versão fica em espera no npm até ser aprovada (ADR 0026).
+# O npm confere o nome deste arquivo: se mudar aqui, mude também em cada pacote no npm.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+
+jobs:
+  checks:
+    name: Verificação
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/ci.yml
+
+  pack:
+    name: Empacotar
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Gerar os pacotes de uma versão nova
+        run: |
+          for name in tokens react; do
+            version=$(node -p "require('./packages/$name/package.json').version")
+            status=$(curl -s -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/@azio-ui/$name/$version")
+            if [ "$status" != 404 ]; then
+              echo "::error::@azio-ui/$name@$version: o npm respondeu $status, e uma versão nova daria 404. Rode 'pnpm changeset version' e envie o resultado."
+              exit 1
+            fi
+            (cd "packages/$name" && pnpm pack --out "$RUNNER_TEMP/packages/$name.tgz")
+          done
+      - uses: actions/upload-artifact@v7
+        with:
+          name: packages
+          path: ${{ runner.temp }}/packages
+          if-no-files-found: error
+          retention-days: 7
+
+  # Só esta etapa pode se identificar no npm. Por isso ela não instala nem executa nada do projeto.
+  stage:
+    name: Enviar para a área de espera
+    needs: pack
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      id-token: write
+    steps:
+      # O `npm stage` vem com o npm 11.15 ou mais novo, que o Node 24 já traz.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: packages
+          path: packages
+      # O de tokens vai primeiro: o de React depende dele.
+      - run: npm stage publish ./packages/tokens.tgz
+      - run: npm stage publish ./packages/react.tgz

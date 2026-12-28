@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  # O fluxo de publicação repete estas verificações.
+  workflow_call:
 
 permissions:
   contents: read

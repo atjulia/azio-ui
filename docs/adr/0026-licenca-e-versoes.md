@@ -18,6 +18,9 @@ O Azio vai ser público no npm (ADR 0006). Faltavam a licença, o controle de ve
 5. **A primeira versão é publicada à mão.** O npm só aceita configurar a CI para um pacote que já existe.
 6. **Depois, a CI publica sem token** (_trusted publishing_) na área de espera do npm (`npm stage publish`), e
    uma pessoa aprova com verificação em duas etapas.
+7. **O envio é iniciado à mão** (`.github/workflows/publish.yml`), só a partir da `main` e depois de todas as
+   verificações. A etapa que se identifica no npm recebe os pacotes prontos e não instala nenhuma
+   dependência: uma dependência comprometida não alcança essa permissão.
 
 ## Alternativas consideradas
 
@@ -29,4 +32,6 @@ O Azio vai ser público no npm (ADR 0006). Faltavam a licença, o controle de ve
 
 - `"private": true` ficou nos pacotes até a preparação da `0.1.0`. Sem ele, nada além do login no npm
   impede uma publicação.
+- O npm exige `repository` no `package.json`, igual ao endereço no GitHub. O endereço fica público, mesmo com
+  o repositório privado.
 - Com o repositório privado, o npm não gera o atestado de origem do pacote.

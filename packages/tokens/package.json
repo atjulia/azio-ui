@@ -4,6 +4,11 @@
   "description": "Design tokens do Azio, independentes de plataforma.",
   "license": "MIT",
   "author": "Julia Karolina Atanazio",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/atjulia/azio-ui.git",
+    "directory": "packages/tokens"
+  },
   "publishConfig": {
     "access": "public"
   },

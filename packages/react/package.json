@@ -4,6 +4,11 @@
   "description": "Componentes React (Web) do Azio.",
   "license": "MIT",
   "author": "Julia Karolina Atanazio",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/atjulia/azio-ui.git",
+    "directory": "packages/react"
+  },
   "publishConfig": {
     "access": "public"
   },
