@@ -1,10 +1,9 @@
 {
   "name": "@azio-ui/react",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Componentes React (Web) do Azio.",
   "license": "MIT",
   "author": "Julia Karolina Atanazio",
-  "private": true,
   "publishConfig": {
     "access": "public"
   },

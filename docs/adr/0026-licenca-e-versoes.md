@@ -27,5 +27,6 @@ O Azio vai ser público no npm (ADR 0006). Faltavam a licença, o controle de ve
 
 ## Consequências
 
-- `"private": true` continua nos pacotes até a primeira publicação.
+- `"private": true` ficou nos pacotes até a preparação da `0.1.0`. Sem ele, nada além do login no npm
+  impede uma publicação.
 - Com o repositório privado, o npm não gera o atestado de origem do pacote.
