@@ -26,6 +26,7 @@ crie uma nova que a substitua e marque a antiga como `Substituída por ADR-NNNN`
 | [0019](0019-tabs-e-accordion.md)              | Tabs e Accordion                                | Aceita |
 | [0020](0020-toast.md)                         | Toast                                           | Aceita |
 | [0021](0021-movimento.md)                     | Movimento e microinterações                     | Aceita |
+| [0022](0022-superficie-flutuante.md)          | Superfície flutuante com sombra suave           | Aceita |
 
 ## Modelo
 

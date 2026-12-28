@@ -1,4 +1,4 @@
-import type { TokenGroup, TokenOf } from './types.ts';
+import type { ColorValue, ShadowLayer, TokenGroup, TokenOf } from './types.ts';
 
 /**
  * Primitivos: a paleta e as escalas brutas. Componentes NUNCA consomem cores primitivas
@@ -6,19 +6,20 @@ import type { TokenGroup, TokenOf } from './types.ts';
  */
 
 /** `#rrggbb` → valor de cor do DTCG. */
-const color = (hex: string, alpha?: number): TokenOf<'color'> => {
+const colorValue = (hex: string, alpha?: number): ColorValue => {
   const channel = (start: number) =>
     Number((parseInt(hex.slice(start, start + 2), 16) / 255).toFixed(4));
   return {
-    $value: {
-      colorSpace: 'srgb',
-      components: [channel(1), channel(3), channel(5)],
-      ...(alpha !== undefined && { alpha }),
-      hex,
-    },
-    $type: 'color',
+    colorSpace: 'srgb',
+    components: [channel(1), channel(3), channel(5)],
+    ...(alpha !== undefined && { alpha }),
+    hex,
   };
 };
+const color = (hex: string, alpha?: number): TokenOf<'color'> => ({
+  $value: colorValue(hex, alpha),
+  $type: 'color',
+});
 const px = (value: number): TokenOf<'dimension'> => ({
   $value: { value, unit: 'px' },
   $type: 'dimension',
@@ -26,6 +27,14 @@ const px = (value: number): TokenOf<'dimension'> => ({
 const ms = (value: number): TokenOf<'duration'> => ({
   $value: { value, unit: 'ms' },
   $type: 'duration',
+});
+/** Sombra vertical: a luz vem sempre de cima. */
+const shadowLayer = (y: number, blur: number, spread: number, alpha: number): ShadowLayer => ({
+  color: colorValue('#0a0a0c', alpha),
+  offsetX: { value: 0, unit: 'px' },
+  offsetY: { value: y, unit: 'px' },
+  blur: { value: blur, unit: 'px' },
+  spread: { value: spread, unit: 'px' },
 });
 
 const scale = (values: Record<string, string>): TokenGroup =>
@@ -37,6 +46,11 @@ export const primitives = {
     black: color('#000000'),
     /** Película sobre a página enquanto um diálogo está aberto. */
     scrim: color('#0a0a0c', 0.5),
+    /** Contorno translúcido: acompanha qualquer fundo sem virar uma linha marcada. */
+    hairline: {
+      dark: color('#0a0a0c', 0.08),
+      light: color('#ffffff', 0.1),
+    },
     neutral: scale({
       50: '#fafafd',
       100: '#f4f4f7',
@@ -131,6 +145,19 @@ export const primitives = {
     md: px(12),
     lg: px(20),
     full: px(9999),
+  },
+
+  /** Uma camada curta firma o contorno; a longa dá a distância. */
+  shadow: {
+    soft: {
+      $value: [shadowLayer(1, 2, 0, 0.06), shadowLayer(8, 24, -6, 0.16)],
+      $type: 'shadow',
+    },
+    /** Sobre fundo escuro, a sombra só aparece se for bem mais forte. */
+    deep: {
+      $value: [shadowLayer(1, 2, 0, 0.4), shadowLayer(8, 24, -6, 0.7)],
+      $type: 'shadow',
+    },
   },
 
   font: {

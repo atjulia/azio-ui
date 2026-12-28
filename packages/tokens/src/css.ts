@@ -1,5 +1,14 @@
 import { aliasPath, flatten, isAlias } from './resolve.ts';
-import type { ColorValue, Token, TokenAlias, TokenGroup, TokenOf, TokenType } from './types.ts';
+import type {
+  ColorValue,
+  DimensionValue,
+  ShadowLayer,
+  Token,
+  TokenAlias,
+  TokenGroup,
+  TokenOf,
+  TokenType,
+} from './types.ts';
 
 /** Token cujo valor já não é um alias. */
 type RawToken<T extends TokenType> = {
@@ -33,6 +42,13 @@ function cssColor({ components, alpha = 1, hex }: ColorValue): string {
   return `rgb(${channels.join(' ')} / ${alpha})`;
 }
 
+// Medidas em rem respeitam o tamanho de fonte configurado pelo usuário.
+const cssDimension = ({ value }: DimensionValue) =>
+  value === 0 ? '0' : `${value / ROOT_FONT_SIZE}rem`;
+
+const cssShadowLayer = ({ color, offsetX, offsetY, blur, spread }: ShadowLayer) =>
+  [...[offsetX, offsetY, blur, spread].map(cssDimension), cssColor(color)].join(' ');
+
 /** Valor CSS de um token. Aliases viram `var(...)`, preservando a rastreabilidade no CSS. */
 export function cssValue(token: Token): string {
   if (isAlias(token.$value)) return `var(${cssVarName(aliasPath(token.$value))})`;
@@ -42,15 +58,16 @@ export function cssValue(token: Token): string {
   switch ($type) {
     case 'color':
       return cssColor($value);
-    // Dimensões em rem respeitam o tamanho de fonte configurado pelo usuário.
     case 'dimension':
-      return $value.value === 0 ? '0' : `${$value.value / ROOT_FONT_SIZE}rem`;
+      return cssDimension($value);
     case 'duration':
       return `${$value.value}${$value.unit}`;
     case 'cubicBezier':
       return `cubic-bezier(${$value.join(', ')})`;
     case 'fontFamily':
       return $value.map(cssFontName).join(', ');
+    case 'shadow':
+      return $value.map(cssShadowLayer).join(', ');
     case 'fontWeight':
     case 'number':
       return String($value);

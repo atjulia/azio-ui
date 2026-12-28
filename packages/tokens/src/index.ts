@@ -10,6 +10,7 @@ export type {
   DurationValue,
   FlatToken,
   RawValue,
+  ShadowLayer,
   Token,
   TokenAlias,
   TokenGroup,

@@ -1,0 +1,12 @@
+@layer azio.components {
+  /*
+   * Superfície do que flutua sobre a página (Menu, Toast). O contorno é translúcido, e a sombra dá a
+   * distância. A lista do Select repete estes valores: um pseudo-elemento não aceita classe.
+   */
+  .azio-raised {
+    border: 1px solid var(--azio-color-border-floating);
+    background-color: var(--azio-color-bg-floating);
+    box-shadow: var(--azio-shadow-floating);
+    color: var(--azio-color-text);
+  }
+}

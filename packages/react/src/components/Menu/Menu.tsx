@@ -16,6 +16,7 @@ import { trackPosition } from '../../utils/trackPosition.js';
 import { Button } from '../Button/index.js';
 import type { ButtonProps } from '../Button/index.js';
 import '../../styles/floating.css';
+import '../../styles/raised.css';
 import './Menu.css';
 
 type InitialFocus = 'first' | 'last' | 'list';
@@ -249,7 +250,7 @@ export function MenuList({
           event.currentTarget.focus({ preventScroll: true });
         }
       }}
-      className={cx('azio-floating azio-menu', className)}
+      className={cx('azio-floating azio-raised azio-menu', className)}
       data-side="bottom"
       data-align={align}
     />

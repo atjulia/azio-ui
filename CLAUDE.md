@@ -16,8 +16,8 @@ arquitetura; decisão nova ou mudança de decisão vira ADR nova.
 
 - Cores nos componentes vêm só de tokens **semânticos** (`--azio-color-bg-action`), nunca de
   primitivos. Nenhum valor literal de cor ou espaçamento.
-- Linguagem visual (ADRs 0011 e 0015): neutro age (`action`), azul informa (`accent`: seleção, foco, link);
-  perigo é tonal; profundidade por tom, sem `box-shadow`; raio `sm` em marcações, `md` em controles, `lg` em
+- Linguagem visual (ADRs 0011, 0015 e 0022): neutro age (`action`), azul informa (`accent`: seleção, foco, link);
+  perigo é tonal; profundidade por tom; sombra só no que flutua (`styles/raised.css`); raio `sm` em marcações, `md` em controles, `lg` em
   contêineres; movimento segue a ADR 0021 (só em resposta a uma ação, até 240 ms, desligado com
   `prefers-reduced-motion`).
 - Estrutura de componente: `Name.tsx`, `Name.css` (se houver estilo próprio), `Name.test.tsx`, `Name.stories.tsx`, `index.ts`.

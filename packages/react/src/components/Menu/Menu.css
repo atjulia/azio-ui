@@ -1,5 +1,5 @@
 @layer azio.components {
-  /* Posição e animação: `styles/floating.css`. */
+  /* Posição e animação: `styles/floating.css`; superfície: `styles/raised.css`. */
   .azio-menu {
     --_padding: var(--azio-space-1);
 
@@ -9,11 +9,8 @@
     padding: var(--_padding);
     overflow: auto;
     overscroll-behavior: contain;
-    border: 1px solid var(--azio-color-border-strong);
     border-radius: var(--azio-radius-md);
     outline: none;
-    background-color: var(--azio-color-bg-surface);
-    color: var(--azio-color-text);
   }
 
   .azio-menu-item {
@@ -37,6 +34,16 @@
     user-select: none;
   }
 
+  /* Ícone: acompanha o texto sem competir com ele. */
+  .azio-menu-item > svg {
+    flex: none;
+    color: var(--azio-color-text-subtle);
+  }
+
+  .azio-menu-item:where([data-variant='danger'], [aria-disabled='true']) > svg {
+    color: inherit;
+  }
+
   .azio-menu-item[data-variant='danger'] {
     color: var(--azio-color-text-danger);
   }
@@ -44,7 +51,7 @@
   /* O ponteiro também move o foco: há um só item em destaque. */
   .azio-menu-item:focus {
     outline: none;
-    background-color: var(--azio-color-bg-subtle);
+    background-color: var(--azio-color-bg-neutral);
   }
 
   .azio-menu-item[data-variant='danger']:focus:not([aria-disabled='true']) {

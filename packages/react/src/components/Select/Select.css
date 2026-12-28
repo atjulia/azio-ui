@@ -59,8 +59,118 @@
     color: var(--azio-color-text-disabled);
   }
 
+  /*
+   * Lista aberta. O elemento continua sendo o `<select>` nativo; onde o navegador deixa estilizar a
+   * lista, ela fica igual ao Menu. No toque e no alto contraste, vale a do sistema.
+   */
+  @supports (appearance: base-select) {
+    @media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+      .azio-select__control,
+      .azio-select__control::picker(select) {
+        appearance: base-select;
+      }
+
+      .azio-select__control {
+        align-items: center;
+        white-space: nowrap;
+        overflow: hidden;
+      }
+
+      /* A seta do Azio já está no contêiner. */
+      .azio-select__control::picker-icon {
+        display: none;
+      }
+
+      .azio-select__control::picker(select) {
+        box-sizing: border-box;
+        max-inline-size: calc(100dvi - var(--azio-space-4));
+        max-block-size: min(20rem, 100dvb - var(--azio-space-4));
+        margin-block: var(--azio-space-1);
+        padding: var(--azio-space-1);
+        overscroll-behavior: contain;
+        /* Os valores de `styles/raised.css`. */
+        border: 1px solid var(--azio-color-border-floating);
+        border-radius: var(--azio-radius-md);
+        background-color: var(--azio-color-bg-floating);
+        box-shadow: var(--azio-shadow-floating);
+        color: var(--azio-color-text);
+        font-size: var(--azio-font-size-sm);
+        opacity: 0;
+        transition-property: opacity, overlay, display;
+        transition-duration: var(--azio-duration-fast);
+        transition-timing-function: var(--azio-easing-standard);
+        transition-behavior: allow-discrete;
+      }
+
+      .azio-select__control:open::picker(select) {
+        opacity: 1;
+      }
+
+      @starting-style {
+        .azio-select__control:open::picker(select) {
+          opacity: 0;
+        }
+      }
+
+      .azio-select__control option {
+        gap: var(--azio-space-2);
+        align-items: center;
+        box-sizing: border-box;
+        min-block-size: var(--azio-space-8);
+        padding: var(--azio-space-1) var(--azio-space-2);
+        border-radius: calc(var(--azio-radius-md) - var(--azio-space-1));
+        line-height: var(--azio-font-line-height-tight);
+        white-space: normal;
+        cursor: pointer;
+      }
+
+      .azio-select__control option:enabled:is(:hover, :focus) {
+        background-color: var(--azio-color-bg-neutral);
+      }
+
+      .azio-select__control option:focus-visible {
+        outline: 2px solid var(--azio-color-border-focus);
+        outline-offset: -2px;
+      }
+
+      .azio-select__control option:disabled {
+        color: var(--azio-color-text-disabled);
+        cursor: not-allowed;
+      }
+
+      .azio-select__control option[data-placeholder] {
+        color: var(--azio-color-text-subtle);
+      }
+
+      /* A marca vai para o fim da linha: os textos começam alinhados. */
+      .azio-select__control option::checkmark {
+        content: '';
+        flex: none;
+        order: 1;
+        inline-size: var(--azio-space-3);
+        block-size: var(--azio-space-3);
+        margin-inline-start: auto;
+        background-color: currentColor;
+        clip-path: polygon(8% 52%, 20% 40%, 39% 59%, 80% 16%, 92% 28%, 39% 83%);
+      }
+
+      .azio-select__control optgroup {
+        padding-block-start: var(--azio-space-2);
+        color: var(--azio-color-text-subtle);
+        font-size: var(--azio-font-size-xs);
+        font-weight: var(--azio-font-weight-medium);
+      }
+
+      .azio-select__control optgroup option {
+        font-size: var(--azio-font-size-sm);
+        font-weight: var(--azio-font-weight-regular);
+      }
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .azio-select::after {
+    .azio-select::after,
+    .azio-select__control::picker(select) {
       transition: none;
     }
   }

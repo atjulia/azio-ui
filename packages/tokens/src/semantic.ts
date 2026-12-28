@@ -13,12 +13,15 @@ import type { TokenAlias, TokenGroup, TokenOf } from './types.ts';
  */
 
 const ref = (alias: TokenAlias): TokenOf<'color'> => ({ $value: alias, $type: 'color' });
+const shadow = (alias: TokenAlias): TokenOf<'shadow'> => ({ $value: alias, $type: 'shadow' });
 
 const light = {
   color: {
     bg: {
       canvas: ref('{color.neutral.50}'),
       surface: ref('{color.white}'),
+      /** O que flutua sobre a página: Menu, lista do Select, Toast. */
+      floating: ref('{color.white}'),
       subtle: ref('{color.neutral.100}'),
       disabled: ref('{color.neutral.100}'),
       overlay: ref('{color.scrim}'),
@@ -65,7 +68,12 @@ const light = {
       accent: ref('{color.blue.600}'),
       focus: ref('{color.blue.600}'),
       danger: ref('{color.red.600}'),
+      /** Só decorativo: não tem contraste para indicar um controle. */
+      floating: ref('{color.hairline.dark}'),
     },
+  },
+  shadow: {
+    floating: shadow('{shadow.soft}'),
   },
 } satisfies TokenGroup;
 
@@ -77,6 +85,7 @@ const dark: Theme = {
     bg: {
       canvas: ref('{color.neutral.950}'),
       surface: ref('{color.neutral.900}'),
+      floating: ref('{color.neutral.850}'),
       subtle: ref('{color.neutral.850}'),
       disabled: ref('{color.neutral.850}'),
       overlay: ref('{color.scrim}'),
@@ -121,7 +130,11 @@ const dark: Theme = {
       accent: ref('{color.blue.500}'),
       focus: ref('{color.blue.400}'),
       danger: ref('{color.red.400}'),
+      floating: ref('{color.hairline.light}'),
     },
+  },
+  shadow: {
+    floating: shadow('{shadow.deep}'),
   },
 };
 

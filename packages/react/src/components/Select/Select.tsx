@@ -25,6 +25,9 @@ export interface SelectProps extends Omit<ComponentPropsWithRef<'select'>, 'size
  * sistema. As opções são `<option>` e `<optgroup>`. Precisa de um nome acessível: use dentro de um
  * `Field` com `Label`, ou passe `aria-label`.
  *
+ * No computador, a lista aberta tem o visual do Menu onde o navegador permite (Chrome, Edge e Safari
+ * recentes); nos demais, é a do sistema.
+ *
  * Com até cinco opções, prefira `RadioGroup`, que mostra todas. Para ações, use `Menu`.
  *
  * `className` e `style` vão para o contêiner, que define a largura; o resto, para o `<select>`.

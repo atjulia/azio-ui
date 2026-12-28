@@ -78,6 +78,7 @@
     pointer-events: auto;
   }
 
+  /* Superfície: `styles/raised.css`. */
   .azio-toast {
     --_enter: calc(-1 * var(--azio-space-2));
 
@@ -90,12 +91,11 @@
     min-block-size: var(--azio-space-12);
     padding-block: var(--azio-space-2);
     padding-inline: var(--azio-space-4) var(--azio-space-2);
-    border: 1px solid var(--azio-color-border-strong);
-    border-radius: var(--azio-radius-md);
-    background-color: var(--azio-color-bg-surface);
-    color: var(--azio-color-text);
+    /* Concêntrico com o canto dos botões. */
+    border-radius: var(--azio-radius-lg);
     font-family: var(--azio-font-family-sans);
     font-size: var(--azio-font-size-sm);
+    font-weight: var(--azio-font-weight-medium);
     line-height: var(--azio-font-line-height-normal);
     pointer-events: auto;
     transform-origin: 50% calc(50% + 50% * var(--_peek));
@@ -178,6 +178,7 @@
   .azio-toast > .azio-toast__close {
     inline-size: var(--azio-space-8);
     padding: 0;
+    color: var(--azio-color-text-subtle);
   }
 
   /* No celular, embaixo e na largura toda: ao alcance do polegar. */

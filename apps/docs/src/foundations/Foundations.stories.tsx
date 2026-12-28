@@ -157,6 +157,29 @@ export const Radius: Story = {
   ),
 };
 
+/** Só para o que flutua sobre a página: Menu, lista do Select e Toast. Troque o tema para comparar. */
+export const Elevation: Story = {
+  name: 'Elevação',
+  render: () => (
+    <TokenTable
+      tokens={flatten(themes.light.shadow, ['shadow'])}
+      preview={(value) => (
+        <div
+          style={{
+            inlineSize: '3rem',
+            blockSize: '3rem',
+            marginBlockEnd: 'var(--azio-space-4)',
+            borderRadius: 'var(--azio-radius-md)',
+            background: 'var(--azio-color-bg-floating)',
+            border: '1px solid var(--azio-color-border-floating)',
+            boxShadow: value,
+          }}
+        />
+      )}
+    />
+  ),
+};
+
 export const Typography: Story = {
   name: 'Tipografia',
   render: () => {

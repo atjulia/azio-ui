@@ -1,6 +1,6 @@
 # 0014 — Select sobre o `<select>` nativo
 
-- Status: Aceita
+- Status: Aceita, revista em parte pela [ADR 0022](0022-superficie-flutuante.md)
 - Data: 2026-12-22
 
 ## Contexto

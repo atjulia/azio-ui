@@ -31,6 +31,14 @@ export interface DurationValue {
 /** Curva de Bézier: `[x1, y1, x2, y2]`. */
 export type CubicBezierValue = [x1: number, y1: number, x2: number, y2: number];
 
+export interface ShadowLayer {
+  color: ColorValue;
+  offsetX: DimensionValue;
+  offsetY: DimensionValue;
+  blur: DimensionValue;
+  spread: DimensionValue;
+}
+
 interface TokenValues {
   color: ColorValue;
   dimension: DimensionValue;
@@ -40,6 +48,8 @@ interface TokenValues {
   fontFamily: string[];
   fontWeight: number;
   number: number;
+  /** Uma ou mais camadas, da mais próxima para a mais distante. */
+  shadow: ShadowLayer[];
 }
 
 export type TokenType = keyof TokenValues;

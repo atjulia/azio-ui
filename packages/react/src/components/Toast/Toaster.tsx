@@ -13,6 +13,7 @@ import {
   subscribe,
 } from './toastStore.js';
 import type { ToastData } from './toastStore.js';
+import '../../styles/raised.css';
 import './Toast.css';
 
 /** Cartões à vista na pilha fechada: o mais novo e as bordas dos seguintes. */
@@ -242,7 +243,7 @@ function ToastItem({ toast, depth, front, paused, closeLabel, onClose }: ToastIt
     <li
       ref={itemRef}
       inert={leaving}
-      className="azio-toast"
+      className="azio-raised azio-toast"
       data-variant={variant}
       data-front={front || undefined}
       data-buried={depth === STACK_SIZE || undefined}

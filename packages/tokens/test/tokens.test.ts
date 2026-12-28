@@ -67,6 +67,12 @@ describe('saída CSS', () => {
     );
   });
 
+  it('escreve cada camada da sombra, separadas por vírgula', () => {
+    expect(cssValue(primitives.shadow.soft)).toBe(
+      '0 0.0625rem 0.125rem 0 rgb(10 10 12 / 0.06), 0 0.5rem 1.5rem -0.375rem rgb(10 10 12 / 0.16)',
+    );
+  });
+
   it('converte durações, curvas e aliases', () => {
     expect(cssValue({ $value: { value: 200, unit: 'ms' }, $type: 'duration' })).toBe('200ms');
     expect(cssValue({ $value: [0.3, 0.7, 0.2, 1], $type: 'cubicBezier' })).toBe(
@@ -102,9 +108,13 @@ describe('contraste WCAG AA', () => {
 
   type Pair = [foreground: string, background: string, minimum: number];
 
-  /** Tudo que fica sobre a página precisa passar nas três superfícies. */
+  /** Tudo que fica sobre a página precisa passar em todas as superfícies. */
   const onSurfaces = (foreground: string, minimum: number): Pair[] =>
-    ['canvas', 'surface', 'subtle'].map((bg) => [foreground, `color.bg.${bg}`, minimum]);
+    ['canvas', 'surface', 'subtle', 'floating'].map((bg) => [
+      foreground,
+      `color.bg.${bg}`,
+      minimum,
+    ]);
 
   /** Texto sobre um preenchimento, em repouso, hover e pressionado. */
   const onFill = (foreground: string, background: string): Pair[] =>

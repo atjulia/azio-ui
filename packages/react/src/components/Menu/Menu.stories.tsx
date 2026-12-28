@@ -46,6 +46,46 @@ export const Default: Story = {
   ),
 };
 
+const icon = (path: string) => (
+  <svg
+    aria-hidden="true"
+    width="16"
+    height="16"
+    viewBox="0 0 16 16"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d={path} />
+  </svg>
+);
+
+/** Um `<svg>` antes do texto. Use em todos os itens ou em nenhum, para os textos se alinharem. */
+export const WithIcons: Story = {
+  render: () => (
+    <Menu>
+      <MenuTrigger>Ações</MenuTrigger>
+      <MenuList>
+        <MenuItem onClick={onClick}>
+          {icon('M3 13l.75-3L10.5 3.25l2.25 2.25L6 12.25zM9 4.75L11.25 7')}
+          Renomear
+        </MenuItem>
+        <MenuItem onClick={onClick}>
+          {icon('M6 6h7v7H6zM10 3.5V3H3v7h.5')}
+          Duplicar
+        </MenuItem>
+        <MenuSeparator />
+        <MenuItem variant="danger" onClick={onClick}>
+          {icon('M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.5 8.5h6l.5-8.5')}
+          Excluir
+        </MenuItem>
+      </MenuList>
+    </Menu>
+  ),
+};
+
 /** O Tooltip dá nome ao botão, e o menu precisa do próprio `aria-label`. */
 export const IconTrigger: Story = {
   render: () => (

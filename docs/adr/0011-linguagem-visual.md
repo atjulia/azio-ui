@@ -1,6 +1,6 @@
 # 0011 — Linguagem visual: Camada neutra
 
-- Status: Aceita
+- Status: Aceita, revista em parte pela [ADR 0022](0022-superficie-flutuante.md)
 - Data: 2026-12-22
 
 ## Contexto
