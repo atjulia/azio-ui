@@ -1,3 +1,7 @@
 packages:
   - packages/*
   - apps/*
+
+# In minutes: a version published less than 3 days ago is refused. Compromised versions are usually found and
+# removed within hours (ADR 0032).
+minimumReleaseAge: 4320

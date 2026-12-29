@@ -1,5 +1,7 @@
 name: CI
 
+# Actions are pinned by commit: a tag can be moved to other code (ADR 0032).
+
 on:
   push:
     branches: [main]
@@ -21,9 +23,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           cache: pnpm
@@ -32,6 +34,7 @@ jobs:
       - run: pnpm lint
       - run: pnpm build
       - run: pnpm check:packages
+      - run: pnpm check:size
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm --filter docs build
@@ -41,9 +44,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           cache: pnpm
@@ -52,3 +55,22 @@ jobs:
       - run: pnpm test:browser:install --with-deps
       - run: pnpm --filter @azio-ui/tokens build
       - run: pnpm test:browser
+
+  react-min:
+    name: React 19.0, a versão mínima
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Only here: the project itself uses the latest version. The lowest one comes from `peerDependencies`.
+      - run: pnpm --filter @azio-ui/react add --save-dev --save-exact react@19.0.0 react-dom@19.0.0
+      - run: pnpm --filter @azio-ui/tokens build
+      - run: pnpm --filter @azio-ui/react test
+      - run: pnpm --filter @azio-ui/react exec playwright install --with-deps chromium
+      - run: pnpm --filter @azio-ui/react exec vitest run --project 'browser (chromium)'

@@ -57,6 +57,8 @@ arquitetura; decisão nova ou mudança de decisão vira ADR nova.
 - API pública: `src/api.test.ts` guarda a lista do que o pacote exporta. `pnpm check:packages` usa os pacotes
   como quem instala.
 - Não adicione dependências sem justificar (e registrar em ADR quando for estrutural).
+- Segurança e tamanho (ADR 0032): ações da CI fixadas pelo commit; o pnpm recusa versões com menos de 3 dias;
+  `pnpm check:size` limita o que cada componente pesa.
 - Código, comentários, testes e mensagens de erro em inglês. Docs, ADRs e textos das stories em PT-BR.
 
 ## Verificação

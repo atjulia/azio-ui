@@ -28,7 +28,11 @@ pnpm check         # tudo que a CI verifica; rode antes de abrir um PR
 pnpm test          # só os testes unitários
 pnpm test:browser  # só os testes em Chromium, Firefox e WebKit
 pnpm test:coverage # relatório de cobertura
+pnpm check:size    # peso dos componentes; rode `pnpm build` antes
 ```
+
+A CI também testa com o React 19.0, a versão mínima. Se um componente passar do limite de peso por um bom motivo,
+aumente o limite no mesmo commit.
 
 ## Registrar a mudança
 

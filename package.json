@@ -16,11 +16,12 @@
     "test:browser": "pnpm --filter @azio-ui/react test:browser",
     "test:browser:install": "pnpm --filter @azio-ui/react test:browser:install",
     "check:packages": "node scripts/check-packages.mjs",
+    "check:size": "pnpm --filter @azio-ui/react check:size",
     "typecheck": "pnpm -r typecheck",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "pnpm format:check && pnpm lint && pnpm build && pnpm check:packages && pnpm typecheck && pnpm test && pnpm test:browser"
+    "check": "pnpm format:check && pnpm lint && pnpm build && pnpm check:packages && pnpm check:size && pnpm typecheck && pnpm test && pnpm test:browser"
   },
   "devDependencies": {
     "@changesets/cli": "^3.2.0",
