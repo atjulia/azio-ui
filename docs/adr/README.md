@@ -37,6 +37,7 @@ crie uma nova que a substitua e marque a antiga como `Substituída por ADR-NNNN`
 | [0030](0030-estrutura-e-camadas-fase-2.md)          | Cartão, Drawer, popover e estrutura da aplicação          | Aceita |
 | [0031](0031-dados-estados-e-busca-rapida.md)        | Dados, estados e busca rápida                             | Aceita |
 | [0032](0032-dependencias-tamanho-e-react-minimo.md) | Dependências protegidas, limite de tamanho e React mínimo | Aceita |
+| [0033](0033-desempenho-do-kanban-e-da-busca.md)     | Desempenho do Kanban e da busca rápida                    | Aceita |
 
 ## Modelo
 

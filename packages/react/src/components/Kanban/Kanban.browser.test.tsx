@@ -18,7 +18,12 @@ const labels: KanbanLabels = {
   empty: 'Empty',
 };
 
-function Example({ onMove }: { onMove?: KanbanProps<Card>['onChange'] }) {
+interface ExampleProps {
+  onMove?: KanbanProps<Card>['onChange'];
+  onRenderCard?: (title: string) => void;
+}
+
+function Example({ onMove, onRenderCard }: ExampleProps) {
   const [columns, setColumns] = useState<KanbanProps<Card>['columns']>([
     {
       id: 'a',
@@ -37,7 +42,10 @@ function Example({ onMove }: { onMove?: KanbanProps<Card>['onChange'] }) {
         onMove?.(next, move);
       }}
       getCardLabel={(card) => card.title}
-      renderCard={(card) => <p style={{ margin: 0 }}>{card.title}</p>}
+      renderCard={(card) => {
+        onRenderCard?.(card.title);
+        return <p style={{ margin: 0 }}>{card.title}</p>;
+      }}
       labels={labels}
     />
   );
@@ -60,6 +68,20 @@ const drag = (source: HTMLElement, target: HTMLElement, at: 'top' | 'bottom' = '
   });
 };
 
+/** A drag event at the top left corner of the element. */
+const fire = (type: string, element: Element) => {
+  const { left, top } = element.getBoundingClientRect();
+  element.dispatchEvent(
+    new DragEvent(type, {
+      bubbles: true,
+      cancelable: true,
+      clientX: left + 5,
+      clientY: top + 5,
+      dataTransfer: new DataTransfer(),
+    }),
+  );
+};
+
 describe('Kanban in the browser', () => {
   it('drags to another column, to the indicated place', async () => {
     const onMove = vi.fn();
@@ -75,22 +97,22 @@ describe('Kanban in the browser', () => {
 
   it('a quick drop, before the next render, goes where the pointer is', async () => {
     render(<Example />);
-    const target = column('Done');
-    const { left, top } = target.getBoundingClientRect();
-    const fire = (type: string, element: Element) =>
-      element.dispatchEvent(
-        new DragEvent(type, {
-          bubbles: true,
-          cancelable: true,
-          clientX: left + 5,
-          clientY: top + 5,
-          dataTransfer: new DataTransfer(),
-        }),
-      );
     fire('dragstart', card('Two'));
-    fire('dragover', target);
-    fire('drop', target);
+    fire('dragover', column('Done'));
+    fire('drop', column('Done'));
     await vi.waitFor(() => expect(cardsOf('Done')).toEqual(['Two']));
+  });
+
+  it('while dragging, renders only the cards that change', async () => {
+    const onRenderCard = vi.fn();
+    render(<Example onRenderCard={onRenderCard} />);
+    onRenderCard.mockClear();
+    fire('dragstart', card('One'));
+    await vi.waitFor(() => expect(card('One')).toHaveAttribute('data-dragging'));
+    fire('dragover', column('Doing'));
+    await vi.waitFor(() => expect(card('Four')).toHaveAttribute('data-drop', 'before'));
+    expect(onRenderCard.mock.calls.flat()).toEqual(['One', 'Four']);
+    fire('dragend', card('One'));
   });
 
   it('drags to an empty column, at any height of it', async () => {

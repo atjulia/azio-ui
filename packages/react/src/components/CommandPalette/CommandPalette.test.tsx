@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { axeViolations } from '../../../test/axe.js';
 import { installDialogStub } from '../../../test/dialog.js';
 import { CommandPalette } from './CommandPalette.js';
-import type { CommandPaletteProps } from './CommandPalette.js';
+import type { CommandItem, CommandPaletteProps } from './CommandPalette.js';
 
 beforeEach(installDialogStub);
 
@@ -121,6 +121,24 @@ describe('CommandPalette', () => {
     await userEvent.keyboard('{Meta>}k{/Meta}');
     expect(field()).toHaveValue('');
     expect(options()).toHaveLength(3);
+  });
+
+  it('does not go through the items while closed, and keeps the results during the exit', () => {
+    const label = vi.fn(() => 'Home');
+    const item = { id: 'home', onSelect: goHome } as unknown as CommandItem;
+    Object.defineProperty(item, 'label', { get: label });
+    const palette = (open: boolean) => (
+      <Example open={open} groups={[{ id: 'pages', label: 'Pages', items: [item] }]} />
+    );
+    const { rerender } = render(palette(false));
+    rerender(palette(false));
+    expect(label).not.toHaveBeenCalled();
+    rerender(palette(true));
+    expect(options()).toEqual(['Home ']);
+    label.mockClear();
+    rerender(palette(false));
+    expect(label).not.toHaveBeenCalled();
+    expect(screen.getByText('Home')).toBeInTheDocument();
   });
 
   it('hotkey={false} leaves the keys alone', async () => {

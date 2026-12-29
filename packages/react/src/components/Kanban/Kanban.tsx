@@ -1,9 +1,9 @@
 'use client';
 
-import { useId, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useId, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react';
 import type { ComponentPropsWithRef, DragEvent, ReactNode } from 'react';
 import { cx } from '../../utils/cx.js';
-import { Menu, MenuItem, MenuList, MenuSeparator, MenuTrigger } from '../Menu/index.js';
+import { KanbanItem } from './KanbanItem.js';
 import { moveCard } from './moveCard.js';
 import type { KanbanColumn, KanbanMove } from './moveCard.js';
 import './Kanban.css';
@@ -105,7 +105,6 @@ export function Kanban<Card extends { id: string }>({
   const [dropTarget, setDropTarget] = useState<DropTarget | null>(null);
   // Valid from the first event, before the next render. Empty: what is being dragged is not ours.
   const draggingRef = useRef<string | null>(null);
-  const pressedRef = useRef<Element | null>(null);
 
   // A card loses focus when it changes place: after a move from the menu, focus returns to its button.
   const refocusRef = useRef<string | null>(null);
@@ -119,31 +118,44 @@ export function Kanban<Card extends { id: string }>({
       ?.focus();
   }, [columns]);
 
-  const move = (cardId: string, to: string, before: number) => {
-    const result = moveCard(columns, cardId, to, before);
-    if (!result) return false;
-    const target = result.columns.find((column) => column.id === to)!;
-    setAnnouncement(
-      labels.moved({
-        card: getCardLabel(result.move.card),
-        column: target.title,
-        position: result.move.index + 1,
-        total: target.cards.length,
-      }),
-    );
-    onChange(result.columns, result.move);
-    return true;
-  };
+  // These keep their identity while a card is dragged, so that only the cards that change render again.
+  const move = useCallback(
+    (cardId: string, to: string, before: number) => {
+      const result = moveCard(columns, cardId, to, before);
+      if (!result) return false;
+      const target = result.columns.find((column) => column.id === to)!;
+      setAnnouncement(
+        labels.moved({
+          card: getCardLabel(result.move.card),
+          column: target.title,
+          position: result.move.index + 1,
+          total: target.cards.length,
+        }),
+      );
+      onChange(result.columns, result.move);
+      return true;
+    },
+    [columns, labels, getCardLabel, onChange],
+  );
 
-  const moveFromMenu = (cardId: string, to: string, before: number) => {
-    if (move(cardId, to, before)) refocusRef.current = cardId;
-  };
+  const moveFromMenu = useCallback(
+    (cardId: string, to: string, before: number) => {
+      if (move(cardId, to, before)) refocusRef.current = cardId;
+    },
+    [move],
+  );
 
-  const endDrag = () => {
+  const grab = useCallback((cardId: string) => {
+    draggingRef.current = cardId;
+    // After the browser takes its picture of the card, which is still intact.
+    requestAnimationFrame(() => setDragging(draggingRef.current));
+  }, []);
+
+  const endDrag = useCallback(() => {
     draggingRef.current = null;
     setDragging(null);
     setDropTarget(null);
-  };
+  }, []);
 
   /** The place under the pointer, among the cards of the column. */
   const placeOf = (event: DragEvent<HTMLElement>) => {
@@ -229,94 +241,31 @@ export function Kanban<Card extends { id: string }>({
                 // `role`: without markers, Safari stops treating it as a list.
                 // eslint-disable-next-line jsx-a11y/no-redundant-roles
                 <ul role="list" className="azio-kanban__list">
-                  {column.cards.map((card, index) => {
-                    const cardLabel = getCardLabel(card);
-                    const isLast = index === column.cards.length - 1;
-                    const drop = !isTarget
-                      ? undefined
-                      : dropTarget.before === index
-                        ? 'before'
-                        : isLast && dropTarget.before > index
-                          ? 'after'
-                          : undefined;
-
-                    return (
-                      // Dragging is a shortcut: the menu does the same from the keyboard.
-
-                      <li
-                        key={card.id}
-                        draggable
-                        className="azio-kanban__card"
-                        data-card={card.id}
-                        data-dragging={dragging === card.id || undefined}
-                        data-drop={drop}
-                        onPointerDown={(event) => {
-                          pressedRef.current = event.target as Element;
-                        }}
-                        onDragStart={(event) => {
-                          // A link or an image inside the card has its own dragging.
-                          if (event.target !== event.currentTarget) return;
-                          // In fields and in the open menu, the gesture is for selecting.
-                          if (pressedRef.current?.closest('input, textarea, select, [popover]')) {
-                            event.preventDefault();
-                            return;
-                          }
-                          event.dataTransfer.effectAllowed = 'move';
-                          // Firefox only drags if there is data.
-                          event.dataTransfer.setData('text/plain', cardLabel);
-                          draggingRef.current = card.id;
-                          // After the browser takes its picture of the card, which is still intact.
-                          requestAnimationFrame(() => setDragging(draggingRef.current));
-                        }}
-                        onDragEnd={endDrag}
-                      >
-                        <div className="azio-kanban__content">{renderCard(card)}</div>
-                        <Menu>
-                          <MenuTrigger
-                            variant="ghost"
-                            size="sm"
-                            aria-label={labels.move(cardLabel)}
-                            className="azio-kanban__move"
-                          >
-                            <svg
-                              aria-hidden="true"
-                              width="16"
-                              height="16"
-                              viewBox="0 0 16 16"
-                              fill="currentColor"
-                            >
-                              <path d="M6 2.75a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM10 2.75a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM6 6.75a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM10 6.75a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM6 10.75a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM10 10.75a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5z" />
-                            </svg>
-                          </MenuTrigger>
-                          <MenuList align="end">
-                            {columns
-                              .filter((other) => other !== column)
-                              .map((other) => (
-                                <MenuItem
-                                  key={other.id}
-                                  onClick={() => moveFromMenu(card.id, other.id, 0)}
-                                >
-                                  {labels.moveTo(other.title)}
-                                </MenuItem>
-                              ))}
-                            {columns.length > 1 && <MenuSeparator />}
-                            <MenuItem
-                              disabled={index === 0}
-                              onClick={() => moveFromMenu(card.id, column.id, index - 1)}
-                            >
-                              {labels.moveUp}
-                            </MenuItem>
-                            <MenuItem
-                              disabled={isLast}
-                              onClick={() => moveFromMenu(card.id, column.id, index + 2)}
-                            >
-                              {labels.moveDown}
-                            </MenuItem>
-                          </MenuList>
-                        </Menu>
-                      </li>
-                    );
-                  })}
+                  {column.cards.map((card, index) => (
+                    <KanbanItem
+                      key={card.id}
+                      card={card}
+                      index={index}
+                      column={column}
+                      columns={columns}
+                      drop={
+                        !isTarget
+                          ? undefined
+                          : dropTarget.before === index
+                            ? 'before'
+                            : index === column.cards.length - 1 && dropTarget.before > index
+                              ? 'after'
+                              : undefined
+                      }
+                      dragging={dragging === card.id}
+                      getCardLabel={getCardLabel}
+                      renderCard={renderCard}
+                      labels={labels}
+                      onMove={moveFromMenu}
+                      onGrab={grab}
+                      onRelease={endDrag}
+                    />
+                  ))}
                 </ul>
               )}
               {renderColumnFooter && (
