@@ -39,9 +39,23 @@
     outline-offset: var(--_cover-ring);
   }
 
-  /* Other controls stay above the click area. No specificity: each component keeps its own position. */
+  /*
+   * Other controls stay above the click area. An InputGroup or a Select goes up whole: raising only
+   * the field would hide the icon or the arrow. No specificity: each component keeps its own
+   * position.
+   */
   :where(.azio-cover-area)
-    :where(a, button, input, select, textarea, label, summary):where(:not(.azio-cover)) {
+    :where(
+      a,
+      button,
+      input,
+      select,
+      textarea,
+      label,
+      summary,
+      .azio-input-group,
+      .azio-select
+    ):where(:not(.azio-cover, .azio-input-group > *, .azio-select > *)) {
     position: relative;
     z-index: 1;
   }

@@ -2,6 +2,9 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { Button } from '../Button/index.js';
+import { Input } from '../Input/index.js';
+import { InputGroup } from '../InputGroup/index.js';
+import { Select } from '../Select/index.js';
 import { Card, CardButton, CardHeader, CardTitle } from './Card.js';
 
 function setup() {
@@ -41,6 +44,38 @@ describe('Card in the browser', () => {
     await userEvent.keyboard('{Enter}');
     expect(onRemove).toHaveBeenCalledOnce();
     expect(onOpen).toHaveBeenCalledOnce();
+  });
+
+  it('does not hide the icon of an InputGroup or the arrow of a Select', () => {
+    const { container } = render(
+      <Card>
+        {/* Both let clicks through; without that, the point shows what is drawn on top. */}
+        <style>{'.azio-input-group > svg, .azio-select::after { pointer-events: auto }'}</style>
+        <InputGroup>
+          <svg width="16" height="16" aria-hidden="true" />
+          <Input aria-label="Email" />
+        </InputGroup>
+        <Select aria-label="State">
+          <option>Santa Catarina</option>
+        </Select>
+        <CardTitle>
+          <CardButton>Website</CardButton>
+        </CardTitle>
+      </Card>,
+    );
+    const topAt = (element: Element, x = 0.5, y = 0) => {
+      const { left, top, width, height } = element.getBoundingClientRect();
+      return document.elementFromPoint(left + width * x, top + height / 2 + y);
+    };
+    const icon = container.querySelector('svg')!;
+    const select = screen.getByRole('combobox');
+    expect(topAt(icon)).toBe(icon);
+    // The arrow is a pseudo-element of the container, 18px from the end. Its tip is below the middle.
+    const arrow = 1 - 18 / select.getBoundingClientRect().width;
+    expect(topAt(select, arrow, 2)).toBe(select.parentElement);
+    // The fields themselves stay above the click area of the card.
+    expect(topAt(screen.getByRole('textbox'))).toBe(screen.getByRole('textbox'));
+    expect(topAt(select)).toBe(select);
   });
 
   it('is tinted by its color only with gradient', () => {
