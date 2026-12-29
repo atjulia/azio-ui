@@ -23,10 +23,27 @@ import { Button } from '@azio-ui/react';
 
 No Next.js, o CSS vai no `layout.tsx`. Os componentes interativos já vêm com `'use client'`.
 
+## Fundo e fonte da página
+
+O Azio estiliza só os próprios componentes. O fundo, a cor do texto e a fonte da página ficam no CSS da sua
+aplicação, com as variáveis do tema:
+
+```css
+body {
+  margin: 0;
+  background-color: var(--azio-color-bg-canvas);
+  color: var(--azio-color-text);
+  font-family: var(--azio-font-family-sans);
+  line-height: var(--azio-font-line-height-normal);
+}
+```
+
+Os valores mudam com o tema claro ou escuro e com um tema seu, se ele definir fundo, texto ou fonte.
+
 ## Temas
 
 Seguem a preferência do sistema. Para fixar um, use `data-theme="light"` ou `data-theme="dark"` em
-`<html>`.
+`<html>`, ou em qualquer elemento para mudar só aquela parte da página.
 
 Para usar as cores da sua marca, instale também `@azio-ui/tokens`:
 
@@ -36,13 +53,21 @@ import { createThemeCss } from '@azio-ui/tokens';
 <style>{createThemeCss({ action: '#7c3aed', accent: '#7c3aed' })}</style>;
 ```
 
+## Ajustar os estilos
+
+Os estilos ficam nas camadas `azio.tokens` e `azio.components`. Seu CSS fora de camadas vence sem `!important`.
+Prefira trocar as variáveis semânticas, como `--azio-color-bg-action`, às classes internas.
+
 ## Componentes
 
-Accordion, Alert, AppShell, Avatar, Badge, Button, Card, Carousel, Checkbox, CheckCircle, CommandPalette,
-ConfirmDialog, Dialog, Drawer, EmptyState, ErrorState, ErrorSummary, Field, Fieldset, FilterChip, IconButton,
-IconTile, Input, InputGroup, Kanban, Kbd, Label, Link, List, Menu, NavItem, Popover, ProgressBar,
-ProgressRing, RadioGroup, Select, Skeleton, Spinner, StatStrip, StepProgress, Switch, Tabs, Textarea, Toast e
-Tooltip.
+| Grupo            | Componentes                                                                                                                                                |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Ações            | `Button`, `IconButton`, `Link`, `Menu`, `CommandPalette`, `Kbd`                                                                                            |
+| Formulários      | `Field`, `Label`, `Input`, `InputGroup`, `Textarea`, `Select`, `Checkbox`, `CheckCircle`, `RadioGroup`, `Switch`, `Fieldset`, `FilterChip`, `ErrorSummary` |
+| Estrutura        | `AppShell`, `NavItem`, `Card`, `Tabs`, `Accordion`, `Carousel`                                                                                             |
+| Camadas          | `Dialog`, `ConfirmDialog`, `Drawer`, `Popover`, `Tooltip`                                                                                                  |
+| Dados            | `List`, `Kanban`, `StatStrip`, `ProgressBar`, `ProgressRing`, `StepProgress`, `Avatar`, `Badge`, `IconTile`                                                |
+| Avisos e estados | `Alert`, `Toast`, `Spinner`, `Skeleton`, `EmptyState`, `ErrorState`                                                                                        |
 
 O Kanban aceita qualquer conteúdo nos cartões. `KanbanCard`, `KanbanCardHeader`, `KanbanCardTitle` e
 `KanbanCardRow` são peças opcionais para montar o seu.
