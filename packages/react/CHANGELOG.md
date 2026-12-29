@@ -1,5 +1,15 @@
 # @azio-ui/react
 
+## 0.2.1
+
+### Patch Changes
+
+- d72f4a4: O README mostra como aplicar o fundo, a cor do texto e a fonte do tema na página.
+- db04642: Dentro de um `Card` ou de uma `ListRow`, o ícone do `InputGroup` e a seta do `Select` voltam a aparecer.
+- 577987b: Arrastar no `Kanban` só renderiza os cartões que mudam, o que tira as pausas em quadros grandes. A `CommandPalette`
+  fechada não percorre mais os itens a cada renderização da aplicação.
+- @azio-ui/tokens@0.2.1
+
 ## 0.2.0
 
 ### Minor Changes
