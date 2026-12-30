@@ -354,6 +354,18 @@ describe('DatePicker', () => {
     expect(opener()).toBeDisabled();
   });
 
+  it('a limit that is still empty, as when another field gives it, is no limit', async () => {
+    const { rerender } = render(<Example min="" max="" defaultValue="2026-12-15" />);
+    const input = screen.getByRole('textbox');
+    act(() => input.focus());
+    act(() => input.blur());
+    expect(input).not.toHaveAttribute('aria-invalid', 'true');
+    rerender(<Example min="2026-12-20" max="" defaultValue="2026-12-15" />);
+    act(() => input.focus());
+    act(() => input.blur());
+    expect(input).toHaveAttribute('aria-invalid', 'true');
+  });
+
   it('passes the limits on to the calendar', async () => {
     render(<Example min="2026-12-10" defaultValue="2026-12-15" />);
     await userEvent.click(opener());

@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect } from 'react';
 import type { ComponentPropsWithRef } from 'react';
 import { cx } from '../../utils/cx.js';
 import { FieldContext, useFieldContext } from '../Field/FieldContext.js';
@@ -43,21 +44,49 @@ export function FieldsetRoot({
   required = false,
   disabled = false,
   className,
+  onInvalidCapture,
+  onBlur,
+  onChange,
   'aria-describedby': ariaDescribedBy,
   ...props
 }: FieldsetRootProps) {
-  const context = useFieldState({ kind: 'group', id, invalid, required, disabled });
+  const parent = useFieldContext();
+  const isDisabled = disabled || (parent?.kind === 'group' && parent.disabled);
+  const { context, events } = useFieldState({
+    kind: 'group',
+    id,
+    invalid,
+    required,
+    disabled: isDisabled,
+  });
+  // The application may have changed the choice.
+  const { recheck } = context;
+  useEffect(() => recheck());
 
   return (
     <FieldContext value={context}>
       <fieldset
         {...props}
+        onInvalidCapture={(event) => {
+          onInvalidCapture?.(event);
+          events.onInvalid(event);
+        }}
+        onBlur={(event) => {
+          onBlur?.(event);
+          events.onBlur(event);
+        }}
+        onChange={(event) => {
+          onChange?.(event);
+          events.onChange();
+        }}
         id={id}
-        disabled={disabled}
+        disabled={isDisabled}
+        // Not valid in a common group.
+        {...(props.role === 'radiogroup' && { 'aria-invalid': context.invalid || undefined })}
         aria-describedby={cx(ariaDescribedBy, context.describedBy) || undefined}
         className={cx('azio-fieldset', className)}
-        data-invalid={invalid || undefined}
-        data-disabled={disabled || undefined}
+        data-invalid={context.invalid || undefined}
+        data-disabled={isDisabled || undefined}
       />
     </FieldContext>
   );

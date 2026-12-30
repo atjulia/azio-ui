@@ -43,6 +43,7 @@ crie uma nova que a substitua e marque a antiga como `Substituída por ADR-NNNN`
 | [0036](0036-tabela-paginacao-e-trilha.md)                   | Tabela, paginação e trilha de navegação                   | Aceita |
 | [0037](0037-combobox.md)                                    | Combobox                                                  | Aceita |
 | [0038](0038-validacao-do-datepicker.md)                     | Validação do DatePicker                                   | Aceita |
+| [0039](0039-validacao-dos-campos.md)                        | Validação dos campos                                      | Aceita |
 
 ## Modelo
 

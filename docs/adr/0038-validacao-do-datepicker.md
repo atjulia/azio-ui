@@ -1,6 +1,6 @@
 # 0038 — Validação do DatePicker
 
-- Status: Aceita
+- Status: Aceita, revista em parte pela [ADR 0039](0039-validacao-dos-campos.md)
 - Data: 2026-12-30
 
 ## Contexto

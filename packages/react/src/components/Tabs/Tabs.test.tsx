@@ -157,4 +157,30 @@ describe('Tabs', () => {
     await userEvent.keyboard('x{ArrowDown}');
     expect(tab('A')).toHaveFocus();
   });
+
+  it.each([
+    ['does not exist', 'nowhere'],
+    ['is disabled', 'two'],
+  ])('when the chosen tab %s, the keyboard still gets to the list', async (_, value) => {
+    render(<Example defaultValue={value} />);
+    expect(tab('One')).toHaveAttribute('aria-selected', 'false');
+    await userEvent.tab();
+    expect(tab('One')).toHaveFocus();
+    await userEvent.keyboard('{ArrowRight}');
+    expect(tab('Three')).toHaveFocus();
+    expect(tab('Three')).toHaveAttribute('aria-selected', 'true');
+    expect(tab('One')).toHaveAttribute('tabindex', '-1');
+  });
+
+  it('TabList forwards the ref', () => {
+    const ref = createRef<HTMLDivElement>();
+    render(
+      <Tabs defaultValue="one">
+        <TabList ref={ref} aria-label="Sections">
+          <Tab value="one">One</Tab>
+        </TabList>
+      </Tabs>,
+    );
+    expect(ref.current).toBe(screen.getByRole('tablist'));
+  });
 });

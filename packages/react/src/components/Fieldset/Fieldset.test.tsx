@@ -73,4 +73,22 @@ describe('Fieldset', () => {
       expect(await axeViolations(container)).toEqual([]);
     },
   );
+
+  it('a disabled group disables the groups and the fields in it, whatever they say', () => {
+    render(
+      <Fieldset disabled>
+        <Legend>Outer</Legend>
+        <Fieldset disabled={false}>
+          <Legend>Inner</Legend>
+          <Field disabled={false} data-testid="field">
+            <Checkbox />
+            <Label>Email</Label>
+          </Field>
+        </Fieldset>
+      </Fieldset>,
+    );
+    expect(screen.getByRole('group', { name: 'Inner' })).toHaveAttribute('data-disabled');
+    expect(screen.getByTestId('field')).toHaveAttribute('data-disabled');
+    expect(screen.getByRole('checkbox')).toBeDisabled();
+  });
 });

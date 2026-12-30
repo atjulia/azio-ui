@@ -167,15 +167,21 @@ export const ServerSearch: Story = {
   },
 };
 
-/** Obrigatório e com erro. Sem `clearLabel`, não há botão para desfazer a escolha. */
+/** Obrigatório: enviar sem escolher mostra o erro. Sem `clearLabel`, não há botão para desfazer a escolha. */
 export const Required: Story = {
   render: (args) => (
-    <Field required invalid>
-      <Label>Cidade</Label>
-      <Combobox {...args} />
-      <FieldDescription>Onde o evento acontece.</FieldDescription>
-      <FieldError>Escolha uma cidade.</FieldError>
-    </Field>
+    <form
+      onSubmit={(event) => event.preventDefault()}
+      style={{ display: 'grid', gap: 'var(--azio-space-4)', justifyItems: 'start' }}
+    >
+      <Field required style={{ inlineSize: '100%' }}>
+        <Label>Cidade</Label>
+        <Combobox {...args} name="cidade" />
+        <FieldDescription>Onde o evento acontece.</FieldDescription>
+        <FieldError when="missing">Escolha uma cidade.</FieldError>
+      </Field>
+      <Button type="submit">Criar evento</Button>
+    </form>
   ),
 };
 

@@ -23,7 +23,7 @@ const limits: Record<string, number> = {
   Kanban: 5150,
   DatePicker: 6750,
   Combobox: 5800,
-  '*': 28500,
+  '*': 31000,
   'styles.css': 18950,
 };
 

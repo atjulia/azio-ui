@@ -40,6 +40,22 @@ body {
 
 Os valores mudam com o tema claro ou escuro e com um tema seu, se ele definir fundo, texto ou fonte.
 
+## Formulários
+
+O navegador verifica o campo, e a mensagem é sua:
+
+```tsx
+<Field required>
+  <Label>E-mail</Label>
+  <Input name="email" type="email" />
+  <FieldError when="missing">Digite o seu e-mail.</FieldError>
+  <FieldError when="invalid">Digite um e-mail completo, como nome@exemplo.com.</FieldError>
+</Field>
+```
+
+O erro aparece ao enviar ou ao sair do campo e some quando é corrigido. Para o que só a sua aplicação sabe, use
+`invalid` no `Field` e um `FieldError` sem `when`.
+
 ## Temas
 
 Seguem a preferência do sistema. Para fixar um, use `data-theme="light"` ou `data-theme="dark"` em

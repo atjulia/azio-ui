@@ -1,6 +1,6 @@
 # 0008 — Controles de escolha e grupos (Checkbox, Radio, Fieldset)
 
-- Status: Aceita
+- Status: Aceita, revista em parte pela [ADR 0039](0039-validacao-dos-campos.md)
 - Data: 2026-12-22
 
 ## Contexto

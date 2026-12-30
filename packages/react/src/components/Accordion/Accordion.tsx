@@ -3,6 +3,7 @@
 import { createContext, useContext, useId } from 'react';
 import type { ComponentPropsWithRef } from 'react';
 import { cx } from '../../utils/cx.js';
+import { isFirstInvalid } from '../../utils/validity.js';
 import './Accordion.css';
 
 /** `name` shared by the items, which makes the browser keep only one open. */
@@ -47,9 +48,24 @@ export interface AccordionItemProps extends Omit<ComponentPropsWithRef<'details'
 }
 
 /** A section. Also works alone, outside an `Accordion`. */
-export function AccordionItem({ className, ...props }: AccordionItemProps) {
+export function AccordionItem({ className, onInvalidCapture, ...props }: AccordionItemProps) {
   const name = useContext(AccordionContext);
-  return <details {...props} name={name} className={cx('azio-accordion-item', className)} />;
+  return (
+    <details
+      {...props}
+      name={name}
+      // On submit, the browser says nothing about a field that is hidden, and does not send the form.
+      onInvalidCapture={(event) => {
+        onInvalidCapture?.(event);
+        const field = event.target as HTMLElement;
+        if (event.currentTarget.open || !isFirstInvalid(field)) return;
+        event.currentTarget.open = true;
+        // It can only have the focus once the opening has started, which is in the second frame.
+        requestAnimationFrame(() => requestAnimationFrame(() => field.focus()));
+      }}
+      className={cx('azio-accordion-item', className)}
+    />
+  );
 }
 
 export type AccordionTitleProps = ComponentPropsWithRef<'summary'>;

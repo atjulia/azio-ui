@@ -4,6 +4,7 @@ import { useEffect, useId, useImperativeHandle, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { cx } from '../../utils/cx.js';
 import { dayFormat, isDay, parseDay, separateDay, withoutLetters } from '../../utils/day.js';
+import { afterClick, replaceBalloon } from '../../utils/validity.js';
 import { Calendar } from '../Calendar/index.js';
 import type { CalendarProps } from '../Calendar/index.js';
 import { useFieldControl } from '../Field/useFieldControl.js';
@@ -73,7 +74,7 @@ export interface DatePickerProps
  * It only takes digits, and puts the separators in. On leaving the field with something that is not a
  * date, or with one that cannot be chosen, it shows the message, and the browser does not send the form.
  * In a form with `noValidate`, check with `form.checkValidity()`. An empty field is only refused when
- * `required`.
+ * `required`: say it with `<FieldError when="missing">`.
  *
  * In a form, `name` sends the date as `YYYY-MM-DD`, or the text as it was typed if it is not a date:
  * check it on the server too.
@@ -152,7 +153,7 @@ export function DatePicker({
     const day = read(text);
     if (day === '') return undefined;
     if (day === null) return invalidMessage;
-    const isOutside = (min && day < min) || (max && day > max);
+    const isOutside = (isDay(min) && day < min) || (isDay(max) && day > max);
     return isOutside || isDateDisabled?.(day) ? unavailableMessage : undefined;
   };
   const message = messageFor(text);
@@ -205,12 +206,15 @@ export function DatePicker({
             onBlur={(event) => {
               onBlur?.(event);
               if (isDay(value)) setText(write(value));
-              setIsChecked(message !== undefined);
+              afterClick(() => setIsChecked(message !== undefined));
             }}
             // The browser refused to send the form.
             onInvalid={(event) => {
               onInvalid?.(event);
-              setIsChecked(message !== undefined);
+              // Empty and required: the message is up to the `Field`.
+              if (message === undefined) return;
+              setIsChecked(true);
+              replaceBalloon(event);
             }}
           />
           <PopoverTrigger

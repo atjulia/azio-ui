@@ -1,0 +1,453 @@
+import { act, render, screen } from '@testing-library/react';
+import type { FormEvent, ReactElement, ReactNode } from 'react';
+import { useState } from 'react';
+import { describe, expect, it, vi } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import { animationsSettled } from '../test/motion.js';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTitle,
+  Checkbox,
+  Combobox,
+  DatePicker,
+  Field,
+  FieldError,
+  Fieldset,
+  Input,
+  Label,
+  Legend,
+  Radio,
+  RadioGroup,
+  Select,
+  Switch,
+  Tab,
+  TabList,
+  TabPanel,
+  Tabs,
+  Textarea,
+} from './index.js';
+
+/** What every control has to do in a form, whatever it is made of. */
+interface Control {
+  /** Without its `Field`, to be put in other places. */
+  control: (filled?: boolean) => ReactElement;
+  fill: (element: HTMLElement) => Promise<void>;
+  sent: string;
+  /** What an empty one sends. */
+  empty?: string;
+}
+
+const search = {
+  name: 'x',
+  options: [
+    { value: 'a', label: 'Alpha' },
+    { value: 'b', label: 'Beta' },
+  ],
+  emptyMessage: 'Nothing found.',
+  resultsMessage: String,
+  clearLabel: 'Clear',
+};
+const type = (text: string) => (element: HTMLElement) => userEvent.type(element, text);
+const click = (element: HTMLElement) => userEvent.click(element);
+
+const controls: Record<string, Control> = {
+  Input: {
+    control: (filled) => <Input name="x" defaultValue={filled ? 'a' : ''} />,
+    fill: type('a'),
+    sent: 'a',
+    empty: '',
+  },
+  Textarea: {
+    control: (filled) => <Textarea name="x" defaultValue={filled ? 'a' : ''} />,
+    fill: type('a'),
+    sent: 'a',
+    empty: '',
+  },
+  Select: {
+    control: (filled) => (
+      <Select name="x" placeholder="Choose one" defaultValue={filled ? 'a' : ''}>
+        <option value="a">Alpha</option>
+      </Select>
+    ),
+    fill: (element) => userEvent.selectOptions(element, 'a'),
+    sent: 'a',
+    empty: '',
+  },
+  Combobox: {
+    control: (filled) => <Combobox {...search} defaultValue={filled ? 'a' : ''} />,
+    // With the mouse, the field changes without an event of its own.
+    fill: async (element) => {
+      await userEvent.click(element);
+      await userEvent.click(screen.getByRole('option', { name: 'Alpha' }));
+    },
+    sent: 'a',
+    empty: '',
+  },
+  'Combobox multiple': {
+    control: (filled) => (
+      <Combobox
+        {...search}
+        multiple
+        removeLabel={(label) => `Remove ${label}`}
+        chosenMessage={String}
+        defaultValue={filled ? ['a'] : []}
+      />
+    ),
+    fill: async (element) => {
+      await userEvent.click(element);
+      await userEvent.click(screen.getByRole('option', { name: 'Alpha' }));
+      await userEvent.keyboard('{Escape}');
+    },
+    sent: 'a',
+  },
+  DatePicker: {
+    control: (filled) => (
+      <DatePicker
+        name="x"
+        locale="en-US"
+        openLabel="Choose a date"
+        previousLabel="Previous month"
+        nextLabel="Next month"
+        invalidMessage="Enter a valid date."
+        defaultValue={filled ? '2026-12-29' : ''}
+      />
+    ),
+    fill: type('12292026'),
+    sent: '2026-12-29',
+    empty: '',
+  },
+  Checkbox: {
+    control: (filled) => <Checkbox name="x" defaultChecked={filled} />,
+    fill: click,
+    sent: 'on',
+  },
+  Switch: {
+    control: (filled) => <Switch name="x" defaultChecked={filled} />,
+    fill: click,
+    sent: 'on',
+  },
+  RadioGroup: {
+    control: (filled) => (
+      <RadioGroup name="x" required defaultValue={filled ? 'a' : undefined!}>
+        <Legend>Name</Legend>
+        {['a', 'b'].map((value) => (
+          <Field key={value} orientation="horizontal">
+            <Radio value={value} />
+            <Label>{value}</Label>
+          </Field>
+        ))}
+        <FieldError when="missing">This is missing.</FieldError>
+      </RadioGroup>
+    ),
+    fill: click,
+    sent: 'a',
+  },
+};
+
+const isGroup = (name: string) => name === 'RadioGroup';
+const form = () => screen.getByRole<HTMLFormElement>('form');
+const sent = () => new FormData(form()).getAll('x');
+const main = () =>
+  form().querySelector<HTMLInputElement>('input:not([type="hidden"]), select, textarea')!;
+/** Who has the state and the description: in a group, not each option. */
+const owner = () => main().closest<HTMLElement>('[role="radiogroup"]') ?? main();
+const send = () => userEvent.click(screen.getByRole('button', { name: 'Send' }));
+/**
+ * The balloon of Firefox only goes away when the field loses the focus, and not when it is removed. Left
+ * open, it takes the clicks of the next tests.
+ */
+const closeBalloon = () => act(() => main().blur());
+
+function Form({ children, onSubmit }: { children: ReactNode; onSubmit?: () => void }) {
+  return (
+    <form
+      aria-label="Form"
+      onSubmit={(event: FormEvent) => {
+        event.preventDefault();
+        onSubmit?.();
+      }}
+    >
+      {children}
+      <button>Send</button>
+    </form>
+  );
+}
+
+const required = (name: string, control: ReactElement) =>
+  isGroup(name) ? (
+    control
+  ) : (
+    <Field required>
+      <Label>Name</Label>
+      {control}
+      <FieldError when="missing">This is missing.</FieldError>
+    </Field>
+  );
+
+describe.each(Object.entries(controls))('%s in a form', (name, { control, fill, ...expected }) => {
+  it('when required, says what is missing, and stops saying it when it is there', async () => {
+    const onSubmit = vi.fn();
+    render(<Form onSubmit={onSubmit}>{required(name, control())}</Form>);
+    // Only passing through is not a mistake.
+    act(() => main().focus());
+    act(() => main().blur());
+    expect(owner()).not.toHaveAttribute('aria-invalid', 'true');
+
+    await send();
+    expect(onSubmit).not.toHaveBeenCalled();
+    expect(main()).toHaveFocus();
+    expect(owner()).toHaveAttribute('aria-invalid', 'true');
+    expect(owner()).toHaveAccessibleDescription('This is missing.');
+    await animationsSettled();
+    expect(screen.getByText('This is missing.')).toBeVisible();
+
+    await fill(main());
+    expect(owner()).not.toHaveAttribute('aria-invalid', 'true');
+    expect(screen.queryByText('This is missing.')).not.toBeInTheDocument();
+    expect(sent()).toEqual([expected.sent]);
+    await send();
+    expect(onSubmit).toHaveBeenCalledOnce();
+  });
+
+  it('goes back to the start when the form is reset, without the error', async () => {
+    render(<Form>{required(name, control())}</Form>);
+    await send();
+    act(() => form().reset());
+    expect(screen.queryByText('This is missing.')).not.toBeInTheDocument();
+    await fill(main());
+    act(() => form().reset());
+    expect(sent()).toEqual(expected.empty === undefined ? [] : [expected.empty]);
+  });
+
+  it.each<[string, (control: ReactElement) => ReactElement]>([
+    ['its Field', (control) => <Field disabled>{control}</Field>],
+    [
+      'a Fieldset',
+      (control) => (
+        <Fieldset disabled>
+          <Field>{control}</Field>
+        </Fieldset>
+      ),
+    ],
+    ['a Fieldset, without a Field', (control) => <Fieldset disabled>{control}</Fieldset>],
+    [
+      'a Fieldset around another',
+      (control) => (
+        <Fieldset disabled>
+          <Fieldset>
+            <Field disabled={false}>{control}</Field>
+          </Fieldset>
+        </Fieldset>
+      ),
+    ],
+    ['the browser', (control) => <fieldset disabled>{control}</fieldset>],
+  ])('does nothing and sends nothing when disabled by %s', async (by, wrap) => {
+    // A group has its own `disabled`, and does not follow a `Field` around it.
+    if (isGroup(name) && by === 'its Field') return;
+    const onSubmit = vi.fn();
+    render(<Form onSubmit={onSubmit}>{wrap(control(true))}</Form>);
+    expect(main()).toBeDisabled();
+    for (const element of form().querySelectorAll('fieldset *, .azio-field *'))
+      if (element instanceof HTMLElement) act(() => element.click());
+    expect(form().querySelector(':popover-open')).toBeNull();
+    expect(form().querySelector('.azio-combobox__remove:enabled')).toBeNull();
+    expect(sent()).toEqual([]);
+    await send();
+    expect(onSubmit).toHaveBeenCalledOnce();
+  });
+});
+
+describe('what the browser checks', () => {
+  const email = (
+    <Field required>
+      <Label>Email</Label>
+      <Input type="email" name="email" />
+      <FieldError when="missing">Enter your email.</FieldError>
+      <FieldError when="invalid">Enter an email such as ana@example.com.</FieldError>
+    </Field>
+  );
+
+  it('shows one message at a time, and a wrong value only on leaving the field', async () => {
+    render(<Form>{email}</Form>);
+    await userEvent.type(main(), 'ana');
+    expect(main()).not.toHaveAttribute('aria-invalid', 'true');
+    await userEvent.tab();
+    expect(main()).toHaveAccessibleDescription('Enter an email such as ana@example.com.');
+    // Still wrong: the message stays while it is corrected.
+    await userEvent.type(main(), '@');
+    expect(main()).toHaveAttribute('aria-invalid', 'true');
+    await userEvent.type(main(), 'example.com');
+    expect(main()).not.toHaveAttribute('aria-invalid', 'true');
+
+    await userEvent.clear(main());
+    await send();
+    expect(main()).toHaveAccessibleDescription('Enter your email.');
+    // The first letter is something, but not yet a wrong email.
+    await userEvent.type(main(), 'a');
+    expect(main()).not.toHaveAttribute('aria-invalid', 'true');
+  });
+
+  it.each([
+    ['a number above the maximum', <Input key="" type="number" max={10} />, '11', '{Backspace}'],
+    ['a number that is not whole', <Input key="" type="number" />, '1.5', '{Backspace}{Backspace}'],
+    ['a short text', <Input key="" minLength={3} />, 'ab', 'c'],
+    ['a short text in a Textarea', <Textarea key="" minLength={3} />, 'ab', 'c'],
+    ['a format', <Input key="" pattern="[0-9]{5}" />, '1234', '5'],
+  ])('refuses %s', async (_, control, wrong, correction) => {
+    render(
+      <Form>
+        <Field>
+          <Label>Name</Label>
+          {control}
+          <FieldError when="invalid">Not this.</FieldError>
+        </Field>
+      </Form>,
+    );
+    await userEvent.type(main(), wrong);
+    await userEvent.tab();
+    expect(main()).toHaveAccessibleDescription('Not this.');
+    await userEvent.type(main(), correction);
+    expect(main()).not.toHaveAccessibleDescription();
+  });
+
+  it('with several errors, all of them show, and the focus goes to the first', async () => {
+    render(
+      <Form>
+        {email}
+        {required('DatePicker', controls['DatePicker']!.control())}
+        {controls['RadioGroup']!.control()}
+      </Form>,
+    );
+    await userEvent.type(screen.getAllByRole('textbox')[1]!, '99');
+    await send();
+    expect(main()).toHaveFocus();
+    await animationsSettled();
+    for (const text of ['Enter your email.', 'Enter a valid date.', 'This is missing.'])
+      expect(screen.getByText(text)).toBeVisible();
+  });
+
+  it('without a message for it, leaves it to the browser', async () => {
+    const onInvalid = vi.fn((event: FormEvent) => event.isDefaultPrevented());
+    render(
+      <Form>
+        <Field required>
+          <Label>Name</Label>
+          <Input onInvalid={onInvalid} />
+          <FieldError when="invalid">Not this.</FieldError>
+        </Field>
+      </Form>,
+    );
+    await send();
+    expect(onInvalid).toHaveReturnedWith(false);
+    expect(main()).toHaveFocus();
+    expect(main()).not.toHaveAttribute('aria-invalid', 'true');
+    closeBalloon();
+  });
+});
+
+describe('a message that shows on leaving the field', () => {
+  it.each([
+    [
+      'Field',
+      <Field key="">
+        <Label>Name</Label>
+        <Input type="email" />
+        <FieldError when="invalid">Not this.</FieldError>
+      </Field>,
+      'ana',
+    ],
+    ['DatePicker', controls['DatePicker']!.control(), '99'],
+  ])('in a %s, does not push away the button that is being pressed', async (_, control, wrong) => {
+    const onClick = vi.fn();
+    render(
+      <>
+        {control}
+        <button onClick={onClick}>Back</button>
+      </>,
+    );
+    const input = document.querySelector<HTMLInputElement>('input:not([type="hidden"])')!;
+    await userEvent.type(input, wrong);
+    await userEvent.click(screen.getByRole('button', { name: 'Back' }));
+    expect(onClick).toHaveBeenCalledOnce();
+    await expect.poll(() => input).toHaveAttribute('aria-invalid', 'true');
+  });
+
+  it('in a controlled field, nothing that is typed is lost', async () => {
+    function Controlled() {
+      const [value, setValue] = useState('');
+      return (
+        <Form>
+          <Field required>
+            <Label>Name</Label>
+            <Input value={value} onChange={(event) => setValue(event.target.value)} />
+            <FieldError when="missing">This is missing.</FieldError>
+          </Field>
+        </Form>
+      );
+    }
+    render(<Controlled />);
+    await send();
+    expect(main()).toHaveAttribute('aria-invalid', 'true');
+    await userEvent.type(main(), 'Ana');
+    expect(main()).toHaveValue('Ana');
+    expect(main()).not.toHaveAttribute('aria-invalid', 'true');
+  });
+});
+
+describe('a field with an error that is not on screen', () => {
+  const field = required('Input', controls['Input']!.control());
+
+  it.each([
+    ['with', field],
+    [
+      'without',
+      <Field key="" required>
+        <Label>Name</Label>
+        <Input name="x" />
+      </Field>,
+    ],
+  ])('in another tab, %s a message: the tab opens', async (_, field) => {
+    render(
+      <Form>
+        <Tabs defaultValue="a">
+          <TabList aria-label="Steps">
+            <Tab value="a">A</Tab>
+            <Tab value="b">B</Tab>
+            <Tab value="c">C</Tab>
+          </TabList>
+          <TabPanel value="a">Text</TabPanel>
+          <TabPanel value="b">{field}</TabPanel>
+          <TabPanel value="c">
+            <Input required aria-label="Later" />
+          </TabPanel>
+        </Tabs>
+      </Form>,
+    );
+    await send();
+    await expect
+      .poll(() => screen.getByRole('tab', { name: 'B' }))
+      .toHaveAttribute('aria-selected', 'true');
+    expect(screen.getAllByRole('tabpanel')).toHaveLength(1);
+    expect(main()).toHaveFocus();
+    closeBalloon();
+  });
+
+  it('in a closed section: it opens', async () => {
+    render(
+      <Form>
+        <Accordion>
+          <AccordionItem>
+            <AccordionTitle>Address</AccordionTitle>
+            <AccordionContent>{field}</AccordionContent>
+          </AccordionItem>
+        </Accordion>
+      </Form>,
+    );
+    await send();
+    await animationsSettled();
+    expect(main()).toBeVisible();
+    expect(main()).toHaveFocus();
+  });
+});

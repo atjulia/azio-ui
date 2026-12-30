@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
+import { Button } from '../Button/Button.js';
 import { Field, FieldDescription, FieldError } from '../Field/Field.js';
 import { Fieldset, Legend } from '../Fieldset/Fieldset.js';
 import { Label } from '../Label/Label.js';
@@ -32,6 +33,23 @@ export const Invalid: Story = {
       <Label>Aceito os termos de uso</Label>
       <FieldError>Aceite os termos para continuar.</FieldError>
     </Field>
+  ),
+};
+
+/** Obrigatório: enviar sem marcar mostra o erro, que some ao marcar. */
+export const Required: Story = {
+  render: (args) => (
+    <form
+      onSubmit={(event) => event.preventDefault()}
+      style={{ display: 'grid', gap: 'var(--azio-space-4)', justifyItems: 'start' }}
+    >
+      <Field orientation="horizontal" required>
+        <Checkbox {...args} name="termos" />
+        <Label>Aceito os termos de uso</Label>
+        <FieldError when="missing">Aceite os termos para continuar.</FieldError>
+      </Field>
+      <Button type="submit">Continuar</Button>
+    </form>
   ),
 };
 

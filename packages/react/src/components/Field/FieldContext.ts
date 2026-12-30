@@ -1,6 +1,7 @@
 'use client';
 
 import { createContext, useContext } from 'react';
+import type { Failure } from '../../utils/validity.js';
 
 export interface FieldContextValue {
   /**
@@ -13,12 +14,18 @@ export interface FieldContextValue {
   descriptionId: string;
   errorId: string;
   invalid: boolean;
+  /** What the browser refused, when there is a `FieldError` for it. */
+  failure: Failure | null;
   required: boolean;
   disabled: boolean;
   /** Ids the control should reference in `aria-describedby`, only of the elements present. */
   describedBy: string | undefined;
   setHasDescription: (present: boolean) => void;
   setHasError: (present: boolean) => void;
+  /** Says that there is a message for a failure. Returns how to undo it. */
+  addMessage: (failure: Failure) => () => void;
+  /** For the controls whose value changes without an event of the browser. */
+  recheck: () => void;
 }
 
 export const FieldContext = createContext<FieldContextValue | null>(null);

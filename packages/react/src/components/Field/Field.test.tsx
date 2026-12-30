@@ -1,7 +1,7 @@
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { axeViolations } from '../../../test/axe.js';
 import { Input } from '../Input/Input.js';
 import { Label } from '../Label/Label.js';
@@ -163,5 +163,115 @@ describe('Field', () => {
     expect(screen.getByRole('textbox')).toHaveAccessibleDescription(
       'As on your ID. Enter the name.',
     );
+  });
+});
+
+describe('FieldError with when', () => {
+  function Email({ children, ...props }: FieldProps) {
+    return (
+      <form>
+        <Field required {...props}>
+          <Label>Email</Label>
+          <Input type="email" />
+          <FieldError when="missing">Enter your email.</FieldError>
+          <FieldError when="invalid">Enter an email such as ana@example.com.</FieldError>
+          {children}
+        </Field>
+      </form>
+    );
+  }
+  const input = () => screen.getByRole<HTMLInputElement>('textbox');
+  /** What the browser does on submit. */
+  const check = () => act(() => input().form!.checkValidity());
+
+  it('shows only what is wrong, instead of the balloon of the browser', async () => {
+    const onInvalid = vi.fn((event: { defaultPrevented: boolean }) => event.defaultPrevented);
+    const { container } = render(<Email onInvalid={onInvalid} />);
+    expect(input()).not.toHaveAttribute('aria-invalid');
+    check();
+    expect(onInvalid).toHaveReturnedWith(true);
+    expect(input()).toHaveFocus();
+    expect(input()).toHaveAttribute('aria-invalid', 'true');
+    expect(input()).toHaveAccessibleDescription('Enter your email.');
+    expect(container.querySelector('.azio-field')).toHaveAttribute('data-invalid');
+    expect(await axeViolations(container)).toEqual([]);
+
+    await userEvent.type(input(), 'ana');
+    expect(input()).not.toHaveAttribute('aria-invalid');
+    await userEvent.tab();
+    expect(input()).toHaveAccessibleDescription('Enter an email such as ana@example.com.');
+    await userEvent.type(input(), '@example.com');
+    expect(input()).not.toHaveAccessibleDescription();
+  });
+
+  it('goes together with an error of the application, one message at a time', async () => {
+    const taken = <FieldError>Already in use.</FieldError>;
+    const { rerender } = render(<Email invalid>{taken}</Email>);
+    expect(input()).toHaveAccessibleDescription('Already in use.');
+    check();
+    expect(input()).toHaveAccessibleDescription('Enter your email.');
+    await userEvent.type(input(), 'ana');
+    expect(input()).toHaveAccessibleDescription('Already in use.');
+    rerender(<Email>{taken}</Email>);
+    expect(input()).not.toHaveAttribute('aria-invalid');
+  });
+
+  it('is gone when the application fills the field, the form is reset or the message leaves', () => {
+    function Controlled({ value }: { value: string }) {
+      return (
+        <form>
+          <Field required>
+            <Label>Name</Label>
+            <Input value={value} onChange={() => {}} />
+            {value !== 'none' && <FieldError when="missing">Enter the name.</FieldError>}
+          </Field>
+        </form>
+      );
+    }
+    const { rerender } = render(<Controlled value="" />);
+    check();
+    expect(input()).toHaveAttribute('aria-invalid', 'true');
+    rerender(<Controlled value="Ana" />);
+    expect(input()).not.toHaveAttribute('aria-invalid');
+
+    rerender(<Controlled value="" />);
+    check();
+    act(() => input().form!.reset());
+    expect(input()).not.toHaveAttribute('aria-invalid');
+
+    check();
+    rerender(<Controlled value="none" />);
+    expect(input()).not.toHaveAttribute('aria-invalid');
+    expect(input()).not.toHaveAttribute('aria-describedby');
+  });
+
+  it('a disabled field is not checked', () => {
+    const { rerender } = render(<Email />);
+    check();
+    expect(input()).toHaveAttribute('aria-invalid', 'true');
+    rerender(<Email disabled />);
+    expect(input()).not.toHaveAttribute('aria-invalid');
+    expect(input().form!.checkValidity()).toBe(true);
+  });
+
+  it('keeps calling the handlers of the application', async () => {
+    const handlers = { onInvalidCapture: vi.fn(), onBlur: vi.fn(), onChange: vi.fn() };
+    render(<Email {...handlers} />);
+    check();
+    await userEvent.type(input(), 'A');
+    await userEvent.tab();
+    for (const handler of Object.values(handlers)) expect(handler).toHaveBeenCalledOnce();
+  });
+
+  it('without it, the browser is in charge, as in any form', () => {
+    const onInvalid = vi.fn((event: { defaultPrevented: boolean }) => event.defaultPrevented);
+    render(
+      <form>
+        <EmailField required onInvalid={onInvalid} />
+      </form>,
+    );
+    check();
+    expect(onInvalid).toHaveReturnedWith(false);
+    expect(input()).not.toHaveAttribute('aria-invalid');
   });
 });

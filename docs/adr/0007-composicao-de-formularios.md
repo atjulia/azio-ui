@@ -1,6 +1,6 @@
 # 0007 — Composição de campos de formulário (Field, Label, Input)
 
-- Status: Aceita
+- Status: Aceita, revista em parte pela [ADR 0039](0039-validacao-dos-campos.md)
 - Data: 2026-12-22
 
 ## Contexto

@@ -37,7 +37,10 @@ export interface RadioGroupProps extends Omit<FieldsetProps, 'name' | 'role' | '
    * - `segmented`: 2 to 4 short options side by side, such as a view switch.
    */
   variant?: RadioGroupVariant;
-  /** Requires choosing an option. The `Legend` shows the indicator. */
+  /**
+   * Requires choosing an option. The `Legend` shows the indicator, and a `FieldError when="missing"`,
+   * the message.
+   */
   required?: boolean;
 }
 
@@ -92,7 +95,6 @@ export function RadioGroup({
         required={required}
         invalid={invalid}
         aria-required={required || undefined}
-        aria-invalid={invalid || undefined}
       />
     </RadioGroupContext>
   );

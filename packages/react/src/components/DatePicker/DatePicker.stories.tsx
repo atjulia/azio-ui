@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 import { Button } from '../Button/Button.js';
-import { Field } from '../Field/Field.js';
+import { Field, FieldError } from '../Field/Field.js';
 import { Input } from '../Input/Input.js';
 import { Label } from '../Label/Label.js';
 import { DatePicker } from './DatePicker.js';
@@ -73,8 +73,8 @@ export const UnavailableDays: Story = {
 };
 
 /**
- * Em um formulário, o navegador não envia uma data inválida nem um campo obrigatório vazio. Com
- * `noValidate`, use `form.checkValidity()` antes de enviar.
+ * Em um formulário, o navegador não envia uma data inválida nem um campo obrigatório vazio. A mensagem do
+ * vazio é um `FieldError` com `when="missing"`. Com `noValidate`, use `form.checkValidity()` antes de enviar.
  */
 export const InForm: Story = {
   args: { min: '2026-12-08', unavailableMessage: 'A entrega é possível a partir de 08/12/2026.' },
@@ -86,6 +86,7 @@ export const InForm: Story = {
       <Field required style={{ inlineSize: '100%' }}>
         <Label>Data de entrega</Label>
         <DatePicker {...args} name="delivery" />
+        <FieldError when="missing">Digite ou escolha a data de entrega.</FieldError>
       </Field>
       <Button type="submit">Agendar entrega</Button>
     </form>

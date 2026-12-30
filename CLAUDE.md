@@ -30,6 +30,8 @@ arquitetura; decisão nova ou mudança de decisão vira ADR nova.
   computador é 48rem.
 - Dados, estados, `CommandPalette` e `Carousel` seguem a ADR 0031. Link ou botão que cobre um contêiner:
   `utils/Cover.tsx`. Progresso sempre com o valor em texto.
+- Validação (ADR 0039): o navegador verifica, e `FieldError when="missing" | "invalid"` mostra o texto da aplicação. Todo
+  controle novo entra em `src/forms.browser.test.tsx`, que cobra o mesmo comportamento de todos.
 - Datas (ADRs 0035 e 0038): texto `AAAA-MM-DD`, nunca `Date`, com `utils/day.ts`. O `DatePicker` valida e mostra o
   próprio erro, só ao sair do campo ou enviar. Seta de anterior e próximo:
   `utils/Arrow.tsx`, que acompanha a direção do texto.
