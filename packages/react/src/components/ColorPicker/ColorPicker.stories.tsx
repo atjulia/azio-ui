@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Bot } from 'lucide-react';
+import { Folder } from 'lucide-react';
 import { useState } from 'react';
 import { fn } from 'storybook/test';
 import { Button } from '../Button/Button.js';
@@ -73,7 +73,7 @@ export const Default: Story = {
  * texto: use-a em ícones, marcas e bordas, com o nome ao lado.
  */
 export const InSettings: Story = {
-  args: { size: 'sm', 'aria-label': 'Cor do agente' },
+  args: { size: 'sm', 'aria-label': 'Cor do projeto' },
   parameters: { width: '30rem' },
   render: function InSettings({ onValueChange, ...args }) {
     const [value, setValue] = useState<string | null>('#a651f0');
@@ -92,12 +92,12 @@ export const InSettings: Story = {
           <IconTile
             style={{ color, backgroundColor: `color-mix(in oklab, ${color} 16%, transparent)` }}
           >
-            <Bot />
+            <Folder />
           </IconTile>
           <div style={{ flex: '1 1 10rem' }}>
-            <div>Agente de pesquisa</div>
+            <div>Site novo</div>
             <div style={{ color: 'var(--azio-color-text-subtle)' }}>
-              A cor dele nas tarefas e no quadro
+              A cor do projeto nas listas e no quadro
             </div>
           </div>
           <ColorPicker
@@ -113,8 +113,8 @@ export const InSettings: Story = {
         </div>
         <Separator style={{ marginBlock: 'var(--azio-space-4)' }} />
         <div style={{ display: 'flex', gap: 'var(--azio-space-2)', alignItems: 'center' }}>
-          <Bot aria-hidden="true" size={16} color={color} />
-          Agente de pesquisa terminou a análise
+          <Folder aria-hidden="true" size={16} color={color} />
+          Site novo tem 3 tarefas para hoje
         </div>
       </Card>
     );
