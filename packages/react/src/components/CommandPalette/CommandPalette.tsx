@@ -3,7 +3,7 @@
 import { memo, useEffect, useId, useRef, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import { cx } from '../../utils/cx.js';
-import { normalizeText } from '../../utils/normalizeText.js';
+import { hasWords, searchWords } from '../../utils/normalizeText.js';
 import { Dialog } from '../Dialog/index.js';
 import type { DialogProps } from '../Dialog/index.js';
 import { Kbd } from '../Kbd/index.js';
@@ -57,10 +57,8 @@ export interface CommandPaletteProps extends Omit<
 }
 
 /** Every word typed has to be somewhere in the item. */
-function matches(item: CommandItem, words: string[]) {
-  const text = normalizeText([item.label, item.description, ...(item.keywords ?? [])].join(' '));
-  return words.every((word) => text.includes(word));
-}
+const matches = (item: CommandItem, words: string[]) =>
+  hasWords([item.label, item.description, ...(item.keywords ?? [])], words);
 
 type SearchProps = Pick<
   CommandPaletteProps,
@@ -99,7 +97,7 @@ const Search = memo(
     if (!open) return null;
 
     const isFiltering = onQueryChange === undefined && query.trim() !== '';
-    const words = normalizeText(query).split(/\s+/);
+    const words = searchWords(query);
     const visible = groups
       .map((group) => ({
         ...group,

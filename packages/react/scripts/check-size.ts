@@ -22,8 +22,9 @@ const limits: Record<string, number> = {
   Toaster: 3100,
   Kanban: 5150,
   DatePicker: 6750,
-  '*': 24400,
-  'styles.css': 17350,
+  Combobox: 5800,
+  '*': 28500,
+  'styles.css': 18950,
 };
 
 async function bundle(name: string) {

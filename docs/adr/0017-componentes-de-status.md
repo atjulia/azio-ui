@@ -30,4 +30,4 @@ usados demais ou não funcionar.
 
 - Mensagens temporárias (Toast) não são cobertas: exigem uma região de anúncio própria e regras de
   tempo.
-- O estado de carregamento do Button fica para depois: precisa manter o foco e bloquear o reenvio.
+- O estado de carregamento do Button ficou para a ADR 0018.

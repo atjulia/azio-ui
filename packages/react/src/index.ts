@@ -85,6 +85,15 @@ export type { CheckCircleProps } from './components/CheckCircle/index.js';
 export { Checkbox } from './components/Checkbox/index.js';
 export type { CheckboxProps } from './components/Checkbox/index.js';
 
+export { Combobox } from './components/Combobox/index.js';
+export type {
+  ComboboxGroup,
+  ComboboxMultipleProps,
+  ComboboxOption,
+  ComboboxProps,
+  ComboboxSingleProps,
+} from './components/Combobox/index.js';
+
 export { CommandPalette } from './components/CommandPalette/index.js';
 export type {
   CommandGroup,

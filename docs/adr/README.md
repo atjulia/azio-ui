@@ -41,6 +41,7 @@ crie uma nova que a substitua e marque a antiga como `Substituída por ADR-NNNN`
 | [0034](0034-separador-abas-em-pilula-e-imagem-no-cartao.md) | Separador, abas em pílula e imagem no cartão              | Aceita |
 | [0035](0035-calendar-e-datepicker.md)                       | Calendar e DatePicker                                     | Aceita |
 | [0036](0036-tabela-paginacao-e-trilha.md)                   | Tabela, paginação e trilha de navegação                   | Aceita |
+| [0037](0037-combobox.md)                                    | Combobox                                                  | Aceita |
 | [0038](0038-validacao-do-datepicker.md)                     | Validação do DatePicker                                   | Aceita |
 
 ## Modelo

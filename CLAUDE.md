@@ -35,6 +35,8 @@ arquitetura; decisão nova ou mudança de decisão vira ADR nova.
   `utils/Arrow.tsx`, que acompanha a direção do texto.
 - `Table`, `Pagination` e `Breadcrumb` seguem a ADR 0036: tabela nativa, sem `role="grid"`; ordenar, filtrar e
   paginar os dados é da aplicação.
+- `Combobox` segue a ADR 0037: o foco fica no campo e a lista é um `popover` manual. `multiple` muda o tipo do
+  valor. Busca em texto: `searchWords` e `hasWords` (`utils/normalizeText.ts`).
 - Camadas flutuantes seguem a ADR 0013: `popover` nativo, classe `azio-floating` com `data-side` e
   `data-align`, e `trackPosition()` enquanto abertas. Sem portal, `z-index` nem biblioteca de posição.
   Só fazem sentido no navegador: teste-as em `*.browser.test.tsx`.

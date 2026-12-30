@@ -1,0 +1,341 @@
+@layer azio.components {
+  /* Everything in one cell, like `InputGroup`: the field keeps its own border, states and click area. */
+  .azio-combobox {
+    display: grid;
+    align-items: center;
+    min-inline-size: 0;
+  }
+
+  .azio-combobox
+    > :is(.azio-input, .azio-combobox__box, .azio-icon-button, .azio-combobox__toggle) {
+    grid-area: 1 / 1;
+  }
+
+  .azio-combobox > .azio-input {
+    padding-inline-end: var(--azio-space-10);
+    text-overflow: ellipsis;
+  }
+
+  .azio-combobox > .azio-icon-button {
+    justify-self: end;
+    margin-inline-end: var(--azio-space-1);
+  }
+
+  .azio-combobox:has(> [data-size='sm']:not(button)) > .azio-icon-button {
+    --_height: var(--azio-space-6);
+  }
+
+  /* With `multiple`: the box has the look of the `Input`, and grows with the chosen ones. */
+  .azio-combobox > .azio-combobox__box[data-size] {
+    --_chip: var(--azio-space-6);
+    /* The same space around the chips on every side, and the height of the `Input` with one row. */
+    --_inset: calc((var(--_height) - var(--_chip)) / 2 - 1px);
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--azio-space-1);
+    align-items: center;
+    block-size: auto;
+    min-block-size: var(--_height);
+    padding-block: var(--_inset);
+    padding-inline-end: var(--azio-space-10);
+    cursor: text;
+  }
+
+  .azio-combobox > .azio-combobox__box[data-size='lg'] {
+    --_chip: var(--azio-space-8);
+  }
+
+  .azio-combobox > .azio-combobox__box:has(> .azio-combobox__chosen) {
+    padding-inline-start: var(--_inset);
+  }
+
+  .azio-combobox__box:has(> [aria-invalid='true']) {
+    --_border: var(--azio-color-border-danger);
+  }
+
+  .azio-combobox__box:has(> :focus-visible) {
+    outline: 2px solid var(--azio-color-border-focus);
+    outline-offset: 2px;
+  }
+
+  .azio-combobox > .azio-combobox__box:has(> :disabled) {
+    --_border: var(--azio-color-border);
+    background-color: var(--azio-color-bg-disabled);
+    color: var(--azio-color-text-disabled);
+    cursor: not-allowed;
+  }
+
+  .azio-combobox__input {
+    flex: 1 1 var(--azio-space-12);
+    box-sizing: border-box;
+    min-inline-size: var(--azio-space-12);
+    max-inline-size: 100%;
+    block-size: var(--_chip);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-overflow: ellipsis;
+    cursor: inherit;
+  }
+
+  .azio-combobox__chosen ~ .azio-combobox__input {
+    padding-inline-start: var(--azio-space-1);
+  }
+
+  /* A long search goes to the next row, instead of hiding its beginning. */
+  @supports (field-sizing: content) {
+    .azio-combobox__input {
+      flex-basis: auto;
+      field-sizing: content;
+    }
+  }
+
+  .azio-combobox__input::placeholder {
+    color: var(--azio-color-text-subtle);
+    opacity: 1;
+  }
+
+  .azio-combobox__input:disabled::placeholder {
+    color: var(--azio-color-text-disabled);
+  }
+
+  /* The chips and the text share the rows. */
+  .azio-combobox__chosen {
+    display: contents;
+    list-style: none;
+  }
+
+  .azio-combobox__chip {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    max-inline-size: 100%;
+    block-size: var(--_chip);
+    /* Only shows in high contrast, which has no background. */
+    border: 1px solid transparent;
+    /* Concentric with the corner of the field. */
+    border-radius: max(calc(var(--azio-radius-md) - var(--_inset)), var(--azio-radius-sm));
+    background-color: var(--azio-color-bg-neutral);
+    line-height: var(--azio-font-line-height-tight);
+    cursor: default;
+    transition-property: opacity, scale;
+    transition-duration: var(--azio-duration-fast);
+    transition-timing-function: var(--azio-easing-standard);
+  }
+
+  @starting-style {
+    .azio-combobox__chip {
+      opacity: 0;
+      scale: 0.9;
+    }
+  }
+
+  .azio-combobox__chip-text {
+    padding-inline: var(--azio-space-2);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .azio-combobox__chip-text:has(+ .azio-combobox__remove) {
+    padding-inline-end: 0;
+  }
+
+  .azio-combobox__remove {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--_chip);
+    block-size: var(--_chip);
+    /* Over the border of the chip, for the whole height. */
+    margin: -1px;
+    margin-inline-start: 0;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    background: none;
+    color: var(--azio-color-text-subtle);
+    cursor: pointer;
+  }
+
+  .azio-combobox__remove:focus-visible {
+    outline: 2px solid var(--azio-color-border-focus);
+    outline-offset: -2px;
+  }
+
+  @media (hover: hover) {
+    .azio-combobox__remove:hover {
+      color: var(--azio-color-text);
+    }
+  }
+
+  .azio-combobox__toggle {
+    display: grid;
+    place-items: center;
+    justify-self: end;
+    inline-size: var(--azio-space-10);
+    block-size: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--azio-color-text-subtle);
+    cursor: pointer;
+  }
+
+  .azio-combobox__toggle:disabled {
+    color: var(--azio-color-text-disabled);
+    cursor: not-allowed;
+  }
+
+  .azio-combobox__toggle > svg {
+    transition: rotate var(--azio-duration-normal) var(--azio-easing-standard);
+  }
+
+  .azio-combobox[data-open] > .azio-combobox__toggle > svg {
+    rotate: 180deg;
+  }
+
+  /* Position and animation: `styles/floating.css`; surface: `styles/raised.css`. */
+  .azio-combobox__popup {
+    --_padding: var(--azio-space-1);
+
+    min-inline-size: var(--_width);
+    max-inline-size: calc(100dvi - var(--azio-space-4));
+    max-block-size: clamp(6rem, var(--_room) - var(--azio-space-2), 20rem);
+    padding: 0;
+    overflow: hidden;
+    border-radius: var(--azio-radius-md);
+  }
+
+  .azio-combobox__popup:popover-open {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .azio-combobox__list {
+    min-block-size: 0;
+    padding: var(--_padding);
+    overflow: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: var(--_padding);
+  }
+
+  .azio-combobox__group-label {
+    padding: var(--azio-space-2) var(--azio-space-2) var(--azio-space-1);
+    color: var(--azio-color-text-subtle);
+    font-size: var(--azio-font-size-xs);
+    font-weight: var(--azio-font-weight-medium);
+  }
+
+  .azio-combobox__option {
+    display: flex;
+    gap: var(--azio-space-2);
+    align-items: center;
+    box-sizing: border-box;
+    min-block-size: var(--azio-space-8);
+    padding: var(--azio-space-1) var(--azio-space-2);
+    /* Concentric with the corner of the list. */
+    border-radius: calc(var(--azio-radius-md) - var(--_padding));
+    line-height: var(--azio-font-line-height-tight);
+    cursor: pointer;
+  }
+
+  .azio-combobox__option[data-active] {
+    background-color: var(--azio-color-bg-neutral);
+  }
+
+  /* The mark of the chosen one goes to the end, as in `Select`: the texts start aligned. */
+  .azio-combobox__option[aria-selected='true']::after {
+    content: '';
+    flex: none;
+    inline-size: var(--azio-space-3);
+    block-size: var(--azio-space-3);
+    margin-inline-start: auto;
+    background-color: currentColor;
+    clip-path: polygon(8% 52%, 20% 40%, 39% 59%, 80% 16%, 92% 28%, 39% 83%);
+  }
+
+  .azio-combobox__option[aria-disabled='true'],
+  .azio-combobox__option[aria-disabled='true']
+    :is(.azio-combobox__description, .azio-combobox__icon) {
+    color: var(--azio-color-text-disabled);
+    cursor: not-allowed;
+  }
+
+  .azio-combobox__icon {
+    display: flex;
+    flex: none;
+    color: var(--azio-color-text-subtle);
+  }
+
+  .azio-combobox__text {
+    display: grid;
+    gap: 0.125rem;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .azio-combobox__description {
+    color: var(--azio-color-text-subtle);
+    font-size: var(--azio-font-size-xs);
+  }
+
+  .azio-combobox__message {
+    display: flex;
+    flex: none;
+    gap: var(--azio-space-2);
+    align-items: center;
+    margin: 0;
+    padding: var(--azio-space-3);
+    color: var(--azio-color-text-subtle);
+  }
+
+  /* Under the results of the last search. */
+  .azio-combobox__list + .azio-combobox__message {
+    padding-block: var(--azio-space-2);
+    border-block-start: 1px solid var(--azio-color-border);
+  }
+
+  @media (pointer: coarse) {
+    .azio-combobox > .azio-combobox__box[data-size] {
+      --_chip: calc(var(--_height) - var(--azio-space-2));
+    }
+
+    .azio-combobox__option {
+      min-block-size: var(--azio-space-10);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .azio-combobox__toggle > svg,
+    .azio-combobox__chip {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .azio-combobox__remove {
+      color: ButtonText;
+    }
+
+    .azio-combobox__option[data-active] {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+
+    .azio-combobox__option[aria-selected='true']::after {
+      background-color: CanvasText;
+      forced-color-adjust: none;
+    }
+
+    .azio-combobox__option[aria-disabled='true'] {
+      color: GrayText;
+    }
+  }
+}

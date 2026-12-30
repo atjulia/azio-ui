@@ -6,6 +6,7 @@ import * as azio from './index.js';
 const {
   Carousel,
   CheckCircle,
+  Combobox,
   CommandPalette,
   EmptyState,
   ErrorState,
@@ -171,6 +172,28 @@ const examples: Record<string, React.ReactElement> = {
       <CardDescription>Text</CardDescription>
       <CardFooter>Today</CardFooter>
     </Card>
+  ),
+  Combobox: (
+    <>
+      <Combobox
+        aria-label="City"
+        defaultValue="a"
+        options={[{ value: 'a', label: 'A' }]}
+        emptyMessage="Nothing found."
+        resultsMessage={String}
+        clearLabel="Clear"
+      />
+      <Combobox
+        multiple
+        aria-label="Cities"
+        defaultValue={['a']}
+        options={[{ value: 'a', label: 'A' }]}
+        emptyMessage="Nothing found."
+        resultsMessage={String}
+        chosenMessage={String}
+        removeLabel={(label) => `Remove ${label}`}
+      />
+    </>
   ),
   Breadcrumb: (
     <Breadcrumb label="You are here">

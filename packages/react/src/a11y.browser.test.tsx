@@ -6,6 +6,7 @@ import { clearToasts } from './components/Toast/toastStore.js';
 import {
   Carousel,
   CheckCircle,
+  Combobox,
   CommandPalette,
   EmptyState,
   ErrorState,
@@ -434,6 +435,56 @@ describe.each(['light', 'dark'])('accessibility in the %s theme, with contrast',
     expect(start).toHaveAccessibleDescription('A working day. Enter a valid date.');
     await act(async () => container.querySelector<HTMLElement>('[popover]')!.showPopover());
     expect(container.querySelectorAll('table')).toHaveLength(2);
+    expect(await axeViolations(container, { contrast: true })).toEqual([]);
+  });
+
+  it('open combobox', async () => {
+    document.documentElement.dataset['theme'] = theme;
+    const { container } = render(
+      <main>
+        <Combobox
+          aria-label="City"
+          defaultValue="a"
+          options={[
+            { label: 'South', options: [{ value: 'a', label: 'Curitiba', description: 'Paraná' }] },
+            { label: 'North', options: [{ value: 'b', label: 'Belém', description: 'Pará' }] },
+          ]}
+          emptyMessage="Nothing found."
+          resultsMessage={String}
+          loadingMessage="Searching"
+          clearLabel="Clear"
+        />
+      </main>,
+    );
+    await act(async () => container.querySelector('input')!.click());
+    expect(container.querySelector(':popover-open [data-active]')).not.toBeNull();
+    expect(await axeViolations(container, { contrast: true })).toEqual([]);
+  });
+
+  it('open combobox with multiple', async () => {
+    document.documentElement.dataset['theme'] = theme;
+    const { container } = render(
+      <main>
+        <Combobox
+          multiple
+          aria-label="Cities"
+          defaultValue={['a', 'b']}
+          chosenMessage={String}
+          removeLabel={(label) => `Remove ${label}`}
+          options={[
+            { label: 'South', options: [{ value: 'a', label: 'Curitiba', description: 'Paraná' }] },
+            { label: 'North', options: [{ value: 'b', label: 'Belém', description: 'Pará' }] },
+          ]}
+          emptyMessage="Nothing found."
+          resultsMessage={String}
+          loadingMessage="Searching"
+          clearLabel="Clear"
+        />
+      </main>,
+    );
+    await userEvent.click(container.querySelector('input')!);
+    await userEvent.keyboard('{ArrowDown}');
+    expect(container.querySelector(':popover-open [data-active]')).not.toBeNull();
     expect(await axeViolations(container, { contrast: true })).toEqual([]);
   });
 
