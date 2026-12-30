@@ -54,6 +54,7 @@ const light = {
         green: ref('{color.green.500}'),
         orange: ref('{color.amber.700}'),
         pink: ref('{color.pink.500}'),
+        purple: ref('{color.purple.600}'),
       },
     },
     text: {
@@ -78,6 +79,7 @@ const light = {
         green: ref('{color.green.700}'),
         orange: ref('{color.amber.800}'),
         pink: ref('{color.pink.700}'),
+        purple: ref('{color.purple.700}'),
       },
     },
     border: {
@@ -133,6 +135,7 @@ const dark: Theme = {
         green: ref('{color.green.500}'),
         orange: ref('{color.amber.600}'),
         pink: ref('{color.pink.400}'),
+        purple: ref('{color.purple.500}'),
       },
     },
     text: {
@@ -156,6 +159,7 @@ const dark: Theme = {
         green: ref('{color.green.400}'),
         orange: ref('{color.amber.400}'),
         pink: ref('{color.pink.300}'),
+        purple: ref('{color.purple.300}'),
       },
     },
     border: {

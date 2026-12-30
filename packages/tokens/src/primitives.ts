@@ -140,6 +140,12 @@ export const primitives = {
       500: '#cb4a90',
       700: '#8a2262',
     }),
+    purple: scale({
+      300: '#be9df7',
+      500: '#8654cc',
+      600: '#6c2cb4',
+      700: '#5e2b9a',
+    }),
   },
 
   /** 4 px scale. The key is the multiplier: `space.4` = 16 px. */

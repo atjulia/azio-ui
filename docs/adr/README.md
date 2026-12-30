@@ -48,6 +48,7 @@ crie uma nova que a substitua e marque a antiga como `Substituída por ADR-NNNN`
 | [0041](0041-numeros-e-contador.md)                           | Campo numérico e contador de caracteres                   | Aceita |
 | [0042](0042-limite-todas-e-criar-no-combobox.md)             | Combobox: limite, selecionar todas e criar                | Aceita |
 | [0043](0043-bibliotecas-de-formulario.md)                    | Zod e react-hook-form                                     | Aceita |
+| [0044](0044-graficos.md)                                     | Gráficos: barras, rosca e anéis de metas                  | Aceita |
 
 ## Modelo
 

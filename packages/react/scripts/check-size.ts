@@ -24,6 +24,7 @@ const limits: Record<string, number> = {
   DatePicker: 6750,
   Combobox: 6500,
   NumberInput: 3000,
+  DonutChart: 1750,
   '*': 36000,
   'styles.css': 18950,
 };

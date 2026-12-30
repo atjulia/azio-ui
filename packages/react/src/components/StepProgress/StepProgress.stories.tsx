@@ -32,7 +32,7 @@ export const Default: Story = {};
 export const Colors: Story = {
   render: (args) => (
     <div style={{ display: 'grid', gap: 'var(--azio-space-5)' }}>
-      {(['blue', 'cyan', 'teal', 'green', 'orange', 'pink'] as const).map((color) => (
+      {(['blue', 'cyan', 'teal', 'green', 'orange', 'pink', 'purple'] as const).map((color) => (
         <StepProgress key={color} {...args} color={color} />
       ))}
     </div>

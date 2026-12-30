@@ -35,15 +35,17 @@ export const LabelHidden: Story = { args: { labelHidden: true } };
 export const Colors: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--azio-space-5)' }}>
-      {(['blue', 'cyan', 'teal', 'green', 'orange', 'pink'] as const).map((color, index) => (
-        <ProgressBar
-          key={color}
-          color={color}
-          label={`Projeto ${index + 1}`}
-          value={(index + 1) * 15}
-          valueText={`${(index + 1) * 15}%`}
-        />
-      ))}
+      {(['blue', 'cyan', 'teal', 'green', 'orange', 'pink', 'purple'] as const).map(
+        (color, index) => (
+          <ProgressBar
+            key={color}
+            color={color}
+            label={`Projeto ${index + 1}`}
+            value={(index + 1) * 15}
+            valueText={`${(index + 1) * 15}%`}
+          />
+        ),
+      )}
     </div>
   ),
 };

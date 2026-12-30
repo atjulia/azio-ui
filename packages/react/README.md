@@ -161,7 +161,7 @@ Prefira trocar as variáveis semânticas, como `--azio-color-bg-action`, às cla
 | Formulários      | `Field`, `Label`, `Input`, `InputGroup`, `NumberInput`, `FieldCounter`, `DatePicker`, `Calendar`, `Textarea`, `Select`, `Combobox`, `Checkbox`, `CheckCircle`, `RadioGroup`, `Switch`, `Fieldset`, `FilterChip`, `ErrorSummary` |
 | Estrutura        | `AppShell`, `NavItem`, `Card`, `Tabs`, `Accordion`, `Breadcrumb`, `Carousel`, `Separator`                                                                                                                                       |
 | Camadas          | `Dialog`, `ConfirmDialog`, `Drawer`, `Popover`, `Tooltip`                                                                                                                                                                       |
-| Dados            | `Table`, `Pagination`, `List`, `Kanban`, `StatStrip`, `ProgressBar`, `ProgressRing`, `StepProgress`, `Avatar`, `Badge`, `IconTile`                                                                                              |
+| Dados            | `Table`, `Pagination`, `List`, `Kanban`, `StatStrip`, `ProgressBar`, `ProgressRing`, `StepProgress`, `BarChart`, `DonutChart`, `ProgressRings`, `Avatar`, `Badge`, `IconTile`                                                   |
 | Avisos e estados | `Alert`, `Toast`, `Spinner`, `Skeleton`, `EmptyState`, `ErrorState`                                                                                                                                                             |
 
 O Kanban aceita qualquer conteúdo nos cartões. `KanbanCard`, `KanbanCardHeader`, `KanbanCardTitle` e

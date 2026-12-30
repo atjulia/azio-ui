@@ -37,7 +37,7 @@ const onFill = (foreground: string, background: string): ContrastPair[] =>
     TEXT_CONTRAST,
   ]);
 
-const CATEGORIES = ['blue', 'cyan', 'teal', 'green', 'orange', 'pink'];
+const CATEGORIES = ['blue', 'cyan', 'teal', 'green', 'orange', 'pink', 'purple'];
 
 /** Every pair of colors that components use together. A new text or border token goes here. */
 export const contrastPairs: ContrastPair[] = [

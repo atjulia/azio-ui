@@ -29,7 +29,7 @@ export const Sizes: Story = {
 export const Colors: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: 'var(--azio-space-2)' }}>
-      {(['blue', 'cyan', 'teal', 'green', 'orange', 'pink'] as const).map((color) => (
+      {(['blue', 'cyan', 'teal', 'green', 'orange', 'pink', 'purple'] as const).map((color) => (
         <Avatar key={color} name="Ana Souza" color={color} />
       ))}
     </div>

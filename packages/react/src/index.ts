@@ -46,6 +46,9 @@ export type { AvatarProps, AvatarSize } from './components/Avatar/index.js';
 export { Badge } from './components/Badge/index.js';
 export type { BadgeProps, BadgeVariant } from './components/Badge/index.js';
 
+export { BarChart } from './components/BarChart/index.js';
+export type { BarChartItem, BarChartProps } from './components/BarChart/index.js';
+
 export { Breadcrumb, BreadcrumbItem } from './components/Breadcrumb/index.js';
 export type { BreadcrumbItemProps, BreadcrumbProps } from './components/Breadcrumb/index.js';
 
@@ -124,6 +127,9 @@ export type {
   DialogSize,
   DialogTitleProps,
 } from './components/Dialog/index.js';
+
+export { DonutChart } from './components/DonutChart/index.js';
+export type { DonutChartItem, DonutChartProps } from './components/DonutChart/index.js';
 
 export {
   Drawer,
@@ -273,6 +279,9 @@ export type { ProgressBarProps, ProgressPart } from './components/ProgressBar/in
 
 export { ProgressRing } from './components/ProgressRing/index.js';
 export type { ProgressRingProps } from './components/ProgressRing/index.js';
+
+export { ProgressRings } from './components/ProgressRings/index.js';
+export type { ProgressRingsItem, ProgressRingsProps } from './components/ProgressRings/index.js';
 
 export { Radio, RadioGroup } from './components/RadioGroup/index.js';
 export type {

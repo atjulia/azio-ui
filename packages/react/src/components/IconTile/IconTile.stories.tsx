@@ -17,8 +17,8 @@ export const Default: Story = {};
 
 export const Colors: Story = {
   render: (args) => (
-    <div style={{ display: 'flex', gap: 'var(--azio-space-2)' }}>
-      {(['blue', 'cyan', 'teal', 'green', 'orange', 'pink'] as const).map((color) => (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--azio-space-2)' }}>
+      {(['blue', 'cyan', 'teal', 'green', 'orange', 'pink', 'purple'] as const).map((color) => (
         <IconTile key={color} {...args} color={color} />
       ))}
     </div>

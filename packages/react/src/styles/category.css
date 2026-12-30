@@ -30,6 +30,11 @@
     --_category-line: var(--azio-color-bg-category-pink);
   }
 
+  .azio-category[data-color='purple'] {
+    --_category-text: var(--azio-color-text-category-purple);
+    --_category-line: var(--azio-color-bg-category-purple);
+  }
+
   /* Tinted background: strong enough to tell the color, light enough for its text. */
   .azio-category[data-color] {
     --_category-soft: color-mix(in oklab, var(--_category-line) 14%, transparent);

@@ -19,6 +19,9 @@ import {
   ListRowTitle,
   ProgressBar,
   ProgressRing,
+  ProgressRings,
+  BarChart,
+  DonutChart,
   Separator,
   Skeleton,
   Stat,
@@ -245,7 +248,7 @@ function Gallery() {
           empty: 'No tasks.',
         }}
       />
-      {(['blue', 'cyan', 'teal', 'green', 'orange', 'pink'] as const).map((color) => (
+      {(['blue', 'cyan', 'teal', 'green', 'orange', 'pink', 'purple'] as const).map((color) => (
         <KanbanCard key={color} color={color}>
           <KanbanCardHeader>Leisure</KanbanCardHeader>
           <KanbanCardTitle>Trip</KanbanCardTitle>
@@ -256,7 +259,7 @@ function Gallery() {
         </KanbanCard>
       ))}
       <Avatar name="Ana Souza" />
-      {(['blue', 'cyan', 'teal', 'green', 'orange', 'pink'] as const).map((color) => (
+      {(['blue', 'cyan', 'teal', 'green', 'orange', 'pink', 'purple'] as const).map((color) => (
         <div key={color} style={{ background: 'var(--azio-color-bg-surface)' }}>
           <Avatar name="Ana Souza" color={color} />
           <IconTile color={color}>A</IconTile>
@@ -279,7 +282,7 @@ function Gallery() {
         <FilterChip count={2}>Mine</FilterChip>
       </div>
       <List aria-label="Tasks">
-        {(['blue', 'cyan', 'teal', 'green', 'orange', 'pink'] as const).map((color) => (
+        {(['blue', 'cyan', 'teal', 'green', 'orange', 'pink', 'purple'] as const).map((color) => (
           <ListRow
             key={color}
             start={<CheckCircle label={`Complete ${color}`} defaultChecked />}
@@ -298,6 +301,30 @@ function Gallery() {
       <ProgressRing label="Website" value={40} valueText="40%">
         40%
       </ProgressRing>
+      <BarChart
+        label="Sleep"
+        color="teal"
+        data={Array.from({ length: 20 }, (_, day) => ({
+          label: `Day ${day}`,
+          value: day,
+          valueText: `${day} hours`,
+        }))}
+      />
+      <BarChart label="Orders" hideValues data={[{ label: 'Mon', value: 1, valueText: '1' }]} />
+      {(['list', 'cards', 'hidden'] as const).map((legend) => (
+        <DonutChart
+          key={legend}
+          label={`Storage as ${legend}`}
+          legend={legend}
+          data={[
+            { label: 'Photos', value: 48, valueText: '48 GB' },
+            { label: 'Apps', value: 24, max: 30, valueText: '24 GB' },
+          ]}
+        >
+          72 GB
+        </DonutChart>
+      ))}
+      <ProgressRings label="Goals" data={[{ label: 'Move', value: 40, valueText: '40%' }]} />
       <StatStrip>
         <Stat label="Tasks" description="4 this week">
           12

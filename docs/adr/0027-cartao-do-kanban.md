@@ -1,6 +1,6 @@
 # 0027 — Peças do cartão do Kanban e cores de categoria
 
-- Status: Aceita
+- Status: Aceita. A [ADR 0044](0044-graficos.md) acrescentou o roxo às cores de categoria
 - Data: 2026-12-28
 
 ## Contexto

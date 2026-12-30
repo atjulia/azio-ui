@@ -34,7 +34,7 @@ describe('resolveValue', () => {
   });
 
   it('fails with a clear message when the alias does not exist', () => {
-    expect(() => resolveValue('{color.purple.500}', primitives)).toThrow(/not found/);
+    expect(() => resolveValue('{color.magenta.500}', primitives)).toThrow(/not found/);
   });
 
   it('detects circular aliases', () => {

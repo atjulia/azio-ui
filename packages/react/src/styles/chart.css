@@ -1,0 +1,171 @@
+/* What the charts share: the figure, the marks and the legend. */
+@layer azio.components {
+  .azio-chart {
+    box-sizing: border-box;
+    inline-size: 100%;
+    margin: 0;
+    color: var(--azio-color-text);
+    font-family: var(--azio-font-family-sans);
+    font-size: var(--azio-font-size-sm);
+    line-height: var(--azio-font-line-height-tight);
+    /* The color is the data, also on paper. */
+    print-color-adjust: exact;
+  }
+
+  .azio-chart__mark,
+  .azio-chart-legend__item {
+    transition: opacity var(--azio-duration-fast) var(--azio-easing-standard);
+  }
+
+  .azio-chart__mark[data-dimmed] {
+    opacity: 0.3;
+  }
+
+  .azio-ring-chart {
+    --_plot: 11rem;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--azio-space-5);
+    align-items: center;
+  }
+
+  .azio-ring-chart[data-size='sm'] {
+    --_plot: 8rem;
+  }
+
+  .azio-ring-chart[data-size='lg'] {
+    --_plot: 16rem;
+  }
+
+  .azio-ring-chart[data-legend='cards'] {
+    flex-direction: column-reverse;
+  }
+
+  .azio-ring-chart__plot {
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: var(--_plot);
+    max-inline-size: 100%;
+    aspect-ratio: 1;
+  }
+
+  .azio-ring-chart__rings {
+    position: absolute;
+    inset: 0;
+    /* Starts at the top. */
+    rotate: -90deg;
+    fill: none;
+  }
+
+  .azio-ring-chart__track {
+    stroke: var(--azio-color-bg-neutral-hover);
+  }
+
+  .azio-chart__mark .azio-ring-chart__track {
+    stroke: color-mix(in oklab, var(--_category-line) 16%, transparent);
+  }
+
+  .azio-ring-chart__fill {
+    stroke: var(--_category-line);
+    stroke-linecap: round;
+    transition-duration: var(--azio-duration-slow);
+    transition-property: stroke-dasharray, stroke-dashoffset;
+    transition-timing-function: var(--azio-easing-standard);
+  }
+
+  .azio-ring-chart__center {
+    /* The pointer goes through to the ring. */
+    pointer-events: none;
+    max-inline-size: 60%;
+    font-family: var(--azio-font-family-heading);
+    font-size: var(--azio-font-size-2xl);
+    font-weight: var(--azio-font-weight-heading);
+    letter-spacing: -0.02em;
+    text-align: center;
+  }
+
+  .azio-ring-chart[data-size='sm'] .azio-ring-chart__center {
+    font-size: var(--azio-font-size-lg);
+  }
+
+  .azio-chart-legend {
+    box-sizing: border-box;
+    inline-size: 100%;
+    margin: 0;
+  }
+
+  .azio-chart-legend__label,
+  .azio-chart-legend__value {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .azio-chart-legend__label {
+    display: flex;
+    gap: var(--azio-space-2);
+    align-items: center;
+    color: var(--azio-color-text-subtle);
+  }
+
+  .azio-chart-legend__label::before {
+    content: '';
+    flex: none;
+    inline-size: var(--azio-space-3);
+    block-size: var(--azio-space-3);
+    border-radius: 4px;
+    background-color: var(--_category-line);
+    forced-color-adjust: none;
+  }
+
+  .azio-chart-legend__value {
+    font-weight: var(--azio-font-weight-semibold);
+  }
+
+  .azio-ring-chart[data-legend='list'] .azio-chart-legend__item {
+    display: flex;
+    gap: var(--azio-space-4);
+    justify-content: space-between;
+    padding-block: var(--azio-space-3);
+  }
+
+  .azio-ring-chart[data-legend='list'] .azio-chart-legend__item:not(:first-child) {
+    border-block-start: 1px solid var(--azio-color-border);
+  }
+
+  .azio-ring-chart[data-legend='list'] .azio-chart-legend__value {
+    flex: none;
+    max-inline-size: 50%;
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+
+  .azio-ring-chart[data-legend='cards'] .azio-chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--azio-space-2);
+  }
+
+  .azio-ring-chart[data-legend='cards'] .azio-chart-legend__item {
+    display: flex;
+    flex: 1 1 7rem;
+    flex-direction: column;
+    gap: var(--azio-space-1);
+    box-sizing: border-box;
+    padding: var(--azio-space-3);
+    border-radius: var(--azio-radius-md);
+    background-color: var(--azio-color-bg-subtle);
+  }
+
+  /* Four: two and two, instead of three and one. */
+  .azio-ring-chart[data-legend='cards'] .azio-chart-legend:has(> :nth-child(4):last-child) > div {
+    flex-basis: 8rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .azio-ring-chart__fill {
+      transition: none;
+    }
+  }
+}
