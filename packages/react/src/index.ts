@@ -46,6 +46,9 @@ export type { AvatarProps, AvatarSize } from './components/Avatar/index.js';
 export { Badge } from './components/Badge/index.js';
 export type { BadgeProps, BadgeVariant } from './components/Badge/index.js';
 
+export { Breadcrumb, BreadcrumbItem } from './components/Breadcrumb/index.js';
+export type { BreadcrumbItemProps, BreadcrumbProps } from './components/Breadcrumb/index.js';
+
 export { Button } from './components/Button/index.js';
 export type { ButtonProps, ButtonSize, ButtonVariant } from './components/Button/index.js';
 
@@ -228,6 +231,9 @@ export type {
 export { NavGroup, NavItem, NavSubmenu } from './components/NavItem/index.js';
 export type { NavGroupProps, NavItemProps, NavSubmenuProps } from './components/NavItem/index.js';
 
+export { Pagination } from './components/Pagination/index.js';
+export type { PaginationProps } from './components/Pagination/index.js';
+
 export {
   Popover,
   PopoverClose,
@@ -282,6 +288,27 @@ export type { ProgressStep, StepProgressProps } from './components/StepProgress/
 
 export { Switch } from './components/Switch/index.js';
 export type { SwitchProps } from './components/Switch/index.js';
+
+export {
+  Table,
+  TableBody,
+  TableCell,
+  TableFooter,
+  TableHeader,
+  TableHeaderCell,
+  TableRow,
+} from './components/Table/index.js';
+export type {
+  TableAlign,
+  TableBodyProps,
+  TableCellProps,
+  TableFooterProps,
+  TableHeaderCellProps,
+  TableHeaderProps,
+  TableProps,
+  TableRowProps,
+  TableSort,
+} from './components/Table/index.js';
 
 export { Tab, TabList, TabPanel, Tabs } from './components/Tabs/index.js';
 export type {

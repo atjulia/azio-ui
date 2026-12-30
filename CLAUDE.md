@@ -32,6 +32,8 @@ arquitetura; decisão nova ou mudança de decisão vira ADR nova.
   `utils/Cover.tsx`. Progresso sempre com o valor em texto.
 - Datas (ADR 0035): texto `AAAA-MM-DD`, nunca `Date`, com `utils/day.ts`. Seta de anterior e próximo:
   `utils/Arrow.tsx`, que acompanha a direção do texto.
+- `Table`, `Pagination` e `Breadcrumb` seguem a ADR 0036: tabela nativa, sem `role="grid"`; ordenar, filtrar e
+  paginar os dados é da aplicação.
 - Camadas flutuantes seguem a ADR 0013: `popover` nativo, classe `azio-floating` com `data-side` e
   `data-align`, e `trackPosition()` enquanto abertas. Sem portal, `z-index` nem biblioteca de posição.
   Só fazem sentido no navegador: teste-as em `*.browser.test.tsx`.

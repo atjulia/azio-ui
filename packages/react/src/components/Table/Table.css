@@ -1,0 +1,226 @@
+@layer azio.components {
+  .azio-table-area {
+    --_block: var(--azio-space-3);
+    --_inline: var(--azio-space-4);
+    --_header: var(--azio-color-bg-surface);
+
+    position: relative;
+    box-sizing: border-box;
+    min-inline-size: 0;
+    overflow: auto;
+    color: var(--azio-color-text);
+    font-family: var(--azio-font-family-sans);
+    font-size: var(--azio-font-size-sm);
+    line-height: var(--azio-font-line-height-normal);
+    /* What gets the focus does not stop under the header. */
+    scroll-padding-block-start: var(--azio-space-12);
+  }
+
+  .azio-table-area[data-variant='outline'] {
+    --_header: var(--azio-color-bg-subtle);
+
+    border: 1px solid var(--azio-color-border);
+    border-radius: var(--azio-radius-lg);
+    background-color: var(--azio-color-bg-surface);
+  }
+
+  .azio-table-area[data-size='sm'] {
+    --_block: var(--azio-space-2);
+    --_inline: var(--azio-space-3);
+  }
+
+  .azio-table-area:focus-visible {
+    outline: 2px solid var(--azio-color-border-focus);
+    outline-offset: 2px;
+  }
+
+  .azio-table {
+    inline-size: 100%;
+    /* Separate: with `collapse`, the lines do not follow the fixed header. */
+    border-spacing: 0;
+    border-collapse: separate;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .azio-table > caption {
+    padding: var(--_block) var(--_inline);
+    font-weight: var(--azio-font-weight-medium);
+    text-align: start;
+  }
+
+  /* Stays in view when the columns scroll. */
+  .azio-table__caption {
+    position: sticky;
+    inset-inline-start: var(--_inline);
+    display: inline-block;
+  }
+
+  .azio-table__cell {
+    padding: var(--_block) var(--_inline);
+    border-block-end: 1px solid var(--azio-color-border);
+    font-weight: var(--azio-font-weight-regular);
+    text-align: start;
+    vertical-align: middle;
+  }
+
+  .azio-table__cell[data-align='center'] {
+    text-align: center;
+  }
+
+  .azio-table__cell[data-align='end'] {
+    text-align: end;
+    white-space: nowrap;
+  }
+
+  .azio-table > :last-child > :last-child > .azio-table__cell {
+    border-block-end: 0;
+  }
+
+  /* Also behind the cells: with fractions of a pixel, a line would show between them. */
+  .azio-table__header,
+  .azio-table__header .azio-table__cell {
+    background-color: var(--_header);
+  }
+
+  .azio-table__header .azio-table__cell {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    color: var(--azio-color-text-subtle);
+    font-weight: var(--azio-font-weight-medium);
+    white-space: nowrap;
+  }
+
+  .azio-table > caption:not(.azio-visually-hidden) ~ .azio-table__header .azio-table__cell {
+    border-block-start: 1px solid var(--azio-color-border);
+  }
+
+  .azio-table__body .azio-table__cell[scope='row'],
+  .azio-table__footer .azio-table__cell {
+    font-weight: var(--azio-font-weight-medium);
+  }
+
+  .azio-table__footer .azio-table__cell {
+    border-block-start: 1px solid var(--azio-color-border);
+  }
+
+  .azio-table__body:has(~ .azio-table__footer) > :last-child > .azio-table__cell {
+    border-block-end: 0;
+  }
+
+  .azio-table__row[data-selected],
+  .azio-table__row[data-selected] > .azio-table__cell {
+    background-color: color-mix(
+      in oklab,
+      var(--azio-color-bg-accent) 8%,
+      var(--azio-color-bg-surface)
+    );
+  }
+
+  /* As narrow as the checkbox. */
+  .azio-table__cell:has(> .azio-checkbox) {
+    inline-size: 1px;
+    padding-inline-end: 0;
+  }
+
+  /* Easier to hit: the target of the checkbox is as tall as the row. */
+  .azio-table__cell > .azio-checkbox {
+    position: relative;
+  }
+
+  .azio-table__cell > .azio-checkbox::after {
+    content: '';
+    position: absolute;
+    inset: calc(-1 * var(--_block));
+  }
+
+  /* A button is taller than a line of text, and would make its row taller than the others. */
+  .azio-table__cell:has(> .azio-button) {
+    padding-block: var(--azio-space-1);
+  }
+
+  /* Without a frame, the text lines up with what is around the table. */
+  .azio-table-area[data-variant='plain'] .azio-table__cell:first-child,
+  .azio-table-area[data-variant='plain'] > .azio-table > caption {
+    padding-inline-start: 0;
+  }
+
+  .azio-table-area[data-variant='plain'] .azio-table__cell:last-child {
+    padding-inline-end: 0;
+  }
+
+  .azio-table-area[data-variant='plain'] .azio-table__caption {
+    inset-inline-start: 0;
+  }
+
+  /* Not inline: on the line of the text, it would be lower than the titles without a button. */
+  .azio-table__sort {
+    display: flex;
+    gap: var(--azio-space-1);
+    align-items: center;
+    inline-size: fit-content;
+    min-block-size: var(--azio-space-6);
+    margin: calc(-1 * var(--azio-space-1)) calc(-1 * var(--azio-space-2));
+    padding: var(--azio-space-1) var(--azio-space-2);
+    border: 0;
+    border-radius: var(--azio-radius-sm);
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    transition-property: background-color, color;
+    transition-duration: var(--azio-duration-fast);
+    transition-timing-function: var(--azio-easing-standard);
+  }
+
+  /* The title stays over the numbers. */
+  .azio-table__cell[data-align='end'] > .azio-table__sort {
+    flex-direction: row-reverse;
+    margin-inline-start: auto;
+  }
+
+  .azio-table__cell[data-align='center'] > .azio-table__sort {
+    margin-inline: auto;
+  }
+
+  .azio-table__sort > svg {
+    flex: none;
+  }
+
+  .azio-table__cell[aria-sort] {
+    color: var(--azio-color-text);
+  }
+
+  @media (hover: hover) {
+    .azio-table__sort:hover {
+      background-color: var(--azio-color-bg-neutral);
+      color: var(--azio-color-text);
+    }
+  }
+
+  .azio-table__sort:focus-visible {
+    outline: 2px solid var(--azio-color-border-focus);
+    outline-offset: -2px;
+  }
+
+  /* As tall as the row. */
+  @media (pointer: coarse) {
+    .azio-table__sort {
+      min-block-size: var(--azio-space-10);
+      margin-block: calc(-1 * var(--_block));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .azio-table__sort {
+      transition: none;
+    }
+  }
+
+  /* The tint disappears here, and the checkbox stays. */
+  @media (forced-colors: active) {
+    .azio-table__row[data-selected] > .azio-table__cell {
+      border-block-end-color: Highlight;
+    }
+  }
+}

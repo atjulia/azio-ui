@@ -40,6 +40,8 @@ const {
   AppShellUser,
   Avatar,
   Badge,
+  Breadcrumb,
+  BreadcrumbItem,
   Button,
   Calendar,
   Card,
@@ -84,6 +86,7 @@ const {
   NavGroup,
   NavItem,
   NavSubmenu,
+  Pagination,
   Popover,
   PopoverClose,
   PopoverContent,
@@ -111,6 +114,13 @@ const {
   Tab,
   TabList,
   TabPanel,
+  Table,
+  TableBody,
+  TableCell,
+  TableFooter,
+  TableHeader,
+  TableHeaderCell,
+  TableRow,
   Tabs,
   Textarea,
   Toaster,
@@ -161,6 +171,37 @@ const examples: Record<string, React.ReactElement> = {
       <CardDescription>Text</CardDescription>
       <CardFooter>Today</CardFooter>
     </Card>
+  ),
+  Breadcrumb: (
+    <Breadcrumb label="You are here">
+      <BreadcrumbItem href="/">Home</BreadcrumbItem>
+      <BreadcrumbItem current>Website</BreadcrumbItem>
+    </Breadcrumb>
+  ),
+  Pagination: (
+    <Pagination
+      label="Pages"
+      page={5}
+      pageCount={12}
+      previousLabel="Previous"
+      nextLabel="Next"
+      getPageLabel={String}
+    />
+  ),
+  Table: (
+    <Table caption="Orders">
+      <TableHeader>
+        <TableRow>
+          <TableHeaderCell onSort={() => {}}>Customer</TableHeaderCell>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableRow>
+          <TableCell>Ana</TableCell>
+        </TableRow>
+      </TableBody>
+      <TableFooter />
+    </Table>
   ),
   Calendar: <Calendar locale="en-US" previousLabel="Previous" nextLabel="Next" />,
   DatePicker: (

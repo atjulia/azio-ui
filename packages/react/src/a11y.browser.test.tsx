@@ -29,6 +29,8 @@ import {
   AlertTitle,
   Avatar,
   Badge,
+  Breadcrumb,
+  BreadcrumbItem,
   Button,
   Calendar,
   Card,
@@ -67,6 +69,7 @@ import {
   MenuList,
   MenuSeparator,
   MenuTrigger,
+  Pagination,
   Popover,
   PopoverContent,
   PopoverTrigger,
@@ -79,6 +82,13 @@ import {
   Tab,
   TabList,
   TabPanel,
+  Table,
+  TableBody,
+  TableCell,
+  TableFooter,
+  TableHeader,
+  TableHeaderCell,
+  TableRow,
   Tabs,
   Textarea,
   toast,
@@ -284,6 +294,47 @@ function Gallery() {
           <Card key={name}>{name}</Card>
         ))}
       </Carousel>
+      <Breadcrumb label="You are here">
+        <BreadcrumbItem href="#home">Home</BreadcrumbItem>
+        <BreadcrumbItem current>Website</BreadcrumbItem>
+      </Breadcrumb>
+      {(['outline', 'plain'] as const).map((variant) => (
+        <Table key={variant} caption={`Orders ${variant}`} variant={variant}>
+          <TableHeader>
+            <TableRow>
+              <TableHeaderCell labelHidden>Select</TableHeaderCell>
+              <TableHeaderCell sort="ascending" onSort={() => {}}>
+                Customer
+              </TableHeaderCell>
+              <TableHeaderCell align="end" onSort={() => {}}>
+                Total
+              </TableHeaderCell>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            <TableRow selected>
+              <TableCell>
+                <Checkbox aria-label="Select Ana" defaultChecked />
+              </TableCell>
+              <TableHeaderCell scope="row">Ana</TableHeaderCell>
+              <TableCell align="end">$120.00</TableCell>
+            </TableRow>
+          </TableBody>
+          <TableFooter>
+            <TableRow>
+              <TableCell colSpan={3}>Total</TableCell>
+            </TableRow>
+          </TableFooter>
+        </Table>
+      ))}
+      <Pagination
+        label="Pages of orders"
+        page={1}
+        pageCount={12}
+        previousLabel="Previous"
+        nextLabel="Next"
+        getPageLabel={(page) => `Page ${page}`}
+      />
     </main>
   );
 }

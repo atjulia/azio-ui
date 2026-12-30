@@ -64,9 +64,9 @@ Prefira trocar as variáveis semânticas, como `--azio-color-bg-action`, às cla
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Ações            | `Button`, `IconButton`, `Link`, `Menu`, `CommandPalette`, `Kbd`                                                                                                                      |
 | Formulários      | `Field`, `Label`, `Input`, `InputGroup`, `DatePicker`, `Calendar`, `Textarea`, `Select`, `Checkbox`, `CheckCircle`, `RadioGroup`, `Switch`, `Fieldset`, `FilterChip`, `ErrorSummary` |
-| Estrutura        | `AppShell`, `NavItem`, `Card`, `Tabs`, `Accordion`, `Carousel`, `Separator`                                                                                                          |
+| Estrutura        | `AppShell`, `NavItem`, `Card`, `Tabs`, `Accordion`, `Breadcrumb`, `Carousel`, `Separator`                                                                                            |
 | Camadas          | `Dialog`, `ConfirmDialog`, `Drawer`, `Popover`, `Tooltip`                                                                                                                            |
-| Dados            | `List`, `Kanban`, `StatStrip`, `ProgressBar`, `ProgressRing`, `StepProgress`, `Avatar`, `Badge`, `IconTile`                                                                          |
+| Dados            | `Table`, `Pagination`, `List`, `Kanban`, `StatStrip`, `ProgressBar`, `ProgressRing`, `StepProgress`, `Avatar`, `Badge`, `IconTile`                                                   |
 | Avisos e estados | `Alert`, `Toast`, `Spinner`, `Skeleton`, `EmptyState`, `ErrorState`                                                                                                                  |
 
 O Kanban aceita qualquer conteúdo nos cartões. `KanbanCard`, `KanbanCardHeader`, `KanbanCardTitle` e

@@ -1,0 +1,131 @@
+@layer azio.components {
+  .azio-pagination {
+    color: var(--azio-color-text);
+    font-family: var(--azio-font-family-sans);
+    font-size: var(--azio-font-size-sm);
+    line-height: var(--azio-font-line-height-tight);
+  }
+
+  .azio-pagination__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--azio-space-1);
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .azio-pagination__item,
+  .azio-pagination__gap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-inline-size: 2.25rem;
+    min-block-size: 2.25rem;
+  }
+
+  .azio-pagination__item {
+    gap: var(--azio-space-1);
+    margin: 0;
+    padding: 0 var(--azio-space-2);
+    border: 1px solid transparent;
+    border-radius: var(--azio-radius-md);
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: var(--azio-font-weight-medium);
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition-property: background-color, border-color, scale;
+    transition-duration: var(--azio-duration-fast);
+    transition-timing-function: var(--azio-easing-standard);
+  }
+
+  .azio-pagination__gap {
+    color: var(--azio-color-text-subtle);
+  }
+
+  /* An outline, like the chosen tab: the tone alone does not have the contrast to tell it apart. */
+  .azio-pagination__item[aria-current] {
+    border-color: var(--azio-color-border-strong);
+    background-color: var(--azio-color-bg-surface);
+  }
+
+  .azio-pagination__item[aria-disabled='true'] {
+    color: var(--azio-color-text-disabled);
+    cursor: default;
+  }
+
+  @media (hover: hover) {
+    .azio-pagination__item:hover:not([aria-current], [aria-disabled='true']) {
+      background-color: var(--azio-color-bg-neutral);
+    }
+  }
+
+  .azio-pagination__item:active:not([aria-disabled='true']) {
+    scale: 0.97;
+  }
+
+  .azio-pagination__item:focus-visible {
+    outline: 2px solid var(--azio-color-border-focus);
+    outline-offset: 2px;
+  }
+
+  /* Everything in one line: only the arrows, without their text, and narrower pages if needed. */
+  @media (width < 30rem) {
+    .azio-pagination__list {
+      flex-wrap: nowrap;
+      gap: 0;
+    }
+
+    .azio-pagination__list > li {
+      flex: 0 1 2.25rem;
+    }
+
+    .azio-pagination__item,
+    .azio-pagination__gap {
+      inline-size: 100%;
+      min-inline-size: var(--azio-space-6);
+      padding-inline: 0;
+    }
+
+    .azio-pagination__text {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+
+  @media (pointer: coarse) {
+    .azio-pagination__item {
+      min-block-size: var(--azio-space-10);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .azio-pagination__item {
+      transition: none;
+    }
+
+    .azio-pagination__item:active {
+      scale: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .azio-pagination__item[aria-current] {
+      border-color: Highlight;
+    }
+
+    .azio-pagination__item[aria-disabled='true'] {
+      color: GrayText;
+    }
+  }
+}
