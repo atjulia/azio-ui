@@ -39,6 +39,7 @@ crie uma nova que a substitua e marque a antiga como `Substituída por ADR-NNNN`
 | [0032](0032-dependencias-tamanho-e-react-minimo.md)         | Dependências protegidas, limite de tamanho e React mínimo | Aceita |
 | [0033](0033-desempenho-do-kanban-e-da-busca.md)             | Desempenho do Kanban e da busca rápida                    | Aceita |
 | [0034](0034-separador-abas-em-pilula-e-imagem-no-cartao.md) | Separador, abas em pílula e imagem no cartão              | Aceita |
+| [0035](0035-calendar-e-datepicker.md)                       | Calendar e DatePicker                                     | Aceita |
 
 ## Modelo
 

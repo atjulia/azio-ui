@@ -1,0 +1,9 @@
+@layer azio.components {
+  /* As wide as the calendar, instead of the sizes of the Popover. */
+  .azio-popover.azio-date-picker__panel {
+    --_padding: var(--azio-space-3);
+
+    inline-size: max-content;
+    max-inline-size: calc(100dvi - var(--azio-space-2));
+  }
+}

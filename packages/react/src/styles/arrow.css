@@ -1,0 +1,18 @@
+@layer azio.components {
+  /*
+   * A window over half of the drawing, which has one arrow in each half. The drawing starts where the
+   * text starts, so from right to left the other half shows. `:dir()` would not work: see CLAUDE.md.
+   */
+  .azio-arrow {
+    display: block;
+    inline-size: 1rem;
+    block-size: 1rem;
+    overflow: hidden;
+  }
+
+  .azio-arrow > svg {
+    display: block;
+    inline-size: 2rem;
+    block-size: 1rem;
+  }
+}

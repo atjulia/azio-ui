@@ -30,6 +30,7 @@ import {
   Avatar,
   Badge,
   Button,
+  Calendar,
   Card,
   CardButton,
   CardDescription,
@@ -37,6 +38,7 @@ import {
   CardHeader,
   CardTitle,
   Checkbox,
+  DatePicker,
   Dialog,
   DialogActions,
   DialogClose,
@@ -346,6 +348,27 @@ describe.each(['light', 'dark'])('accessibility in the %s theme, with contrast',
       </main>,
     );
     container.querySelector<HTMLElement>('[popover]')!.showPopover();
+    expect(await axeViolations(container, { contrast: true })).toEqual([]);
+  });
+
+  it('calendar, and date picker with its calendar open', async () => {
+    document.documentElement.dataset['theme'] = theme;
+    const labels = { locale: 'en-US', previousLabel: 'Previous month', nextLabel: 'Next month' };
+    const { container } = render(
+      <main>
+        <DatePicker
+          {...labels}
+          aria-label="Due date"
+          openLabel="Choose a date"
+          defaultValue="2026-12-09"
+        />
+        <Card style={{ marginBlockStart: 400 }}>
+          <Calendar {...labels} defaultValue="2026-12-09" min="2026-12-03" />
+        </Card>
+      </main>,
+    );
+    await act(async () => container.querySelector<HTMLElement>('[popover]')!.showPopover());
+    expect(container.querySelectorAll('table')).toHaveLength(2);
     expect(await axeViolations(container, { contrast: true })).toEqual([]);
   });
 

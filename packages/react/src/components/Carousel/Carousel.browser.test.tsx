@@ -38,6 +38,21 @@ describe('Carousel in the browser', () => {
     expect(button('Next')).toHaveFocus();
   });
 
+  it.each(['ltr', 'rtl'] as const)('%s: the arrows point outwards', async (dir) => {
+    setup(4, dir);
+    await waitFor(() => expect(button('Next')).toBeInTheDocument());
+    // Each drawing has two arrows, and only the half at the start of the text shows.
+    for (const name of ['Previous', 'Next']) {
+      const arrow = button(name).querySelector('.azio-arrow')!;
+      const side = dir === 'rtl' ? 'right' : 'left';
+      const [box, drawing] = [arrow, arrow.firstElementChild!].map((element) =>
+        element.getBoundingClientRect(),
+      );
+      expect(drawing![side]).toBeCloseTo(box![side], 0);
+      expect(drawing!.width).toBeCloseTo(box!.width * 2, 0);
+    }
+  });
+
   it('without anything to scroll, has no buttons or fade', () => {
     setup(1);
     expect(getComputedStyle(scroller()).maskImage).toBe('none');

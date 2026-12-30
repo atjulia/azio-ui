@@ -41,6 +41,7 @@ const {
   Avatar,
   Badge,
   Button,
+  Calendar,
   Card,
   CardButton,
   CardDescription,
@@ -51,6 +52,7 @@ const {
   CardTitle,
   Checkbox,
   ConfirmDialog,
+  DatePicker,
   Dialog,
   DialogActions,
   DialogClose,
@@ -159,6 +161,10 @@ const examples: Record<string, React.ReactElement> = {
       <CardDescription>Text</CardDescription>
       <CardFooter>Today</CardFooter>
     </Card>
+  ),
+  Calendar: <Calendar locale="en-US" previousLabel="Previous" nextLabel="Next" />,
+  DatePicker: (
+    <DatePicker locale="en-US" openLabel="Choose" previousLabel="Previous" nextLabel="Next" />
   ),
   ConfirmDialog: (
     <ConfirmDialog

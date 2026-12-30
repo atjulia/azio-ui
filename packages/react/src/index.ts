@@ -49,6 +49,9 @@ export type { BadgeProps, BadgeVariant } from './components/Badge/index.js';
 export { Button } from './components/Button/index.js';
 export type { ButtonProps, ButtonSize, ButtonVariant } from './components/Button/index.js';
 
+export { Calendar } from './components/Calendar/index.js';
+export type { CalendarProps } from './components/Calendar/index.js';
+
 export {
   Card,
   CardButton,
@@ -88,6 +91,9 @@ export type {
 
 export { ConfirmDialog } from './components/ConfirmDialog/index.js';
 export type { ConfirmDialogProps } from './components/ConfirmDialog/index.js';
+
+export { DatePicker } from './components/DatePicker/index.js';
+export type { DatePickerProps } from './components/DatePicker/index.js';
 
 export {
   Dialog,

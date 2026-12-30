@@ -30,6 +30,8 @@ arquitetura; decisão nova ou mudança de decisão vira ADR nova.
   computador é 48rem.
 - Dados, estados, `CommandPalette` e `Carousel` seguem a ADR 0031. Link ou botão que cobre um contêiner:
   `utils/Cover.tsx`. Progresso sempre com o valor em texto.
+- Datas (ADR 0035): texto `AAAA-MM-DD`, nunca `Date`, com `utils/day.ts`. Seta de anterior e próximo:
+  `utils/Arrow.tsx`, que acompanha a direção do texto.
 - Camadas flutuantes seguem a ADR 0013: `popover` nativo, classe `azio-floating` com `data-side` e
   `data-align`, e `trackPosition()` enquanto abertas. Sem portal, `z-index` nem biblioteca de posição.
   Só fazem sentido no navegador: teste-as em `*.browser.test.tsx`.

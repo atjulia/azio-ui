@@ -2,6 +2,7 @@
 
 import { Children, useCallback, useEffect, useId, useRef, useState } from 'react';
 import type { ComponentPropsWithRef, ReactNode } from 'react';
+import { Arrow } from '../../utils/Arrow.js';
 import { cx } from '../../utils/cx.js';
 import { IconButton } from '../IconButton/index.js';
 import './Carousel.css';
@@ -87,12 +88,17 @@ export function Carousel({
         </Heading>
         {!(edges.start && edges.end) && (
           <div className="azio-carousel__buttons">
-            <ScrollButton label={previousLabel} blocked={edges.start} onClick={() => scroll(-1)} />
             <ScrollButton
+              to="previous"
+              label={previousLabel}
+              blocked={edges.start}
+              onClick={() => scroll(-1)}
+            />
+            <ScrollButton
+              to="next"
               label={nextLabel}
               blocked={edges.end}
               onClick={() => scroll(1)}
-              className="azio-carousel__next"
             />
           </div>
         )}
@@ -122,14 +128,14 @@ export function Carousel({
 }
 
 interface ScrollButtonProps {
+  to: 'previous' | 'next';
   label: string;
   /** Nothing more on this side. Not `disabled`: the focus would be lost on reaching the edge. */
   blocked: boolean;
   onClick: () => void;
-  className?: string;
 }
 
-function ScrollButton({ label, blocked, onClick, className }: ScrollButtonProps) {
+function ScrollButton({ to, label, blocked, onClick }: ScrollButtonProps) {
   return (
     <IconButton
       size="sm"
@@ -139,21 +145,9 @@ function ScrollButton({ label, blocked, onClick, className }: ScrollButtonProps)
       onClick={() => {
         if (!blocked) onClick();
       }}
-      className={cx('azio-carousel__button', className)}
+      className="azio-carousel__button"
     >
-      <svg
-        aria-hidden="true"
-        width="16"
-        height="16"
-        viewBox="0 0 16 16"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.75"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M10 4L6 8l4 4" />
-      </svg>
+      <Arrow to={to} />
     </IconButton>
   );
 }

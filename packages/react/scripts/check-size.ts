@@ -21,8 +21,9 @@ const limits: Record<string, number> = {
   CommandPalette: 3100,
   Toaster: 3100,
   Kanban: 5150,
-  '*': 21800,
-  'styles.css': 16400,
+  DatePicker: 5900,
+  '*': 24400,
+  'styles.css': 17350,
 };
 
 async function bundle(name: string) {

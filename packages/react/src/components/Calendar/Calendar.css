@@ -1,0 +1,165 @@
+@layer azio.components {
+  .azio-calendar {
+    --_day: 2.25rem;
+
+    display: inline-flex;
+    flex-direction: column;
+    gap: var(--azio-space-2);
+    /* The days shrink when there is no room for their size. */
+    inline-size: calc(7 * var(--_day));
+    max-inline-size: 100%;
+    color: var(--azio-color-text);
+    font-family: var(--azio-font-family-sans);
+    font-size: var(--azio-font-size-sm);
+    line-height: var(--azio-font-line-height-tight);
+  }
+
+  .azio-calendar__header {
+    display: flex;
+    gap: var(--azio-space-2);
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .azio-calendar__title {
+    font-weight: var(--azio-font-weight-medium);
+    text-align: center;
+  }
+
+  /* Portuguese, among others, writes months in lowercase. */
+  .azio-calendar__title::first-letter {
+    text-transform: uppercase;
+  }
+
+  .azio-button.azio-calendar__button[aria-disabled='true'] {
+    background-color: transparent;
+    color: var(--azio-color-text-disabled);
+    cursor: default;
+    scale: none;
+  }
+
+  .azio-calendar__grid {
+    inline-size: 100%;
+    table-layout: fixed;
+    border-spacing: 0;
+    border-collapse: separate;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .azio-calendar__grid :where(th, td) {
+    padding: 0;
+    text-align: center;
+  }
+
+  .azio-calendar__weekday {
+    position: relative;
+    block-size: var(--azio-space-8);
+    color: var(--azio-color-text-subtle);
+    font-size: var(--azio-font-size-xs);
+    font-weight: var(--azio-font-weight-regular);
+  }
+
+  .azio-calendar__day {
+    position: relative;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    inline-size: 100%;
+    block-size: var(--_day);
+    margin: 0;
+    padding: 0;
+    /* Transparent: becomes an outline in high contrast mode. */
+    border: 1px solid transparent;
+    border-radius: var(--azio-radius-md);
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    transition-property: background-color, color, scale;
+    transition-duration: var(--azio-duration-fast);
+    transition-timing-function: var(--azio-easing-standard);
+  }
+
+  .azio-calendar__day[data-outside] {
+    color: var(--azio-color-text-subtle);
+  }
+
+  /* Today: a dot under the number, which stays when the day is chosen. */
+  .azio-calendar__day[aria-current]::after {
+    content: '';
+    position: absolute;
+    inset-block-end: var(--azio-space-1);
+    inline-size: var(--azio-space-1);
+    block-size: var(--azio-space-1);
+    border-radius: var(--azio-radius-full);
+    background-color: currentColor;
+  }
+
+  .azio-calendar__day[aria-current]:not([aria-pressed]) {
+    color: var(--azio-color-text-accent);
+    font-weight: var(--azio-font-weight-medium);
+  }
+
+  /* The pair `text-accent` and `bg-surface` has the contrast for text in both themes; `bg-accent` does not. */
+  .azio-calendar__day[aria-pressed] {
+    background-color: var(--azio-color-text-accent);
+    color: var(--azio-color-bg-surface);
+    font-weight: var(--azio-font-weight-medium);
+  }
+
+  /* Struck out, so as not to depend on the color. */
+  .azio-calendar__day[aria-disabled='true']:not([aria-pressed]) {
+    color: var(--azio-color-text-disabled);
+    text-decoration: line-through;
+  }
+
+  .azio-calendar__day[aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+
+  @media (hover: hover) {
+    .azio-calendar__day:hover:not([aria-pressed], [aria-disabled='true']) {
+      background-color: var(--azio-color-bg-neutral);
+    }
+  }
+
+  .azio-calendar__day:active:not([aria-disabled='true']) {
+    scale: 0.94;
+  }
+
+  .azio-calendar__day:focus-visible {
+    outline: 2px solid var(--azio-color-border-focus);
+    outline-offset: 1px;
+    /* Over the neighbors. */
+    z-index: 1;
+  }
+
+  @media (pointer: coarse) {
+    .azio-calendar {
+      --_day: 2.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .azio-calendar__day {
+      transition: none;
+    }
+
+    .azio-calendar__day:active {
+      scale: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .azio-calendar__day[aria-pressed] {
+      border-color: Highlight;
+      outline: 2px solid Highlight;
+      outline-offset: -3px;
+    }
+
+    .azio-calendar__day[aria-disabled='true'],
+    .azio-button.azio-calendar__button[aria-disabled='true'] {
+      color: GrayText;
+    }
+  }
+}
