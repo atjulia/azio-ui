@@ -68,15 +68,15 @@
   }
 
   /* What is cut fades out: there is more on that side. */
-  .azio-carousel[data-more-after] > .azio-carousel__scroller:not(:focus-visible) {
+  .azio-carousel[data-more-right] > .azio-carousel__scroller:not(:focus-visible) {
     mask-image: linear-gradient(to right, black calc(100% - var(--_edge)), transparent);
   }
 
-  .azio-carousel[data-more-before] > .azio-carousel__scroller:not(:focus-visible) {
+  .azio-carousel[data-more-left] > .azio-carousel__scroller:not(:focus-visible) {
     mask-image: linear-gradient(to left, black calc(100% - var(--_edge)), transparent);
   }
 
-  .azio-carousel[data-more-before][data-more-after] > .azio-carousel__scroller:not(:focus-visible) {
+  .azio-carousel[data-more-left][data-more-right] > .azio-carousel__scroller:not(:focus-visible) {
     mask-image: linear-gradient(
       to right,
       transparent,

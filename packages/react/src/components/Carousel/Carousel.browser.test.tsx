@@ -23,8 +23,10 @@ describe('Carousel in the browser', () => {
     setup(4, dir);
     await waitFor(() => expect(button('Previous')).toHaveAttribute('aria-disabled', 'true'));
     expect(button('Next')).not.toHaveAttribute('aria-disabled');
-    // The cut item fades out.
-    expect(getComputedStyle(scroller()).maskImage).toContain('gradient');
+    // The cut item fades out, on the side where there is more.
+    const fade = () => getComputedStyle(scroller()).maskImage;
+    expect(fade()).toContain(dir === 'rtl' ? 'to left' : 'to right');
+    expect(fade()).toMatch(/^linear-gradient\(to \w+, (black|rgb\(0, 0, 0\))/);
 
     await userEvent.click(button('Next'));
     await waitFor(() => expect(button('Previous')).not.toHaveAttribute('aria-disabled'));
@@ -32,6 +34,7 @@ describe('Carousel in the browser', () => {
 
     scroller().scrollTo({ left: dir === 'rtl' ? -9999 : 9999, behavior: 'instant' });
     await waitFor(() => expect(button('Next')).toHaveAttribute('aria-disabled', 'true'));
+    expect(fade()).toContain(dir === 'rtl' ? 'to right' : 'to left');
     // The button keeps the focus at the end.
     button('Next').focus();
     await userEvent.keyboard('{Enter}');

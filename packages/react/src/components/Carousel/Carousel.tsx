@@ -44,7 +44,7 @@ export function Carousel({
   const titleId = `azio-carousel-${useId()}`;
   const scrollerRef = useRef<HTMLDivElement>(null);
   // Both at the edge: everything fits, and there is nothing to scroll.
-  const [edges, setEdges] = useState({ start: true, end: true });
+  const [edges, setEdges] = useState({ start: true, end: true, rtl: false });
 
   const update = useCallback(() => {
     const scroller = scrollerRef.current;
@@ -53,7 +53,10 @@ export function Carousel({
     const position = Math.abs(scroller.scrollLeft);
     const start = position <= 1;
     const end = position + scroller.clientWidth >= scroller.scrollWidth - 1;
-    setEdges((edges) => (edges.start === start && edges.end === end ? edges : { start, end }));
+    const rtl = getComputedStyle(scroller).direction === 'rtl';
+    setEdges((edges) =>
+      edges.start === start && edges.end === end && edges.rtl === rtl ? edges : { start, end, rtl },
+    );
   }, []);
 
   // Also when items are added or change size.
@@ -79,8 +82,9 @@ export function Carousel({
       {...props}
       aria-labelledby={titleId}
       className={cx('azio-carousel', className)}
-      data-more-before={!edges.start || undefined}
-      data-more-after={!edges.end || undefined}
+      // By side of the screen: a CSS gradient does not follow the direction of the text.
+      data-more-left={!(edges.rtl ? edges.end : edges.start) || undefined}
+      data-more-right={!(edges.rtl ? edges.start : edges.end) || undefined}
     >
       <div className="azio-carousel__header">
         <Heading id={titleId} className="azio-carousel__title">
