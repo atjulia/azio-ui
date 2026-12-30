@@ -84,4 +84,74 @@ describe('Tabs in the browser', () => {
     near(line().left, target.offsetLeft);
     near(line().width, target.offsetWidth);
   });
+
+  it.each(['line', 'pill'] as const)('the icon is centered with the text (%s)', (variant) => {
+    render(
+      <Tabs defaultValue="a">
+        <TabList aria-label="Views" variant={variant}>
+          <Tab value="a">
+            <svg data-testid="icon" aria-hidden="true" /> <span data-testid="text">Preview</span>
+          </Tab>
+        </TabList>
+      </Tabs>,
+    );
+    const middle = (id: string) => {
+      const { top, height } = screen.getByTestId(id).getBoundingClientRect();
+      return top + height / 2;
+    };
+    expect(Math.abs(middle('icon') - middle('text'))).toBeLessThanOrEqual(1);
+  });
+
+  it('the pill is as wide as its tabs, and scrolls when they do not fit', async () => {
+    const example = (width: number) => (
+      <div style={{ inlineSize: width }}>
+        <Tabs defaultValue="Section 1">
+          <TabList aria-label="Sections" variant="pill">
+            {VALUES.slice(0, 4).map((value) => (
+              <Tab key={value} value={value}>
+                {value}
+              </Tab>
+            ))}
+          </TabList>
+        </Tabs>
+      </div>
+    );
+    const { rerender } = render(example(900));
+    const list = screen.getByRole('tablist');
+    expect(list.offsetWidth).toBeLessThan(500);
+    expect(list.scrollWidth).toBeLessThanOrEqual(list.clientWidth);
+
+    rerender(example(200));
+    expect(list.offsetWidth).toBe(200);
+    tab('Section 1').focus();
+    await userEvent.keyboard('{End}');
+    const last = tab('Section 4').getBoundingClientRect();
+    expect(last.right).toBeLessThanOrEqual(list.getBoundingClientRect().right + 1);
+  });
+
+  it('the mark of the pill is on the chosen tab', async () => {
+    render(
+      <Tabs defaultValue="Section 1">
+        <TabList aria-label="Sections" variant="pill">
+          {VALUES.slice(0, 3).map((value) => (
+            <Tab key={value} value={value}>
+              {value}
+            </Tab>
+          ))}
+        </TabList>
+      </Tabs>,
+    );
+    const list = screen.getByRole('tablist');
+    const target = tab('Section 3');
+    await userEvent.click(target);
+    await animationsSettled();
+
+    // One mark that slides, or one in each tab if the browser has no anchors.
+    const slides = CSS.supports('anchor-scope: all');
+    const mark = getComputedStyle(slides ? list : target, '::after');
+    expect(mark.backgroundColor).not.toBe(getComputedStyle(list).backgroundColor);
+    expect(Math.abs(parseFloat(mark.width) - target.offsetWidth)).toBeLessThanOrEqual(1);
+    expect(Math.abs(parseFloat(mark.height) - target.offsetHeight)).toBeLessThanOrEqual(1);
+    if (slides) expect(Math.abs(parseFloat(mark.left) - target.offsetLeft)).toBeLessThanOrEqual(1);
+  });
 });

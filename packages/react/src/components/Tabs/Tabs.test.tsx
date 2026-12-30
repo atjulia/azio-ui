@@ -111,6 +111,22 @@ describe('Tabs', () => {
     expect(ref.current).toHaveClass('azio-tabs', 'custom');
   });
 
+  it('the list is a line, or a pill', () => {
+    const { rerender } = render(
+      <Tabs defaultValue="a">
+        <TabList aria-label="Sections" />
+      </Tabs>,
+    );
+    const list = screen.getByRole('tablist');
+    expect(list).toHaveAttribute('data-variant', 'line');
+    rerender(
+      <Tabs defaultValue="a">
+        <TabList aria-label="Sections" variant="pill" />
+      </Tabs>,
+    );
+    expect(list).toHaveAttribute('data-variant', 'pill');
+  });
+
   it('a Tab outside a Tabs explains the error', () => {
     vi.spyOn(console, 'error').mockImplementation(() => {});
     expect(() => render(<Tab value="a">A</Tab>)).toThrow('Tab must be inside a Tabs.');

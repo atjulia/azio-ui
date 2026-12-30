@@ -64,7 +64,7 @@ Prefira trocar as variáveis semânticas, como `--azio-color-bg-action`, às cla
 | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Ações            | `Button`, `IconButton`, `Link`, `Menu`, `CommandPalette`, `Kbd`                                                                                            |
 | Formulários      | `Field`, `Label`, `Input`, `InputGroup`, `Textarea`, `Select`, `Checkbox`, `CheckCircle`, `RadioGroup`, `Switch`, `Fieldset`, `FilterChip`, `ErrorSummary` |
-| Estrutura        | `AppShell`, `NavItem`, `Card`, `Tabs`, `Accordion`, `Carousel`                                                                                             |
+| Estrutura        | `AppShell`, `NavItem`, `Card`, `Tabs`, `Accordion`, `Carousel`, `Separator`                                                                                |
 | Camadas          | `Dialog`, `ConfirmDialog`, `Drawer`, `Popover`, `Tooltip`                                                                                                  |
 | Dados            | `List`, `Kanban`, `StatStrip`, `ProgressBar`, `ProgressRing`, `StepProgress`, `Avatar`, `Badge`, `IconTile`                                                |
 | Avisos e estados | `Alert`, `Toast`, `Spinner`, `Skeleton`, `EmptyState`, `ErrorState`                                                                                        |

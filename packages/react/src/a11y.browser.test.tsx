@@ -17,6 +17,7 @@ import {
   ListRowTitle,
   ProgressBar,
   ProgressRing,
+  Separator,
   Skeleton,
   Stat,
   StatStrip,
@@ -135,6 +136,16 @@ function Gallery() {
         <TabPanel value="a">Panel A</TabPanel>
         <TabPanel value="b">Panel B</TabPanel>
       </Tabs>
+      <Tabs defaultValue="a">
+        <TabList aria-label="Views" variant="pill">
+          <Tab value="a">Preview</Tab>
+          <Tab value="b">Code</Tab>
+        </TabList>
+        <TabPanel value="a">Panel A</TabPanel>
+        <TabPanel value="b">Panel B</TabPanel>
+      </Tabs>
+      <Separator />
+      <Separator>or</Separator>
       <Button>Primary</Button>
       <Button variant="secondary">Secondary</Button>
       <Button loading>Saving</Button>

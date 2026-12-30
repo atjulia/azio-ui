@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { AppWindow, Code } from 'lucide-react';
+import { Badge } from '../Badge/Badge.js';
 import { Field } from '../Field/Field.js';
 import { Input } from '../Input/Input.js';
 import { Label } from '../Label/Label.js';
@@ -7,6 +9,7 @@ import { Tab, TabList, TabPanel, Tabs } from './Tabs.js';
 const meta = {
   title: 'Components/Tabs',
   component: Tabs,
+  subcomponents: { TabList, Tab, TabPanel },
   tags: ['autodocs'],
   parameters: { layout: 'padded' },
   args: { defaultValue: 'geral' },
@@ -36,6 +39,48 @@ export const Default: Story = {
       <TabPanel value="equipe">Três pessoas têm acesso a esta conta.</TabPanel>
       <TabPanel value="integracoes">Nenhuma integração ativa.</TabPanel>
       <TabPanel value="plano">Plano mensal, renovado todo dia 5.</TabPanel>
+    </Tabs>
+  ),
+};
+
+/**
+ * Um grupo compacto, da largura das abas, para trocar de visualização dentro de um cartão ou de uma barra.
+ * Para as seções de uma página, prefira a linha. Para escolher um valor em um formulário, use
+ * `RadioGroup variant="segmented"`.
+ */
+export const Pill: Story = {
+  render: () => (
+    <Tabs defaultValue="previa">
+      <TabList variant="pill" aria-label="Exemplo">
+        <Tab value="previa">
+          <AppWindow /> Prévia
+        </Tab>
+        <Tab value="codigo">
+          <Code /> Código
+        </Tab>
+        <Tab value="notas">Notas</Tab>
+      </TabList>
+      <TabPanel value="previa">Como o componente aparece na página.</TabPanel>
+      <TabPanel value="codigo">O código do exemplo.</TabPanel>
+      <TabPanel value="notas">O que mudou nesta versão.</TabPanel>
+    </Tabs>
+  ),
+};
+
+/** Um `Badge` depois do texto mostra quantos itens há em cada aba. */
+export const WithCount: Story = {
+  render: () => (
+    <Tabs defaultValue="abertos" style={{ maxInlineSize: '32rem' }}>
+      <TabList aria-label="Pedidos">
+        <Tab value="abertos">
+          Abertos <Badge>12</Badge>
+        </Tab>
+        <Tab value="entregues">
+          Entregues <Badge>48</Badge>
+        </Tab>
+      </TabList>
+      <TabPanel value="abertos">12 pedidos esperam envio.</TabPanel>
+      <TabPanel value="entregues">48 pedidos entregues neste mês.</TabPanel>
     </Tabs>
   ),
 };

@@ -56,6 +56,7 @@ export {
   CardFooter,
   CardHeader,
   CardLink,
+  CardMedia,
   CardTitle,
 } from './components/Card/index.js';
 export type {
@@ -64,6 +65,7 @@ export type {
   CardFooterProps,
   CardHeaderProps,
   CardLinkProps,
+  CardMediaProps,
   CardProps,
   CardTitleProps,
 } from './components/Card/index.js';
@@ -257,6 +259,9 @@ export type {
 export { Select } from './components/Select/index.js';
 export type { SelectProps, SelectSize } from './components/Select/index.js';
 
+export { Separator } from './components/Separator/index.js';
+export type { SeparatorProps } from './components/Separator/index.js';
+
 export { Skeleton } from './components/Skeleton/index.js';
 export type { SkeletonProps } from './components/Skeleton/index.js';
 
@@ -273,7 +278,13 @@ export { Switch } from './components/Switch/index.js';
 export type { SwitchProps } from './components/Switch/index.js';
 
 export { Tab, TabList, TabPanel, Tabs } from './components/Tabs/index.js';
-export type { TabListProps, TabPanelProps, TabProps, TabsProps } from './components/Tabs/index.js';
+export type {
+  TabListProps,
+  TabListVariant,
+  TabPanelProps,
+  TabProps,
+  TabsProps,
+} from './components/Tabs/index.js';
 
 export { Textarea } from './components/Textarea/index.js';
 export type { TextareaProps } from './components/Textarea/index.js';

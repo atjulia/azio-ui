@@ -3,13 +3,15 @@
     --_cover-radius: calc(var(--azio-radius-lg) - 1px);
     /* 2px outside the border, like in the other components. */
     --_cover-ring: 3px;
+    --_padding: var(--azio-space-5);
+    --_title: var(--azio-font-size-md);
 
     display: flex;
     flex-direction: column;
     gap: var(--azio-space-3);
     box-sizing: border-box;
     min-inline-size: 0;
-    padding: var(--azio-space-5);
+    padding: var(--_padding);
     border: 1px solid var(--azio-color-border);
     border-radius: var(--azio-radius-lg);
     background-color: var(--azio-color-bg-surface);
@@ -18,6 +20,41 @@
     font-size: var(--azio-font-size-sm);
     line-height: var(--azio-font-line-height-normal);
     overflow-wrap: anywhere;
+  }
+
+  .azio-card[data-size='sm'] {
+    --_padding: var(--azio-space-3);
+    --_title: var(--azio-font-size-sm);
+
+    gap: var(--azio-space-2);
+  }
+
+  .azio-card-media {
+    flex: none;
+    /* Set, not stretched: WebKit leaves the margins out when it works out `aspect-ratio`. */
+    inline-size: calc(100% + 2 * var(--_padding));
+    margin-inline: calc(-1 * var(--_padding));
+    overflow: hidden;
+  }
+
+  .azio-card-media:first-child {
+    margin-block-start: calc(-1 * var(--_padding));
+    border-start-start-radius: var(--_cover-radius);
+    border-start-end-radius: var(--_cover-radius);
+  }
+
+  .azio-card-media:last-child {
+    margin-block-end: calc(-1 * var(--_padding));
+    border-end-start-radius: var(--_cover-radius);
+    border-end-end-radius: var(--_cover-radius);
+  }
+
+  /* Fills the shape set on the container; without one, keeps the shape of the image. */
+  .azio-card-media > :where(img, video) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
   }
 
   /* A wash of color that fades into the surface. */
@@ -45,7 +82,7 @@
   .azio-card-title {
     margin: 0;
     font-family: var(--azio-font-family-heading);
-    font-size: var(--azio-font-size-md);
+    font-size: var(--_title, var(--azio-font-size-md));
     font-weight: var(--azio-font-weight-heading);
     line-height: var(--azio-font-line-height-tight);
   }

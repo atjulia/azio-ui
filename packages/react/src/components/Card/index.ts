@@ -5,6 +5,7 @@ export {
   CardFooter,
   CardHeader,
   CardLink,
+  CardMedia,
   CardTitle,
 } from './Card.js';
 export type {
@@ -13,6 +14,7 @@ export type {
   CardFooterProps,
   CardHeaderProps,
   CardLinkProps,
+  CardMediaProps,
   CardProps,
   CardTitleProps,
 } from './Card.js';

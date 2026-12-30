@@ -19,6 +19,7 @@ const {
   ListRowTitle,
   ProgressBar,
   ProgressRing,
+  Separator,
   Skeleton,
   Stat,
   StatStrip,
@@ -46,6 +47,7 @@ const {
   CardFooter,
   CardHeader,
   CardLink,
+  CardMedia,
   CardTitle,
   Checkbox,
   ConfirmDialog,
@@ -145,6 +147,7 @@ const examples: Record<string, React.ReactElement> = {
   IconTile: <IconTile />,
   Card: (
     <Card color="blue">
+      <CardMedia />
       <CardHeader>
         <CardTitle>
           <CardLink href="/">Link</CardLink>
@@ -323,6 +326,7 @@ const examples: Record<string, React.ReactElement> = {
   ),
   ProgressBar: <ProgressBar label="A" value={1} valueText="1%" />,
   ProgressRing: <ProgressRing label="A" value={1} valueText="1%" />,
+  Separator: <Separator>or</Separator>,
   Skeleton: <Skeleton />,
   StatStrip: (
     <StatStrip>

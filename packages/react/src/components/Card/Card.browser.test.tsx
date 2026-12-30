@@ -5,7 +5,7 @@ import { Button } from '../Button/index.js';
 import { Input } from '../Input/index.js';
 import { InputGroup } from '../InputGroup/index.js';
 import { Select } from '../Select/index.js';
-import { Card, CardButton, CardHeader, CardTitle } from './Card.js';
+import { Card, CardButton, CardHeader, CardMedia, CardTitle } from './Card.js';
 
 function setup() {
   const onOpen = vi.fn();
@@ -105,5 +105,43 @@ describe('Card in the browser', () => {
     );
     const card = screen.getByTestId('long');
     expect(card.scrollWidth).toBeLessThanOrEqual(card.clientWidth);
+  });
+
+  it('the media reaches the edges, at the top or at the bottom, and keeps its shape', async () => {
+    const onOpen = vi.fn();
+    render(
+      <Card data-testid="card" style={{ inlineSize: 322 }}>
+        <CardMedia data-testid="top" style={{ aspectRatio: '2 / 1' }}>
+          <img src="data:," alt="" />
+        </CardMedia>
+        <CardTitle>
+          <CardButton onClick={onOpen}>Website</CardButton>
+        </CardTitle>
+        <CardMedia data-testid="bottom" style={{ blockSize: 50 }} />
+      </Card>,
+    );
+    const box = (id: string) => screen.getByTestId(id).getBoundingClientRect();
+    const card = box('card');
+    // Inside the border of 1px.
+    expect(box('top')).toMatchObject({ left: card.left + 1, top: card.top + 1, width: 320 });
+    expect(box('top').height).toBeCloseTo(160, 0);
+    expect(box('bottom')).toMatchObject({ left: card.left + 1, width: 320 });
+    expect(box('bottom').bottom).toBeCloseTo(card.bottom - 1, 0);
+
+    // The image is part of what opens the card.
+    await userEvent.click(screen.getByTestId('card'), { position: { x: 160, y: 60 } });
+    expect(onOpen).toHaveBeenCalledOnce();
+  });
+
+  it('is more compact with size="sm"', () => {
+    const { rerender } = render(<Card data-testid="card">Text</Card>);
+    const card = screen.getByTestId('card');
+    const height = card.offsetHeight;
+    rerender(
+      <Card data-testid="card" size="sm">
+        Text
+      </Card>,
+    );
+    expect(card.offsetHeight).toBeLessThan(height);
   });
 });

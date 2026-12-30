@@ -14,6 +14,8 @@ export interface CardProps extends Omit<ComponentPropsWithRef<'div'>, 'color'> {
   color?: CategoryColor;
   /** Tints the top of the card with `color`. */
   gradient?: boolean;
+  /** `sm` has less padding and a smaller title, for dense lists and side panels. */
+  size?: 'sm' | 'md';
 }
 
 /**
@@ -32,15 +34,30 @@ export interface CardProps extends Omit<ComponentPropsWithRef<'div'>, 'color'> {
  * </Card>
  * ```
  */
-export function Card({ color, gradient = false, className, ...props }: CardProps) {
+export function Card({ color, gradient = false, size = 'md', className, ...props }: CardProps) {
   return (
     <div
       {...props}
       className={cx('azio-category azio-cover-area azio-card', className)}
       data-color={color}
       data-gradient={gradient || undefined}
+      data-size={size}
     />
   );
+}
+
+export type CardMediaProps = ComponentPropsWithRef<'div'>;
+
+/**
+ * Image, video or map that reaches the edges of the card. First in the card, it takes the top; last, the
+ * bottom. To crop images of different shapes, set `aspectRatio` in `style`.
+ *
+ * ```tsx
+ * <CardMedia style={{ aspectRatio: '16 / 9' }}><img src="/cover.jpg" alt="" /></CardMedia>
+ * ```
+ */
+export function CardMedia({ className, ...props }: CardMediaProps) {
+  return <div {...props} className={cx('azio-card-media', className)} />;
 }
 
 export type CardHeaderProps = ComponentPropsWithRef<'div'>;

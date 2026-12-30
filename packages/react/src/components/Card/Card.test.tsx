@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { axeViolations } from '../../../test/axe.js';
-import { Card, CardButton, CardHeader, CardLink, CardTitle } from './Card.js';
+import { Card, CardButton, CardHeader, CardLink, CardMedia, CardTitle } from './Card.js';
 
 describe('Card', () => {
   it('takes ref, className, attributes and color', async () => {
@@ -36,6 +36,22 @@ describe('Card', () => {
     );
     expect(screen.getByRole('heading', { level: 3, name: 'Default' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: 'Two' })).toBeInTheDocument();
+  });
+
+  it('has two sizes, and takes an image', async () => {
+    const { container } = render(
+      <Card size="sm" data-testid="card">
+        <CardMedia className="mine">
+          <img src="data:," alt="Team at the beach" />
+        </CardMedia>
+      </Card>,
+    );
+    expect(screen.getByTestId('card')).toHaveAttribute('data-size', 'sm');
+    expect(screen.getByRole('img', { name: 'Team at the beach' }).parentElement).toHaveClass(
+      'azio-card-media',
+      'mine',
+    );
+    expect(await axeViolations(container)).toEqual([]);
   });
 
   it('hands its props to the link of a router', () => {

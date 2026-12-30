@@ -1,0 +1,39 @@
+@layer azio.components {
+  /* Borders, not backgrounds: they stay visible in high contrast mode (forced-colors). */
+  .azio-separator {
+    flex: none;
+    align-self: stretch;
+    box-sizing: border-box;
+    margin: 0;
+    border: 0 solid var(--azio-color-border);
+  }
+
+  .azio-separator[data-orientation='horizontal'] {
+    border-block-start-width: 1px;
+  }
+
+  .azio-separator[data-orientation='vertical'] {
+    border-inline-start-width: 1px;
+  }
+
+  .azio-separator[data-text] {
+    display: flex;
+    gap: var(--azio-space-3);
+    align-items: center;
+    border-width: 0;
+    color: var(--azio-color-text-subtle);
+    font-family: var(--azio-font-family-sans);
+    font-size: var(--azio-font-size-xs);
+    line-height: var(--azio-font-line-height-normal);
+    text-align: center;
+  }
+
+  .azio-separator[data-text]::before,
+  .azio-separator[data-text]::after {
+    content: '';
+    flex: 1;
+    /* A long text wraps before the lines disappear. */
+    min-inline-size: var(--azio-space-4);
+    border-block-start: 1px solid var(--azio-color-border);
+  }
+}

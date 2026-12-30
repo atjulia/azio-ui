@@ -104,10 +104,18 @@ function tabForKey({ key, currentTarget, target }: KeyboardEvent<HTMLElement>) {
   }
 }
 
-export type TabListProps = ComponentPropsWithRef<'div'>;
+export type TabListVariant = 'line' | 'pill';
+
+export interface TabListProps extends ComponentPropsWithRef<'div'> {
+  /**
+   * - `line` (default): a line under the selected tab. For the sections of a page.
+   * - `pill`: a compact group, only as wide as its tabs. For switching views inside a card or toolbar.
+   */
+  variant?: TabListVariant;
+}
 
 /** List of tabs. Name it with `aria-label` or `aria-labelledby`. */
-export function TabList({ className, onKeyDown, ...props }: TabListProps) {
+export function TabList({ variant = 'line', className, onKeyDown, ...props }: TabListProps) {
   return (
     <div
       {...props}
@@ -115,6 +123,7 @@ export function TabList({ className, onKeyDown, ...props }: TabListProps) {
       // Firefox puts every scrolling area in the Tab order; here, only the selected tab should be in it.
       tabIndex={-1}
       className={cx('azio-tab-list', className)}
+      data-variant={variant}
       onKeyDown={(event) => {
         onKeyDown?.(event);
         // With a modifier, the key belongs to the browser: Alt+← goes back a page.

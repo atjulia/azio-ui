@@ -12,15 +12,27 @@ import {
   CardFooter,
   CardHeader,
   CardLink,
+  CardMedia,
   CardTitle,
 } from './Card.js';
 
 const meta = {
   title: 'Components/Card',
   component: Card,
-  subcomponents: { CardHeader, CardTitle, CardDescription, CardFooter, CardLink, CardButton },
+  subcomponents: {
+    CardMedia,
+    CardHeader,
+    CardTitle,
+    CardDescription,
+    CardFooter,
+    CardLink,
+    CardButton,
+  },
   tags: ['autodocs'],
-  argTypes: { children: { control: false } },
+  argTypes: {
+    children: { control: false },
+    size: { control: 'inline-radio', options: ['sm', 'md'] },
+  },
   decorators: [
     (Story) => (
       <div style={{ inlineSize: '20rem', maxInlineSize: '100%' }}>
@@ -97,6 +109,37 @@ export const Interactive: Story = {
     </div>
   ),
 };
+
+/** Desenho de exemplo, para a story não depender de uma imagem externa. */
+const COVER = `data:image/svg+xml,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#7dd3fc"/><stop offset="1" stop-color="#6366f1"/></linearGradient></defs><rect width="640" height="480" fill="url(#g)"/><circle cx="470" cy="190" r="64" fill="#fff" opacity=".7"/></svg>',
+)}`;
+
+/**
+ * `CardMedia` leva a imagem até a borda: no topo, se vier primeiro, ou embaixo, se vier por último. Com
+ * `aspectRatio`, imagens de formatos diferentes são cortadas no mesmo tamanho. Se a imagem só enfeita,
+ * use `alt=""`; se informa algo, descreva.
+ */
+export const WithMedia: Story = {
+  render: (args) => (
+    <Card {...args}>
+      <CardMedia style={{ aspectRatio: '16 / 9' }}>
+        <img src={COVER} alt="" />
+      </CardMedia>
+      <CardHeader>
+        <CardTitle>
+          <CardLink href="#encontro">Encontro de design</CardLink>
+        </CardTitle>
+        <Badge>Novo</Badge>
+      </CardHeader>
+      <CardDescription>Uma tarde de conversas sobre produto e acessibilidade.</CardDescription>
+      <CardFooter>12 de março · Florianópolis</CardFooter>
+    </Card>
+  ),
+};
+
+/** `size="sm"` tem menos espaço e título menor, para listas densas e painéis laterais. */
+export const Small: Story = { ...Default, args: { size: 'sm' } };
 
 /** Quando não usar: um texto corrido não precisa de moldura. Títulos e espaço já o separam. */
 export const WhenNotToUse: Story = {

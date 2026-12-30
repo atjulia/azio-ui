@@ -17,7 +17,11 @@
 
   .azio-tab {
     position: relative;
+    display: inline-flex;
     flex: none;
+    gap: var(--azio-space-2);
+    align-items: center;
+    justify-content: center;
     min-block-size: var(--azio-space-10);
     margin: 0;
     padding: 0 var(--azio-space-3);
@@ -34,6 +38,12 @@
     transition-property: background-color, color;
     transition-duration: var(--azio-duration-fast);
     transition-timing-function: var(--azio-easing-standard);
+  }
+
+  .azio-tab > svg {
+    flex: none;
+    inline-size: 1rem;
+    block-size: 1rem;
   }
 
   .azio-tab[aria-selected='true'] {
@@ -79,6 +89,50 @@
       transition-duration: var(--azio-duration-slow);
       transition-timing-function: var(--azio-easing-standard);
     }
+  }
+
+  /* A track with the selected tab raised on it. The same mark as above, as a box instead of a line. */
+  .azio-tab-list[data-variant='pill'] {
+    --_track: var(--azio-space-1);
+
+    gap: calc(var(--azio-space-1) / 2);
+    align-self: flex-start;
+    box-sizing: border-box;
+    max-inline-size: 100%;
+    padding: var(--_track);
+    border: 0;
+    border-radius: var(--azio-radius-md);
+    background-color: var(--azio-color-bg-subtle);
+    /* Keeps the mark, below the tabs, above the track. */
+    isolation: isolate;
+  }
+
+  .azio-tab-list[data-variant='pill'] > .azio-tab {
+    min-block-size: var(--azio-space-8);
+    border-radius: calc(var(--azio-radius-md) - var(--_track));
+  }
+
+  @media (pointer: coarse) {
+    .azio-tab-list[data-variant='pill'] > .azio-tab {
+      min-block-size: var(--azio-space-10);
+    }
+  }
+
+  .azio-tab-list[data-variant='pill']::after,
+  .azio-tab-list[data-variant='pill'] > .azio-tab[aria-selected='true']::after {
+    z-index: -1;
+    box-sizing: border-box;
+    border: 1px solid var(--azio-color-border-strong);
+    border-radius: calc(var(--azio-radius-md) - var(--_track));
+    background-color: var(--azio-color-bg-surface);
+  }
+
+  .azio-tab-list[data-variant='pill']::after {
+    inset-block: var(--_track);
+  }
+
+  .azio-tab-list[data-variant='pill'] > .azio-tab[aria-selected='true']::after {
+    inset-block: 0;
   }
 
   @media (hover: hover) {

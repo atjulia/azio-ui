@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { X } from 'lucide-react';
 import { Button } from '../Button/Button.js';
+import { Kbd } from '../Kbd/Kbd.js';
 import { Tooltip } from './Tooltip.js';
 
 const meta = {
@@ -34,6 +35,18 @@ export const IconButton: Story = {
         <X />
       </Button>
     ),
+  },
+};
+
+/** O atalho de teclado da ação. Quem cria o atalho é a aplicação. */
+export const WithShortcut: Story = {
+  args: {
+    content: (
+      <>
+        Salvar rascunho <Kbd>⌘S</Kbd>
+      </>
+    ),
+    children: <Button variant="secondary">Salvar</Button>,
   },
 };
 
