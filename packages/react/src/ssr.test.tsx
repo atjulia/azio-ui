@@ -58,6 +58,7 @@ const {
   CardTitle,
   Checkbox,
   ConfirmDialog,
+  ColorPicker,
   DatePicker,
   Dialog,
   DialogActions,
@@ -235,6 +236,17 @@ const examples: Record<string, React.ReactElement> = {
     </Table>
   ),
   Calendar: <Calendar locale="en-US" previousLabel="Previous" nextLabel="Next" />,
+  ColorPicker: (
+    <ColorPicker
+      openLabel="Choose"
+      saturationLabel="Saturation"
+      brightnessLabel="Brightness"
+      hueLabel="Hue"
+      swatchesLabel="Ready-made colors"
+      swatches={[{ value: '#a651f0', label: 'Purple' }]}
+      defaultValue="#A651F0"
+    />
+  ),
   DatePicker: (
     <DatePicker
       locale="en-US"

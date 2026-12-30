@@ -45,6 +45,7 @@ import {
   CardHeader,
   CardTitle,
   Checkbox,
+  ColorPicker,
   DatePicker,
   Dialog,
   DialogActions,
@@ -450,6 +451,32 @@ describe.each(['light', 'dark'])('accessibility in the %s theme, with contrast',
       </main>,
     );
     container.querySelector<HTMLElement>('[popover]')!.showPopover();
+    expect(await axeViolations(container, { contrast: true })).toEqual([]);
+  });
+
+  it('color picker, with its panel open', async () => {
+    document.documentElement.dataset['theme'] = theme;
+    const labels = {
+      openLabel: 'Choose a color',
+      saturationLabel: 'Saturation',
+      brightnessLabel: 'Brightness',
+      hueLabel: 'Hue',
+      swatchesLabel: 'Ready-made colors',
+      swatches: [
+        { value: '#a651f0', label: 'Purple' },
+        { value: '#fff3b0', label: 'Light yellow' },
+      ],
+    };
+    const { container } = render(
+      <main>
+        <ColorPicker {...labels} aria-label="Empty" />
+        <ColorPicker {...labels} aria-label="Blocked" disabled defaultValue="#a651f0" />
+        <ColorPicker {...labels} aria-label="Fixed" readOnly defaultValue="#a651f0" />
+        <ColorPicker {...labels} aria-label="Color" defaultValue="#a651f0" />
+      </main>,
+    );
+    await userEvent.click(container.querySelectorAll('.azio-color-picker__opener')[2]!);
+    await expect.poll(() => container.querySelector('[type="radio"]:checked')).toBeVisible();
     expect(await axeViolations(container, { contrast: true })).toEqual([]);
   });
 

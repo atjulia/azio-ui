@@ -49,6 +49,7 @@ crie uma nova que a substitua e marque a antiga como `Substituída por ADR-NNNN`
 | [0042](0042-limite-todas-e-criar-no-combobox.md)             | Combobox: limite, selecionar todas e criar                | Aceita |
 | [0043](0043-bibliotecas-de-formulario.md)                    | Zod e react-hook-form                                     | Aceita |
 | [0044](0044-graficos.md)                                     | Gráficos: barras, rosca e anéis de metas                  | Aceita |
+| [0045](0045-seletor-de-cor.md)                               | Seletor de cor                                            | Aceita |
 
 ## Modelo
 

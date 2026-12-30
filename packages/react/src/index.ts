@@ -88,6 +88,9 @@ export type { CheckCircleProps } from './components/CheckCircle/index.js';
 export { Checkbox } from './components/Checkbox/index.js';
 export type { CheckboxProps } from './components/Checkbox/index.js';
 
+export { ColorPicker } from './components/ColorPicker/index.js';
+export type { ColorPickerProps, ColorSwatch } from './components/ColorPicker/index.js';
+
 export { Combobox } from './components/Combobox/index.js';
 export type {
   ComboboxGroup,

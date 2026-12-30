@@ -121,11 +121,11 @@ function Produto() {
 }
 ```
 
-| Campo                                                 | Como ligar                                         | Valor inicial                                                                   |
-| ----------------------------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------- |
-| `Input`, `Textarea`, `Select`                         | `register`                                         | `''`                                                                            |
-| `Checkbox`, `Switch`                                  | `register`                                         | `false`, ou `[]` no grupo                                                       |
-| `RadioGroup`, `DatePicker`, `NumberInput`, `Combobox` | `Controller`, com `onValueChange={field.onChange}` | `null` no `RadioGroup` e no `NumberInput`; `''` nos outros; `[]` com `multiple` |
+| Campo                                                                | Como ligar                                         | Valor inicial                                                                   |
+| -------------------------------------------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `Input`, `Textarea`, `Select`                                        | `register`                                         | `''`                                                                            |
+| `Checkbox`, `Switch`                                                 | `register`                                         | `false`, ou `[]` no grupo                                                       |
+| `RadioGroup`, `DatePicker`, `NumberInput`, `ColorPicker`, `Combobox` | `Controller`, com `onValueChange={field.onChange}` | `null` no `RadioGroup` e no `NumberInput`; `''` nos outros; `[]` com `multiple` |
 
 Só com o Zod, leia o formulário com `Object.fromEntries(new FormData(form))`. Nesse caso, um número chega como texto:
 use `z.string().min(1, '…').pipe(z.coerce.number())`, porque `z.coerce.number()` sozinho transforma o campo vazio em `0`.
@@ -133,7 +133,7 @@ Onde há mais de uma escolha, use `getAll` do `FormData`.
 
 ### Avisos
 
-Durante o desenvolvimento, o console avisa quando um campo está sem nome acessível ou uma data está em outro formato.
+Durante o desenvolvimento, o console avisa quando um campo está sem nome acessível, ou uma data ou cor está em outro formato.
 
 ## Temas
 
@@ -155,14 +155,14 @@ Prefira trocar as variáveis semânticas, como `--azio-color-bg-action`, às cla
 
 ## Componentes
 
-| Grupo            | Componentes                                                                                                                                                                                                                     |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ações            | `Button`, `IconButton`, `Link`, `Menu`, `CommandPalette`, `Kbd`                                                                                                                                                                 |
-| Formulários      | `Field`, `Label`, `Input`, `InputGroup`, `NumberInput`, `FieldCounter`, `DatePicker`, `Calendar`, `Textarea`, `Select`, `Combobox`, `Checkbox`, `CheckCircle`, `RadioGroup`, `Switch`, `Fieldset`, `FilterChip`, `ErrorSummary` |
-| Estrutura        | `AppShell`, `NavItem`, `Card`, `Tabs`, `Accordion`, `Breadcrumb`, `Carousel`, `Separator`                                                                                                                                       |
-| Camadas          | `Dialog`, `ConfirmDialog`, `Drawer`, `Popover`, `Tooltip`                                                                                                                                                                       |
-| Dados            | `Table`, `Pagination`, `List`, `Kanban`, `StatStrip`, `ProgressBar`, `ProgressRing`, `StepProgress`, `BarChart`, `DonutChart`, `ProgressRings`, `Avatar`, `Badge`, `IconTile`                                                   |
-| Avisos e estados | `Alert`, `Toast`, `Spinner`, `Skeleton`, `EmptyState`, `ErrorState`                                                                                                                                                             |
+| Grupo            | Componentes                                                                                                                                                                                                                                    |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Ações            | `Button`, `IconButton`, `Link`, `Menu`, `CommandPalette`, `Kbd`                                                                                                                                                                                |
+| Formulários      | `Field`, `Label`, `Input`, `InputGroup`, `NumberInput`, `FieldCounter`, `DatePicker`, `Calendar`, `ColorPicker`, `Textarea`, `Select`, `Combobox`, `Checkbox`, `CheckCircle`, `RadioGroup`, `Switch`, `Fieldset`, `FilterChip`, `ErrorSummary` |
+| Estrutura        | `AppShell`, `NavItem`, `Card`, `Tabs`, `Accordion`, `Breadcrumb`, `Carousel`, `Separator`                                                                                                                                                      |
+| Camadas          | `Dialog`, `ConfirmDialog`, `Drawer`, `Popover`, `Tooltip`                                                                                                                                                                                      |
+| Dados            | `Table`, `Pagination`, `List`, `Kanban`, `StatStrip`, `ProgressBar`, `ProgressRing`, `StepProgress`, `BarChart`, `DonutChart`, `ProgressRings`, `Avatar`, `Badge`, `IconTile`                                                                  |
+| Avisos e estados | `Alert`, `Toast`, `Spinner`, `Skeleton`, `EmptyState`, `ErrorState`                                                                                                                                                                            |
 
 O Kanban aceita qualquer conteúdo nos cartões. `KanbanCard`, `KanbanCardHeader`, `KanbanCardTitle` e
 `KanbanCardRow` são peças opcionais para montar o seu.

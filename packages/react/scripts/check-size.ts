@@ -25,8 +25,9 @@ const limits: Record<string, number> = {
   Combobox: 6500,
   NumberInput: 3000,
   DonutChart: 1750,
-  '*': 36000,
-  'styles.css': 18950,
+  ColorPicker: 5000,
+  '*': 40000,
+  'styles.css': 21600,
 };
 
 async function bundle(name: string) {

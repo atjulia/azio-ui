@@ -9,6 +9,7 @@ import { userEvent } from 'vitest/browser';
 import { z } from 'zod';
 import {
   Checkbox,
+  ColorPicker,
   Combobox,
   DatePicker,
   ErrorSummary,
@@ -253,6 +254,30 @@ const controls: Record<string, Control> = {
     filled: '2026-12-29',
     sent: ['2026-12-29'],
     fill: type('12292026'),
+  },
+  ColorPicker: {
+    control: ({ control }) => (
+      <Controller
+        name="x"
+        control={control}
+        render={({ field }) => (
+          <ColorPicker
+            {...field}
+            openLabel="Choose a color"
+            saturationLabel="Saturation"
+            brightnessLabel="Brightness"
+            hueLabel="Hue"
+            value={field.value as string}
+            onValueChange={field.onChange}
+          />
+        )}
+      />
+    ),
+    rule: text,
+    empty: '',
+    filled: '#a651f0',
+    sent: ['#a651f0'],
+    fill: type('#A651F0'),
   },
   NumberInput: {
     control: ({ control }) => (

@@ -41,6 +41,8 @@ arquitetura; decisão nova ou mudança de decisão vira ADR nova.
 - Datas (ADRs 0035 e 0038): texto `AAAA-MM-DD`, nunca `Date`, com `utils/day.ts`. O `DatePicker` valida e mostra o
   próprio erro, só ao sair do campo ou enviar. Seta de anterior e próximo:
   `utils/Arrow.tsx`, que acompanha a direção do texto.
+- Cores escolhidas pela pessoa (ADR 0045): texto `#rrggbb`, com `utils/color.ts`. O `ColorPicker` é um campo com um painel, e o
+  que está no painel fica fora do formulário (`form=""`).
 - `Table`, `Pagination` e `Breadcrumb` seguem a ADR 0036: tabela nativa, sem `role="grid"`; ordenar, filtrar e
   paginar os dados é da aplicação.
 - `Combobox` segue a ADR 0037: o foco fica no campo e a lista é um `popover` manual. `multiple` muda o tipo do

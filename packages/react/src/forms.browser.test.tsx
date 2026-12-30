@@ -11,6 +11,7 @@ import {
   AccordionItem,
   AccordionTitle,
   Checkbox,
+  ColorPicker,
   Combobox,
   DatePicker,
   ErrorSummary,
@@ -31,6 +32,13 @@ import {
   Tabs,
   Textarea,
 } from './index.js';
+
+const colors = {
+  openLabel: 'Choose a color',
+  saturationLabel: 'Saturation',
+  brightnessLabel: 'Brightness',
+  hueLabel: 'Hue',
+};
 
 /** What every control has to do in a form, whatever it is made of. */
 interface Control {
@@ -127,6 +135,14 @@ const controls: Record<string, Control> = {
     ),
     fill: type('1234,5'),
     sent: '1234.5',
+    empty: '',
+  },
+  ColorPicker: {
+    control: (filled) => (
+      <ColorPicker {...colors} name="x" defaultValue={filled ? '#a651f0' : ''} />
+    ),
+    fill: type('A651F0'),
+    sent: '#a651f0',
     empty: '',
   },
   Checkbox: {
@@ -307,6 +323,7 @@ describe('what the browser checks', () => {
     ['a short text in a Textarea', <Textarea key="" minLength={3} />, 'ab', 'c'],
     ['a format', <Input key="" pattern="[0-9]{5}" />, '1234', '5'],
     ['an amount', <NumberInput key="" locale="en-US" max={10} />, '11', '{Backspace}'],
+    ['a color', <ColorPicker key="" {...colors} />, '#a651f', '0'],
   ])('refuses %s', async (_, control, wrong, correction) => {
     render(
       <Form>
@@ -786,17 +803,23 @@ describe('a value that the application takes out later, such as after saving', (
     ['DatePicker', '12292026', '1111'],
     ['NumberInput', '12', backAndForth],
     ['NumberInput', '12', 'aaaa'],
+    ['ColorPicker', '#a651f0', backAndForth],
+    ['ColorPicker', '#a651f0', '    '],
   ])('does not come back to the %s, after %s and %s', async (name, text, keys) => {
     let clear = () => {};
     function Example() {
       const [day, setDay] = useState<string | null>('');
       const [number, setNumber] = useState<number | null>(null);
+      const [color, setColor] = useState<string | null>('');
       useEffect(() => {
         clear = () => {
           setDay('');
           setNumber(null);
+          setColor('');
         };
       }, []);
+      if (name === 'ColorPicker')
+        return <ColorPicker {...colors} aria-label="Name" value={color} onValueChange={setColor} />;
       return name === 'DatePicker' ? (
         <DatePicker {...dates} aria-label="Name" value={day} onValueChange={setDay} />
       ) : (

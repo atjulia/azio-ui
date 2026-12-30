@@ -1,0 +1,275 @@
+/*
+ * `white`, `black` and the pure hues below are the colors that people choose from, and not the ones of the
+ * interface: they are the same in every theme.
+ */
+@layer azio.components {
+  .azio-color-picker {
+    min-inline-size: 0;
+  }
+
+  .azio-color-picker__box {
+    display: flex;
+    align-items: center;
+    padding-inline: 0;
+  }
+
+  /* As tall as the field. The sample is what shows. */
+  .azio-button.azio-color-picker__opener {
+    --_bg-hover: transparent;
+    --_bg-active: transparent;
+
+    flex: none;
+    align-self: stretch;
+    min-block-size: 0;
+    padding-inline: var(--azio-space-2);
+    border: 0;
+  }
+
+  .azio-color-picker__box > .azio-color-picker__sample {
+    margin-inline: var(--azio-space-2);
+  }
+
+  .azio-color-picker__sample {
+    --_ring: transparent;
+
+    flex: none;
+    box-sizing: border-box;
+    inline-size: var(--azio-space-6);
+    block-size: var(--azio-space-6);
+    border: 1px solid var(--azio-color-border-floating);
+    border-radius: var(--azio-radius-sm);
+    background: var(--_color) border-box;
+    box-shadow: 0 0 0 2px var(--_ring);
+    transition: box-shadow var(--azio-duration-fast) var(--azio-easing-standard);
+    forced-color-adjust: none;
+  }
+
+  .azio-color-picker__box[data-size='sm'] .azio-color-picker__sample {
+    inline-size: var(--azio-space-5);
+    block-size: var(--azio-space-5);
+  }
+
+  /* No color: crossed out. */
+  .azio-color-picker__sample[data-empty] {
+    border-color: var(--azio-color-border-strong);
+    background: linear-gradient(
+      to top right,
+      transparent calc(50% - 1px),
+      var(--azio-color-border-strong) 0 calc(50% + 1px),
+      transparent 0
+    );
+  }
+
+  @media (hover: hover) {
+    .azio-color-picker__opener:hover:not(:disabled) .azio-color-picker__sample {
+      --_ring: var(--azio-color-bg-neutral-active);
+    }
+  }
+
+  .azio-color-picker__opener[aria-expanded='true'] .azio-color-picker__sample {
+    --_ring: var(--azio-color-bg-neutral-active);
+  }
+
+  .azio-button.azio-color-picker__opener:focus-visible {
+    outline: none;
+  }
+
+  .azio-color-picker__opener:focus-visible .azio-color-picker__sample {
+    outline: 2px solid var(--azio-color-border-focus);
+    outline-offset: 2px;
+  }
+
+  .azio-color-picker__opener:disabled .azio-color-picker__sample {
+    opacity: 0.5;
+  }
+
+  .azio-color-picker__input {
+    padding-inline-end: var(--_padding-x);
+    font-family: var(--azio-font-family-mono);
+    /* Only on the screen: the value is in lowercase. */
+    text-transform: uppercase;
+  }
+
+  /* Eight ready-made colors on each line. */
+  .azio-popover.azio-color-picker__panel {
+    --_padding: var(--azio-space-3);
+    --_width: calc(8 * var(--azio-space-6) + 7 * var(--azio-space-2) + 2 * var(--_padding) + 2px);
+  }
+
+  .azio-color-panel {
+    --_thumb: var(--azio-space-5);
+    --_ring: var(--azio-color-text);
+
+    display: grid;
+    gap: var(--azio-space-3);
+    forced-color-adjust: none;
+  }
+
+  .azio-color-panel__area {
+    position: relative;
+    block-size: 9.25rem;
+    border-radius: var(--azio-radius-sm);
+    background:
+      linear-gradient(to top, black, transparent), linear-gradient(to right, white, transparent),
+      var(--_hue);
+    box-shadow: inset 0 0 0 1px var(--azio-color-border-floating);
+    cursor: crosshair;
+    /* A finger chooses the color, and does not scroll the page. */
+    touch-action: none;
+    user-select: none;
+  }
+
+  /* Over the whole area, for the screen reader to show where they are. */
+  .azio-color-panel__area > input {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .azio-color-panel__thumb {
+    position: absolute;
+    box-sizing: border-box;
+    inline-size: var(--_thumb);
+    block-size: var(--_thumb);
+    margin: calc(-0.5 * var(--_thumb));
+    border: 3px solid white;
+    border-radius: var(--azio-radius-full);
+    background-color: var(--_color);
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.3);
+    pointer-events: none;
+  }
+
+  .azio-color-panel__hue {
+    --_track: var(--azio-space-3);
+    /* Each color is under the middle of the thumb, which does not go past the ends. */
+    --_rainbow: linear-gradient(
+      to right,
+      red calc(0.5 * var(--_thumb)),
+      yellow,
+      lime,
+      cyan,
+      blue,
+      magenta,
+      red calc(100% - 0.5 * var(--_thumb))
+    );
+
+    appearance: none;
+    display: block;
+    inline-size: 100%;
+    block-size: var(--azio-space-6);
+    margin: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  /* The two browsers in separate rules: one that does not know a selector drops the whole rule. */
+  .azio-color-panel__hue::-webkit-slider-runnable-track {
+    block-size: var(--_track);
+    border-radius: var(--azio-radius-full);
+    background: var(--_rainbow);
+    box-shadow: inset 0 0 0 1px var(--azio-color-border-floating);
+  }
+
+  .azio-color-panel__hue::-moz-range-track {
+    block-size: var(--_track);
+    border-radius: var(--azio-radius-full);
+    background: var(--_rainbow);
+    box-shadow: inset 0 0 0 1px var(--azio-color-border-floating);
+  }
+
+  .azio-color-panel__hue::-webkit-slider-thumb {
+    appearance: none;
+    box-sizing: border-box;
+    inline-size: var(--_thumb);
+    block-size: var(--_thumb);
+    margin-block-start: calc(0.5 * (var(--_track) - var(--_thumb)));
+    border: 3px solid white;
+    border-radius: var(--azio-radius-full);
+    background-color: var(--_hue);
+    box-shadow: var(--_thumb-ring, 0 0 0 1px rgb(0 0 0 / 0.3));
+  }
+
+  .azio-color-panel__hue::-moz-range-thumb {
+    box-sizing: border-box;
+    inline-size: var(--_thumb);
+    block-size: var(--_thumb);
+    border: 3px solid white;
+    border-radius: var(--azio-radius-full);
+    background-color: var(--_hue);
+    box-shadow: var(--_thumb-ring, 0 0 0 1px rgb(0 0 0 / 0.3));
+  }
+
+  .azio-color-panel__hue:focus-visible {
+    outline: none;
+  }
+
+  /* Between two lines of white: it shows over any color. */
+  .azio-color-panel__hue:focus-visible,
+  .azio-color-panel__area:has(> :focus-visible) > .azio-color-panel__thumb {
+    --_thumb-ring: 0 0 0 2px var(--azio-color-border-focus), 0 0 0 4px white;
+  }
+
+  .azio-color-panel__area:has(> :focus-visible) > .azio-color-panel__thumb {
+    box-shadow: var(--_thumb-ring);
+  }
+
+  .azio-color-panel__swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--azio-space-2);
+  }
+
+  .azio-color-panel__swatch {
+    appearance: none;
+    box-sizing: border-box;
+    inline-size: var(--azio-space-6);
+    block-size: var(--azio-space-6);
+    margin: 0;
+    border: 1px solid var(--azio-color-border-floating);
+    border-radius: var(--azio-radius-full);
+    background: var(--_color) border-box;
+    cursor: pointer;
+    transition: scale var(--azio-duration-fast) var(--azio-easing-standard);
+  }
+
+  .azio-color-panel__swatch:active {
+    scale: 0.9;
+  }
+
+  /* The ring has the color of the text, and not its own: a light yellow would not show on white. */
+  .azio-color-panel__swatch:checked {
+    box-shadow:
+      0 0 0 2px var(--azio-color-bg-floating),
+      0 0 0 4px var(--_ring);
+  }
+
+  .azio-color-panel__swatch:focus-visible {
+    outline: 2px solid var(--azio-color-border-focus);
+    outline-offset: 2px;
+  }
+
+  .azio-color-panel__swatch:checked:focus-visible {
+    outline-offset: 4px;
+  }
+
+  @media (forced-colors: active) {
+    .azio-color-panel {
+      --_ring: CanvasText;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .azio-color-picker__sample,
+    .azio-color-panel__swatch {
+      transition: none;
+    }
+
+    .azio-color-panel__swatch:active {
+      scale: none;
+    }
+  }
+}

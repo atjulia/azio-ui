@@ -6,6 +6,7 @@ import type { MockInstance } from 'vitest';
 import {
   Calendar,
   Checkbox,
+  ColorPicker,
   Combobox,
   DatePicker,
   ErrorSummary,
@@ -47,6 +48,13 @@ const date = {
   invalidMessage: 'Enter a valid date.',
 };
 
+const color = {
+  openLabel: 'Choose a color',
+  saturationLabel: 'Saturation',
+  brightnessLabel: 'Brightness',
+  hueLabel: 'Hue',
+};
+
 const controls: [string, (props: { 'aria-label'?: string }) => ReactElement][] = [
   ['Input', (props) => <Input placeholder="Name" {...props} />],
   ['Textarea', (props) => <Textarea {...props} />],
@@ -61,6 +69,7 @@ const controls: [string, (props: { 'aria-label'?: string }) => ReactElement][] =
     ),
   ],
   ['DatePicker', (props) => <DatePicker {...date} {...props} />],
+  ['ColorPicker', (props) => <ColorPicker {...color} {...props} />],
   [
     'Radio',
     (props) => (
@@ -114,6 +123,19 @@ it('a day in another format says which prop it was', () => {
     'Azio: Calendar takes a day as YYYY-MM-DD, and `defaultValue` got "29/12/2026".',
     'Azio: DatePicker takes a day as YYYY-MM-DD, and `value` got "2026-12-29T00:00:00Z".',
     'Azio: DatePicker takes a day as YYYY-MM-DD, and `max` got "2026-02-31".',
+  ]);
+});
+
+it('a color in another format, or without a name for the group, says so', () => {
+  render(<ColorPicker {...color} aria-label="Color" value="rebeccapurple" />);
+  render(<ColorPicker {...color} aria-label="Color" value="#FA0" defaultValue="" />);
+  render(
+    <ColorPicker {...color} aria-label="Color" swatches={[{ value: '#ff', label: 'White' }]} />,
+  );
+  expect(messages()).toEqual([
+    'Azio: ColorPicker takes a color as #rrggbb, and got "rebeccapurple".',
+    'Azio: ColorPicker takes a color as #rrggbb, and got "#ff".',
+    'Azio: ColorPicker with `swatches` needs `swatchesLabel`.',
   ]);
 });
 
