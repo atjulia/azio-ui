@@ -1,9 +1,11 @@
 import { render, screen } from '@testing-library/react';
+import { createRef } from 'react';
 import { describe, expect, it } from 'vitest';
 import { axeViolations } from '../../../test/axe.js';
 import { Checkbox } from '../Checkbox/index.js';
 import { Field, FieldDescription, FieldError } from '../Field/index.js';
 import { Label } from '../Label/index.js';
+import { Radio, RadioGroup } from '../RadioGroup/index.js';
 import { Fieldset, Legend } from './Fieldset.js';
 import type { FieldsetProps } from './Fieldset.js';
 
@@ -27,6 +29,24 @@ function Notifications(props: FieldsetProps) {
 }
 
 describe('Fieldset', () => {
+  it('gives the focus to the first control, or to the chosen option of a RadioGroup', () => {
+    const ref = createRef<HTMLFieldSetElement>();
+    const { unmount } = render(<Notifications ref={ref} />);
+    ref.current!.focus();
+    expect(screen.getByRole('checkbox', { name: 'Email' })).toHaveFocus();
+    unmount();
+
+    render(
+      <RadioGroup ref={ref} defaultValue="b">
+        <Legend>Plan</Legend>
+        <Radio aria-label="a" value="a" />
+        <Radio aria-label="b" value="b" />
+      </RadioGroup>,
+    );
+    ref.current!.focus();
+    expect(screen.getByRole('radio', { name: 'b' })).toHaveFocus();
+  });
+
   it('names the group by the Legend', () => {
     render(<Notifications />);
     expect(screen.getByRole('group', { name: 'Notifications' })).toBeInTheDocument();

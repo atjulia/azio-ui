@@ -128,6 +128,11 @@ export function NumberInput({
     if (value !== typed || locale !== last.locale) setDraft(null);
   }
 
+  /** React keeps a change to the same text, and may apply it again after the text has followed `value`. */
+  const edit = (next: string) => {
+    if (next !== draft) setDraft(next);
+  };
+
   const change = (next: number | null) => {
     if (next === value) return;
     setInternal(next);
@@ -205,7 +210,7 @@ export function NumberInput({
             if (isPressed)
               input.setSelectionRange(positionOf(selectionStart), positionOf(selectionEnd));
             else input.select();
-            setDraft(input.value);
+            edit(input.value);
           });
         }}
         onChange={(event) => {
@@ -217,7 +222,7 @@ export function NumberInput({
             input.value = text;
             input.setSelectionRange(caret, caret);
           }
-          setDraft(text);
+          edit(text);
           change(text === '' ? null : format.parse(text));
         }}
         onBlur={(event) => {

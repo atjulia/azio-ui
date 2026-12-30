@@ -1,11 +1,16 @@
+import { zodResolver } from '@hookform/resolvers/zod';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
+import { Controller, useForm } from 'react-hook-form';
+import { z } from 'zod';
 import { Button } from '../Button/Button.js';
 import { Checkbox } from '../Checkbox/Checkbox.js';
 import { DatePicker } from '../DatePicker/DatePicker.js';
+import { ErrorSummary } from '../ErrorSummary/ErrorSummary.js';
 import { Legend } from '../Fieldset/Fieldset.js';
 import { Input } from '../Input/Input.js';
 import { Label } from '../Label/Label.js';
+import { NumberInput } from '../NumberInput/NumberInput.js';
 import { Radio, RadioGroup } from '../RadioGroup/RadioGroup.js';
 import { Select } from '../Select/Select.js';
 import { Field, FieldDescription, FieldError } from './Field.js';
@@ -161,5 +166,106 @@ export const ApplicationRule: Story = {
       );
     }
     return <Example />;
+  },
+};
+
+const schema = z
+  .object({
+    nome: z.string().min(1, 'Digite o nome da viagem.'),
+    // O campo vazio é `null`, e só um número passa.
+    limite: z.number().nullable().pipe(z.number('Digite um valor, como 1.500,00.')),
+    ida: z.iso.date('Escolha o dia da ida.'),
+    volta: z.iso.date('Escolha o dia da volta.'),
+  })
+  .refine(({ ida, volta }) => ida <= volta, {
+    path: ['volta'],
+    error: 'A volta precisa ser no mesmo dia da ida ou depois.',
+  });
+
+const dates = {
+  locale: 'pt-BR',
+  openLabel: 'Escolher no calendário',
+  previousLabel: 'Mês anterior',
+  nextLabel: 'Próximo mês',
+  invalidMessage: 'Digite uma data que existe, como 31/12/2026.',
+};
+
+/**
+ * As regras ficam em um esquema do Zod, e o react-hook-form liga cada campo a ele. Nenhum dos dois vem com o Azio.
+ *
+ * - `noValidate` no `<form>`: quem verifica é o esquema, e o `FieldError` fica sem `when`.
+ * - `register` nos campos nativos. Nos que têm `onValueChange`, como `NumberInput` e `DatePicker`, `Controller`.
+ * - Com o `ErrorSummary`, passe o `submitCount` e desligue o `shouldFocusError`, para o foco ir para o resumo.
+ */
+export const FormLibrary: Story = {
+  parameters: { layout: 'padded' },
+  render: function Render() {
+    const { register, control, handleSubmit, formState } = useForm({
+      resolver: zodResolver(schema),
+      defaultValues: { nome: '', limite: null, ida: '', volta: '' },
+      shouldFocusError: false,
+    });
+    const { errors, submitCount, isSubmitSuccessful } = formState;
+    return (
+      <form
+        noValidate
+        style={{ display: 'grid', gap: 'var(--azio-space-5)', maxInlineSize: '26rem' }}
+        onSubmit={(event) => void handleSubmit(() => {})(event)}
+      >
+        <ErrorSummary
+          title={(count) => `Corrija ${count} ${count === 1 ? 'campo' : 'campos'} para continuar`}
+          submitCount={submitCount}
+        />
+        <Field required invalid={Boolean(errors.nome)}>
+          <Label>Nome da viagem</Label>
+          <Input {...register('nome')} />
+          <FieldError>{errors.nome?.message}</FieldError>
+        </Field>
+        <Field required invalid={Boolean(errors.limite)}>
+          <Label>Limite de gastos</Label>
+          <Controller
+            name="limite"
+            control={control}
+            render={({ field }) => (
+              <NumberInput
+                locale="pt-BR"
+                currency="BRL"
+                {...field}
+                onValueChange={field.onChange}
+              />
+            )}
+          />
+          <FieldError>{errors.limite?.message}</FieldError>
+        </Field>
+        <Field required invalid={Boolean(errors.ida)}>
+          <Label>Ida</Label>
+          <Controller
+            name="ida"
+            control={control}
+            render={({ field }) => (
+              <DatePicker {...dates} {...field} onValueChange={field.onChange} />
+            )}
+          />
+          <FieldError>{errors.ida?.message}</FieldError>
+        </Field>
+        <Field required invalid={Boolean(errors.volta)}>
+          <Label>Volta</Label>
+          <Controller
+            name="volta"
+            control={control}
+            render={({ field }) => (
+              <DatePicker {...dates} {...field} onValueChange={field.onChange} />
+            )}
+          />
+          <FieldError>{errors.volta?.message}</FieldError>
+        </Field>
+        <Button type="submit" style={{ justifySelf: 'start' }}>
+          Salvar viagem
+        </Button>
+        <p role="status" style={{ margin: 0 }}>
+          {isSubmitSuccessful && 'Viagem salva.'}
+        </p>
+      </form>
+    );
   },
 };

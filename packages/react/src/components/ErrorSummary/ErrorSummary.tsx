@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useId, useImperativeHandle, useRef, useState } from 'react';
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 import { cx } from '../../utils/cx.js';
-import { failureOf, groupOf, summaries } from '../../utils/validity.js';
+import { controlOf, failureOf, groupOf, summaries } from '../../utils/validity.js';
 import { warn } from '../../utils/warn.js';
 import './ErrorSummary.css';
 
@@ -25,8 +25,9 @@ interface ErrorSummaryBaseProps extends Omit<ComponentPropsWithRef<'div'>, 'titl
 interface AutomaticProps {
   errors?: undefined;
   /**
-   * Only for the errors that the application finds, such as a name already in use. Change it after the
-   * `invalid` of the fields, and the summary reads them again.
+   * Only for the errors that take time to find, such as a name already in use, or with a form library,
+   * which has its own `submitCount`. Change it along with the `invalid` of the fields, and the summary
+   * reads them again.
    */
   submitCount?: number;
 }
@@ -67,10 +68,7 @@ function reveal(element: HTMLElement) {
  */
 function focusField(target: HTMLElement | null): boolean {
   // A group does not get focus: it goes to its first control.
-  const control =
-    target instanceof HTMLFieldSetElement
-      ? target.querySelector<HTMLElement>(':is(input, select, textarea, button):enabled')
-      : target;
+  const control = target instanceof HTMLFieldSetElement ? controlOf(target) : target;
   if (!target || !control) return false;
 
   const name =
@@ -108,10 +106,11 @@ function nameOf(element: HTMLElement) {
 }
 
 /**
- * The messages that are on the page, in the order of the fields. Where the application has none, the one
- * of the browser, with the name of the field, since it is only "Fill out this field".
+ * The messages that are on the page, in the order of the fields. Where the application has none for what
+ * the browser refused, the one of the browser, with the name of the field, since it is only "Fill out this
+ * field".
  */
-function findErrors(form: HTMLFormElement): FoundError[] {
+function findErrors(form: HTMLFormElement, isRefused: boolean): FoundError[] {
   const errors: FoundError[] = [];
   const done = new Set<Element>();
   for (const element of Array.from(form.elements) as HTMLInputElement[]) {
@@ -123,7 +122,7 @@ function findErrors(form: HTMLFormElement): FoundError[] {
       .map((id) => document.getElementById(id))
       .filter((node) => node?.classList.contains('azio-field-error'))
       .map((node) => node!.textContent);
-    if (messages.length === 0 && failureOf(element))
+    if (messages.length === 0 && isRefused && failureOf(element))
       messages.push([nameOf(owner), element.validationMessage].filter(Boolean).join(': '));
     if (messages.length > 0) done.add(owner);
     errors.push(...messages.map((message) => ({ element: owner, message })));
@@ -151,7 +150,8 @@ function findErrors(form: HTMLFormElement): FoundError[] {
  * </form>
  * ```
  *
- * A form library, or a validation of your own, can also give the list, with `errors` and `submitCount`.
+ * With a form library, pass its `submitCount`, and turn off its own focus on the first error, such as
+ * `shouldFocusError` in react-hook-form. A validation of your own can also give the list, with `errors`.
  */
 export function ErrorSummary({
   title,
@@ -174,9 +174,11 @@ export function ErrorSummary({
     count: 0,
   });
 
+  /** By the browser. With `noValidate`, it still knows what is wrong, but it is not who checks. */
+  const isRefusedRef = useRef(false);
   const update = useCallback(() => {
     if (!form) return;
-    const errors = findErrors(form);
+    const errors = findErrors(form, isRefusedRef.current);
     setFound(({ count }) => ({ errors, count: errors.length > 0 ? count + 1 : count }));
   }, [form]);
 
@@ -200,19 +202,24 @@ export function ErrorSummary({
     const refuse = (event: Event) => {
       // The balloon of the browser would take the focus.
       event.preventDefault();
+      isRefusedRef.current = true;
+      updateSoon();
+    };
+    const submit = () => {
+      isRefusedRef.current = false;
       updateSoon();
     };
     const reset = () => setFound(({ count }) => ({ errors: [], count }));
 
     summaries.add(form);
     form.addEventListener('invalid', refuse, true);
-    form.addEventListener('submit', updateSoon);
+    form.addEventListener('submit', submit);
     form.addEventListener('reset', reset);
     return () => {
       clearTimeout(timer);
       summaries.delete(form);
       form.removeEventListener('invalid', refuse, true);
-      form.removeEventListener('submit', updateSoon);
+      form.removeEventListener('submit', submit);
       form.removeEventListener('reset', reset);
     };
   }, [isAutomatic, form, update]);

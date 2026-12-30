@@ -32,6 +32,8 @@ arquitetura; decisão nova ou mudança de decisão vira ADR nova.
   `utils/Cover.tsx`. Progresso sempre com o valor em texto.
 - Validação (ADR 0039): o navegador verifica, e `FieldError when="missing" | "invalid"` mostra o texto da aplicação. Todo
   controle novo entra em `src/forms.browser.test.tsx`, que cobra o mesmo comportamento de todos.
+- Bibliotecas de formulário (ADR 0043): `zod` e `react-hook-form` só em testes e stories. Controle novo entra também em
+  `src/form-libraries.browser.test.tsx`. Um estado ajustado durante o render não pode receber, nos eventos, o valor que já tem.
 - Erro de uso que não aparece na tela vira `warn()` (`utils/warn.ts`), sempre dentro de
   `if (process.env.NODE_ENV !== 'production')` (ADR 0040). As stories não podem gerar nenhum aviso.
 - Números (ADR 0041): valor `number | null`, texto só pelo `Intl`, com `utils/number.ts`. Não arredonde nem corte o que a

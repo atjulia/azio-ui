@@ -4,10 +4,12 @@ import { useEffect, useId, useImperativeHandle, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { cx } from '../../utils/cx.js';
 import { dayFormat, isDay, parseDay, separateDay, withoutLetters } from '../../utils/day.js';
+import { useRegister } from '../../utils/useRegister.js';
 import { afterClick, replaceBalloon } from '../../utils/validity.js';
 import { warnWithoutDay } from '../../utils/warn.js';
 import { Calendar } from '../Calendar/index.js';
 import type { CalendarProps } from '../Calendar/index.js';
+import { useFieldContext } from '../Field/FieldContext.js';
 import { useFieldControl } from '../Field/useFieldControl.js';
 import { Input } from '../Input/index.js';
 import type { InputProps } from '../Input/index.js';
@@ -35,6 +37,12 @@ function clean(input: HTMLInputElement, before: string, locale: string) {
     input.setSelectionRange(position, position);
   }
   return text;
+}
+
+/** While it shows, the `FieldError` of the application waits: one message at a time. */
+function OwnError(props: { id: string; children: string }) {
+  useRegister(useFieldContext()?.setHasOwnError);
+  return <p {...props} className="azio-field-error azio-date-picker__text" />;
 }
 
 export interface DatePickerProps
@@ -74,8 +82,8 @@ export interface DatePickerProps
  *
  * It only takes digits, and puts the separators in. On leaving the field with something that is not a
  * date, or with one that cannot be chosen, it shows the message, and the browser does not send the form.
- * In a form with `noValidate`, check with `form.checkValidity()`. An empty field is only refused when
- * `required`: say it with `<FieldError when="missing">`.
+ * In a form with `noValidate`, check with `form.checkValidity()`, or refuse the `null` of `onValueChange`.
+ * An empty field is only refused when `required`: say it with `<FieldError when="missing">`.
  *
  * In a form, `name` sends the date as `YYYY-MM-DD`, or the text as it was typed if it is not a date:
  * check it on the server too.
@@ -147,6 +155,11 @@ export function DatePicker({
     if (locale !== last.locale || (value !== typed && !isTyping)) setText(write(value));
   }
 
+  /** React keeps a change to the same text, and may apply it again after the text has followed `value`. */
+  const edit = (next: string) => {
+    if (next !== text) setText(next);
+  };
+
   const change = (next: string | null) => {
     if (next === value) return;
     setInternal(next);
@@ -161,6 +174,7 @@ export function DatePicker({
     return isOutside || isDateDisabled?.(day) ? unavailableMessage : undefined;
   };
   const message = messageFor(text);
+  const isWrong = message !== undefined;
   // Halfway through a date it is not an error yet: only on leaving the field or sending the form.
   const [isChecked, setIsChecked] = useState(false);
   const error = isChecked ? message : undefined;
@@ -177,9 +191,15 @@ export function DatePicker({
       setIsChecked(false);
       if (!isControlled) setInternal(defaultValue);
     };
+    // With `noValidate`, there is no `invalid` event.
+    const submit = () => setIsChecked(isWrong);
     form.addEventListener('reset', reset);
-    return () => form.removeEventListener('reset', reset);
-  }, [isControlled, defaultValue]);
+    form.addEventListener('submit', submit);
+    return () => {
+      form.removeEventListener('reset', reset);
+      form.removeEventListener('submit', submit);
+    };
+  }, [isControlled, defaultValue, isWrong]);
 
   // A new calendar each time it opens, on the month of the date. It stays during the exit.
   const [openings, setOpenings] = useState(0);
@@ -203,20 +223,20 @@ export function DatePicker({
             value={text}
             onChange={(event) => {
               const typed = clean(event.target, text, locale);
-              setText(typed);
+              edit(typed);
               change(read(typed));
               if (!messageFor(typed)) setIsChecked(false);
             }}
             onBlur={(event) => {
               onBlur?.(event);
-              if (isDay(value)) setText(write(value));
-              afterClick(() => setIsChecked(message !== undefined));
+              if (isDay(value)) edit(write(value));
+              afterClick(() => setIsChecked(isWrong));
             }}
             // The browser refused to send the form.
             onInvalid={(event) => {
               onInvalid?.(event);
               // Empty and required: the message is up to the `Field`.
-              if (message === undefined) return;
+              if (!isWrong) return;
               setIsChecked(true);
               replaceBalloon(event);
             }}
@@ -259,13 +279,7 @@ export function DatePicker({
           </p>
         )}
         {/* Always there, for the message to be announced: the focus is already somewhere else. */}
-        <div role="status">
-          {error && (
-            <p id={`${id}-error`} className="azio-field-error azio-date-picker__text">
-              {error}
-            </p>
-          )}
-        </div>
+        <div role="status">{error && <OwnError id={`${id}-error`}>{error}</OwnError>}</div>
         <PopoverContent
           ref={panelRef}
           align="end"
@@ -284,7 +298,7 @@ export function DatePicker({
               key={openings}
               value={value}
               onValueChange={(day) => {
-                setText(write(day));
+                edit(write(day));
                 setIsChecked(false);
                 change(day);
                 panelRef.current?.hidePopover();

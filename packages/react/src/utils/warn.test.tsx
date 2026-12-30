@@ -125,6 +125,15 @@ it('a required Fieldset needs its message', async () => {
     </Fieldset>,
   );
   await wait();
+  // The application checks it.
+  render(
+    <form noValidate>
+      <Fieldset required>
+        <Legend>Channels</Legend>
+      </Fieldset>
+    </form>,
+  );
+  await wait();
   expect(messages()).toEqual([]);
   rerender(
     <Fieldset required>

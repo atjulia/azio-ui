@@ -31,6 +31,9 @@ export interface FieldCounterProps extends Omit<ComponentPropsWithRef<'p'>, 'chi
  * send the form until it fits: say it with `<FieldError when="invalid">`. Do not use it with `maxLength`,
  * which cuts the text without a word.
  *
+ * The browser does not tell when the code writes in the field, as `setValue` of react-hook-form does with
+ * `register`: control the value, and the count follows it.
+ *
  * ```tsx
  * <Field>
  *   <Label>Message</Label>

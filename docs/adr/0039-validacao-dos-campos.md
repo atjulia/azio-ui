@@ -1,6 +1,7 @@
 # 0039 — Validação dos campos
 
-- Status: Aceita, completada pela [ADR 0040](0040-avisos-grupo-obrigatorio-e-resumo-automatico.md)
+- Status: Aceita, completada pelas ADRs [0040](0040-avisos-grupo-obrigatorio-e-resumo-automatico.md) e
+  [0043](0043-bibliotecas-de-formulario.md), com bibliotecas de formulário
 - Data: 2026-12-30
 
 ## Contexto

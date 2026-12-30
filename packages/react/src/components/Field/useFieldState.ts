@@ -21,6 +21,7 @@ export function useFieldState({ kind, id, invalid, required, disabled }: FieldSt
   const [hasDescription, setHasDescription] = useState(false);
   const [hasError, setHasError] = useState(false);
   const [hasCounter, setHasCounter] = useState(false);
+  const [hasOwnError, setHasOwnError] = useState(false);
   /** The failures that have a `FieldError`. The others are left to the browser. */
   const [messages, setMessages] = useState<readonly Failure[]>([]);
   const [failed, setFailed] = useState<{ control: HTMLInputElement; failure: Failure } | null>(
@@ -107,6 +108,8 @@ export function useFieldState({ kind, id, invalid, required, disabled }: FieldSt
       setHasDescription,
       setHasError,
       setHasCounter,
+      hasOwnError,
+      setHasOwnError,
       addMessage,
       recheck,
       watch,
@@ -121,6 +124,7 @@ export function useFieldState({ kind, id, invalid, required, disabled }: FieldSt
     hasDescription,
     hasError,
     hasCounter,
+    hasOwnError,
     addMessage,
     recheck,
     watch,

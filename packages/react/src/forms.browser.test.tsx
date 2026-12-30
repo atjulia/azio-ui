@@ -1,6 +1,6 @@
 import { act, render, screen } from '@testing-library/react';
 import type { FormEvent, ReactElement, ReactNode } from 'react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { axeViolations } from '../test/axe.js';
@@ -767,5 +767,53 @@ describe('an ErrorSummary that finds the errors', () => {
     await expect.poll(() => screen.getByRole('textbox', { name: 'City' })).toHaveFocus();
     expect(screen.getByRole('tab', { name: 'B' })).toHaveAttribute('aria-selected', 'true');
     expect(screen.getAllByRole('tabpanel')).toHaveLength(1);
+  });
+});
+
+describe('a value that the application takes out later, such as after saving', () => {
+  const dates = {
+    locale: 'en-US',
+    openLabel: 'Choose a date',
+    previousLabel: 'Previous month',
+    nextLabel: 'Next month',
+    invalidMessage: 'Enter a valid date.',
+  };
+  const backAndForth = '{Tab}{Shift>}{Tab}{/Shift}'.repeat(3);
+
+  // React applies again, later, the changes that changed nothing: there have to be a few of them.
+  it.each<[string, string, string]>([
+    ['DatePicker', '12292026', backAndForth],
+    ['DatePicker', '12292026', '1111'],
+    ['NumberInput', '12', backAndForth],
+    ['NumberInput', '12', 'aaaa'],
+  ])('does not come back to the %s, after %s and %s', async (name, text, keys) => {
+    let clear = () => {};
+    function Example() {
+      const [day, setDay] = useState<string | null>('');
+      const [number, setNumber] = useState<number | null>(null);
+      useEffect(() => {
+        clear = () => {
+          setDay('');
+          setNumber(null);
+        };
+      }, []);
+      return name === 'DatePicker' ? (
+        <DatePicker {...dates} aria-label="Name" value={day} onValueChange={setDay} />
+      ) : (
+        <NumberInput locale="en-US" aria-label="Name" value={number} onValueChange={setNumber} />
+      );
+    }
+    render(<Example />);
+    const input = screen.getByRole('textbox');
+    await userEvent.type(input, text);
+    await userEvent.keyboard(keys);
+    expect(input).not.toHaveValue('');
+    const pause = () => new Promise((resolve) => setTimeout(resolve, 20));
+    await act(async () => {
+      await pause();
+      clear();
+    });
+    await act(pause);
+    expect(input).toHaveValue('');
   });
 });

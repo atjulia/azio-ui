@@ -74,6 +74,65 @@ Em um formulário longo, comece com um `ErrorSummary`. Ele junta os erros do env
 </form>
 ```
 
+### Com Zod e react-hook-form
+
+O Azio não traz um validador e funciona com o que você já usa. Com `noValidate`, quem verifica é a sua aplicação, e o
+`FieldError` fica sem `when`:
+
+```tsx
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Controller, useForm } from 'react-hook-form';
+import { z } from 'zod';
+
+const schema = z.object({
+  nome: z.string().min(1, 'Digite o nome.'),
+  preco: z.number().nullable().pipe(z.number('Digite o preço.')),
+});
+
+function Produto() {
+  const { register, control, handleSubmit, formState } = useForm({
+    resolver: zodResolver(schema),
+    defaultValues: { nome: '', preco: null },
+    shouldFocusError: false, // O foco vai para o ErrorSummary. Sem ele, tire esta linha.
+  });
+  const { errors, submitCount } = formState;
+
+  return (
+    <form noValidate onSubmit={handleSubmit(salvar)}>
+      <ErrorSummary title={(count) => `Corrija ${count} campos`} submitCount={submitCount} />
+      <Field required invalid={Boolean(errors.nome)}>
+        <Label>Nome</Label>
+        <Input {...register('nome')} />
+        <FieldError>{errors.nome?.message}</FieldError>
+      </Field>
+      <Field required invalid={Boolean(errors.preco)}>
+        <Label>Preço</Label>
+        <Controller
+          name="preco"
+          control={control}
+          render={({ field }) => (
+            <NumberInput locale="pt-BR" currency="BRL" {...field} onValueChange={field.onChange} />
+          )}
+        />
+        <FieldError>{errors.preco?.message}</FieldError>
+      </Field>
+    </form>
+  );
+}
+```
+
+| Campo                                                 | Como ligar                                         | Valor inicial                                                                   |
+| ----------------------------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `Input`, `Textarea`, `Select`                         | `register`                                         | `''`                                                                            |
+| `Checkbox`, `Switch`                                  | `register`                                         | `false`, ou `[]` no grupo                                                       |
+| `RadioGroup`, `DatePicker`, `NumberInput`, `Combobox` | `Controller`, com `onValueChange={field.onChange}` | `null` no `RadioGroup` e no `NumberInput`; `''` nos outros; `[]` com `multiple` |
+
+Só com o Zod, leia o formulário com `Object.fromEntries(new FormData(form))`. Nesse caso, um número chega como texto:
+use `z.string().min(1, '…').pipe(z.coerce.number())`, porque `z.coerce.number()` sozinho transforma o campo vazio em `0`.
+Onde há mais de uma escolha, use `getAll` do `FormData`.
+
+### Avisos
+
 Durante o desenvolvimento, o console avisa quando um campo está sem nome acessível ou uma data está em outro formato.
 
 ## Temas

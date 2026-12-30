@@ -24,6 +24,9 @@ export interface FieldContextValue {
   setHasDescription: (present: boolean) => void;
   setHasError: (present: boolean) => void;
   setHasCounter: (present: boolean) => void;
+  /** The control shows a message of its own, such as the one of `DatePicker`. */
+  hasOwnError: boolean;
+  setHasOwnError: (present: boolean) => void;
   /** Says that there is a message for a failure. Returns how to undo it. */
   addMessage: (failure: Failure) => () => void;
   /** For the controls whose value changes without an event of the browser. */

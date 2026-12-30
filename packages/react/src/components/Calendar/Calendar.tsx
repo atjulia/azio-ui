@@ -107,21 +107,27 @@ export function Calendar({
   const month = startOfMonth(current);
   const start = addDays(month, -((weekday(month) - firstDayOfWeek + 7) % 7));
 
+  /** React keeps a change to the same day, and may apply it again after it has followed `value`. */
+  const visit = (day: string) => {
+    if (day !== visited) setVisited(day);
+  };
+
   const isUnavailable = (day: string) => day < min || day > max || !!isDateDisabled?.(day);
 
   const choose = (day: string) => {
     if (isUnavailable(day)) return;
-    setVisited(day);
+    visit(day);
     setInternal(day);
     onValueChange?.(day);
   };
 
   /** The day only exists on screen after the render, when the month changes. */
   const shouldFocus = useRef(false);
+  const focusCurrent = () => gridRef.current?.querySelector<HTMLElement>('[tabindex="0"]')?.focus();
   useLayoutEffect(() => {
     if (!shouldFocus.current) return;
     shouldFocus.current = false;
-    gridRef.current?.querySelector<HTMLElement>('[tabindex="0"]')?.focus();
+    focusCurrent();
   });
 
   const handleKeyDown = (event: KeyboardEvent<HTMLElement>) => {
@@ -144,8 +150,11 @@ export function Calendar({
     const target = targets[event.key];
     if (!target) return;
     event.preventDefault();
+    const next = clamp(target);
+    // Without a render, the focus would only move in the next one, whatever it was about.
+    if (next === current) return focusCurrent();
     shouldFocus.current = true;
-    setVisited(clamp(target));
+    visit(next);
   };
 
   const renderMonthButton = (to: 'previous' | 'next') => {
@@ -158,7 +167,7 @@ export function Calendar({
         label={to === 'next' ? nextLabel : previousLabel}
         aria-disabled={blocked || undefined}
         onClick={() => {
-          if (!blocked) setVisited(clamp(addMonths(current, amount)));
+          if (!blocked) visit(clamp(addMonths(current, amount)));
         }}
         className="azio-calendar__button"
       >

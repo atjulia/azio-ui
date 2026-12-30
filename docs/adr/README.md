@@ -47,6 +47,7 @@ crie uma nova que a substitua e marque a antiga como `Substituída por ADR-NNNN`
 | [0040](0040-avisos-grupo-obrigatorio-e-resumo-automatico.md) | Avisos de uso, grupo obrigatório e resumo automático      | Aceita |
 | [0041](0041-numeros-e-contador.md)                           | Campo numérico e contador de caracteres                   | Aceita |
 | [0042](0042-limite-todas-e-criar-no-combobox.md)             | Combobox: limite, selecionar todas e criar                | Aceita |
+| [0043](0043-bibliotecas-de-formulario.md)                    | Zod e react-hook-form                                     | Aceita |
 
 ## Modelo
 

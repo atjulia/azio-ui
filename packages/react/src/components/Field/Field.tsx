@@ -132,7 +132,7 @@ export function FieldError({ when, ...props }: FieldErrorProps) {
   const field = useFieldContext();
   if (when) return <FieldFailure {...props} when={when} />;
   // With only a failure of the browser, its own message shows.
-  if (field && (!field.invalid || field.failure)) return null;
+  if (field && (!field.invalid || field.failure || field.hasOwnError)) return null;
   return <FieldErrorMessage {...props} />;
 }
 

@@ -37,6 +37,28 @@ describe('Calendar in the browser', () => {
     }
   });
 
+  it('at the last day, the arrow stays, and the calendar still follows the application', async () => {
+    const { rerender } = render(<Example value="2026-12-23" max="2026-12-24" />);
+    day('December 23').focus();
+    await userEvent.keyboard('{ArrowRight}{ArrowRight}{ArrowRight}{ArrowRight}');
+    expect(day('December 24')).toHaveFocus();
+    act(() => day('December 24').blur());
+    await act(() => new Promise((resolve) => setTimeout(resolve, 20)));
+    rerender(<Example value="2026-10-05" max="2026-12-24" />);
+    await act(() => new Promise((resolve) => setTimeout(resolve, 20)));
+    expect(day('October 5')).toBeVisible();
+    // Nobody is using the keyboard in it.
+    expect(document.body).toHaveFocus();
+  });
+
+  it('the arrow goes back from a day that cannot be chosen', async () => {
+    render(<Example isDateDisabled={(day) => day === '2026-12-24'} />);
+    await userEvent.click(day('December 24'), { force: true });
+    expect(day('December 24')).toHaveFocus();
+    await userEvent.keyboard('{ArrowLeft}');
+    expect(day('December 23')).toHaveFocus();
+  });
+
   it('the focus follows the keyboard into another month', async () => {
     render(<Example />);
     day('December 23').focus();

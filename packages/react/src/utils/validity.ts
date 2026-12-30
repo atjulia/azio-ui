@@ -36,6 +36,11 @@ export const groupOf = (control: Element) =>
   holders.get(control) ??
   (control.matches('[type="radio"]') ? control.closest('[role="radiogroup"]') : null);
 
+/** Where the focus goes in a group, which does not get it: the chosen option, or the first control. */
+export const controlOf = (group: Element) =>
+  group.querySelector<HTMLElement>('[type="radio"]:checked:enabled') ??
+  group.querySelector<HTMLElement>(':is(input, select, textarea, button):enabled');
+
 /** Forms with an `ErrorSummary` that finds the errors on its own: the focus goes to it. */
 export const summaries = new WeakSet<HTMLFormElement>();
 

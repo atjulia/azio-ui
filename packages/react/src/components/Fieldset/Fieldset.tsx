@@ -4,7 +4,7 @@ import { useEffect, useRef, useImperativeHandle } from 'react';
 import type { ComponentPropsWithRef } from 'react';
 import { afterReset } from '../../utils/afterReset.js';
 import { cx } from '../../utils/cx.js';
-import { requireChoice } from '../../utils/validity.js';
+import { controlOf, requireChoice } from '../../utils/validity.js';
 import { warn } from '../../utils/warn.js';
 import { FieldContext, useFieldContext } from '../Field/FieldContext.js';
 import { useFieldState } from '../Field/useFieldState.js';
@@ -70,7 +70,12 @@ export function FieldsetRoot({
   useEffect(() => recheck());
 
   const groupRef = useRef<HTMLFieldSetElement>(null);
-  useImperativeHandle(ref, () => groupRef.current!, []);
+  useImperativeHandle(ref, () => {
+    const group = groupRef.current!;
+    // The browser does nothing with it in a group. Form libraries call it to go to the first error.
+    group.focus = (options) => controlOf(group)?.focus(options);
+    return group;
+  }, []);
   // The browser knows that an option is missing in a radio group, but not in a group of checkboxes.
   const isChoice = required && props.role !== 'radiogroup';
   const hasMessage = messages.includes('missing');
@@ -90,9 +95,11 @@ export function FieldsetRoot({
   useEffect(() => {
     if (process.env.NODE_ENV === 'production' || !isChoice || hasMessage) return;
     // The message only says that it is there after the first render.
-    const timer = setTimeout(() =>
-      warn('Fieldset with `required` needs a FieldError when="missing", or nothing is required.'),
-    );
+    const timer = setTimeout(() => {
+      // Up to the application.
+      if (groupRef.current?.form?.noValidate) return;
+      warn('Fieldset with `required` needs a FieldError when="missing", or nothing is required.');
+    });
     return () => clearTimeout(timer);
   }, [isChoice, hasMessage]);
 

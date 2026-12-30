@@ -45,6 +45,7 @@
     "@azio-ui/tokens": "workspace:*"
   },
   "devDependencies": {
+    "@hookform/resolvers": "^7.0.34",
     "@storybook/react-vite": "^11.0.7",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",
@@ -62,9 +63,11 @@
     "playwright": "^1.66.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-hook-form": "^7.94.0",
     "storybook": "^11.0.7",
     "typescript": "~6.0.3",
     "vite": "^8.4.4",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "zod": "^4.6.7"
   }
 }
