@@ -43,7 +43,7 @@ interface ComboboxBaseProps extends Omit<
   /**
    * What was typed, and `''` when the list closes. With it, `options` are taken as they come: search
    * on the server, for example, and pass the results. The option that starts chosen has to be among
-   * the first ones, for its name to show.
+   * the first ones: without its name, its `value` shows.
    */
   onQueryChange?: (query: string) => void;
   /** Shown and announced when there are no options. */
@@ -89,7 +89,7 @@ export interface ComboboxMultipleProps extends ComboboxBaseProps {
 export type ComboboxProps = ComboboxSingleProps | ComboboxMultipleProps;
 
 const toValues = (value: string | readonly string[] | undefined): readonly string[] =>
-  typeof value === 'string' ? (value ? [value] : []) : (value ?? []);
+  typeof value === 'string' ? (value ? [value] : []) : [...new Set(value)];
 
 const findOption = (options: readonly ComboboxOption[], value: string) =>
   options.find((option) => option.value === value);
@@ -445,9 +445,7 @@ export function Combobox({
     listed.filter((option) => values.includes(option.value)),
   );
   const chosen = values.map(
-    (value) =>
-      findOption(listed, value) ??
-      findOption(known, value) ?? { value, label: multiple ? value : '' },
+    (value) => findOption(listed, value) ?? findOption(known, value) ?? { value, label: value },
   );
   if (chosen.some(({ value, label }) => findOption(known, value)?.label !== label))
     setKnown(chosen);
@@ -458,7 +456,8 @@ export function Combobox({
     (isSearching && !loadingMessage ? items.find((item) => !item.option.disabled) : undefined);
 
   const openList = () => {
-    if (blocked || open) return;
+    // Also disabled by a common `<fieldset>`, which only the browser knows about.
+    if (blocked || open || inputRef.current?.matches(':disabled')) return;
     setOpen(true);
     setActiveValue((!multiple && values[0]) || null);
     isPointerRef.current = false;

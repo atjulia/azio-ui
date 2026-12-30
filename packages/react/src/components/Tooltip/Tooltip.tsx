@@ -55,12 +55,17 @@ function createController() {
   const show = (trigger: HTMLElement, tooltip: HTMLElement | null) => {
     clearTimeout(timer);
     if (close || !tooltip || !trigger.isConnected) return;
-    // The tooltip would cover the menu. And, when the menu closes, the browser returns the focus to the
-    // button before finishing: opening another popover at that moment is an error.
+    // The tooltip would cover the menu.
     if (trigger.matches('[popovertarget][aria-expanded="true"]')) return;
 
     hideCurrent?.();
-    tooltip.showPopover({ source: trigger });
+    try {
+      tooltip.showPopover({ source: trigger });
+    } catch {
+      // A menu that closes returns the focus to the button before finishing, and Chromium refuses to open
+      // another popover at that moment. There is nothing to explain about a button that was just used.
+      return;
+    }
     const stopTracking = trackPosition(tooltip, trigger);
 
     // In the capture phase and canceled: inside a Dialog, the first Esc closes only the tooltip.

@@ -101,8 +101,9 @@ export function ErrorSummary({
         {title}
       </h2>
       <ul className="azio-error-summary__list">
-        {errors.map(({ fieldId, message }) => (
-          <li key={fieldId}>
+        {errors.map(({ fieldId, message }, index) => (
+          // A field may have more than one error.
+          <li key={`${fieldId} ${index}`}>
             <a
               href={`#${fieldId}`}
               className="azio-error-summary__link"

@@ -37,4 +37,13 @@ describe('ProgressRing', () => {
     const { container } = render(<ProgressRing label="A" value={40} valueText="40%" />);
     expect(await axeViolations(container)).toEqual([]);
   });
+
+  it.each([
+    ['not a number', NaN, '0'],
+    ['below zero', -3, '0'],
+    ['above the maximum', 130, '100'],
+  ])('with a value that is %s, still says one that makes sense', (_, value, now) => {
+    render(<ProgressRing label="A" value={value} valueText="x" />);
+    expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', now);
+  });
 });

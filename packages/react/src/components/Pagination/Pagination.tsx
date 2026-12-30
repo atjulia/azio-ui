@@ -15,7 +15,7 @@ export interface PaginationProps extends Omit<
   label: string;
   /** Current page, from 1. */
   page: number;
-  /** How many pages there are. With one or none, nothing shows. */
+  /** How many pages there are, rounded up. With one or none, nothing shows. */
   pageCount: number;
   /** Called with the chosen page. Without `getHref` or `render`, the pages are buttons. */
   onPageChange?: (page: number) => void;
@@ -51,7 +51,7 @@ export interface PaginationProps extends Omit<
 export function Pagination({
   label,
   page,
-  pageCount,
+  pageCount: count,
   onPageChange,
   getHref,
   render,
@@ -63,7 +63,9 @@ export function Pagination({
   ...props
 }: PaginationProps) {
   const small = useMediaQuery('(width < 30rem)');
-  if (pageCount <= 1) return null;
+  // Items divided by the size of the page: the last one may not be full.
+  const pageCount = Math.ceil(count);
+  if (!(pageCount > 1)) return null;
 
   const isLink = !!(getHref || render);
 
@@ -99,7 +101,8 @@ export function Pagination({
       {/* eslint-disable-next-line jsx-a11y/no-redundant-roles */}
       <ul role="list" className="azio-pagination__list">
         <li>
-          {renderItem(page - 1, {
+          {/* A filter may leave the current page beyond the last one: this is the way back. */}
+          {renderItem(Math.min(page - 1, pageCount), {
             rel: isLink ? 'prev' : undefined,
             className: 'azio-pagination__step',
             children: (
@@ -126,7 +129,7 @@ export function Pagination({
           ),
         )}
         <li>
-          {renderItem(page + 1, {
+          {renderItem(Math.max(page + 1, 1), {
             rel: isLink ? 'next' : undefined,
             className: 'azio-pagination__step',
             children: (

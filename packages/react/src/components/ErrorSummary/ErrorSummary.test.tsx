@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef } from 'react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { axeViolations } from '../../../test/axe.js';
 import { Field } from '../Field/Field.js';
 import { Legend } from '../Fieldset/Fieldset.js';
@@ -121,5 +121,20 @@ describe('ErrorSummary', () => {
     expect(link).toHaveAttribute('href', '#missing');
     // `fireEvent` returns `false` when something calls `preventDefault`.
     expect(fireEvent.click(link)).toBe(true);
+  });
+
+  it('a field may have more than one error', () => {
+    const onError = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const errors = [
+      { fieldId: 'email', message: 'Too long.' },
+      { fieldId: 'email', message: 'Already in use.' },
+    ];
+    render(<Form errors={errors} submitCount={1} />);
+    expect(screen.getAllByRole('link').map((link) => link.textContent)).toEqual([
+      'Too long.',
+      'Already in use.',
+    ]);
+    expect(onError).not.toHaveBeenCalled();
+    onError.mockRestore();
   });
 });

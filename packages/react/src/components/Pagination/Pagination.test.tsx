@@ -113,4 +113,35 @@ describe('Pagination', () => {
     expect(ref.current).toHaveClass('azio-pagination', 'mine');
     expect(ref.current).toHaveAttribute('id', 'p');
   });
+
+  it('when the page no longer exists, goes back to the last one', async () => {
+    const onPageChange = vi.fn();
+    render(<Example page={9} pageCount={3} onPageChange={onPageChange} />);
+    expect(screen.queryByRole('button', { current: 'page' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Next' })).toHaveAttribute('aria-disabled', 'true');
+    await userEvent.click(screen.getByRole('button', { name: 'Previous' }));
+    expect(onPageChange).toHaveBeenCalledExactlyOnceWith(3);
+  });
+
+  it('before the first page, goes on to it', async () => {
+    const onPageChange = vi.fn();
+    render(<Example page={-2} pageCount={3} onPageChange={onPageChange} />);
+    expect(screen.getByRole('button', { name: 'Previous' })).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Next' }));
+    expect(onPageChange).toHaveBeenCalledExactlyOnceWith(1);
+  });
+
+  it('the last page does not have to be full', () => {
+    render(<Example pageCount={21 / 10} />);
+    expect(screen.getByRole('button', { name: 'Page 3' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Page 4' })).not.toBeInTheDocument();
+  });
+
+  it('without knowing how many pages there are, shows nothing', () => {
+    const { container } = render(<Example pageCount={NaN} />);
+    expect(container).toBeEmptyDOMElement();
+  });
 });

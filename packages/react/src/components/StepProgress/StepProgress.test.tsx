@@ -51,4 +51,17 @@ describe('StepProgress', () => {
     expect(screen.getByTestId('line')).toHaveClass('azio-step-progress', 'custom');
     expect(screen.getByTestId('line')).toHaveAttribute('data-color', 'teal');
   });
+
+  it('with numbers that make no sense, nothing shows as done', () => {
+    const { container } = render(
+      <StepProgress
+        steps={[
+          { total: NaN, done: NaN },
+          { total: 2, done: -1 },
+        ]}
+      />,
+    );
+    expect(container.querySelector('[data-state]')).toBeNull();
+    expect(container.innerHTML).not.toContain('NaN');
+  });
 });

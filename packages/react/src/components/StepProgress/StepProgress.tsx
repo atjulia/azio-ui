@@ -1,5 +1,6 @@
 import type { ComponentPropsWithRef } from 'react';
 import type { CategoryColor } from '../../styles/category.js';
+import { clamp } from '../../utils/clamp.js';
 import { cx } from '../../utils/cx.js';
 import '../../styles/category.css';
 import './StepProgress.css';
@@ -45,19 +46,17 @@ export function StepProgress({ steps, label, color, className, ...props }: StepP
       data-color={color}
     >
       {steps.map((step, index) => {
-        const done = Math.min(Math.max(step.done, 0), step.total);
+        const total = clamp(step.total, Infinity);
+        const done = clamp(step.done, total);
         const state = isDone(step) ? 'done' : done > 0 || step.active ? 'active' : undefined;
         return (
           // Steps have no identity of their own: the position is what tells them apart.
-          <span key={index} className="azio-step-progress__step" style={{ flexGrow: step.total }}>
+          <span key={index} className="azio-step-progress__step" style={{ flexGrow: total }}>
             <span className="azio-step-progress__dot" data-state={state} />
             <span className="azio-step-progress__line">
               {done > 0 && <span className="azio-step-progress__done" style={{ flexGrow: done }} />}
-              {done < step.total && (
-                <span
-                  className="azio-step-progress__rest"
-                  style={{ flexGrow: step.total - done }}
-                />
+              {done < total && (
+                <span className="azio-step-progress__rest" style={{ flexGrow: total - done }} />
               )}
             </span>
           </span>

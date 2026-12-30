@@ -1,6 +1,7 @@
 import { useId } from 'react';
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 import type { CategoryColor } from '../../styles/category.js';
+import { clamp } from '../../utils/clamp.js';
 import { cx } from '../../utils/cx.js';
 import '../../styles/category.css';
 import '../../styles/visually-hidden.css';
@@ -39,8 +40,6 @@ export type ProgressBarProps = Omit<ComponentPropsWithRef<'div'>, 'children' | '
     color?: CategoryColor;
   };
 
-const clamp = (value: number, max: number) => Math.min(Math.max(value, 0), max);
-
 /**
  * How much of something is done. To show the order of the steps, use `StepProgress`; for a wait with
  * no known end, `Spinner`.
@@ -62,7 +61,7 @@ export function ProgressBar({
 }: ProgressBarProps) {
   const labelId = `azio-progress-${useId()}`;
   const stretches: readonly ProgressPart[] = parts ?? [{ total: max, done: value }];
-  const total = stretches.reduce((sum, part) => sum + part.total, 0);
+  const total = stretches.reduce((sum, part) => sum + clamp(part.total, Infinity), 0);
   const done = stretches.reduce((sum, part) => sum + clamp(part.done, part.total), 0);
 
   return (
@@ -96,7 +95,7 @@ export function ProgressBar({
             key={index}
             className="azio-category azio-progress-bar__part"
             data-color={part.color}
-            style={{ flexGrow: part.total }}
+            style={{ flexGrow: clamp(part.total, Infinity) }}
           >
             <span
               className="azio-progress-bar__fill"

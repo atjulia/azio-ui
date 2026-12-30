@@ -223,6 +223,12 @@ describe('Combobox', () => {
     expect(field()).toHaveValue('');
   });
 
+  it('shows the value itself when there is no option for it, since it is what the form sends', () => {
+    const { container } = render(<Example name="city" defaultValue="zzz" />);
+    expect(field()).toHaveValue('zzz');
+    expect(container.querySelector<HTMLInputElement>('[name="city"]')!.value).toBe('zzz');
+  });
+
   it('goes back to the initial option when the form is reset', async () => {
     render(
       <form data-testid="form">
@@ -548,6 +554,14 @@ describe('Combobox with multiple', () => {
     render(<Several defaultValue={['zzz']} />);
     await userEvent.click(screen.getByRole('button', { name: 'Remove zzz' }));
     expect(chips()).toEqual([]);
+  });
+
+  it('a repeated value counts once', async () => {
+    const onValueChange = vi.fn();
+    render(<Several defaultValue={['bel', 'sao', 'bel']} onValueChange={onValueChange} />);
+    expect(chips()).toHaveLength(2);
+    await userEvent.click(screen.getByRole('button', { name: 'Remove Belém' }));
+    expect(onValueChange).toHaveBeenCalledExactlyOnceWith(['sao']);
   });
 
   it('cannot be changed when disabled or read-only', async () => {

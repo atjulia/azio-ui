@@ -75,4 +75,17 @@ describe('ProgressBar', () => {
     const { container } = render(<ProgressBar label="A" value={40} valueText="40%" />);
     expect(await axeViolations(container)).toEqual([]);
   });
+
+  it.each([
+    ['a value that is not a number', { value: NaN, max: 10 }, '0', '10'],
+    ['a value below zero', { value: -3, max: 10 }, '0', '10'],
+    ['a value above the maximum', { value: 30, max: 10 }, '10', '10'],
+    ['nothing to do', { value: 0, max: 0 }, '0', '0'],
+  ])('with %s, still says a value that makes sense', (_, props, now, max) => {
+    const { container } = render(<ProgressBar label="A" valueText="x" {...props} />);
+    const bar = screen.getByRole('progressbar');
+    expect(bar).toHaveAttribute('aria-valuenow', now);
+    expect(bar).toHaveAttribute('aria-valuemax', max);
+    for (const { style } of fills(container)) expect(style.inlineSize).toMatch(/^(0|100)%$/);
+  });
 });

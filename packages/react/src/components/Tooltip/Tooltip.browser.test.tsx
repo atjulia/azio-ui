@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { pressTab } from '../../../test/keyboard.js';
@@ -199,6 +199,23 @@ describe('Tooltip in the browser', () => {
         expect(tip.matches(':popover-open')).toBe(false);
       },
     );
+
+    it('an item chosen before the menu finishes opening does not cause an error', async () => {
+      const errors = vi.fn((event: ErrorEvent) => event.preventDefault());
+      window.addEventListener('error', errors);
+      const { trigger, item } = setup();
+      await pressTab();
+      // All at once: the browser has not yet said that the menu is open.
+      act(() => {
+        trigger.click();
+        item.focus();
+        item.click();
+      });
+      window.removeEventListener('error', errors);
+      expect(errors).not.toHaveBeenCalled();
+      expect(trigger).toHaveFocus();
+      expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    });
 
     it('with the menu open, the pointer on the button does not open the tooltip on top', async () => {
       const { trigger, tip } = setup();

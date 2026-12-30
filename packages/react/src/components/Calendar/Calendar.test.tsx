@@ -172,4 +172,10 @@ describe('Calendar', () => {
       screen.getByRole('button', { name: 'quarta-feira, 23 de dezembro de 2026' }),
     ).toBeInTheDocument();
   });
+
+  it.each([null, '', 'tomorrow', '2026-02-31'])('a limit of %j is no limit', (limit) => {
+    render(<Example defaultValue="2026-12-23" min={limit} max={limit} />);
+    expect(day('December 1')).not.toHaveAttribute('aria-disabled', 'true');
+    expect(day('December 31')).not.toHaveAttribute('aria-disabled', 'true');
+  });
 });

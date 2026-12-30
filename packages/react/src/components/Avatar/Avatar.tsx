@@ -19,12 +19,14 @@ export interface AvatarProps extends Omit<ComponentPropsWithRef<'span'>, 'childr
   color?: CategoryColor;
 }
 
-/** The first letter of the first and of the last word. */
+/** The first letter of the first and of the last word, without symbols, as in "(Ana) - Souza". */
 function initialsOf(name: string) {
-  const words = name.trim().split(/\s+/);
-  const picked = words.length > 1 ? [words[0], words.at(-1)] : words;
-  return picked
-    .map((word) => Array.from(word ?? '')[0] ?? '')
+  const letters = name
+    .normalize('NFC')
+    .split(/\s+/)
+    .flatMap((word) => word.match(/[\p{L}\p{N}]/u) ?? []);
+  return [letters[0], letters.length > 1 && letters.at(-1)]
+    .filter(Boolean)
     .join('')
     .toLocaleUpperCase();
 }
@@ -42,8 +44,8 @@ export function Avatar({ name, src, size = 'md', color, className, ...props }: A
 
   return (
     <span
-      role="img"
-      aria-label={name}
+      // Without a name, there is nothing to read.
+      {...(name.trim() ? { role: 'img', 'aria-label': name } : { 'aria-hidden': true })}
       {...props}
       className={cx('azio-category azio-avatar', className)}
       data-size={size}

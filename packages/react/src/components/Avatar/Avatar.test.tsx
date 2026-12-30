@@ -9,6 +9,11 @@ describe('Avatar', () => {
     ['ana maria de souza', 'AS'],
     ['Élida', 'É'],
     ['  Bruno   Lima ', 'BL'],
+    ['(Ana) - Souza', 'AS'],
+    ['Ana 😀', 'A'],
+    ['E\u0301lida Prado', 'ÉP'],
+    ['7 Mares', '7M'],
+    ['--', ''],
     ['', ''],
   ])('the initials of "%s" are "%s"', (name, initials) => {
     const { container } = render(<Avatar name={name} />);
@@ -27,5 +32,12 @@ describe('Avatar', () => {
     expect(container.querySelector('img')).toBeNull();
     rerender(<Avatar name="Ana Souza" src="/b.jpg" />);
     expect(container.querySelector('img')).toHaveAttribute('src', '/b.jpg');
+  });
+
+  it('without a name, the screen reader ignores it', async () => {
+    const { container } = render(<Avatar name=" " />);
+    expect(container.firstChild).toHaveAttribute('aria-hidden', 'true');
+    expect(container.firstChild).not.toHaveAttribute('role');
+    expect(await axeViolations(container)).toEqual([]);
   });
 });

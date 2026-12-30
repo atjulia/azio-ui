@@ -29,9 +29,12 @@ export interface CalendarProps extends Omit<
   defaultValue?: string;
   /** Receives the day that was chosen, as `YYYY-MM-DD`, even if it already was the value. */
   onValueChange?: (value: string) => void;
-  /** First and last day that can be chosen, as `YYYY-MM-DD`. */
-  min?: string | undefined;
-  max?: string | undefined;
+  /**
+   * First and last day that can be chosen, as `YYYY-MM-DD`. Without a day, as in the empty field that
+   * comes before it, there is no limit.
+   */
+  min?: string | null | undefined;
+  max?: string | null | undefined;
   /** Days that cannot be chosen, besides the ones outside `min` and `max`: weekends, for example. */
   isDateDisabled?: ((day: string) => boolean) | undefined;
   /** Language of the months, weekdays and dates, such as `pt-BR`. Use the one of the page. */
@@ -66,8 +69,8 @@ export function Calendar({
   value: controlled,
   defaultValue = '',
   onValueChange,
-  min = FIRST_DAY,
-  max = LAST_DAY,
+  min: firstDay,
+  max: lastDay,
   isDateDisabled,
   locale,
   firstDayOfWeek = 0,
@@ -77,6 +80,8 @@ export function Calendar({
   ...props
 }: CalendarProps) {
   const titleId = `azio-calendar-${useId()}`;
+  const min = isDay(firstDay) ? firstDay : FIRST_DAY;
+  const max = isDay(lastDay) ? lastDay : LAST_DAY;
   const gridRef = useRef<HTMLTableElement>(null);
   const [internal, setInternal] = useState(defaultValue);
   const value = controlled === undefined ? internal : controlled;

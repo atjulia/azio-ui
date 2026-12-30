@@ -1,5 +1,6 @@
 import type { ComponentPropsWithRef } from 'react';
 import type { CategoryColor } from '../../styles/category.js';
+import { clamp } from '../../utils/clamp.js';
 import { cx } from '../../utils/cx.js';
 import '../../styles/category.css';
 import './ProgressRing.css';
@@ -29,14 +30,15 @@ export function ProgressRing({
   label,
   valueText,
   value,
-  max = 100,
+  max: complete = 100,
   size = 'md',
   color,
   className,
   children,
   ...props
 }: ProgressRingProps) {
-  const done = Math.min(Math.max(value, 0), max);
+  const max = clamp(complete, Infinity);
+  const done = clamp(value, max);
   const percent = max > 0 ? (done / max) * 100 : 0;
 
   return (
