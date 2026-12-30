@@ -21,7 +21,7 @@ const limits: Record<string, number> = {
   CommandPalette: 3100,
   Toaster: 3100,
   Kanban: 5150,
-  DatePicker: 5900,
+  DatePicker: 6750,
   '*': 24400,
   'styles.css': 17350,
 };

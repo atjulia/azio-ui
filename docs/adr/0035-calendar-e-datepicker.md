@@ -1,6 +1,6 @@
 # 0035 — Calendar e DatePicker
 
-- Status: Aceita
+- Status: Aceita, revista em parte pela [ADR 0038](0038-validacao-do-datepicker.md)
 - Data: 2026-12-30
 
 ## Contexto

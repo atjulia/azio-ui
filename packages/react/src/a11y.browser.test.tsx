@@ -1,5 +1,6 @@
 import { act, render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { userEvent } from 'vitest/browser';
 import { axeViolations } from '../test/axe.js';
 import { clearToasts } from './components/Toast/toastStore.js';
 import {
@@ -412,12 +413,25 @@ describe.each(['light', 'dark'])('accessibility in the %s theme, with contrast',
           aria-label="Due date"
           openLabel="Choose a date"
           defaultValue="2026-12-09"
+          invalidMessage="Enter a valid date."
         />
         <Card style={{ marginBlockStart: 400 }}>
+          <DatePicker
+            {...labels}
+            aria-label="Start date"
+            openLabel="Choose the start"
+            invalidMessage="Enter a valid date."
+            description="A working day."
+          />
           <Calendar {...labels} defaultValue="2026-12-09" min="2026-12-03" />
         </Card>
       </main>,
     );
+    // Asks for the validation, which shows the message.
+    const start = container.querySelectorAll<HTMLInputElement>('.azio-date-picker .azio-input')[1]!;
+    await userEvent.type(start, '40');
+    act(() => start.blur());
+    expect(start).toHaveAccessibleDescription('A working day. Enter a valid date.');
     await act(async () => container.querySelector<HTMLElement>('[popover]')!.showPopover());
     expect(container.querySelectorAll('table')).toHaveLength(2);
     expect(await axeViolations(container, { contrast: true })).toEqual([]);

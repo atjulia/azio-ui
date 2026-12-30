@@ -1,4 +1,5 @@
 import { render, screen, waitFor } from '@testing-library/react';
+import type { FormEvent } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { pressTab } from '../../../test/keyboard.js';
@@ -14,6 +15,7 @@ function Example(props: Partial<DatePickerProps>) {
       locale="en-US"
       defaultValue="2026-12-09"
       openLabel="Choose a date"
+      invalidMessage="Enter a valid date."
       previousLabel="Previous month"
       nextLabel="Next month"
       {...props}
@@ -90,6 +92,48 @@ describe('DatePicker in the browser', () => {
     // Nothing to scroll: the panel has the size of the calendar.
     expect(panel().scrollWidth).toBeLessThanOrEqual(panel().clientWidth);
     expect(panel().scrollHeight).toBeLessThanOrEqual(panel().clientHeight);
+  });
+
+  it('the browser does not send the form with an invalid date, and shows the message', async () => {
+    const onSubmit = vi.fn((event: FormEvent) => event.preventDefault());
+    render(
+      <form onSubmit={onSubmit}>
+        <Example defaultValue="" min="2026-12-08" unavailableMessage="From December 8." />
+        <button type="submit">Send</button>
+      </form>,
+    );
+    await userEvent.type(field(), '12072026{Enter}');
+    expect(onSubmit).not.toHaveBeenCalled();
+    expect(field()).toHaveAttribute('aria-invalid', 'true');
+    expect(field()).toHaveAccessibleDescription('From December 8.');
+
+    await userEvent.clear(field());
+    await userEvent.type(field(), '12092026{Enter}');
+    expect(onSubmit).toHaveBeenCalledOnce();
+  });
+
+  it('typing a letter or a digit in the middle keeps the caret in place', async () => {
+    render(<Example />);
+    const input = field() as HTMLInputElement;
+    input.focus();
+    input.setSelectionRange(1, 2);
+    await userEvent.keyboard('a');
+    expect(input).toHaveValue('1/09/2026');
+    expect(input.selectionStart).toBe(1);
+    await userEvent.keyboard('1');
+    expect(input).toHaveValue('11/09/2026');
+    expect(input.selectionStart).toBe(2);
+  });
+
+  it('the message is under the field, and takes no room before', async () => {
+    render(<Example defaultValue="" />);
+    const root = field().closest('.azio-date-picker')!;
+    const input = field().getBoundingClientRect();
+    expect(root.getBoundingClientRect().height).toBeCloseTo(input.height, 0);
+    await userEvent.type(field(), '99');
+    field().blur();
+    const message = await screen.findByText('Enter a valid date.');
+    expect(message.getBoundingClientRect().top).toBeGreaterThan(input.bottom);
   });
 
   it('the text does not go under the button', () => {

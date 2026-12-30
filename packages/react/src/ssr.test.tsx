@@ -205,7 +205,14 @@ const examples: Record<string, React.ReactElement> = {
   ),
   Calendar: <Calendar locale="en-US" previousLabel="Previous" nextLabel="Next" />,
   DatePicker: (
-    <DatePicker locale="en-US" openLabel="Choose" previousLabel="Previous" nextLabel="Next" />
+    <DatePicker
+      locale="en-US"
+      invalidMessage="Enter a valid date."
+      description="Help"
+      openLabel="Choose"
+      previousLabel="Previous"
+      nextLabel="Next"
+    />
   ),
   ConfirmDialog: (
     <ConfirmDialog

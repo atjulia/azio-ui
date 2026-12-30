@@ -30,7 +30,8 @@ arquitetura; decisão nova ou mudança de decisão vira ADR nova.
   computador é 48rem.
 - Dados, estados, `CommandPalette` e `Carousel` seguem a ADR 0031. Link ou botão que cobre um contêiner:
   `utils/Cover.tsx`. Progresso sempre com o valor em texto.
-- Datas (ADR 0035): texto `AAAA-MM-DD`, nunca `Date`, com `utils/day.ts`. Seta de anterior e próximo:
+- Datas (ADRs 0035 e 0038): texto `AAAA-MM-DD`, nunca `Date`, com `utils/day.ts`. O `DatePicker` valida e mostra o
+  próprio erro, só ao sair do campo ou enviar. Seta de anterior e próximo:
   `utils/Arrow.tsx`, que acompanha a direção do texto.
 - `Table`, `Pagination` e `Breadcrumb` seguem a ADR 0036: tabela nativa, sem `role="grid"`; ordenar, filtrar e
   paginar os dados é da aplicação.

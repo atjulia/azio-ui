@@ -1,8 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useState } from 'react';
 import { fn } from 'storybook/test';
 import { Button } from '../Button/Button.js';
-import { Field, FieldDescription, FieldError } from '../Field/Field.js';
+import { Field } from '../Field/Field.js';
 import { Input } from '../Input/Input.js';
 import { Label } from '../Label/Label.js';
 import { DatePicker } from './DatePicker.js';
@@ -16,6 +15,7 @@ const meta = {
     openLabel: 'Escolher uma data',
     previousLabel: 'Mês anterior',
     nextLabel: 'Próximo mês',
+    invalidMessage: 'Digite uma data válida.',
     onValueChange: fn(),
   },
   argTypes: {
@@ -36,70 +36,71 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /**
- * A data pode ser digitada ou escolhida no calendário. Ao digitar, valem `29/12/2026`, `29-12-2026` e
- * `29122026`. O valor é sempre um texto `AAAA-MM-DD`, sem hora nem fuso, então o dia não muda sozinho.
+ * A data pode ser digitada ou escolhida no calendário. Ao digitar, só entram números, e as barras aparecem
+ * sozinhas. Experimente `40000000` e saia do campo. O valor é sempre um texto `AAAA-MM-DD`, sem hora nem
+ * fuso, então o dia não muda sozinho.
  */
 export const Default: Story = {
-  args: { defaultValue: '2026-12-23' },
   render: (args) => (
     <Field>
       <Label>Data de entrega</Label>
       <DatePicker {...args} />
-      <FieldDescription>Dia, mês e ano, como 29/12/2026.</FieldDescription>
     </Field>
   ),
 };
 
+/** Texto de ajuda embaixo do campo, quando ele acrescenta algo que o rótulo e o formato não dizem. */
+export const Description: Story = {
+  args: { description: 'Entregamos em até dois dias úteis depois dela.' },
+  render: Default.render!,
+};
+
 const isWeekend = (day: string) => [0, 6].includes(new Date(`${day}T00:00:00Z`).getUTCDay());
 
-/** Os dias fora do período ou recusados não podem ser escolhidos no calendário. */
+/**
+ * Dias fora do período ou recusados não podem ser escolhidos no calendário. Se forem digitados, aparece a
+ * `unavailableMessage`, que diz quais valem. Experimente `25122027`.
+ */
 export const UnavailableDays: Story = {
   args: {
     defaultValue: '2026-12-23',
     min: '2026-12-08',
     max: '2027-02-26',
     isDateDisabled: isWeekend,
+    unavailableMessage: 'Escolha um dia útil entre 08/12/2026 e 26/02/2027.',
   },
   render: Default.render!,
 };
 
-const MIN = '2026-12-08';
-
-/** `null`: o que foi digitado não é uma data. */
-function getError(date: string | null) {
-  if (date === '') return 'Informe a data de entrega.';
-  if (date === null) return 'Esta data não existe. Use dia, mês e ano, como 29/12/2026.';
-  if (date < MIN) return 'A entrega é possível a partir de 08/12/2026.';
-  return undefined;
-}
-
 /**
- * O que a pessoa digita não é corrigido nem bloqueado: a aplicação confere e explica. Experimente enviar
- * vazio, com `31/02/2026` e com `01/12/2026`.
+ * Em um formulário, o navegador não envia uma data inválida nem um campo obrigatório vazio. Com
+ * `noValidate`, use `form.checkValidity()` antes de enviar.
  */
-export const Validation: Story = {
-  render: function Render(args) {
-    const [date, setDate] = useState<string | null>('');
-    const [error, setError] = useState<string>();
-    return (
-      <form
-        noValidate
-        onSubmit={(event) => {
-          event.preventDefault();
-          setError(getError(date));
-        }}
-        style={{ display: 'grid', gap: 'var(--azio-space-4)', justifyItems: 'start' }}
-      >
-        <Field required invalid={!!error} style={{ inlineSize: '100%' }}>
-          <Label>Data de entrega</Label>
-          <DatePicker {...args} value={date} onValueChange={setDate} min={MIN} />
-          <FieldDescription>Dia, mês e ano, como 29/12/2026.</FieldDescription>
-          <FieldError>{error}</FieldError>
-        </Field>
-        <Button type="submit">Agendar entrega</Button>
-      </form>
-    );
-  },
+export const InForm: Story = {
+  args: { min: '2026-12-08', unavailableMessage: 'A entrega é possível a partir de 08/12/2026.' },
+  render: (args) => (
+    <form
+      onSubmit={(event) => event.preventDefault()}
+      style={{ display: 'grid', gap: 'var(--azio-space-4)', justifyItems: 'start' }}
+    >
+      <Field required style={{ inlineSize: '100%' }}>
+        <Label>Data de entrega</Label>
+        <DatePicker {...args} name="delivery" />
+      </Field>
+      <Button type="submit">Agendar entrega</Button>
+    </form>
+  ),
+};
+
+/** O formato do placeholder e a ordem da digitação vêm do idioma. `placeholder` troca o texto. */
+export const Languages: Story = {
+  render: (args) => (
+    <div style={{ display: 'grid', gap: 'var(--azio-space-3)' }}>
+      {['pt-BR', 'en-US', 'de-DE', 'sv-SE'].map((locale) => (
+        <DatePicker {...args} key={locale} locale={locale} aria-label={`Data em ${locale}`} />
+      ))}
+    </div>
+  ),
 };
 
 /**
@@ -111,8 +112,7 @@ export const WhenNotToUse: Story = {
   render: () => (
     <Field>
       <Label>Data de nascimento</Label>
-      <Input inputMode="numeric" autoComplete="bday" />
-      <FieldDescription>Dia, mês e ano, como 15/04/1990.</FieldDescription>
+      <Input inputMode="numeric" autoComplete="bday" placeholder="dd/mm/aaaa" />
     </Field>
   ),
 };

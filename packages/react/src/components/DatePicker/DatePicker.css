@@ -1,4 +1,13 @@
 @layer azio.components {
+  .azio-date-picker {
+    min-inline-size: 0;
+  }
+
+  /* The same distance as in `Field`. A margin, and not a gap: the empty `status` takes no room. */
+  .azio-date-picker__text {
+    margin-block-start: var(--azio-space-2);
+  }
+
   /* As wide as the calendar, instead of the sizes of the Popover. */
   .azio-popover.azio-date-picker__panel {
     --_padding: var(--azio-space-3);

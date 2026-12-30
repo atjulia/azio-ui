@@ -56,7 +56,15 @@ interface DayFormat {
   weekdayLong: (day: string) => string;
   /** Order of the parts in `short`. */
   order: Part[];
+  /** What is between them. */
+  separators: string[];
+  /** How to type it, with the letters of the language: dd/mm/yyyy, or dd/mm/aaaa in Portuguese. */
+  pattern: string;
 }
+
+const sizeOf = (part: Part) => (part === 'year' ? 4 : 2);
+const isPart = (type: string): type is Part =>
+  type === 'day' || type === 'month' || type === 'year';
 
 const formats = new Map<string, DayFormat>();
 
@@ -79,6 +87,15 @@ export function dayFormat(locale: string): DayFormat {
   };
 
   const short: Intl.DateTimeFormatOptions = { day: '2-digit', month: '2-digit', year: 'numeric' };
+  const parts = create(short).formatToParts(toDate(FIRST_DAY));
+  const order = parts.map(({ type }) => type).filter(isPart);
+  const names = new Intl.DisplayNames(locale, { type: 'dateTimeField' });
+  const letters = new Map(order.map((part) => [part, names.of(part)!]));
+  // Where the names start with the same letter, as in Arabic, or are a single character, as in Japanese.
+  const hasInitials =
+    new Set([...letters.values()].map((name) => name[0])).size === 3 &&
+    [...letters.values()].every((name) => name.length > 1);
+
   const weekdayShort = formatter({ weekday: 'short' });
   const created: DayFormat = {
     short: formatter(short),
@@ -87,10 +104,18 @@ export function dayFormat(locale: string): DayFormat {
     // Portuguese has a period in "seg.", which does not help in a column title.
     weekdayShort: (day) => weekdayShort(day).replace(/\.$/, ''),
     weekdayLong: formatter({ weekday: 'long' }),
-    order: create(short)
-      .formatToParts(toDate(FIRST_DAY))
-      .map(({ type }) => type)
-      .filter((type): type is Part => type === 'day' || type === 'month' || type === 'year'),
+    order,
+    separators: parts
+      .slice(parts.findIndex(({ type }) => isPart(type)))
+      .filter(({ type }) => !isPart(type))
+      .map(({ value }) => value),
+    pattern: parts
+      .map(({ type, value }) => {
+        if (!isPart(type)) return value;
+        const name = letters.get(type)!;
+        return hasInitials ? name[0]!.repeat(sizeOf(type)) : name;
+      })
+      .join(''),
   };
   formats.set(locale, created);
   return created;
@@ -111,9 +136,8 @@ export function parseDay(text: string, locale: string): string | null {
   if (parts.length === 1 && parts[0]!.length === 8) {
     let rest = parts[0]!;
     parts = order.map((part) => {
-      const size = part === 'year' ? 4 : 2;
-      const digits = rest.slice(0, size);
-      rest = rest.slice(size);
+      const digits = rest.slice(0, sizeOf(part));
+      rest = rest.slice(sizeOf(part));
       return digits;
     });
   }
@@ -122,4 +146,36 @@ export function parseDay(text: string, locale: string): string | null {
   const part = (name: Part) => parts[order.indexOf(name)]!.padStart(2, '0');
   const day = `${part('year')}-${part('month')}-${part('day')}`;
   return isDay(day) ? day : null;
+}
+
+/** Only what a date can have: digits and separators. */
+export const withoutLetters = (text: string) => text.replace(/[^\p{Nd}\s./\-\u200e\u200f]/gu, '');
+
+/**
+ * What was typed so far, with the separators of the language where a part is full: `2912` turns into
+ * `29/12`. What comes after the last part is left out.
+ */
+export function separateDay(text: string, locale: string): string {
+  const { order, separators } = dayFormat(locale);
+  let result = '';
+  let part = 0;
+  let digits = 0;
+  for (const char of text) {
+    if (!/\d/.test(char)) {
+      if (digits > 0 && part < 2) {
+        part += 1;
+        digits = 0;
+      }
+    } else if (digits < sizeOf(order[part]!)) {
+      digits += 1;
+    } else if (part < 2) {
+      result += separators[part]!;
+      part += 1;
+      digits = 1;
+    } else {
+      continue;
+    }
+    result += char;
+  }
+  return result;
 }
