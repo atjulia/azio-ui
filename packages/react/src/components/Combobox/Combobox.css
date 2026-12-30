@@ -39,7 +39,6 @@
     min-block-size: var(--_height);
     padding-block: var(--_inset);
     padding-inline-end: var(--azio-space-10);
-    cursor: text;
   }
 
   .azio-combobox > .azio-combobox__box[data-size='lg'] {
@@ -50,37 +49,11 @@
     padding-inline-start: var(--_inset);
   }
 
-  .azio-combobox__box:has(> [aria-invalid='true']) {
-    --_border: var(--azio-color-border-danger);
-  }
-
-  .azio-combobox__box:has(> :focus-visible) {
-    outline: 2px solid var(--azio-color-border-focus);
-    outline-offset: 2px;
-  }
-
-  .azio-combobox > .azio-combobox__box:has(> :disabled) {
-    --_border: var(--azio-color-border);
-    background-color: var(--azio-color-bg-disabled);
-    color: var(--azio-color-text-disabled);
-    cursor: not-allowed;
-  }
-
   .azio-combobox__input {
-    flex: 1 1 var(--azio-space-12);
-    box-sizing: border-box;
+    flex-basis: var(--azio-space-12);
     min-inline-size: var(--azio-space-12);
     max-inline-size: 100%;
     block-size: var(--_chip);
-    margin: 0;
-    padding: 0;
-    border: 0;
-    outline: none;
-    background: none;
-    color: inherit;
-    font: inherit;
-    text-overflow: ellipsis;
-    cursor: inherit;
   }
 
   .azio-combobox__chosen ~ .azio-combobox__input {
@@ -93,15 +66,6 @@
       flex-basis: auto;
       field-sizing: content;
     }
-  }
-
-  .azio-combobox__input::placeholder {
-    color: var(--azio-color-text-subtle);
-    opacity: 1;
-  }
-
-  .azio-combobox__input:disabled::placeholder {
-    color: var(--azio-color-text-disabled);
   }
 
   /* The chips and the text share the rows. */
@@ -248,6 +212,11 @@
 
   .azio-combobox__option[data-active] {
     background-color: var(--azio-color-bg-neutral);
+  }
+
+  /* An action is not one more option: the weight tells them apart, without a line between them. */
+  .azio-combobox__option[data-action] {
+    font-weight: var(--azio-font-weight-medium);
   }
 
   /* The mark of the chosen one goes to the end, as in `Select`: the texts start aligned. */

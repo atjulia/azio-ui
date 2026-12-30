@@ -15,6 +15,7 @@ import {
   startOfMonth,
   weekday,
 } from '../../utils/day.js';
+import { warnWithoutDay } from '../../utils/warn.js';
 import { IconButton } from '../IconButton/index.js';
 import '../../styles/visually-hidden.css';
 import './Calendar.css';
@@ -79,6 +80,9 @@ export function Calendar({
   className,
   ...props
 }: CalendarProps) {
+  if (process.env.NODE_ENV !== 'production')
+    warnWithoutDay('Calendar', { value: controlled, defaultValue, min: firstDay, max: lastDay });
+
   const titleId = `azio-calendar-${useId()}`;
   const min = isDay(firstDay) ? firstDay : FIRST_DAY;
   const max = isDay(lastDay) ? lastDay : LAST_DAY;

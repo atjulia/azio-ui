@@ -29,15 +29,27 @@
   }
 
   .azio-field-description,
-  .azio-field-error {
+  .azio-field-error,
+  .azio-field-counter {
     margin: 0;
     font-family: var(--azio-font-family-sans);
     font-size: var(--azio-font-size-sm);
     line-height: var(--azio-font-line-height-normal);
   }
 
-  .azio-field-description {
+  .azio-field-description,
+  .azio-field-counter {
     color: var(--azio-color-text-subtle);
+  }
+
+  .azio-field-counter {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .azio-field-counter[data-over] {
+    color: var(--azio-color-text-danger);
+    font-weight: var(--azio-font-weight-medium);
   }
 
   .azio-field-error {

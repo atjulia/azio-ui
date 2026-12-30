@@ -1,4 +1,5 @@
 import { render, screen, waitFor } from '@testing-library/react';
+import { useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { Dialog } from '../Dialog/index.js';
@@ -224,6 +225,55 @@ describe('Combobox with multiple in the browser', () => {
         return option.top >= box.top - 1 && option.bottom <= box.bottom + 1;
       })
       .toBe(true);
+  });
+
+  it('at the limit, the reason stays in view under a long list', async () => {
+    render(several({ max: 2, maxMessage: 'Up to 2.', defaultValue: ['1'] }));
+    await userEvent.click(field());
+    await userEvent.click(screen.getByRole('option', { name: 'City 2' }));
+    await userEvent.click(screen.getByRole('option', { name: 'City 3' }), { force: true });
+    expect(chips()).toHaveLength(2);
+    const message = document.querySelector('.azio-combobox__message')!.getBoundingClientRect();
+    expect(message.bottom).toBeLessThanOrEqual(popup().getBoundingClientRect().bottom);
+    expect(message.top).toBeGreaterThanOrEqual(list().getBoundingClientRect().bottom - 1);
+  });
+
+  it('chooses all the results with the mouse, and the list goes back to the start', async () => {
+    const onValueChange = vi.fn();
+    render(several({ selectAllLabel: (count) => `All ${count}`, onValueChange }));
+    await userEvent.click(field());
+    await userEvent.keyboard('City 1');
+    await userEvent.click(screen.getByRole('option', { name: 'All 13' }));
+    expect(onValueChange.mock.calls[0]![0]).toHaveLength(13);
+    expect(field()).toHaveFocus();
+    expect(isOpen()).toBe(true);
+    expect(screen.getAllByRole('option')).toHaveLength(41);
+  });
+
+  it('creates and opens a dialog, which takes the focus and closes the list', async () => {
+    function Creates() {
+      const [name, setName] = useState<string>();
+      return (
+        <>
+          {example({
+            value: '',
+            createLabel: (text) => `Create ${text}`,
+            onCreate: setName,
+          })}
+          <Dialog open={name !== undefined} aria-label="New city">
+            <input aria-label="Name" defaultValue={name} />
+          </Dialog>
+        </>
+      );
+    }
+    render(<Creates />);
+    await userEvent.click(field());
+    await userEvent.keyboard('Natal');
+    await userEvent.click(screen.getByRole('option', { name: 'Create Natal' }));
+    const input = await screen.findByRole('textbox', { name: 'Name' });
+    expect(input).toHaveValue('Natal');
+    expect(input).toHaveFocus();
+    expect(isOpen()).toBe(false);
   });
 
   it('removing one with the mouse does not close the list nor take the focus', async () => {

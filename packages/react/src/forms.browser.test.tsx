@@ -3,6 +3,7 @@ import type { FormEvent, ReactElement, ReactNode } from 'react';
 import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
+import { axeViolations } from '../test/axe.js';
 import { animationsSettled } from '../test/motion.js';
 import {
   Accordion,
@@ -12,12 +13,14 @@ import {
   Checkbox,
   Combobox,
   DatePicker,
+  ErrorSummary,
   Field,
   FieldError,
   Fieldset,
   Input,
   Label,
   Legend,
+  NumberInput,
   Radio,
   RadioGroup,
   Select,
@@ -116,6 +119,14 @@ const controls: Record<string, Control> = {
     ),
     fill: type('12292026'),
     sent: '2026-12-29',
+    empty: '',
+  },
+  NumberInput: {
+    control: (filled) => (
+      <NumberInput name="x" locale="pt-BR" decimals={2} defaultValue={filled ? 1234.5 : null} />
+    ),
+    fill: type('1234,5'),
+    sent: '1234.5',
     empty: '',
   },
   Checkbox: {
@@ -295,6 +306,7 @@ describe('what the browser checks', () => {
     ['a short text', <Input key="" minLength={3} />, 'ab', 'c'],
     ['a short text in a Textarea', <Textarea key="" minLength={3} />, 'ab', 'c'],
     ['a format', <Input key="" pattern="[0-9]{5}" />, '1234', '5'],
+    ['an amount', <NumberInput key="" locale="en-US" max={10} />, '11', '{Backspace}'],
   ])('refuses %s', async (_, control, wrong, correction) => {
     render(
       <Form>
@@ -449,5 +461,311 @@ describe('a field with an error that is not on screen', () => {
     await animationsSettled();
     expect(main()).toBeVisible();
     expect(main()).toHaveFocus();
+  });
+});
+
+describe('a Fieldset that requires a choice', () => {
+  const channels = (names = ['a', 'b'], checked: string[] = []) => (
+    <Fieldset required data-testid="group">
+      <Legend>Channels</Legend>
+      {names.map((name) => (
+        <Field key={name} orientation="horizontal">
+          <Checkbox name="x" value={name} defaultChecked={checked.includes(name)} />
+          <Label>{name}</Label>
+        </Field>
+      ))}
+      <FieldError when="missing">Choose at least one.</FieldError>
+    </Fieldset>
+  );
+  const box = (name: string) => screen.getByRole('checkbox', { name });
+
+  it('refuses the form without any, shows the message in the group, and any of them is enough', async () => {
+    const onSubmit = vi.fn();
+    render(<Form onSubmit={onSubmit}>{channels()}</Form>);
+    act(() => box('a').focus());
+    act(() => box('a').blur());
+    expect(screen.queryByText('Choose at least one.')).not.toBeInTheDocument();
+
+    await send();
+    expect(onSubmit).not.toHaveBeenCalled();
+    expect(box('a')).toHaveFocus();
+    expect(screen.getByRole('group')).toHaveAccessibleDescription('Choose at least one.');
+    await animationsSettled();
+    expect(await axeViolations(form())).toEqual([]);
+
+    await userEvent.click(box('b'));
+    expect(screen.queryByText('Choose at least one.')).not.toBeInTheDocument();
+    await send();
+    expect(onSubmit).toHaveBeenCalledOnce();
+    expect(sent()).toEqual(['b']);
+
+    // And again, after changing their mind.
+    await userEvent.click(box('b'));
+    await send();
+    expect(onSubmit).toHaveBeenCalledOnce();
+    expect(screen.getByText('Choose at least one.')).toBeInTheDocument();
+  });
+
+  it('follows the reset of the form, in both directions', async () => {
+    const onSubmit = vi.fn();
+    const { rerender } = render(<Form onSubmit={onSubmit}>{channels()}</Form>);
+    await userEvent.click(box('a'));
+    act(() => form().reset());
+    await expect.poll(() => form().matches(':valid')).toBe(false);
+
+    rerender(<Form onSubmit={onSubmit}>{channels(['c', 'd'], ['d'])}</Form>);
+    expect(form().matches(':valid')).toBe(true);
+    await userEvent.click(box('d'));
+    expect(form().matches(':valid')).toBe(false);
+    act(() => form().reset());
+    await expect.poll(() => form().matches(':valid')).toBe(true);
+  });
+
+  it('follows the options that come and go, and the application', async () => {
+    function Controlled({ all }: { all: boolean }) {
+      return (
+        <Form>
+          <Fieldset required>
+            <Legend>Channels</Legend>
+            <Checkbox aria-label="a" checked={all} onChange={() => {}} />
+            <FieldError when="missing">Choose at least one.</FieldError>
+          </Fieldset>
+        </Form>
+      );
+    }
+    const { rerender } = render(<Controlled all={false} />);
+    await send();
+    expect(screen.getByText('Choose at least one.')).toBeInTheDocument();
+    rerender(<Controlled all />);
+    expect(screen.queryByText('Choose at least one.')).not.toBeInTheDocument();
+    expect(form().matches(':valid')).toBe(true);
+
+    // The one that was holding the error is gone.
+    rerender(<Form>{channels(['a', 'b'])}</Form>);
+    rerender(<Form>{channels(['b'])}</Form>);
+    expect(form().matches(':valid')).toBe(false);
+    await userEvent.click(box('b'));
+    expect(form().matches(':valid')).toBe(true);
+  });
+
+  it('with a disabled option, the error goes to the first that can be chosen', async () => {
+    render(
+      <Form>
+        <Fieldset required>
+          <Legend>Channels</Legend>
+          <Checkbox aria-label="a" disabled />
+          <Checkbox aria-label="b" />
+          <FieldError when="missing">Choose at least one.</FieldError>
+        </Fieldset>
+        <Fieldset required disabled>
+          <Legend>Others</Legend>
+          <Checkbox aria-label="c" />
+          <FieldError when="missing">Not this one.</FieldError>
+        </Fieldset>
+      </Form>,
+    );
+    await send();
+    expect(box('b')).toHaveFocus();
+    expect(screen.queryByText('Not this one.')).not.toBeInTheDocument();
+  });
+
+  it('without a message, does not hold the form: nobody would know why', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const onSubmit = vi.fn();
+    render(
+      <Form onSubmit={onSubmit}>
+        <Fieldset required>
+          <Legend>Channels</Legend>
+          <Checkbox name="x" aria-label="a" />
+        </Fieldset>
+      </Form>,
+    );
+    await send();
+    expect(onSubmit).toHaveBeenCalledOnce();
+    vi.restoreAllMocks();
+  });
+
+  it('inside another group, each message stays in its own', async () => {
+    render(
+      <Form>
+        <Fieldset data-testid="outer">
+          <Legend>Outer</Legend>
+          {channels()}
+          <FieldError when="missing">Not this one.</FieldError>
+        </Fieldset>
+      </Form>,
+    );
+    await send();
+    expect(screen.getByText('Choose at least one.')).toBeInTheDocument();
+    expect(screen.queryByText('Not this one.')).not.toBeInTheDocument();
+  });
+});
+
+describe('an ErrorSummary that finds the errors', () => {
+  const title = (count: number) => `Fix ${count} fields`;
+  const summary = () => screen.getByRole('group', { name: /^Fix/ });
+  const links = () => screen.queryAllByRole('link').map((link) => link.textContent);
+  const fields = (
+    <>
+      <Field required>
+        <Label>Name</Label>
+        <Input name="name" />
+        <FieldError when="missing">Enter the name.</FieldError>
+      </Field>
+      {controls['RadioGroup']!.control()}
+      {required('DatePicker', controls['DatePicker']!.control())}
+      {/* Without a message of the application. */}
+      <Field required>
+        <Label>City</Label>
+        <Input name="city" />
+      </Field>
+    </>
+  );
+
+  it('lists the messages in order, gets the focus, and each link goes to its field', async () => {
+    const onSubmit = vi.fn();
+    render(
+      <Form onSubmit={onSubmit}>
+        <ErrorSummary title={title} />
+        {fields}
+      </Form>,
+    );
+    expect(screen.queryByRole('link')).not.toBeInTheDocument();
+    await userEvent.type(screen.getAllByRole('textbox')[1]!, '99');
+    await send();
+    await expect.poll(summary).toHaveFocus();
+    expect(onSubmit).not.toHaveBeenCalled();
+    expect(summary()).toHaveAccessibleName('Fix 4 fields');
+    expect(links().slice(0, 3)).toEqual([
+      'Enter the name.',
+      'This is missing.',
+      'Enter a valid date.',
+    ]);
+    // The text is the one of the browser, and says nothing about which field it is.
+    expect(links()[3]).toMatch(/^City: ./);
+    await animationsSettled();
+    expect(await axeViolations(form())).toEqual([]);
+
+    await userEvent.click(screen.getByRole('link', { name: 'This is missing.' }));
+    expect(screen.getAllByRole('radio')[0]).toHaveFocus();
+    await userEvent.click(screen.getByRole('link', { name: /^City/ }));
+    expect(screen.getByRole('textbox', { name: 'City' })).toHaveFocus();
+    expect(location.hash).toBe('');
+  });
+
+  it('takes the place of the balloon of the browser', async () => {
+    const refused = vi.fn((event: Event) => event.defaultPrevented);
+    render(
+      <Form onSubmit={() => {}}>
+        <ErrorSummary title={title} />
+        <Field required>
+          <Label>City</Label>
+          <Input name="city" />
+        </Field>
+      </Form>,
+    );
+    const input = screen.getByRole('textbox');
+    input.addEventListener('invalid', refused);
+    await send();
+    expect(refused).toHaveReturnedWith(true);
+    await expect.poll(summary).toHaveFocus();
+  });
+
+  it('stays the same while typing, and changes on the next submit', async () => {
+    const onSubmit = vi.fn();
+    render(
+      <Form onSubmit={onSubmit}>
+        <ErrorSummary title={title} />
+        {required('Input', <Input name="a" />)}
+        {required('Input', <Input name="b" />)}
+      </Form>,
+    );
+    await send();
+    await expect.poll(summary).toHaveFocus();
+    const [first, second] = screen.getAllByRole('textbox') as [HTMLElement, HTMLElement];
+    await userEvent.type(first, 'a');
+    expect(links()).toHaveLength(2);
+    expect(first).toHaveFocus();
+
+    await send();
+    await expect.poll(links).toHaveLength(1);
+    expect(summary()).toHaveFocus();
+    await userEvent.type(second, 'b');
+    await send();
+    expect(onSubmit).toHaveBeenCalledOnce();
+    await expect.poll(links).toHaveLength(0);
+  });
+
+  it('also reads the errors of the application, on submit or later', async () => {
+    function Example() {
+      const [taken, setTaken] = useState(0);
+      return (
+        <Form>
+          <ErrorSummary title={title} submitCount={taken} />
+          <Field invalid={taken > 0}>
+            <Label>Name</Label>
+            <Input />
+            <FieldError>Already in use.</FieldError>
+          </Field>
+          <button type="button" onClick={() => setTaken(taken + 1)}>
+            Answer
+          </button>
+        </Form>
+      );
+    }
+    render(<Example />);
+    await send();
+    expect(links()).toEqual([]);
+    await userEvent.click(screen.getByRole('button', { name: 'Answer' }));
+    await expect.poll(links).toEqual(['Already in use.']);
+    expect(summary()).toHaveFocus();
+  });
+
+  it('goes away when the form is reset', async () => {
+    render(
+      <Form>
+        <ErrorSummary title={title} />
+        {fields}
+      </Form>,
+    );
+    await send();
+    await expect.poll(links).toHaveLength(4);
+    act(() => form().reset());
+    expect(links()).toEqual([]);
+  });
+
+  it('opens the tab and the section of the field', async () => {
+    render(
+      <Form>
+        <ErrorSummary title={title} />
+        <Tabs defaultValue="a">
+          <TabList aria-label="Steps">
+            <Tab value="a">A</Tab>
+            <Tab value="b">B</Tab>
+          </TabList>
+          <TabPanel value="a">{required('Input', <Input name="first" />)}</TabPanel>
+          <TabPanel value="b">
+            <Accordion>
+              <AccordionItem>
+                <AccordionTitle>Address</AccordionTitle>
+                <AccordionContent>
+                  <Field required>
+                    <Label>City</Label>
+                    <Input />
+                    <FieldError when="missing">Enter the city.</FieldError>
+                  </Field>
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
+          </TabPanel>
+        </Tabs>
+      </Form>,
+    );
+    await send();
+    await expect.poll(summary).toHaveFocus();
+    await userEvent.click(screen.getByRole('link', { name: 'Enter the city.' }));
+    await expect.poll(() => screen.getByRole('textbox', { name: 'City' })).toHaveFocus();
+    expect(screen.getByRole('tab', { name: 'B' })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getAllByRole('tabpanel')).toHaveLength(1);
   });
 });

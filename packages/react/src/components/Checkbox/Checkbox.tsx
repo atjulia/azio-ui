@@ -7,7 +7,10 @@ import { useFieldControl } from '../Field/useFieldControl.js';
 import '../../styles/choice-control.css';
 import './Checkbox.css';
 
-export interface CheckboxProps extends Omit<ComponentPropsWithRef<'input'>, 'type' | 'size'> {
+export interface CheckboxProps extends Omit<
+  ComponentPropsWithRef<'input'>,
+  'type' | 'size' | 'readOnly'
+> {
   /** Invalid state. Inside a `Field`, prefer `invalid` on the Field. */
   invalid?: boolean;
   /**
@@ -15,6 +18,8 @@ export interface CheckboxProps extends Omit<ComponentPropsWithRef<'input'>, 'typ
    * submitted with the form is still the one from `checked`.
    */
   indeterminate?: boolean;
+  /** Does not exist in the browser, where it would do nothing. Use `disabled`, or show the value as text. */
+  readOnly?: never;
 }
 
 /**
@@ -22,8 +27,8 @@ export interface CheckboxProps extends Omit<ComponentPropsWithRef<'input'>, 'typ
  * `aria-label`. For several related options, group them in a `Fieldset`.
  */
 export function Checkbox({ indeterminate = false, className, ref, ...props }: CheckboxProps) {
-  const controlProps = useFieldControl(props);
   const inputRef = useRef<HTMLInputElement>(null);
+  const controlProps = useFieldControl({ ...props, ref: inputRef });
   useImperativeHandle(ref, () => inputRef.current!, []);
 
   // `indeterminate` only exists as a DOM property, and the browser clears it on every click.
@@ -35,7 +40,6 @@ export function Checkbox({ indeterminate = false, className, ref, ...props }: Ch
   return (
     <input
       {...controlProps}
-      ref={inputRef}
       type="checkbox"
       className={cx('azio-choice azio-checkbox', className)}
     />

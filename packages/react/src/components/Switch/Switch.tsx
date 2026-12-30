@@ -8,10 +8,12 @@ import './Switch.css';
 
 export interface SwitchProps extends Omit<
   ComponentPropsWithRef<'input'>,
-  'type' | 'size' | 'role'
+  'type' | 'size' | 'role' | 'readOnly'
 > {
   /** Invalid state. Inside a `Field`, prefer `invalid` on the Field. */
   invalid?: boolean;
+  /** Does not exist in the browser, where it would do nothing. Use `disabled`, or show the value as text. */
+  readOnly?: never;
 }
 
 /**

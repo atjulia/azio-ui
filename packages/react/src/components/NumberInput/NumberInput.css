@@ -1,0 +1,19 @@
+@layer azio.components {
+  .azio-number-input {
+    display: flex;
+    gap: var(--azio-space-2);
+    align-items: center;
+    /* The digits do not dance while typing. */
+    font-variant-numeric: tabular-nums;
+  }
+
+  .azio-number-input__symbol {
+    flex: none;
+    color: var(--azio-color-text-subtle);
+    user-select: none;
+  }
+
+  .azio-number-input:has(> :disabled) > .azio-number-input__symbol {
+    color: inherit;
+  }
+}

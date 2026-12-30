@@ -1,8 +1,11 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef, useImperativeHandle } from 'react';
 import type { ComponentPropsWithRef } from 'react';
+import { afterReset } from '../../utils/afterReset.js';
 import { cx } from '../../utils/cx.js';
+import { requireChoice } from '../../utils/validity.js';
+import { warn } from '../../utils/warn.js';
 import { FieldContext, useFieldContext } from '../Field/FieldContext.js';
 import { useFieldState } from '../Field/useFieldState.js';
 import './Fieldset.css';
@@ -10,6 +13,12 @@ import './Fieldset.css';
 export interface FieldsetProps extends ComponentPropsWithRef<'fieldset'> {
   /** Marks the group as invalid and shows the `FieldError` of the group. */
   invalid?: boolean;
+  /**
+   * For a group of `Checkbox`: requires choosing at least one. The `Legend` shows the indicator, and a
+   * `FieldError when="missing"`, the message, which is needed. Screen readers do not announce it: say it
+   * in the `Legend` or in a `FieldDescription` too. To require each one, use `required` on its `Field`.
+   */
+  required?: boolean;
 }
 
 /**
@@ -17,7 +26,7 @@ export interface FieldsetProps extends ComponentPropsWithRef<'fieldset'> {
  * entering the group. `FieldDescription` and `FieldError` directly inside it describe the whole
  * group. `disabled` disables all the controls.
  *
- * To choose a single option, use `RadioGroup`.
+ * With `required`, at least one `Checkbox` has to be chosen. To choose a single option, use `RadioGroup`.
  *
  * ```tsx
  * <Fieldset>
@@ -33,11 +42,7 @@ export function Fieldset(props: FieldsetProps) {
   return <FieldsetRoot {...props} />;
 }
 
-export interface FieldsetRootProps extends FieldsetProps {
-  required?: boolean;
-}
-
-/** Internal base of `Fieldset` and `RadioGroup`. `required` only has semantics in the latter. */
+/** Internal base of `Fieldset` and `RadioGroup`. */
 export function FieldsetRoot({
   id,
   invalid = false,
@@ -47,12 +52,13 @@ export function FieldsetRoot({
   onInvalidCapture,
   onBlur,
   onChange,
+  ref,
   'aria-describedby': ariaDescribedBy,
   ...props
-}: FieldsetRootProps) {
+}: FieldsetProps) {
   const parent = useFieldContext();
   const isDisabled = disabled || (parent?.kind === 'group' && parent.disabled);
-  const { context, events } = useFieldState({
+  const { context, events, messages } = useFieldState({
     kind: 'group',
     id,
     invalid,
@@ -60,8 +66,35 @@ export function FieldsetRoot({
     disabled: isDisabled,
   });
   // The application may have changed the choice.
-  const { recheck } = context;
+  const { recheck, watch } = context;
   useEffect(() => recheck());
+
+  const groupRef = useRef<HTMLFieldSetElement>(null);
+  useImperativeHandle(ref, () => groupRef.current!, []);
+  // The browser knows that an option is missing in a radio group, but not in a group of checkboxes.
+  const isChoice = required && props.role !== 'radiogroup';
+  const hasMessage = messages.includes('missing');
+  useEffect(() => {
+    if (!isChoice) return;
+    const group = groupRef.current!;
+    const update = () => requireChoice(group, hasMessage);
+    const stopWatching = watch(update);
+    const stopResets = afterReset(group.form, update);
+    update();
+    return () => {
+      stopWatching();
+      stopResets();
+      requireChoice(group, false);
+    };
+  }, [isChoice, hasMessage, watch]);
+  useEffect(() => {
+    if (process.env.NODE_ENV === 'production' || !isChoice || hasMessage) return;
+    // The message only says that it is there after the first render.
+    const timer = setTimeout(() =>
+      warn('Fieldset with `required` needs a FieldError when="missing", or nothing is required.'),
+    );
+    return () => clearTimeout(timer);
+  }, [isChoice, hasMessage]);
 
   return (
     <FieldContext value={context}>
@@ -79,12 +112,14 @@ export function FieldsetRoot({
           onChange?.(event);
           events.onChange();
         }}
+        ref={groupRef}
         id={id}
         disabled={isDisabled}
         // Not valid in a common group.
         {...(props.role === 'radiogroup' && { 'aria-invalid': context.invalid || undefined })}
         aria-describedby={cx(ariaDescribedBy, context.describedBy) || undefined}
         className={cx('azio-fieldset', className)}
+        data-required={required || undefined}
         data-invalid={context.invalid || undefined}
         data-disabled={isDisabled || undefined}
       />

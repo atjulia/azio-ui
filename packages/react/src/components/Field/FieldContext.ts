@@ -13,6 +13,7 @@ export interface FieldContextValue {
   controlId: string;
   descriptionId: string;
   errorId: string;
+  counterId: string;
   invalid: boolean;
   /** What the browser refused, when there is a `FieldError` for it. */
   failure: Failure | null;
@@ -22,10 +23,13 @@ export interface FieldContextValue {
   describedBy: string | undefined;
   setHasDescription: (present: boolean) => void;
   setHasError: (present: boolean) => void;
+  setHasCounter: (present: boolean) => void;
   /** Says that there is a message for a failure. Returns how to undo it. */
   addMessage: (failure: Failure) => () => void;
   /** For the controls whose value changes without an event of the browser. */
   recheck: () => void;
+  /** Calls it whenever the value may have changed. Returns how to stop. */
+  watch: (callback: () => void) => () => void;
 }
 
 export const FieldContext = createContext<FieldContextValue | null>(null);

@@ -157,8 +157,9 @@ export type { EmptyStateProps, ErrorStateProps } from './components/EmptyState/i
 export { ErrorSummary } from './components/ErrorSummary/index.js';
 export type { ErrorSummaryItem, ErrorSummaryProps } from './components/ErrorSummary/index.js';
 
-export { Field, FieldDescription, FieldError } from './components/Field/index.js';
+export { Field, FieldCounter, FieldDescription, FieldError } from './components/Field/index.js';
 export type {
+  FieldCounterProps,
   FieldDescriptionProps,
   FieldErrorProps,
   FieldProps,
@@ -239,6 +240,9 @@ export type {
 
 export { NavGroup, NavItem, NavSubmenu } from './components/NavItem/index.js';
 export type { NavGroupProps, NavItemProps, NavSubmenuProps } from './components/NavItem/index.js';
+
+export { NumberInput } from './components/NumberInput/index.js';
+export type { NumberInputProps } from './components/NumberInput/index.js';
 
 export { Pagination } from './components/Pagination/index.js';
 export type { PaginationProps } from './components/Pagination/index.js';

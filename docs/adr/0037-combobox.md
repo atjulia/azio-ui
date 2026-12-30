@@ -1,6 +1,6 @@
 # 0037 — Combobox
 
-- Status: Aceita
+- Status: Aceita, completada pela [ADR 0042](0042-limite-todas-e-criar-no-combobox.md)
 - Data: 2026-12-30
 
 ## Contexto
@@ -51,7 +51,7 @@ Com `multiple`:
 
 ## Consequências
 
-- Criar uma opção nova, limitar a quantidade e um "selecionar todas" ficam para depois.
+- Criar uma opção nova, limitar a quantidade e um "selecionar todas" estão na ADR 0042.
 - Com `multiple`, a lista desce quando o campo ganha uma linha.
 - A opção que já começa escolhida precisa estar em `options`, mesmo com busca no servidor. Sem isso, o campo
   aparece vazio, ou com o `value` no lugar do nome quando há `multiple`.

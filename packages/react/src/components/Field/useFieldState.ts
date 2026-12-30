@@ -1,9 +1,10 @@
 'use client';
 
-import { useCallback, useEffect, useId, useMemo, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { SyntheticEvent } from 'react';
-import { afterClick, failureOf, replaceBalloon } from '../../utils/validity.js';
+import { afterClick, failureOf, groupOf, replaceBalloon } from '../../utils/validity.js';
 import type { Failure } from '../../utils/validity.js';
+import { useFieldContext } from './FieldContext.js';
 import type { FieldContextValue } from './FieldContext.js';
 
 interface FieldStateOptions extends Pick<
@@ -19,6 +20,7 @@ export function useFieldState({ kind, id, invalid, required, disabled }: FieldSt
   const controlId = id ?? `azio-field-${generatedId}`;
   const [hasDescription, setHasDescription] = useState(false);
   const [hasError, setHasError] = useState(false);
+  const [hasCounter, setHasCounter] = useState(false);
   /** The failures that have a `FieldError`. The others are left to the browser. */
   const [messages, setMessages] = useState<readonly Failure[]>([]);
   const [failed, setFailed] = useState<{ control: HTMLInputElement; failure: Failure } | null>(
@@ -31,21 +33,28 @@ export function useFieldState({ kind, id, invalid, required, disabled }: FieldSt
     return () => setMessages((messages) => messages.filter((other) => other !== failure));
   }, []);
 
+  const watchersRef = useRef(new Set<() => void>());
+  const watch = useCallback((callback: () => void) => {
+    const watchers = watchersRef.current;
+    watchers.add(callback);
+    return () => watchers.delete(callback);
+  }, []);
+
+  // A choice also changes the group that it is in.
+  const recheckParent = useFieldContext()?.recheck;
   // Another failure only shows on leaving the field: in the middle of typing, everything is incomplete.
-  const recheck = useCallback(
-    () =>
-      setFailed((failed) =>
-        failed && failureOf(failed.control) !== failed.failure ? null : failed,
-      ),
-    [],
-  );
+  const recheck = useCallback(() => {
+    watchersRef.current.forEach((callback) => callback());
+    setFailed((failed) => (failed && failureOf(failed.control) !== failed.failure ? null : failed));
+    recheckParent?.();
+  }, [recheckParent]);
 
   /** Whether this field has a message for what is wrong, which then shows. */
-  const check = (event: SyntheticEvent, failures: readonly Failure[]) => {
-    const control = event.target as HTMLInputElement;
-    // The options of a `RadioGroup` have their own `Field`, but the failure belongs to the group.
-    const isRadio = control.type === 'radio';
-    if (kind === 'group' ? !isRadio : isRadio || control.id !== controlId) return false;
+  const check = (target: EventTarget, element: EventTarget, failures: readonly Failure[]) => {
+    const control = target as HTMLInputElement;
+    // The options of a group have their own `Field`, but the failure belongs to the group.
+    const group = groupOf(control);
+    if (kind === 'group' ? group !== element : group || control.id !== controlId) return false;
     const failure = failureOf(control);
     if (!failure || !failures.includes(failure)) return false;
     setFailed({ control, failure });
@@ -65,11 +74,11 @@ export function useFieldState({ kind, id, invalid, required, disabled }: FieldSt
   const events = {
     /** On submit, or on `checkValidity()`. It does not bubble: `onInvalidCapture`. */
     onInvalid: (event: SyntheticEvent) => {
-      if (check(event, messages)) replaceBalloon(event);
+      if (check(event.target, event.currentTarget, messages)) replaceBalloon(event);
     },
     /** Only going through an empty field is not a mistake yet. */
-    onBlur: (event: SyntheticEvent) => {
-      if (messages.includes('invalid')) afterClick(() => check(event, ['invalid']));
+    onBlur: ({ target, currentTarget }: SyntheticEvent) => {
+      if (messages.includes('invalid')) afterClick(() => check(target, currentTarget, ['invalid']));
     },
     onChange: recheck,
   };
@@ -77,8 +86,10 @@ export function useFieldState({ kind, id, invalid, required, disabled }: FieldSt
   const context = useMemo<FieldContextValue>(() => {
     const descriptionId = `${controlId}-description`;
     const errorId = `${controlId}-error`;
+    const counterId = `${controlId}-counter`;
     const ids = [
       hasDescription && descriptionId,
+      hasCounter && counterId,
       hasError && errorId,
       failure && `${errorId}-${failure}`,
     ].filter(Boolean);
@@ -87,6 +98,7 @@ export function useFieldState({ kind, id, invalid, required, disabled }: FieldSt
       controlId,
       descriptionId,
       errorId,
+      counterId,
       invalid: invalid || failure !== null,
       failure,
       required,
@@ -94,8 +106,10 @@ export function useFieldState({ kind, id, invalid, required, disabled }: FieldSt
       describedBy: ids.length > 0 ? ids.join(' ') : undefined,
       setHasDescription,
       setHasError,
+      setHasCounter,
       addMessage,
       recheck,
+      watch,
     };
   }, [
     kind,
@@ -106,9 +120,11 @@ export function useFieldState({ kind, id, invalid, required, disabled }: FieldSt
     disabled,
     hasDescription,
     hasError,
+    hasCounter,
     addMessage,
     recheck,
+    watch,
   ]);
 
-  return { context, events };
+  return { context, events, messages };
 }

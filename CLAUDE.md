@@ -32,13 +32,17 @@ arquitetura; decisão nova ou mudança de decisão vira ADR nova.
   `utils/Cover.tsx`. Progresso sempre com o valor em texto.
 - Validação (ADR 0039): o navegador verifica, e `FieldError when="missing" | "invalid"` mostra o texto da aplicação. Todo
   controle novo entra em `src/forms.browser.test.tsx`, que cobra o mesmo comportamento de todos.
+- Erro de uso que não aparece na tela vira `warn()` (`utils/warn.ts`), sempre dentro de
+  `if (process.env.NODE_ENV !== 'production')` (ADR 0040). As stories não podem gerar nenhum aviso.
+- Números (ADR 0041): valor `number | null`, texto só pelo `Intl`, com `utils/number.ts`. Não arredonde nem corte o que a
+  pessoa digitou: recuse e diga.
 - Datas (ADRs 0035 e 0038): texto `AAAA-MM-DD`, nunca `Date`, com `utils/day.ts`. O `DatePicker` valida e mostra o
   próprio erro, só ao sair do campo ou enviar. Seta de anterior e próximo:
   `utils/Arrow.tsx`, que acompanha a direção do texto.
 - `Table`, `Pagination` e `Breadcrumb` seguem a ADR 0036: tabela nativa, sem `role="grid"`; ordenar, filtrar e
   paginar os dados é da aplicação.
 - `Combobox` segue a ADR 0037: o foco fica no campo e a lista é um `popover` manual. `multiple` muda o tipo do
-  valor. Busca em texto: `searchWords` e `hasWords` (`utils/normalizeText.ts`).
+  valor. Ações, como criar, são itens da lista, e só Enter ou clique as executam (ADR 0042). Busca em texto: `searchWords` e `hasWords` (`utils/normalizeText.ts`).
 - Camadas flutuantes seguem a ADR 0013: `popover` nativo, classe `azio-floating` com `data-side` e
   `data-align`, e `trackPosition()` enquanto abertas. Sem portal, `z-index` nem biblioteca de posição.
   Só fazem sentido no navegador: teste-as em `*.browser.test.tsx`.

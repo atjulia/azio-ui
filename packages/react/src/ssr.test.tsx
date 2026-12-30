@@ -64,6 +64,7 @@ const {
   DialogTitle,
   ErrorSummary,
   Field,
+  FieldCounter,
   FieldDescription,
   FieldError,
   Fieldset,
@@ -87,6 +88,7 @@ const {
   NavGroup,
   NavItem,
   NavSubmenu,
+  NumberInput,
   Pagination,
   Popover,
   PopoverClose,
@@ -192,6 +194,9 @@ const examples: Record<string, React.ReactElement> = {
         resultsMessage={String}
         chosenMessage={String}
         removeLabel={(label) => `Remove ${label}`}
+        selectAllLabel={String}
+        createLabel={String}
+        onCreate={() => {}}
       />
     </>
   ),
@@ -301,7 +306,10 @@ const examples: Record<string, React.ReactElement> = {
     </Dialog>
   ),
   ErrorSummary: (
-    <ErrorSummary title="Fix" errors={[{ fieldId: 'a', message: 'Required.' }]} submitCount={1} />
+    <form>
+      <ErrorSummary title="Fix" errors={[{ fieldId: 'a', message: 'Required.' }]} submitCount={1} />
+      <ErrorSummary title="Fix" />
+    </form>
   ),
   IconButton: <IconButton label="Close" />,
   InputGroup: (
@@ -315,11 +323,15 @@ const examples: Record<string, React.ReactElement> = {
       <Label>Name</Label>
       <Input />
       <FieldDescription>Help</FieldDescription>
+      <FieldCounter max={5} message={String} />
       <FieldError>Enter your name.</FieldError>
     </Field>
   ),
+  NumberInput: (
+    <NumberInput aria-label="Price" locale="pt-BR" currency="BRL" defaultValue={1234.5} />
+  ),
   Fieldset: (
-    <Fieldset>
+    <Fieldset required>
       <Legend>Group</Legend>
       <Checkbox indeterminate />
       <Switch defaultChecked />

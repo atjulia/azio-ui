@@ -64,7 +64,11 @@
     outline-offset: 2px;
   }
 
-  .azio-choice:where([aria-invalid='true'], [role='radiogroup'][aria-invalid='true'] *) {
+  .azio-choice:where(
+    [aria-invalid='true'],
+    [role='radiogroup'][aria-invalid='true'] *,
+    [data-required][data-invalid] > .azio-field > [type='checkbox']
+  ) {
     --_border: var(--azio-color-border-danger);
   }
 

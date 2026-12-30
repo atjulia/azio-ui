@@ -1,6 +1,7 @@
 # 0016 — Resumo de erros do formulário
 
-- Status: Aceita
+- Status: Aceita, revista em parte pela [ADR 0040](0040-avisos-grupo-obrigatorio-e-resumo-automatico.md): sem
+  `errors`, o resumo acha os erros sozinho
 - Data: 2026-12-23
 
 ## Contexto

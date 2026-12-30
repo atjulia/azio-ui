@@ -6,8 +6,38 @@ type Control = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 /** `null` when the value is fine, or when the field does not take part, as a disabled one. */
 export function failureOf(control: Control): Failure | null {
   if (!control.willValidate || control.validity.valid) return null;
-  return control.validity.valueMissing ? 'missing' : 'invalid';
+  return control.validity.valueMissing || holders.has(control) ? 'missing' : 'invalid';
 }
+
+/** The checkboxes that hold the error of a required group, which the browser does not know about. */
+const holders = new WeakMap<EventTarget, Element>();
+
+/** Without a chosen checkbox, the first one refuses the form in the name of the group. */
+export function requireChoice(group: Element, isRequired: boolean) {
+  const boxes = Array.from(group.querySelectorAll<HTMLInputElement>('input[type="checkbox"]'));
+  const holder =
+    isRequired && !boxes.some((box) => box.checked)
+      ? boxes.find((box) => !box.matches(':disabled'))
+      : undefined;
+  for (const box of boxes) {
+    if (box === holder) {
+      holders.set(box, group);
+      // Never shows: the group has a message of its own.
+      box.setCustomValidity('missing');
+    } else if (holders.get(box) === group) {
+      holders.delete(box);
+      box.setCustomValidity('');
+    }
+  }
+}
+
+/** The group that shows the error of this option, instead of the option itself. */
+export const groupOf = (control: Element) =>
+  holders.get(control) ??
+  (control.matches('[type="radio"]') ? control.closest('[role="radiogroup"]') : null);
+
+/** Forms with an `ErrorSummary` that finds the errors on its own: the focus goes to it. */
+export const summaries = new WeakSet<HTMLFormElement>();
 
 /** Whether it is the first field with an error in the form, which is where the focus goes. */
 export function isFirstInvalid(target: EventTarget) {
@@ -24,7 +54,7 @@ export function isFirstInvalid(target: EventTarget) {
 export function replaceBalloon(event: Pick<Event, 'preventDefault' | 'target'>) {
   event.preventDefault();
   const control = event.target as Control;
-  if (!isFirstInvalid(control)) return;
+  if (!isFirstInvalid(control) || summaries.has(control.form!)) return;
   control.focus();
   // WebKit does not scroll to an element focused by code. jsdom has no `scrollIntoView`.
   control.scrollIntoView?.({ block: 'nearest' });

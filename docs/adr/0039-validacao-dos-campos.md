@@ -1,6 +1,6 @@
 # 0039 — Validação dos campos
 
-- Status: Aceita
+- Status: Aceita, completada pela [ADR 0040](0040-avisos-grupo-obrigatorio-e-resumo-automatico.md)
 - Data: 2026-12-30
 
 ## Contexto
@@ -64,7 +64,7 @@ ou de uma seção fechada impedia o envio **sem dizer nada**. O navegador não c
 - Com `noValidate`, nada é verificado no envio. A aplicação chama `form.checkValidity()`.
 - O `id` do campo vai no `Field`, e não no controle: com um `id` próprio no controle, a mensagem não aparece e o balão
   do navegador volta.
-- “Escolha ao menos uma” em um grupo de `Checkbox` não existe no navegador: continua com `invalid`.
+- “Escolha ao menos uma” em um grupo de `Checkbox` não existe no navegador: ver a ADR 0040.
 - O navegador aceita `a@b` como e-mail e espaços como texto. Uma regra mais forte usa `pattern`.
 - O servidor também precisa verificar.
 - Não testado com leitor de tela nem em celular real.

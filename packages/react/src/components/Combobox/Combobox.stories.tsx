@@ -64,18 +64,23 @@ export const Default: Story = {
   ),
 };
 
+const several = {
+  multiple: true as const,
+  placeholder: 'Escolha as cidades',
+  removeLabel: (label: string) => `Remover ${label}`,
+  chosenMessage: (count: number) =>
+    count === 1 ? '1 cidade escolhida' : `${count} cidades escolhidas`,
+  clearLabel: 'Limpar as cidades',
+};
+
 /**
  * Com `multiple`, a lista fica aberta para escolher a próxima, e as escolhidas aparecem no campo. Escolher de
  * novo remove. Com o campo vazio, Backspace remove a última.
  */
 export const Multiple: StoryObj<ComboboxMultipleProps> = {
   args: {
-    multiple: true,
+    ...several,
     defaultValue: ['florianópolis', 'recife'],
-    placeholder: 'Escolha as cidades',
-    removeLabel: (label) => `Remover ${label}`,
-    chosenMessage: (count) => (count === 1 ? '1 cidade escolhida' : `${count} cidades escolhidas`),
-    clearLabel: 'Limpar as cidades',
   },
   render: (args) => (
     <Field>
@@ -83,6 +88,76 @@ export const Multiple: StoryObj<ComboboxMultipleProps> = {
       <Combobox {...args} name="cities" />
     </Field>
   ),
+};
+
+/**
+ * `max` limita quantas podem ser escolhidas. No limite, as outras ficam indisponíveis, e a lista diz por quê. Diga o
+ * limite antes também, em uma `FieldDescription`.
+ */
+export const Limit: StoryObj<ComboboxMultipleProps> = {
+  args: {
+    ...several,
+    max: 3,
+    maxMessage: 'Você pode escolher até 3 cidades.',
+    defaultValue: ['florianópolis', 'recife'],
+  },
+  render: (args) => (
+    <Field>
+      <Label>Cidades favoritas</Label>
+      <Combobox {...args} />
+      <FieldDescription>Até 3 cidades.</FieldDescription>
+    </Field>
+  ),
+};
+
+/**
+ * O primeiro item escolhe todas, ou desfaz. Durante a busca, ele vale só para o que foi encontrado: digite "sao" e
+ * veja a quantidade mudar.
+ */
+export const SelectAll: StoryObj<ComboboxMultipleProps> = {
+  args: { ...several, selectAllLabel: (count) => `Selecionar todas (${count})` },
+  render: (args) => (
+    <Field>
+      <Label>Cidades atendidas</Label>
+      <Combobox {...args} />
+    </Field>
+  ),
+};
+
+/**
+ * O que não está na lista pode ser criado: digite "Natal" e aperte Enter. A aplicação acrescenta a opção em `options` e
+ * em `value`, na hora ou depois de um diálogo que peça o resto. Sair do campo não cria nada.
+ */
+export const Create: StoryObj<ComboboxMultipleProps> = {
+  args: {
+    ...several,
+    emptyMessage: 'Nenhuma etiqueta encontrada.',
+    resultsMessage: (count) => (count === 1 ? '1 etiqueta' : `${count} etiquetas`),
+    chosenMessage: (count) =>
+      count === 1 ? '1 etiqueta escolhida' : `${count} etiquetas escolhidas`,
+    placeholder: 'Escolha ou crie etiquetas',
+    clearLabel: 'Limpar as etiquetas',
+  },
+  render: function Render(args) {
+    const [labels, setLabels] = useState(['Urgente', 'Cliente novo', 'Aguardando resposta']);
+    const [value, setValue] = useState<string[]>(['Urgente']);
+    return (
+      <Field>
+        <Label>Etiquetas</Label>
+        <Combobox
+          {...args}
+          options={labels.map((label) => ({ value: label, label }))}
+          value={value}
+          onValueChange={setValue}
+          createLabel={(text) => `Criar "${text}"`}
+          onCreate={(text) => {
+            setLabels([...labels, text]);
+            setValue([...value, text]);
+          }}
+        />
+      </Field>
+    );
+  },
 };
 
 /** Opções em grupos. Um grupo sem resultado some durante a busca. */

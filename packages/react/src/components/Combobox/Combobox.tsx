@@ -5,6 +5,7 @@ import type { ComponentPropsWithRef, KeyboardEvent, ReactNode } from 'react';
 import { cx } from '../../utils/cx.js';
 import { hasWords, normalizeText, searchWords } from '../../utils/normalizeText.js';
 import { trackPosition } from '../../utils/trackPosition.js';
+import { warn } from '../../utils/warn.js';
 import { useFieldControl } from '../Field/useFieldControl.js';
 import { IconButton } from '../IconButton/index.js';
 import { Input } from '../Input/index.js';
@@ -57,6 +58,16 @@ interface ComboboxBaseProps extends Omit<
   loadingMessage?: string | undefined;
   /** Name of the button that undoes the choice, or all of them. Without it, there is no button. */
   clearLabel?: string;
+  /**
+   * Text of the item that creates what was typed, such as `Create "Natal"`. It shows at the end of the
+   * list, with `onCreate`, unless an option already has that name.
+   */
+  createLabel?: (text: string) => string;
+  /**
+   * Called with what was typed, on Enter or a click. Add the new option to `options` and choose it in
+   * `value`, right away or after a dialog that asks for the rest.
+   */
+  onCreate?: (text: string) => void;
 }
 
 export interface ComboboxSingleProps extends ComboboxBaseProps {
@@ -69,6 +80,9 @@ export interface ComboboxSingleProps extends ComboboxBaseProps {
   onValueChange?: (value: string) => void;
   removeLabel?: never;
   chosenMessage?: never;
+  max?: never;
+  maxMessage?: never;
+  selectAllLabel?: never;
 }
 
 export interface ComboboxMultipleProps extends ComboboxBaseProps {
@@ -84,6 +98,15 @@ export interface ComboboxMultipleProps extends ComboboxBaseProps {
   removeLabel: (label: string) => string;
   /** Announced when an option is added or removed, such as "2 cities chosen". */
   chosenMessage: (count: number) => string;
+  /** The most that can be chosen. After that, the other options are unavailable until one is removed. */
+  max?: number;
+  /** Shown and announced when `max` is reached, such as "You can choose up to 3 cities." */
+  maxMessage?: string;
+  /**
+   * Text of the first item, which chooses all the options in the list, or removes them if they are all
+   * chosen. During a search, it is only about the results: `count` is how many. Not with `max`.
+   */
+  selectAllLabel?: (count: number) => string;
 }
 
 export type ComboboxProps = ComboboxSingleProps | ComboboxMultipleProps;
@@ -97,7 +120,19 @@ const findOption = (options: readonly ComboboxOption[], value: string) =>
 interface Item {
   option: ComboboxOption;
   id: string;
+  /** An action among the options: the keyboard and the screen reader get to it in the same way. */
+  action?: 'all' | 'create';
 }
+
+/** `value` of an action: no option has it. */
+const toAction = (action: 'all' | 'create', id: string, option: Omit<ComboboxOption, 'value'>) => ({
+  id: `${id}-${action}`,
+  label: undefined,
+  items: [{ id: `${id}-${action}-option`, action, option: { ...option, value: `\0${action}` } }],
+});
+
+/** The same name, whatever the capital letters. Accents count: "Avó" is not "Avô". */
+const toName = (text: string) => text.trim().normalize().toLowerCase();
 
 interface Section {
   id: string;
@@ -139,6 +174,8 @@ interface ResultsProps {
   activeId: string | undefined;
   multiple: boolean;
   values: readonly string[];
+  isFull: boolean;
+  isAllChosen: boolean;
   onHover: (item: Item) => void;
   onChoose: (item: Item) => void;
 }
@@ -155,6 +192,8 @@ const Results = memo(
     activeId,
     multiple,
     values,
+    isFull,
+    isAllChosen,
     onHover,
     onChoose,
   }: ResultsProps) {
@@ -189,15 +228,22 @@ const Results = memo(
             }}
           >
             {sections.map((section) => {
-              const options = section.items.map(({ option, id }) => (
-                <Option
-                  key={id}
-                  id={id}
-                  option={option}
-                  isActive={id === activeId}
-                  isChosen={values.includes(option.value)}
-                />
-              ));
+              const options = section.items.map(({ option, id, action }) => {
+                const isChosen = action
+                  ? action === 'all' && isAllChosen
+                  : values.includes(option.value);
+                return (
+                  <Option
+                    key={id}
+                    id={id}
+                    option={option}
+                    action={action}
+                    isActive={id === activeId}
+                    isChosen={isChosen}
+                    isDisabled={option.disabled || (isFull && !isChosen)}
+                  />
+                );
+              });
               return section.label === undefined ? (
                 options
               ) : (
@@ -227,18 +273,28 @@ const Results = memo(
 interface OptionProps {
   id: string;
   option: ComboboxOption;
+  action: Item['action'];
   isActive: boolean;
   isChosen: boolean;
+  isDisabled: boolean;
 }
 
-const Option = memo(function Option({ id, option, isActive, isChosen }: OptionProps) {
+const Option = memo(function Option({
+  id,
+  option,
+  action,
+  isActive,
+  isChosen,
+  isDisabled,
+}: OptionProps) {
   return (
     <div
       id={id}
       role="option"
       aria-selected={isChosen}
-      aria-disabled={option.disabled || undefined}
+      aria-disabled={isDisabled || undefined}
       data-active={isActive || undefined}
+      data-action={action}
       className="azio-combobox__option"
     >
       {option.icon && (
@@ -256,7 +312,7 @@ const Option = memo(function Option({ id, option, isActive, isChosen }: OptionPr
   );
 });
 
-function Cross({ size }: { size: number }) {
+function Icon({ size, path }: { size: number; path: string }) {
   return (
     <svg
       aria-hidden="true"
@@ -268,10 +324,13 @@ function Cross({ size }: { size: number }) {
       strokeWidth="1.5"
       strokeLinecap="round"
     >
-      <path d="M4 4l8 8M12 4l-8 8" />
+      <path d={path} />
     </svg>
   );
 }
+
+const cross = 'M4 4l8 8M12 4l-8 8';
+const plus = 'M8 3v10M3 8h10';
 
 interface ChosenFieldProps extends Omit<ComponentPropsWithRef<'input'>, 'size'> {
   size: InputProps['size'];
@@ -301,8 +360,10 @@ function ChosenField({
     // For the pointer: beside the text is also the field.
     // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions
     <div
-      className="azio-text-control azio-combobox__box"
+      className="azio-text-control azio-text-box azio-combobox__box"
       data-size={size}
+      // Tells the tools that check contrast that the names are part of a disabled field.
+      aria-disabled={control.disabled || undefined}
       onMouseDown={(event) => {
         // Keeps the focus where it is.
         if (!(event.target instanceof HTMLInputElement)) event.preventDefault();
@@ -331,7 +392,7 @@ function ChosenField({
                     onRemove(value);
                   }}
                 >
-                  <Cross size={12} />
+                  <Icon size={12} path={cross} />
                 </button>
               )}
             </li>
@@ -346,7 +407,7 @@ function ChosenField({
         aria-required={control.required || undefined}
         aria-describedby={cx(!isEmpty && chosenId, control['aria-describedby']) || undefined}
         placeholder={isEmpty ? placeholder : undefined}
-        className={cx('azio-combobox__input', className)}
+        className={cx('azio-text-box__input azio-combobox__input', className)}
       />
       {!isEmpty && (
         <span hidden id={chosenId}>
@@ -369,6 +430,9 @@ function ChosenField({
  *
  * With `multiple`, the value is a list. Choosing again removes the option, and so do its button and, with
  * nothing typed, Backspace. In a form, there is one `name` for each option, as in `<select multiple>`.
+ * `max` limits how many, and `selectAllLabel` adds an item that chooses all of them.
+ *
+ * With `createLabel` and `onCreate`, what is not in the list can be created from the field.
  *
  * `className` and `style` go to the container, which sets the width; the rest, to the `<input>`.
  *
@@ -398,6 +462,11 @@ export function Combobox({
   clearLabel,
   removeLabel,
   chosenMessage,
+  max,
+  maxMessage,
+  selectAllLabel,
+  createLabel,
+  onCreate,
   name,
   className,
   style,
@@ -434,10 +503,9 @@ export function Combobox({
     hasWords([option.label, option.description, ...(option.keywords ?? [])], words);
 
   const all = toSections(options, generatedId);
-  const sections = all
+  const found = all
     .map((section) => ({ ...section, items: section.items.filter(isVisible) }))
     .filter((section) => section.items.length > 0);
-  const items = sections.flatMap((section) => section.items);
 
   // A chosen option may leave the list during a search on the server: its name stays.
   const listed = all.flatMap((section) => section.items).map((item) => item.option);
@@ -450,10 +518,36 @@ export function Combobox({
   if (chosen.some(({ value, label }) => findOption(known, value)?.label !== label))
     setKnown(chosen);
 
-  // Without a choice of the person, the first result. Not from an old search.
+  // One value too many, from the application, stays: only what would add another is unavailable.
+  const isFull = max !== undefined && values.length >= max;
+  const isAvailable = ({ disabled, value }: ComboboxOption) =>
+    !disabled && (!isFull || values.includes(value));
+
+  const results = found.flatMap((section) => section.items);
+  const selectable = results.map((item) => item.option).filter((option) => !option.disabled);
+  const isAllChosen = selectable.every((option) => values.includes(option.value));
+
+  // Neither is about the results of an old search.
+  const sections: Section[] = [...found];
+  if (selectAllLabel && max === undefined && !loadingMessage && selectable.length > 1)
+    sections.unshift(toAction('all', generatedId, { label: selectAllLabel(selectable.length) }));
+  const typed = query?.trim() ?? '';
+  const isNew = ![...listed, ...chosen].some(({ label }) => toName(label) === toName(typed));
+  if (createLabel && onCreate && typed && isNew && !isFull && !loadingMessage)
+    sections.push(
+      toAction('create', generatedId, {
+        label: createLabel(typed),
+        icon: <Icon size={16} path={plus} />,
+      }),
+    );
+  const items = sections.flatMap((section) => section.items);
+
+  // Without a choice of the person, the first result. Not from an old search, and never all of them.
   const active =
     items.find((item) => item.option.value === activeValue) ??
-    (isSearching && !loadingMessage ? items.find((item) => !item.option.disabled) : undefined);
+    (isSearching && !loadingMessage
+      ? items.find((item) => item.action !== 'all' && isAvailable(item.option))
+      : undefined);
 
   const openList = () => {
     // Also disabled by a common `<fieldset>`, which only the browser knows about.
@@ -494,7 +588,7 @@ export function Combobox({
 
   /** With `multiple`, also undoes the choice, and the list stays open for the next one. */
   const choose = (option: ComboboxOption) => {
-    if (option.disabled) return;
+    if (!isAvailable(option)) return;
     const isChosen = values.includes(option.value);
     setKnown([...chosen, option]);
     if (!isChosen) change(multiple ? [...values, option.value] : [option.value]);
@@ -504,12 +598,28 @@ export function Combobox({
     else hide();
   };
 
+  const run = ({ action, option }: Item) => {
+    if (!action) return choose(option);
+    clearQuery();
+    if (action === 'create') {
+      if (multiple) setActiveValue(null);
+      else hide();
+      onCreate?.(typed);
+      return;
+    }
+    // After a search, everything is back, and the same item would be about more options.
+    setActiveValue(isSearching ? null : option.value);
+    setKnown([...chosen, ...selectable]);
+    const others = selectable.map(({ value }) => value).filter((value) => !values.includes(value));
+    if (others.length > 0) change([...values, ...others]);
+    else change(values.filter((value) => !findOption(selectable, value)));
+  };
+
   /** On leaving the field without choosing. */
   const leave = () => {
     if (query !== null && !isSearching && !multiple) return clear();
-    const typed = normalizeText(query ?? '');
-    const same = items.filter(
-      ({ option }) => !option.disabled && normalizeText(option.label) === typed,
+    const same = results.filter(
+      ({ option }) => isAvailable(option) && normalizeText(option.label) === normalizeText(typed),
     );
     const match = isSearching && same.length === 1 ? same[0]!.option : undefined;
     if (match && !values.includes(match.value)) choose(match);
@@ -546,14 +656,15 @@ export function Combobox({
       return;
     } else if (event.key === 'Enter') {
       // Also without a result: the form must not be sent with the text halfway.
-      if (active) choose(active.option);
+      if (active) run(active);
       else if (query !== null && !isSearching && !multiple) clear();
     } else if (event.key === 'Escape') {
       close();
     } else if (event.key === 'Tab') {
       // With `multiple`, only what was typed: the highlighted one may have just been removed.
       const confirms = !multiple || (isSearching && !values.includes(active?.option.value ?? ''));
-      if (active && confirms && !isPointerRef.current) choose(active.option);
+      // Nor an action: leaving the field should not create anything.
+      if (active && !active.action && confirms && !isPointerRef.current) choose(active.option);
       return;
     } else {
       return;
@@ -609,7 +720,28 @@ export function Combobox({
   }, [open, height, count]);
 
   const canClear = clearLabel !== undefined && count > 0 && !blocked;
-  const message = loadingMessage ?? (items.length > 0 ? undefined : emptyMessage);
+  const limit = isFull ? maxMessage : undefined;
+  const message = loadingMessage ?? (items.length > 0 ? limit : emptyMessage);
+
+  const isSilent = max !== undefined && !maxMessage;
+  const isLost = onCreate !== undefined && !isControlled;
+  useEffect(() => {
+    if (process.env.NODE_ENV !== 'production') {
+      if (isSilent)
+        warn('`max` of Combobox needs `maxMessage`, which says why the options are unavailable.');
+      if (isLost)
+        warn('`onCreate` of Combobox needs `value`: the application chooses what it creates.');
+    }
+  }, [isSilent, isLost]);
+
+  const announce = () => {
+    if (!open) return chosenMessage?.(count);
+    if (loadingMessage) return loadingMessage;
+    // Also when there is only the item that creates it, which is read as the highlighted one.
+    if (results.length === 0) return emptyMessage;
+    const main = isSearching ? resultsMessage(results.length) : chosenMessage?.(count);
+    return [main, limit].filter(Boolean).join(' ');
+  };
 
   const inputProps = {
     autoComplete: 'off',
@@ -680,7 +812,7 @@ export function Combobox({
             inputRef.current?.focus();
           }}
         >
-          <Cross size={16} />
+          <Icon size={16} path={cross} />
         </IconButton>
       ) : (
         // Only for the pointer: the keyboard has the arrows, and the screen reader, the field.
@@ -743,16 +875,17 @@ export function Combobox({
           activeId={active?.id}
           multiple={multiple}
           values={values}
+          isFull={isFull}
+          isAllChosen={isAllChosen}
           onHover={(item) => {
             isPointerRef.current = true;
             setActiveValue(item.option.value);
           }}
-          onChoose={(item) => choose(item.option)}
+          onChoose={run}
         />
       </div>
       <div role="status" className="azio-visually-hidden">
-        {(open && (message ?? (isSearching && resultsMessage(items.length)))) ||
-          chosenMessage?.(count)}
+        {announce()}
       </div>
     </div>
   );

@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { cx } from '../../utils/cx.js';
 import { dayFormat, isDay, parseDay, separateDay, withoutLetters } from '../../utils/day.js';
 import { afterClick, replaceBalloon } from '../../utils/validity.js';
+import { warnWithoutDay } from '../../utils/warn.js';
 import { Calendar } from '../Calendar/index.js';
 import type { CalendarProps } from '../Calendar/index.js';
 import { useFieldControl } from '../Field/useFieldControl.js';
@@ -119,6 +120,9 @@ export function DatePicker({
   onInvalid,
   ...props
 }: DatePickerProps) {
+  if (process.env.NODE_ENV !== 'production')
+    warnWithoutDay('DatePicker', { value: controlled, defaultValue, min, max });
+
   const id = `azio-date-picker-${useId()}`;
   const { disabled } = useFieldControl({ disabled: props.disabled });
   const inputRef = useRef<HTMLInputElement>(null);

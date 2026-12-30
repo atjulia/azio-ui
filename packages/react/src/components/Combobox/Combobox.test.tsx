@@ -606,3 +606,261 @@ describe('Combobox with multiple', () => {
     expect(ref.current!.closest('.azio-combobox')).toHaveClass('mine');
   });
 });
+
+describe('Combobox with a limit', () => {
+  const chips = () => screen.queryAllByRole('listitem').map((chip) => chip.textContent);
+  const unavailable = () =>
+    screen
+      .getAllByRole('option')
+      .filter((option) => option.ariaDisabled === 'true')
+      .map((option) => option.textContent.trim());
+
+  it('at the limit, says so and only takes one out', async () => {
+    const onValueChange = vi.fn();
+    const { container } = render(
+      <Several
+        max={2}
+        maxMessage="Up to 2."
+        defaultValue={['bel']}
+        onValueChange={onValueChange}
+      />,
+    );
+    await userEvent.click(field());
+    expect(unavailable()).toEqual(['Recife']);
+    expect(screen.queryByText('Up to 2.')).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('option', { name: 'São Paulo' }));
+    expect(unavailable()).toEqual(['Florianópolis', 'Recife', 'São José dos Campos']);
+    expect(screen.getByText('Up to 2.')).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('2 chosen Up to 2.');
+    expect(await axeViolations(container)).toEqual([]);
+
+    await userEvent.click(screen.getByRole('option', { name: 'Florianópolis' }));
+    expect(onValueChange).toHaveBeenCalledTimes(1);
+    await userEvent.click(screen.getByRole('option', { name: 'São Paulo' }));
+    expect(chips()).toEqual(['Belém']);
+    expect(unavailable()).toEqual(['Recife']);
+    expect(screen.getByRole('status').textContent).toBe('1 chosen');
+  });
+
+  it('typing does not go over it either, by Enter, by Tab or by the whole name', async () => {
+    const onValueChange = vi.fn();
+    render(<Several max={1} maxMessage="Up to 1." value={['bel']} onValueChange={onValueChange} />);
+    await userEvent.type(field(), 'flo');
+    expect(active()).toBeNull();
+    expect(screen.getByRole('status')).toHaveTextContent('1 cities Up to 1.');
+    await userEvent.keyboard('{Enter}');
+    await userEvent.tab();
+    await userEvent.type(field(), 'florianopolis');
+    await userEvent.click(document.body);
+    expect(onValueChange).not.toHaveBeenCalled();
+    expect(field()).toHaveValue('');
+  });
+
+  it('more than the limit, from the application, can only go down', async () => {
+    const onValueChange = vi.fn();
+    render(
+      <Several
+        max={1}
+        maxMessage="Up to 1."
+        defaultValue={['bel', 'sao']}
+        onValueChange={onValueChange}
+      />,
+    );
+    await userEvent.click(field());
+    await userEvent.click(screen.getByRole('option', { name: 'São Paulo' }));
+    expect(onValueChange.mock.calls).toEqual([[['bel']]]);
+    expect(unavailable()).toHaveLength(4);
+  });
+});
+
+describe('Combobox with an item for all', () => {
+  const all = (count: number) => `All ${count}`;
+  const item = () => screen.queryByRole('option', { name: /^All/ });
+
+  it('chooses the available ones, after the ones already chosen, and undoes it', async () => {
+    const onValueChange = vi.fn();
+    const { container } = render(
+      <Several selectAllLabel={all} defaultValue={['sao', 'rec']} onValueChange={onValueChange} />,
+    );
+    field().focus();
+    await userEvent.keyboard('{ArrowDown}');
+    expect(options()[0]).toBe('All 4');
+    expect(active()).toBe('All 4');
+    expect(item()).toHaveAttribute('aria-selected', 'false');
+    await userEvent.keyboard('{Enter}');
+    expect(onValueChange).toHaveBeenLastCalledWith(['sao', 'rec', 'bel', 'fln', 'sjc']);
+    expect(item()).toHaveAttribute('aria-selected', 'true');
+    expect(active()).toBe('All 4');
+    expect(await axeViolations(container)).toEqual([]);
+    // The unavailable one is not undone, as when choosing it again.
+    await userEvent.keyboard('{Enter}');
+    expect(onValueChange).toHaveBeenLastCalledWith(['rec']);
+  });
+
+  it('during a search, it is about the results, and never the first choice of Enter', async () => {
+    const onValueChange = vi.fn();
+    render(<Several selectAllLabel={all} onValueChange={onValueChange} />);
+    await userEvent.type(field(), 'sao');
+    expect(options()).toEqual(['All 2', 'São José dos Campos', 'São Paulo']);
+    expect(active()).toBe('São José dos Campos');
+    expect(screen.getByRole('status')).toHaveTextContent('2 cities');
+    await userEvent.keyboard('{ArrowUp}');
+    expect(active()).toBe('All 2');
+    await userEvent.keyboard('{Enter}');
+    expect(onValueChange.mock.calls).toEqual([[['sjc', 'sao']]]);
+    // Everything is back: pressed again, it would be about all of them.
+    expect(options()[0]).toBe('All 4');
+    expect(active()).toBeNull();
+    await userEvent.keyboard('{Enter}');
+    expect(onValueChange).toHaveBeenCalledTimes(1);
+  });
+
+  it('Tab does not choose all of them', async () => {
+    const onValueChange = vi.fn();
+    render(<Several selectAllLabel={all} onValueChange={onValueChange} />);
+    await userEvent.type(field(), 'sao{ArrowUp}');
+    expect(active()).toBe('All 2');
+    await userEvent.tab();
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
+  it('only shows when it does something', async () => {
+    const { rerender } = render(<Several selectAllLabel={all} />);
+    await userEvent.type(field(), 'flo');
+    expect(item()).not.toBeInTheDocument();
+    rerender(<Several selectAllLabel={all} max={3} maxMessage="Up to 3." />);
+    await userEvent.clear(field());
+    expect(options()).toHaveLength(5);
+    expect(item()).not.toBeInTheDocument();
+    rerender(<Several selectAllLabel={all} loadingMessage="Searching" />);
+    expect(item()).not.toBeInTheDocument();
+    rerender(<Several selectAllLabel={all} />);
+    expect(item()).toBeInTheDocument();
+  });
+});
+
+describe('Combobox that creates options', () => {
+  function Creates({
+    multiple,
+    onCreate,
+    createLabel = (text) => `Create "${text}"`,
+    ...props
+  }: Partial<ComboboxProps>) {
+    const [list, setList] = useState(cities);
+    const [value, setValue] = useState<string[]>([]);
+    const create = (text: string) => {
+      onCreate?.(text);
+      setList([...list, { value: `new-${text}`, label: text }]);
+      setValue([...(multiple ? value : []), `new-${text}`]);
+    };
+    const common = {
+      options: list,
+      createLabel,
+      onCreate: create,
+    };
+    return multiple ? (
+      <Several
+        {...(props as Partial<ComboboxMultipleProps>)}
+        {...common}
+        value={value}
+        onValueChange={setValue}
+      />
+    ) : (
+      <Example
+        {...(props as Partial<ComboboxSingleProps>)}
+        {...common}
+        value={value[0] ?? ''}
+        onValueChange={(next) => setValue(next ? [next] : [])}
+      />
+    );
+  }
+  const item = () => screen.queryByRole('option', { name: /^Create/ });
+
+  it('without a result, Enter creates what was typed, without the spaces around it', async () => {
+    const onCreate = vi.fn();
+    const onSubmit = vi.fn();
+    const { container } = render(
+      <form onSubmit={onSubmit}>
+        <Creates onCreate={onCreate} name="city" />
+      </form>,
+    );
+    await userEvent.type(field(), ' Natal ');
+    expect(options()).toEqual(['Create "Natal"']);
+    expect(active()).toBe('Create "Natal"');
+    expect(field()).toHaveAttribute('aria-expanded', 'true');
+    // The highlighted item says the rest.
+    expect(screen.getByRole('status')).toHaveTextContent('No city found.');
+    expect(await axeViolations(container)).toEqual([]);
+    await userEvent.keyboard('{Enter}');
+    expect(onCreate.mock.calls).toEqual([['Natal']]);
+    expect(onSubmit).not.toHaveBeenCalled();
+    expect(field()).toHaveValue('Natal');
+    expect(field()).toHaveAttribute('aria-expanded', 'false');
+    expect(new FormData(container.querySelector('form')!).get('city')).toBe('new-Natal');
+  });
+
+  it('with results, it comes last, and the first result is still the choice of Enter', async () => {
+    const onCreate = vi.fn();
+    render(<Creates onCreate={onCreate} />);
+    await userEvent.type(field(), 'sao');
+    expect(options()).toEqual(['São José dos Campos', 'São Paulo', 'Create "sao"']);
+    expect(active()).toBe('São José dos Campos');
+    expect(screen.getByRole('status')).toHaveTextContent('2 cities');
+    await userEvent.keyboard('{ArrowUp}{Enter}');
+    expect(onCreate.mock.calls).toEqual([['sao']]);
+  });
+
+  it('does not offer what already exists, but an accent makes another name', async () => {
+    render(<Creates />);
+    await userEvent.type(field(), 'são paulo');
+    expect(item()).not.toBeInTheDocument();
+    await userEvent.clear(field());
+    // Unavailable, but it exists.
+    await userEvent.type(field(), 'RECIFE ');
+    expect(item()).not.toBeInTheDocument();
+    await userEvent.clear(field());
+    await userEvent.type(field(), 'Belem');
+    expect(item()).toBeInTheDocument();
+    await userEvent.clear(field());
+    await userEvent.type(field(), '   ');
+    expect(item()).not.toBeInTheDocument();
+  });
+
+  it('neither Tab nor leaving creates', async () => {
+    const onCreate = vi.fn();
+    render(<Creates onCreate={onCreate} createLabel={(text) => text} />);
+    await userEvent.type(field(), 'Natal');
+    await userEvent.tab();
+    expect(field()).toHaveValue('');
+    await userEvent.type(field(), 'Natal');
+    await userEvent.click(document.body);
+    expect(field()).toHaveValue('');
+    expect(onCreate).not.toHaveBeenCalled();
+  });
+
+  it('with multiple, the list stays open for the next one', async () => {
+    render(<Creates multiple selectAllLabel={(count) => `All ${count}`} />);
+    await userEvent.type(field(), 'Natal{Enter}');
+    await userEvent.type(field(), 'Olinda');
+    await userEvent.click(item()!);
+    expect(field()).toHaveValue('');
+    expect(field()).toHaveAttribute('aria-expanded', 'true');
+    expect(field()).toHaveAccessibleDescription('Natal, Olinda');
+    expect(screen.getByRole('status')).toHaveTextContent('2 chosen');
+    expect(options()).toHaveLength(8);
+  });
+
+  it('neither at the limit nor while the application searches', async () => {
+    const props = { onCreate: vi.fn(), createLabel: (text: string) => `Create "${text}"` };
+    const limit = { max: 1, maxMessage: 'Up to 1.' };
+    const { rerender } = render(<Several {...props} {...limit} value={['bel']} />);
+    await userEvent.type(field(), 'Natal');
+    expect(item()).not.toBeInTheDocument();
+    rerender(<Several {...props} value={['bel']} loadingMessage="Searching" />);
+    expect(item()).not.toBeInTheDocument();
+    await userEvent.keyboard('{Enter}');
+    expect(props.onCreate).not.toHaveBeenCalled();
+    rerender(<Several {...props} value={['bel']} />);
+    expect(item()).toBeInTheDocument();
+  });
+});

@@ -16,14 +16,15 @@ const ENTRY = 'virtual:entry';
 const limits: Record<string, number> = {
   // The smallest one: it grows a lot if importing one component starts to bring the others.
   Button: 750,
-  Select: 700,
+  Select: 760,
   Drawer: 2250,
   CommandPalette: 3100,
   Toaster: 3100,
   Kanban: 5150,
   DatePicker: 6750,
-  Combobox: 5800,
-  '*': 31000,
+  Combobox: 6500,
+  NumberInput: 3000,
+  '*': 36000,
   'styles.css': 18950,
 };
 
@@ -36,6 +37,8 @@ async function bundle(name: string) {
     configFile: false,
     logLevel: 'error',
     root,
+    // As in the application: without the warnings for who develops.
+    define: { 'process.env.NODE_ENV': '"production"' },
     plugins: [
       {
         name: 'entry',

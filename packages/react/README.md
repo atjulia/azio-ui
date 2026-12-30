@@ -56,6 +56,26 @@ O navegador verifica o campo, e a mensagem é sua:
 O erro aparece ao enviar ou ao sair do campo e some quando é corrigido. Para o que só a sua aplicação sabe, use
 `invalid` no `Field` e um `FieldError` sem `when`.
 
+Em um formulário longo, comece com um `ErrorSummary`. Ele junta os erros do envio e leva a cada campo:
+
+```tsx
+<form>
+  <ErrorSummary title={(count) => `Corrija ${count} campos para continuar`} />
+  <Fieldset required>
+    <Legend>Por onde avisar</Legend>
+    {/* Um Field com Checkbox para cada canal */}
+    <FieldError when="missing">Marque ao menos um canal.</FieldError>
+  </Fieldset>
+  <Field required>
+    <Label>Preço</Label>
+    <NumberInput name="preco" locale="pt-BR" currency="BRL" />
+    <FieldError when="missing">Digite o preço.</FieldError>
+  </Field>
+</form>
+```
+
+Durante o desenvolvimento, o console avisa quando um campo está sem nome acessível ou uma data está em outro formato.
+
 ## Temas
 
 Seguem a preferência do sistema. Para fixar um, use `data-theme="light"` ou `data-theme="dark"` em
@@ -76,14 +96,14 @@ Prefira trocar as variáveis semânticas, como `--azio-color-bg-action`, às cla
 
 ## Componentes
 
-| Grupo            | Componentes                                                                                                                                                                                      |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Ações            | `Button`, `IconButton`, `Link`, `Menu`, `CommandPalette`, `Kbd`                                                                                                                                  |
-| Formulários      | `Field`, `Label`, `Input`, `InputGroup`, `DatePicker`, `Calendar`, `Textarea`, `Select`, `Combobox`, `Checkbox`, `CheckCircle`, `RadioGroup`, `Switch`, `Fieldset`, `FilterChip`, `ErrorSummary` |
-| Estrutura        | `AppShell`, `NavItem`, `Card`, `Tabs`, `Accordion`, `Breadcrumb`, `Carousel`, `Separator`                                                                                                        |
-| Camadas          | `Dialog`, `ConfirmDialog`, `Drawer`, `Popover`, `Tooltip`                                                                                                                                        |
-| Dados            | `Table`, `Pagination`, `List`, `Kanban`, `StatStrip`, `ProgressBar`, `ProgressRing`, `StepProgress`, `Avatar`, `Badge`, `IconTile`                                                               |
-| Avisos e estados | `Alert`, `Toast`, `Spinner`, `Skeleton`, `EmptyState`, `ErrorState`                                                                                                                              |
+| Grupo            | Componentes                                                                                                                                                                                                                     |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Ações            | `Button`, `IconButton`, `Link`, `Menu`, `CommandPalette`, `Kbd`                                                                                                                                                                 |
+| Formulários      | `Field`, `Label`, `Input`, `InputGroup`, `NumberInput`, `FieldCounter`, `DatePicker`, `Calendar`, `Textarea`, `Select`, `Combobox`, `Checkbox`, `CheckCircle`, `RadioGroup`, `Switch`, `Fieldset`, `FilterChip`, `ErrorSummary` |
+| Estrutura        | `AppShell`, `NavItem`, `Card`, `Tabs`, `Accordion`, `Breadcrumb`, `Carousel`, `Separator`                                                                                                                                       |
+| Camadas          | `Dialog`, `ConfirmDialog`, `Drawer`, `Popover`, `Tooltip`                                                                                                                                                                       |
+| Dados            | `Table`, `Pagination`, `List`, `Kanban`, `StatStrip`, `ProgressBar`, `ProgressRing`, `StepProgress`, `Avatar`, `Badge`, `IconTile`                                                                                              |
+| Avisos e estados | `Alert`, `Toast`, `Spinner`, `Skeleton`, `EmptyState`, `ErrorState`                                                                                                                                                             |
 
 O Kanban aceita qualquer conteúdo nos cartões. `KanbanCard`, `KanbanCardHeader`, `KanbanCardTitle` e
 `KanbanCardRow` são peças opcionais para montar o seu.

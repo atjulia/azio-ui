@@ -102,9 +102,11 @@ export function RadioGroup({
 
 export interface RadioProps extends Omit<
   ComponentPropsWithRef<'input'>,
-  'type' | 'size' | 'name' | 'value' | 'checked' | 'defaultChecked' | 'required'
+  'type' | 'size' | 'name' | 'value' | 'checked' | 'defaultChecked' | 'required' | 'readOnly'
 > {
   value: string;
+  /** Does not exist in the browser, where it would do nothing. Use `disabled`, or show the value as text. */
+  readOnly?: never;
 }
 
 /** An option of the `RadioGroup`. Name, selection and `required` come from the group. */

@@ -51,6 +51,7 @@ import {
   DialogTitle,
   ErrorSummary,
   Field,
+  FieldCounter,
   FieldDescription,
   FieldError,
   Fieldset,
@@ -71,6 +72,7 @@ import {
   MenuList,
   MenuSeparator,
   MenuTrigger,
+  NumberInput,
   Pagination,
   Popover,
   PopoverContent,
@@ -178,8 +180,28 @@ function Gallery() {
       </Field>
       <Field>
         <Label>Message</Label>
-        <Textarea placeholder="Write here" />
+        <Textarea placeholder="Write here" defaultValue="Too long" />
+        <FieldCounter max={5} message={(left) => `${left} left`} />
       </Field>
+      <Field>
+        <Label>Price</Label>
+        <NumberInput locale="en-US" currency="USD" defaultValue={10} />
+      </Field>
+      <Field>
+        <Label>Blocked price</Label>
+        <NumberInput locale="pt-BR" currency="BRL" defaultValue={10} disabled />
+      </Field>
+      <Combobox
+        multiple
+        disabled
+        aria-label="Blocked cities"
+        defaultValue={['a']}
+        options={[{ value: 'a', label: 'Curitiba' }]}
+        emptyMessage="Nothing found."
+        resultsMessage={String}
+        chosenMessage={String}
+        removeLabel={String}
+      />
       <Field>
         <Label>State</Label>
         <Select placeholder="Select">
@@ -485,6 +507,59 @@ describe.each(['light', 'dark'])('accessibility in the %s theme, with contrast',
     await userEvent.click(container.querySelector('input')!);
     await userEvent.keyboard('{ArrowDown}');
     expect(container.querySelector(':popover-open [data-active]')).not.toBeNull();
+    expect(await axeViolations(container, { contrast: true })).toEqual([]);
+  });
+
+  it.each([
+    ['all of them', { selectAllLabel: String }],
+    ['the limit', { max: 1, maxMessage: 'Up to 1.' }],
+    ['the item that creates', { createLabel: String, onCreate: () => {}, value: ['a'] }],
+  ])('open combobox with %s', async (_, props) => {
+    document.documentElement.dataset['theme'] = theme;
+    const { container } = render(
+      <main>
+        <Combobox
+          multiple
+          aria-label="Cities"
+          defaultValue={['a']}
+          chosenMessage={String}
+          removeLabel={(label) => `Remove ${label}`}
+          options={['a', 'b', 'c'].map((value) => ({ value, label: `City ${value}` }))}
+          emptyMessage="Nothing found."
+          resultsMessage={String}
+          {...props}
+        />
+      </main>,
+    );
+    await userEvent.click(container.querySelector('input')!);
+    await userEvent.keyboard('city');
+    expect(container.querySelectorAll(':popover-open [role="option"]').length).toBeGreaterThan(2);
+    expect(await axeViolations(container, { contrast: true })).toEqual([]);
+  });
+
+  it('errors of a group and of the form', async () => {
+    document.documentElement.dataset['theme'] = theme;
+    const { container } = render(
+      <form style={{ background: 'var(--azio-color-bg-canvas)' }}>
+        <ErrorSummary title={(count) => `Fix ${count}`} />
+        <Fieldset required>
+          <Legend>Channels</Legend>
+          <Field orientation="horizontal">
+            <Checkbox name="channel" />
+            <Label>Email</Label>
+          </Field>
+          <FieldError when="missing">Choose at least one.</FieldError>
+        </Fieldset>
+        <Field required>
+          <Label>Price</Label>
+          <NumberInput locale="en-US" currency="USD" />
+          <FieldError when="missing">Enter the price.</FieldError>
+        </Field>
+        <Button type="submit">Save</Button>
+      </form>,
+    );
+    await userEvent.click(container.querySelector('button')!);
+    await expect.poll(() => container.querySelectorAll('.azio-error-summary a')).toHaveLength(2);
     expect(await axeViolations(container, { contrast: true })).toEqual([]);
   });
 
