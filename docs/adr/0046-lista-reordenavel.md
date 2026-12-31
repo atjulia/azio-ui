@@ -36,3 +36,5 @@ um item, e o WCAG 2.5.7 exige um caminho sem arrastar. O `Kanban` já resolve is
 - Arrastar entre duas listas ficou de fora: para isso existe o `Kanban`.
 - Depois de um arrasto, o WebKit não dispara o próximo `pointerdown`. Quem precisa saber onde o gesto começou ouve também o
   `mousedown`.
+- O Safari não manda `dragover` no movimento em que o ponteiro entra em outro elemento. A lista e o `Kanban` aceitam também o
+  `dragenter`; sem isso, quem solta nesse instante perde o arrasto.

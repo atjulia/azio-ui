@@ -151,6 +151,16 @@ describe('SortableList in the browser', () => {
     await expect.poll(() => isPlain('Four')).toBe(false);
   });
 
+  it('a drop right after entering another element counts', async () => {
+    render(<Example />);
+    const { width, height } = row('Three').getBoundingClientRect();
+    await userEvent.dragAndDrop(handle('One'), row('Three'), {
+      targetPosition: { x: width / 2, y: height * 0.8 },
+      steps: 2,
+    });
+    expect(order()).toEqual(['Two', 'Three', 'One', 'Four']);
+  });
+
   it('is also dragged by the handle', async () => {
     render(<Example />);
     await drag(handle('One'), row('Two'), 'bottom');
