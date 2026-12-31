@@ -46,6 +46,7 @@
   opção escolhida ou ao primeiro campo; antes, não fazia nada, e um erro no grupo ficava sem o foco.
 - 3589401: O esmaecido do `Carousel` aparece do lado certo em idiomas da direita para a esquerda.
 - a7040a4: Em idiomas da direita para a esquerda, as setas do `Carousel` apontam para o lado certo.
+- 49f0798: No Safari, soltar um item do `Kanban` logo depois de o ponteiro entrar em outro elemento não cancela mais o arrasto.
 - 8075044: Valores inesperados deixaram de quebrar a tela: progresso com um número inválido, `Pagination` além da última página,
   `Tabs` com uma aba que não existe, `ErrorSummary` com dois erros no mesmo campo e `Avatar` sem nome. Um `Fieldset` desabilitado agora
   desabilita também os grupos dentro dele.
