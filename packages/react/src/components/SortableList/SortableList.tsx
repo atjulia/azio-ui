@@ -94,6 +94,7 @@ export function SortableList<Item extends { id: string }>({
   renderItem,
   labels,
   ref,
+  onDragEnter,
   onDragOver,
   onDragLeave,
   onDrop,
@@ -104,7 +105,7 @@ export function SortableList<Item extends { id: string }>({
 
   const [announcement, setAnnouncement] = useState('');
   // `dropTarget`: the dragged row goes before the one currently at this position.
-  const { dragging, draggingRef, dropTarget, setDropTarget, grab, release, refocus } =
+  const { dragging, draggingRef, dropTarget, setDropTarget, grab, release, allowDrop, refocus } =
     useReorder<number>(rootRef, 'azio-sortable-list-row', items);
 
   useEffect(() => {
@@ -158,6 +159,10 @@ export function SortableList<Item extends { id: string }>({
       <List
         {...props}
         ref={rootRef}
+        onDragEnter={(event) => {
+          onDragEnter?.(event);
+          allowDrop(event);
+        }}
         onDragOver={(event) => {
           onDragOver?.(event);
           if (draggingRef.current === null) return;

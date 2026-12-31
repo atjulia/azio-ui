@@ -47,7 +47,13 @@ export function useReorder<Target>(
     setDropTarget(null);
   }, []);
 
-  return { dragging, draggingRef, dropTarget, setDropTarget, grab, release, refocus };
+  // Safari sends no `dragover` on the move that enters another element: without this, a drop right then
+  // is lost.
+  const allowDrop = useCallback((event: DragEvent) => {
+    if (draggingRef.current !== null) event.preventDefault();
+  }, []);
+
+  return { dragging, draggingRef, dropTarget, setDropTarget, grab, release, allowDrop, refocus };
 }
 
 /** The place at this height: the half of an item decides between before and after it. */

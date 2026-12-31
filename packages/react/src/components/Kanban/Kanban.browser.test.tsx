@@ -110,6 +110,13 @@ describe('Kanban in the browser', () => {
     await vi.waitFor(() => expect(cardsOf('Done')).toEqual(['Two']));
   });
 
+  it('a drop right after entering another element counts', async () => {
+    render(<Example />);
+    await userEvent.dragAndDrop(card('One'), card('Four'), { steps: 2 });
+    expect(cardsOf('To do')).toEqual(['Two', 'Three']);
+    expect(cardsOf('Doing')).toContain('One');
+  });
+
   it('while dragging, renders only the cards that change', async () => {
     const onRenderCard = vi.fn();
     render(<Example onRenderCard={onRenderCard} />);

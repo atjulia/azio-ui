@@ -102,7 +102,7 @@ export function Kanban<Card extends { id: string }>({
   useImperativeHandle(ref, () => rootRef.current!, []);
 
   const [announcement, setAnnouncement] = useState('');
-  const { dragging, draggingRef, dropTarget, setDropTarget, grab, release, refocus } =
+  const { dragging, draggingRef, dropTarget, setDropTarget, grab, release, allowDrop, refocus } =
     useReorder<DropTarget>(rootRef, 'azio-kanban__card', columns);
 
   // These keep their identity while a card is dragged, so that only the cards that change render again.
@@ -180,6 +180,7 @@ export function Kanban<Card extends { id: string }>({
                 : { 'aria-labelledby': titleId })}
               className="azio-kanban__column"
               data-over={isTarget || undefined}
+              onDragEnter={allowDrop}
               onDragOver={(event) => handleDragOver(event, column.id)}
               onDrop={(event) => {
                 const cardId = draggingRef.current;
