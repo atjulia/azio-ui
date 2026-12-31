@@ -21,9 +21,11 @@ const labels: KanbanLabels = {
 interface ExampleProps {
   onMove?: KanbanProps<Card>['onChange'];
   onRenderCard?: (title: string) => void;
+  /** Shown in each card, after its title. */
+  extra?: (title: string) => React.ReactNode;
 }
 
-function Example({ onMove, onRenderCard }: ExampleProps) {
+function Example({ onMove, onRenderCard, extra }: ExampleProps) {
   const [columns, setColumns] = useState<KanbanProps<Card>['columns']>([
     {
       id: 'a',
@@ -44,7 +46,12 @@ function Example({ onMove, onRenderCard }: ExampleProps) {
       getCardLabel={(card) => card.title}
       renderCard={(card) => {
         onRenderCard?.(card.title);
-        return <p style={{ margin: 0 }}>{card.title}</p>;
+        return (
+          <>
+            <p style={{ margin: 0 }}>{card.title}</p>
+            {extra?.(card.title)}
+          </>
+        );
       }}
       labels={labels}
     />
@@ -137,6 +144,20 @@ describe('Kanban in the browser', () => {
     render(<Example />);
     await drag(mover('One'), column('Done'));
     expect(cardsOf('Done')).toEqual(['One']);
+  });
+
+  it('in a field, the gesture selects text, even right after a drag', async () => {
+    const onMove = vi.fn();
+    render(
+      <Example
+        onMove={onMove}
+        extra={(title) => <input aria-label={`Note ${title}`} defaultValue="some text" />}
+      />,
+    );
+    await drag(card('One'), card('Four'));
+    onMove.mockClear();
+    await drag(screen.getByRole('textbox', { name: 'Note Two' }), column('Done'));
+    expect(onMove).not.toHaveBeenCalled();
   });
 
   it('ignores what is dragged from outside', async () => {

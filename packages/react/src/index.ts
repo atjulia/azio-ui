@@ -302,6 +302,14 @@ export type { SeparatorProps } from './components/Separator/index.js';
 export { Skeleton } from './components/Skeleton/index.js';
 export type { SkeletonProps } from './components/Skeleton/index.js';
 
+export { SortableList, SortableListRow } from './components/SortableList/index.js';
+export type {
+  SortableListLabels,
+  SortableListMove,
+  SortableListProps,
+  SortableListRowProps,
+} from './components/SortableList/index.js';
+
 export { Spinner } from './components/Spinner/index.js';
 export type { SpinnerProps } from './components/Spinner/index.js';
 

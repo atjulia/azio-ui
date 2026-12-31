@@ -1,8 +1,9 @@
 'use client';
 
-import { useCallback, useId, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useId, useImperativeHandle, useRef, useState } from 'react';
 import type { ComponentPropsWithRef, DragEvent, ReactNode } from 'react';
 import { cx } from '../../utils/cx.js';
+import { placeAt, useReorder } from '../../utils/useReorder.js';
 import { KanbanItem } from './KanbanItem.js';
 import { moveCard } from './moveCard.js';
 import type { KanbanColumn, KanbanMove } from './moveCard.js';
@@ -101,22 +102,8 @@ export function Kanban<Card extends { id: string }>({
   useImperativeHandle(ref, () => rootRef.current!, []);
 
   const [announcement, setAnnouncement] = useState('');
-  const [dragging, setDragging] = useState<string | null>(null);
-  const [dropTarget, setDropTarget] = useState<DropTarget | null>(null);
-  // Valid from the first event, before the next render. Empty: what is being dragged is not ours.
-  const draggingRef = useRef<string | null>(null);
-
-  // A card loses focus when it changes place: after a move from the menu, focus returns to its button.
-  const refocusRef = useRef<string | null>(null);
-  useLayoutEffect(() => {
-    const cardId = refocusRef.current;
-    refocusRef.current = null;
-    if (cardId === null || document.activeElement !== document.body) return;
-    Array.from(rootRef.current!.querySelectorAll<HTMLElement>('.azio-kanban__card'))
-      .find((card) => card.dataset['card'] === cardId)
-      ?.querySelector<HTMLElement>('.azio-kanban__move')
-      ?.focus();
-  }, [columns]);
+  const { dragging, draggingRef, dropTarget, setDropTarget, grab, release, refocus } =
+    useReorder<DropTarget>(rootRef, 'azio-kanban__card', columns);
 
   // These keep their identity while a card is dragged, so that only the cards that change render again.
   const move = useCallback(
@@ -140,32 +127,14 @@ export function Kanban<Card extends { id: string }>({
 
   const moveFromMenu = useCallback(
     (cardId: string, to: string, before: number) => {
-      if (move(cardId, to, before)) refocusRef.current = cardId;
+      if (move(cardId, to, before)) refocus(cardId);
     },
-    [move],
+    [move, refocus],
   );
 
-  const grab = useCallback((cardId: string) => {
-    draggingRef.current = cardId;
-    // After the browser takes its picture of the card, which is still intact.
-    requestAnimationFrame(() => setDragging(draggingRef.current));
-  }, []);
-
-  const endDrag = useCallback(() => {
-    draggingRef.current = null;
-    setDragging(null);
-    setDropTarget(null);
-  }, []);
-
   /** The place under the pointer, among the cards of the column. */
-  const placeOf = (event: DragEvent<HTMLElement>) => {
-    const cards = Array.from(event.currentTarget.querySelectorAll('.azio-kanban__card'));
-    const next = cards.findIndex((card) => {
-      const { top, height } = card.getBoundingClientRect();
-      return event.clientY < top + height / 2;
-    });
-    return next === -1 ? cards.length : next;
-  };
+  const placeOf = ({ currentTarget, clientY }: DragEvent<HTMLElement>) =>
+    placeAt(Array.from(currentTarget.querySelectorAll('.azio-kanban__card')), clientY);
 
   const handleDragOver = (event: DragEvent<HTMLElement>, column: string) => {
     if (draggingRef.current === null) return;
@@ -219,7 +188,7 @@ export function Kanban<Card extends { id: string }>({
                 // Not from `dropTarget`: in a quick drop, it has not been rendered yet.
                 move(cardId, column.id, placeOf(event));
                 // The card changes place on the page, and then `dragend` may not come.
-                endDrag();
+                release();
               }}
             >
               <header className="azio-kanban__header">
@@ -263,7 +232,7 @@ export function Kanban<Card extends { id: string }>({
                       labels={labels}
                       onMove={moveFromMenu}
                       onGrab={grab}
-                      onRelease={endDrag}
+                      onRelease={release}
                     />
                   ))}
                 </ul>

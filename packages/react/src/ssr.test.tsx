@@ -25,6 +25,8 @@ const {
   DonutChart,
   Separator,
   Skeleton,
+  SortableList,
+  SortableListRow,
   Stat,
   StatStrip,
   Accordion,
@@ -428,6 +430,22 @@ const examples: Record<string, React.ReactElement> = {
       </ListRow>
     </List>
   ),
+  SortableList: (
+    <SortableList
+      items={[{ id: 'A' }, { id: 'B' }]}
+      onChange={() => {}}
+      getItemLabel={({ id }) => id}
+      renderItem={({ id }) => <SortableListRow>{id}</SortableListRow>}
+      labels={{
+        move: String,
+        moveUp: 'Up',
+        moveDown: 'Down',
+        moveToTop: 'Top',
+        moveToBottom: 'Bottom',
+        moved: () => '',
+      }}
+    />
+  ),
   ProgressBar: <ProgressBar label="A" value={1} valueText="1%" />,
   ProgressRing: <ProgressRing label="A" value={1} valueText="1%" />,
   BarChart: <BarChart label="A" data={[{ label: 'B', value: 1, valueText: '1' }]} />,
@@ -467,9 +485,13 @@ it('every exported component is in the examples', () => {
   const visit = (node: unknown): void => {
     if (Array.isArray(node)) return node.forEach(visit);
     if (typeof node !== 'object' || node === null || !('props' in node)) return;
-    const { type, props } = node as React.ReactElement<{ children?: unknown }>;
+    const { type, props } = node as React.ReactElement<{
+      children?: unknown;
+      renderItem?: (item: { id: string }) => unknown;
+    }>;
     used.add(type);
     visit(props.children);
+    visit(props.renderItem?.({ id: 'A' }));
   };
   visit(Object.values(examples));
 

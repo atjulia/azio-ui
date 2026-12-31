@@ -24,6 +24,8 @@ import {
   DonutChart,
   Separator,
   Skeleton,
+  SortableList,
+  SortableListRow,
   Stat,
   StatStrip,
   Accordion,
@@ -298,6 +300,27 @@ function Gallery() {
           </ListRow>
         ))}
       </List>
+      <SortableList
+        aria-label="Priorities"
+        items={[{ id: 'One' }, { id: 'Two' }, { id: 'Three' }]}
+        onChange={() => {}}
+        getItemLabel={({ id }) => id}
+        renderItem={({ id }) => (
+          <SortableListRow start={<CheckCircle label={`Complete ${id}`} />} meta="Today">
+            <ListRowTitle>
+              <ListRowButton>{id}</ListRowButton>
+            </ListRowTitle>
+          </SortableListRow>
+        )}
+        labels={{
+          move: (item) => `Move ${item}`,
+          moveUp: 'Move up',
+          moveDown: 'Move down',
+          moveToTop: 'Move to the top',
+          moveToBottom: 'Move to the bottom',
+          moved: () => '',
+        }}
+      />
       <ProgressBar label="Storage" value={40} valueText="40%" />
       <ProgressRing label="Website" value={40} valueText="40%">
         40%

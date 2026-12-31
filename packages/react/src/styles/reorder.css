@@ -1,0 +1,44 @@
+@layer azio.components {
+  /*
+   * An item that can be dragged (Kanban, SortableList). It sets `--_drop-offset`, the distance from its
+   * edge to the line that shows where the dragged one will go, and `--_drop-inset`, for its ends.
+   */
+  .azio-reorder-item[draggable='true'] {
+    cursor: grab;
+  }
+
+  .azio-reorder-item[data-dragging] {
+    opacity: 0.4;
+  }
+
+  .azio-reorder-item[data-drop]::after {
+    content: '';
+    position: absolute;
+    inset-inline: var(--_drop-inset, 0);
+    block-size: 2px;
+    border-radius: var(--azio-radius-full);
+    background-color: var(--azio-color-bg-accent);
+    pointer-events: none;
+  }
+
+  .azio-reorder-item[data-drop='before']::after {
+    inset-block-start: var(--_drop-offset);
+  }
+
+  .azio-reorder-item[data-drop='after']::after {
+    inset-block-end: var(--_drop-offset);
+  }
+
+  .azio-reorder-item .azio-reorder-handle {
+    flex: none;
+    inline-size: var(--azio-space-8);
+    padding: 0;
+    color: var(--azio-color-text-subtle);
+  }
+
+  @media (forced-colors: active) {
+    .azio-reorder-item[data-drop]::after {
+      background-color: Highlight;
+    }
+  }
+}

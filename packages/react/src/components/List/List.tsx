@@ -7,7 +7,8 @@ import './List.css';
 export type ListProps = ComponentPropsWithRef<'ul'>;
 
 /**
- * Items of the same kind, one per row. To compare columns of numbers, use a table.
+ * Items of the same kind, one per row. To compare columns of numbers, use a table. When people choose the
+ * order, use a `SortableList`.
  *
  * ```tsx
  * <List aria-label="Tasks">

@@ -1,0 +1,21 @@
+@layer azio.components {
+  .azio-sortable-list-row {
+    /* On the border between two rows. */
+    --_drop-offset: -1px;
+    /* Away from the corners of the list, which would cut the line. */
+    --_drop-inset: var(--azio-space-2);
+
+    transition-property: background-color, opacity;
+  }
+
+  /* The list cuts what goes past it. */
+  .azio-sortable-list-row[data-drop='before']:first-child,
+  .azio-sortable-list-row[data-drop='after'] {
+    --_drop-offset: 0px;
+  }
+
+  /* Right after a drop, the row that looks hovered or pressed is not the one under the mouse. */
+  .azio-list[data-dropped] > .azio-sortable-list-row {
+    background-color: transparent;
+  }
+}

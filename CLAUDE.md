@@ -67,6 +67,8 @@ arquitetura; decisão nova ou mudança de decisão vira ADR nova.
 - Temas: a identidade de um produto é um tema da aplicação, nunca o padrão do Azio (ADR 0028). Nome de token
   semântico é API pública.
 - Cores da marca: `createThemeCss` (ADR 0024). Token novo de `action` ou `accent` entra nela e no teste.
+- Itens que mudam de lugar (ADRs 0025 e 0046): `Kanban` e `SortableList` dividem `utils/useReorder.ts`, `utils/MoveTrigger.tsx` e
+  `styles/reorder.css`. Todo arrasto tem o mesmo caminho pelo menu.
 - Gráficos (ADR 0044): o desenho é `aria-hidden`, e os dados são uma `<dl>` que o leitor de tela sempre lê. A ordem de
   `CHART_COLORS` (`utils/chart.ts`) é calculada: mudou uma cor de categoria, o teste diz se ela ainda serve.
 - Cor de categoria (ADR 0027): `color.text.category` e `color.bg.category`. Não indicam situação.

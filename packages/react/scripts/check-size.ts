@@ -21,6 +21,7 @@ const limits: Record<string, number> = {
   CommandPalette: 3100,
   Toaster: 3100,
   Kanban: 5150,
+  'SortableList, SortableListRow': 5000,
   DatePicker: 6750,
   Combobox: 6500,
   NumberInput: 3000,
