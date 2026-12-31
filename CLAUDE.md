@@ -82,7 +82,8 @@ arquitetura; decisão nova ou mudança de decisão vira ADR nova.
 - Não adicione dependências sem justificar (e registrar em ADR quando for estrutural).
 - Segurança e tamanho (ADR 0032): ações da CI fixadas pelo commit; o pnpm recusa versões com menos de 3 dias;
   `pnpm check:size` limita o que cada componente pesa.
-- Código, comentários, testes e mensagens de erro em inglês. Docs, ADRs e textos das stories em PT-BR.
+- Código, comentários, testes, mensagens de erro, commits, branches e PRs em inglês. Docs, ADRs, changesets e textos das
+  stories em PT-BR.
 
 ## Verificação
 
