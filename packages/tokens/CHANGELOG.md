@@ -1,5 +1,14 @@
 # @azio-ui/tokens
 
+## 0.3.0
+
+### Minor Changes
+
+- c33ff1a: Gráficos: `BarChart`, para comparar valores; `DonutChart`, para mostrar como um todo se divide; e `ProgressRings`, para várias
+  metas juntas. Todos têm os nomes e os valores em texto, lidos pelo leitor de tela.
+
+  Nova cor de categoria, `purple`, em `Badge`, `Card`, `IconTile` e nos outros componentes com `color`.
+
 ## 0.2.1
 
 No changes in this release.
