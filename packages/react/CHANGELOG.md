@@ -1,5 +1,13 @@
 # @azio-ui/react
 
+## 0.3.1
+
+### Patch Changes
+
+- 80b906f: Em aparelhos lentos, o foco não se perde mais quando o envio do formulário, ou o link do `ErrorSummary`, abre a seção do
+  `Accordion` onde está o campo com erro.
+- @azio-ui/tokens@0.3.1
+
 ## 0.3.0
 
 ### Minor Changes

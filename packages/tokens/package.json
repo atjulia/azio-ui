@@ -1,6 +1,6 @@
 {
   "name": "@azio-ui/tokens",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Design tokens do Azio: cores, espaços e fontes em CSS e JavaScript, e temas gerados com as cores da sua marca.",
   "license": "MIT",
   "author": "Julia Karolina Atanazio",
