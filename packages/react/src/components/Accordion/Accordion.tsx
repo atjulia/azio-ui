@@ -3,6 +3,7 @@
 import { createContext, useContext, useId } from 'react';
 import type { ComponentPropsWithRef } from 'react';
 import { cx } from '../../utils/cx.js';
+import { focusWhenShown } from '../../utils/focusWhenShown.js';
 import { isFirstInvalid, summaries } from '../../utils/validity.js';
 import './Accordion.css';
 
@@ -60,9 +61,7 @@ export function AccordionItem({ className, onInvalidCapture, ...props }: Accordi
         const field = event.target as HTMLInputElement;
         if (event.currentTarget.open || !isFirstInvalid(field)) return;
         event.currentTarget.open = true;
-        // It can only have the focus once the opening has started, which is in the second frame.
-        if (!summaries.has(field.form!))
-          requestAnimationFrame(() => requestAnimationFrame(() => field.focus()));
+        if (!summaries.has(field.form!)) focusWhenShown(field);
       }}
       className={cx('azio-accordion-item', className)}
     />

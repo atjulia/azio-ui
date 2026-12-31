@@ -62,6 +62,8 @@ ou de uma seção fechada impedia o envio **sem dizer nada**. O navegador não c
 
 - `form.checkValidity()` mostra os erros e leva o foco para o primeiro. Para só consultar, por exemplo ao desabilitar um
   botão, use `form.matches(':valid')`.
+- Um campo em uma seção que acabou de abrir só aceita o foco quando a abertura começa, e em um aparelho lento isso leva mais
+  quadros. O foco é tentado a cada quadro, por até 1 segundo, e desiste se a pessoa for para outro lugar.
 - Com `noValidate`, nada é verificado no envio. A aplicação chama `form.checkValidity()`.
 - O `id` do campo vai no `Field`, e não no controle: com um `id` próprio no controle, a mensagem não aparece e o balão
   do navegador volta.

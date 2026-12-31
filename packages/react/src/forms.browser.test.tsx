@@ -510,6 +510,65 @@ describe('a field with an error that is not on screen', () => {
     expect(main()).toBeVisible();
     expect(main()).toHaveFocus();
   });
+
+  describe('on a slow device, where the section takes longer to start opening', () => {
+    /** The browser refuses the focus until this is called. */
+    const delay = () => {
+      const { style } = main();
+      style.visibility = 'hidden';
+      return async () => {
+        for (let frame = 0; frame < 6; frame++) await new Promise(requestAnimationFrame);
+        style.visibility = '';
+      };
+    };
+    const section = (
+      <AccordionItem>
+        <AccordionTitle>Address</AccordionTitle>
+        <AccordionContent>{field}</AccordionContent>
+      </AccordionItem>
+    );
+
+    it('the focus waits for it', async () => {
+      render(<Form>{section}</Form>);
+      const show = delay();
+      await send();
+      await show();
+      await expect.poll(main).toHaveFocus();
+    });
+
+    it('the focus waits for it, from the ErrorSummary', async () => {
+      render(
+        <Form>
+          <ErrorSummary title="Fix" />
+          {section}
+        </Form>,
+      );
+      await send();
+      const link = await screen.findByRole('link');
+      await expect.poll(() => link.closest('.azio-error-summary')).toHaveFocus();
+      // The submit does not open it: the link does.
+      main().closest('details')!.open = false;
+      const show = delay();
+      await userEvent.click(link);
+      await show();
+      await expect.poll(main).toHaveFocus();
+    });
+
+    it('the focus stays with who moved it in the meantime', async () => {
+      render(
+        <>
+          <Form>{section}</Form>
+          <button>Other</button>
+        </>,
+      );
+      const show = delay();
+      await send();
+      act(() => screen.getByRole('button', { name: 'Other' }).focus());
+      await show();
+      await animationsSettled();
+      expect(screen.getByRole('button', { name: 'Other' })).toHaveFocus();
+    });
+  });
 });
 
 describe('a Fieldset that requires a choice', () => {
