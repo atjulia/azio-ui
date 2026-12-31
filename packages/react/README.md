@@ -1,6 +1,10 @@
 # @azio-ui/react
 
-Componentes React do Azio para Web: acessíveis, sem dependências externas e com tema claro e escuro.
+Mais de 50 componentes React para Web: acessíveis, com validação de formulários, temas claro e escuro e sem dependências
+de terceiros.
+
+[Repositório](https://github.com/atjulia/azio-ui) ·
+[Histórico](https://github.com/atjulia/azio-ui/blob/main/packages/react/CHANGELOG.md)
 
 ## Instalação
 
@@ -164,14 +168,16 @@ Prefira trocar as variáveis semânticas, como `--azio-color-bg-action`, às cla
 | Dados            | `Table`, `Pagination`, `List`, `SortableList`, `Kanban`, `StatStrip`, `ProgressBar`, `ProgressRing`, `StepProgress`, `BarChart`, `DonutChart`, `ProgressRings`, `Avatar`, `Badge`, `IconTile`                                                  |
 | Avisos e estados | `Alert`, `Toast`, `Spinner`, `Skeleton`, `EmptyState`, `ErrorState`                                                                                                                                                                            |
 
-O Kanban aceita qualquer conteúdo nos cartões. `KanbanCard`, `KanbanCardHeader`, `KanbanCardTitle` e
-`KanbanCardRow` são peças opcionais para montar o seu.
-
-O Azio não traz textos em nenhum idioma: os nomes lidos pelo leitor de tela são props.
+- **Itens que mudam de lugar:** `Kanban` e `SortableList` aceitam qualquer conteúdo. Quem não arrasta move pelo menu de cada
+  item, e o leitor de tela anuncia a nova posição. `KanbanCard`, `KanbanCardHeader`, `KanbanCardTitle` e `KanbanCardRow`
+  são peças opcionais para montar o cartão.
+- **Gráficos:** `BarChart`, `DonutChart` e `ProgressRings` têm os nomes e os valores em texto, lidos pelo leitor de tela.
+- **Textos:** o Azio não traz nenhum, em nenhum idioma. Os nomes lidos pelo leitor de tela são props.
+- **Ícones:** os componentes aceitam qualquer `<svg>`. A sugestão é o [Lucide](https://lucide.dev).
 
 ## Navegadores
 
-Testado em Chromium, Firefox e WebKit atuais.
+Testado nas versões atuais do Chromium, do Firefox e do WebKit, o motor do Safari.
 
 ## Licença
 

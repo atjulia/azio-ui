@@ -4,36 +4,57 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 # Azio
 
-Design System independente: tokens, componentes e padrões reutilizáveis, acessíveis e consistentes.
+Design system para React com mais de 50 componentes acessíveis, formulários com validação e as cores da sua marca.
+Sem dependências de terceiros.
 
-## Pacotes
+## Começando
 
-- `@azio-ui/tokens`: fonte da verdade visual, sem dependência de plataforma. Gera CSS.
-- `@azio-ui/react`: componentes React para Web.
+Requer React 19.
 
-## Uso
+```sh
+npm install @azio-ui/react
+```
+
+Importe o CSS uma vez, na raiz da aplicação:
 
 ```tsx
-import '@azio-ui/react/styles.css'; // tokens + estilos dos componentes, uma vez na raiz
+import '@azio-ui/react/styles.css';
 import { Button } from '@azio-ui/react';
 
-<Button variant="primary">Salvar</Button>;
+<Button onClick={save}>Salvar</Button>;
 ```
+
+O Azio estiliza só os próprios componentes. O fundo, a cor do texto e a fonte da página ficam no CSS da sua aplicação:
+
+```css
+body {
+  margin: 0;
+  background-color: var(--azio-color-bg-canvas);
+  color: var(--azio-color-text);
+  font-family: var(--azio-font-family-sans);
+  line-height: var(--azio-font-line-height-normal);
+}
+```
+
+## O que tem aqui
+
+- **Components:** cada componente com exemplos, props e quando não usar. Mude o tema em **Tema**, na barra de cima.
+- **Foundations:** [temas e cores da marca](?path=/docs/foundations-temas--docs),
+  [ícones](?path=/docs/foundations-ícones--docs) e
+  [tokens](?path=/story/foundations-tokens--semantic-colors).
 
 ## Temas
 
-O tema segue `prefers-color-scheme` por padrão. Para fixar um tema, aplique `data-theme="light"` ou
-`data-theme="dark"` em `<html>` ou em qualquer elemento (o tema vale para a subárvore).
+O tema segue a preferência do sistema. Para fixar um, use `data-theme="light"` ou `data-theme="dark"` em `<html>`, ou em
+qualquer elemento para mudar só aquela parte da página.
 
-## Customização
+## Ajustar os estilos
 
-Os estilos do Azio ficam nas camadas CSS `azio.tokens` e `azio.components`. Qualquer CSS seu fora de
-camadas vence automaticamente, sem `!important`. Prefira sobrescrever **tokens semânticos**
-(`--azio-color-bg-action`) em vez de classes internas.
+Os estilos ficam nas camadas `azio.tokens` e `azio.components`. Seu CSS fora de camadas vence sem `!important`.
+Prefira trocar as variáveis semânticas, como `--azio-color-bg-action`, às classes internas.
 
-## Princípios
+## Formulários
 
-- Acessibilidade é requisito: cada componente tem testes com axe-core, e os pares de cor dos tokens
-  têm contraste WCAG AA verificado em teste.
-- Componentes consomem apenas tokens semânticos, nunca primitivos.
-- Decisões de arquitetura ficam registradas em `docs/adr/`.
+O navegador verifica o campo, e a mensagem é sua, em um [`FieldError`](?path=/docs/components-field--docs). Em um formulário
+longo, comece com um [`ErrorSummary`](?path=/docs/components-errorsummary--docs). A receita com Zod e react-hook-form está no
+[guia do pacote](https://github.com/atjulia/azio-ui/blob/main/packages/react/README.md#com-zod-e-react-hook-form).

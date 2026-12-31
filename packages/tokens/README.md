@@ -1,6 +1,10 @@
 # @azio-ui/tokens
 
-Design tokens do Azio, independentes de plataforma, no formato DTCG 2025.10.
+Design tokens do Azio: cores, espaços e fontes em CSS e JavaScript, no formato DTCG 2025.10, e temas gerados com as cores
+da sua marca. Não dependem do React.
+
+[Repositório](https://github.com/atjulia/azio-ui) ·
+[Histórico](https://github.com/atjulia/azio-ui/blob/main/packages/tokens/CHANGELOG.md)
 
 Se você usa `@azio-ui/react`, o CSS dos tokens já vem junto. Instale este pacote para trocar as cores da
 marca ou para ler os valores em JavaScript.

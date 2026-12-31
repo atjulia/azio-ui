@@ -39,10 +39,19 @@ aumente o limite no mesmo commit.
 Mudança que afeta quem usa os pacotes leva um registro: `pnpm changeset` pergunta o tipo e pede o texto do
 histórico. Os dois pacotes têm sempre a mesma versão. Em `0.x`, uma mudança que quebra é `minor`.
 
+## Enviar
+
+Abra um PR para a `main`. A CI repete o `pnpm check`.
+
+- **Em inglês:** código, comentários, testes, mensagens de commit, nome da branch e texto do PR.
+- **Em português:** documentação, decisões, stories e o texto do histórico.
+
 ## Publicar
 
-1. Rode `pnpm changeset version`, confira os `CHANGELOG.md` e envie para a `main`.
-2. No GitHub, em **Actions → Publicar no npm**, clique em **Run workflow**.
+Só a mantenedora publica.
+
+1. Em uma branch, rode `pnpm changeset version`, confira os `CHANGELOG.md` e abra um PR.
+2. Depois do merge, no GitHub, em **Actions → Publicar no npm**, clique em **Run workflow**.
 3. No npm, em **Staged Packages**, nas configurações da conta, aprove `@azio-ui/tokens` e depois
    `@azio-ui/react`.
 
