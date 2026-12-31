@@ -1,5 +1,60 @@
 # @azio-ui/react
 
+## 0.3.0
+
+### Minor Changes
+
+- ec9f9b8: Durante o desenvolvimento, o console avisa quando um campo não tem nome acessível ou uma data não está em `AAAA-MM-DD`. Os avisos
+  saem do pacote de produção. `Checkbox`, `Radio` e `Switch` não aceitam mais `readOnly` nos tipos: o navegador já o
+  ignorava.
+- a7040a4: Novos `Calendar` e `DatePicker`. A data pode ser digitada ou escolhida, com limites e dias recusados, no idioma da
+  página e sem dependência nova. O campo mostra o formato, põe as barras sozinho e avisa quando a data não é válida.
+- 3c40f17: Novo `Combobox`: campo para escolher uma ou várias opções (`multiple`) de uma lista longa digitando parte do nome, com
+  grupos, busca no servidor e sem dependência nova.
+- c33ff1a: Gráficos: `BarChart`, para comparar valores; `DonutChart`, para mostrar como um todo se divide; e `ProgressRings`, para várias
+  metas juntas. Todos têm os nomes e os valores em texto, lidos pelo leitor de tela.
+
+  Nova cor de categoria, `purple`, em `Badge`, `Card`, `IconTile` e nos outros componentes com `color`.
+
+- ec9f9b8: `Fieldset` tem `required`: exige ao menos um `Checkbox` marcado, com a mensagem em `<FieldError when="missing">`.
+
+  `ErrorSummary` acha os erros do formulário sozinho quando não recebe `errors`, e `title` pode ser uma função com a
+  quantidade. O link abre a aba ou a seção onde o campo está.
+
+- ec9f9b8: `Combobox` tem `max` e `maxMessage`, para limitar quantas opções podem ser escolhidas, `selectAllLabel`, para escolher todas de
+  uma vez, e `createLabel` com `onCreate`, para criar o que não está na lista.
+- c17a67b: Novo `SortableList`: uma lista que a pessoa reordena arrastando ou pelo menu da alça, com o leitor de tela anunciando a nova
+  posição. As peças da linha são as mesmas do `List`.
+
+  `Kanban`: no Safari, depois de arrastar um cartão, selecionar o texto de um campo dentro de um cartão não arrasta mais o
+  cartão. Um link que cobre o cartão inteiro não é mais arrastado no lugar dele.
+
+- ec9f9b8: Novo `NumberInput`, para números, moedas e unidades no idioma da página: o valor é um número, e o texto se organiza ao sair do
+  campo. Novo `FieldCounter`, que conta os caracteres e recusa o envio acima do limite, sem cortar o texto.
+- 49fdce0: Novo `ColorPicker`: um campo para digitar o código da cor ou escolher em um painel, com área de tom, matiz e cores prontas.
+- aa308d8: Novo `Separator`, com texto opcional no meio. `TabList` tem a variante `pill`, e `Card` tem `CardMedia`, para a imagem
+  chegar até a borda, e `size="sm"`. O ícone das abas fica alinhado com o texto.
+- 6a1861b: Novos `Table`, `Pagination` e `Breadcrumb`. A tabela tem ordenação no título da coluna, seleção, cabeçalho fixo e rolagem
+  pelo teclado; a paginação funciona com botões ou links.
+- 011d59d: `FieldError` tem `when="missing"` e `when="invalid"`: a mensagem da aplicação aparece no lugar do balão do navegador, em
+  todos os campos, sem estado nem código de validação. Um campo com erro em uma aba escondida ou em uma seção fechada agora
+  aparece ao enviar o formulário; antes, o envio parava sem dizer nada.
+
+### Patch Changes
+
+- 3eda398: Os campos funcionam com react-hook-form e Zod, com a receita no README. `focus()` em um `Fieldset` ou `RadioGroup` leva à
+  opção escolhida ou ao primeiro campo; antes, não fazia nada, e um erro no grupo ficava sem o foco.
+- 3589401: O esmaecido do `Carousel` aparece do lado certo em idiomas da direita para a esquerda.
+- a7040a4: Em idiomas da direita para a esquerda, as setas do `Carousel` apontam para o lado certo.
+- 8075044: Valores inesperados deixaram de quebrar a tela: progresso com um número inválido, `Pagination` além da última página,
+  `Tabs` com uma aba que não existe, `ErrorSummary` com dois erros no mesmo campo e `Avatar` sem nome. Um `Fieldset` desabilitado agora
+  desabilita também os grupos dentro dele.
+
+  Escolher um item do `Menu` antes de ele terminar de abrir não causa mais um erro no Chromium quando o botão tem `Tooltip`.
+
+- Updated dependencies [c33ff1a]
+  - @azio-ui/tokens@0.3.0
+
 ## 0.2.1
 
 ### Patch Changes
