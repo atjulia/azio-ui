@@ -109,6 +109,10 @@ describe('ColorPicker', () => {
     expect(container.querySelector('input[type="hidden"]')).toBeDisabled();
     rerender(<Color name="color" defaultValue="#a651f0" readOnly />);
     expect(screen.queryByRole('button')).toBeNull();
+    // The panel, which is there but closed, does not take its name from a button that is not.
+    const panel = container.querySelector('[popover]');
+    expect(panel).toHaveAttribute('aria-label', 'Choose a color');
+    expect(panel).not.toHaveAttribute('aria-labelledby');
     expect(input()).toHaveAttribute('readonly');
     expect(sent(container)).toBe('#a651f0');
   });

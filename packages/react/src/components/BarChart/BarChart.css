@@ -7,18 +7,20 @@
   }
 
   .azio-bar-chart__bars {
+    /* With many bars, the room goes to them. */
+    --_gap: clamp(2px, 2cqi, var(--azio-space-3));
+
+    position: relative;
     display: grid;
     grid-template-rows: auto minmax(0, 1fr) auto;
     grid-auto-columns: minmax(0, 1fr);
     grid-auto-flow: column;
-    /* With many bars, the room goes to them. */
-    gap: var(--azio-space-2) clamp(2px, 2cqi, var(--azio-space-3));
+    gap: var(--azio-space-2) var(--_gap);
     block-size: 100%;
     margin: 0;
   }
 
   .azio-bar-chart__column {
-    position: relative;
     display: grid;
     grid-row: 1 / -1;
     grid-template-rows: subgrid;
@@ -45,6 +47,14 @@
   .azio-bar-chart__label {
     grid-row: 3;
     color: var(--azio-color-text-subtle);
+  }
+
+  /* Up to where the next name starts. */
+  .azio-bar-chart__label-text {
+    flex: none;
+    max-inline-size: calc(var(--_step) * (100% + var(--_gap)) - var(--azio-space-1));
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   /* One line high. What does not fit next to the empty item goes to the second line, which does not show. */
@@ -81,15 +91,38 @@
     display: inline;
   }
 
-  /* Centered even where it is wider than the bar. */
+  /*
+   * Centered even where it is wider than the bar, but not past the ends of the chart: the space before and
+   * the one after give the same room to it, until one of them has no more.
+   */
   .azio-bar-chart__column:hover .azio-bar-chart__text {
+    /* In halves of a column. As a factor, less than 1 would only give part of the room. */
+    --_before: calc(2 * var(--_index) + 1);
+    --_after: calc(2 * var(--_count) - var(--_before));
+
     position: absolute;
     z-index: 1;
+    inset-inline: calc(var(--_gap) / -2);
+    display: flex;
+    pointer-events: none;
+  }
+
+  .azio-bar-chart__column:hover .azio-bar-chart__text::before {
+    content: '';
+    flex: 0 var(--_after) calc(50% * var(--_before) / var(--_count));
+  }
+
+  .azio-bar-chart__column:hover .azio-bar-chart__text::after {
+    content: '';
+    flex: 0 var(--_before) calc(50% * var(--_after) / var(--_count));
+  }
+
+  .azio-bar-chart__column:hover .azio-bar-chart__tip {
+    flex: none;
     padding-inline: var(--azio-space-1);
     border-radius: var(--azio-radius-sm);
     background-color: var(--azio-color-bg-inverse);
     color: var(--azio-color-text-on-inverse);
-    pointer-events: none;
   }
 
   .azio-bar-chart__track {

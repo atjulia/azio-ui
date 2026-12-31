@@ -31,8 +31,10 @@ export function warnAboutColors(component: string, count: number) {
 }
 
 /** The item under the pointer, in the drawing or in the legend: the others step back. */
-export function useHighlight() {
+export function useHighlight(count: number) {
   const [active, setActive] = useState<number | null>(null);
+  // It went away with the pointer over it, which then never leaves it.
+  if (active !== null && active >= count) setActive(null);
   return (index: number) => ({
     onPointerEnter: () => setActive(index),
     onPointerLeave: () => setActive(null),

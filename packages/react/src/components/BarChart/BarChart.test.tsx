@@ -28,26 +28,29 @@ describe('BarChart', () => {
       'Wed',
     ]);
     expect(screen.getAllByRole('definition').map((value) => value.textContent)).toEqual([
-      '6h',
-      '3h',
-      '0h',
+      // The name is only for the eyes: the term already says it.
+      'Mon: 6h',
+      'Tue: 3h',
+      'Wed: 0h',
     ]);
     expect(await axeViolations(container)).toEqual([]);
   });
 
-  it('measures the bars by the largest value, or by `max`, and zero has none', () => {
+  it('measures the bars by `max`, or by the largest value when it goes past it, and zero has none', () => {
     const { container, rerender } = render(<Example />);
     expect(heights(container)).toEqual(['100%', '50%', undefined]);
     rerender(<Example max={12} />);
     expect(heights(container)).toEqual(['50%', '25%', undefined]);
-    rerender(<Example max={3} />);
-    expect(heights(container)).toEqual(['100%', '100%', undefined]);
+    for (const max of [3, 0, -1, NaN, Infinity]) {
+      rerender(<Example max={max} />);
+      expect(heights(container)).toEqual(['100%', '50%', undefined]);
+    }
   });
 
-  it('a value that is negative or not a number counts as zero, and no data is no bars', () => {
-    const bad = [-2, NaN, 4].map((value) => ({ label: 'A', value, valueText: '-' }));
+  it('a value that cannot be drawn counts as zero, and no data is no bars', () => {
+    const bad = [-2, NaN, Infinity, 4].map((value) => ({ label: 'A', value, valueText: '-' }));
     const { container, rerender } = render(<Example data={bad} />);
-    expect(heights(container)).toEqual([undefined, undefined, '100%']);
+    expect(heights(container)).toEqual([undefined, undefined, undefined, '100%']);
     rerender(<Example data={bad.slice(0, 2)} />);
     expect(heights(container)).toEqual([undefined, undefined]);
     rerender(<Example data={[]} />);

@@ -56,6 +56,16 @@ describe('DonutChart', () => {
     expect(dimmed()).toEqual([false, true, true]);
   });
 
+  it('no part stays in the background when the one under the pointer goes away', () => {
+    const { container, rerender } = render(<Example />);
+    fireEvent.pointerEnter(rows(container)[2]!);
+    expect(container.querySelectorAll('[data-dimmed]')).toHaveLength(4);
+    rerender(<Example data={data.slice(0, 2)} />);
+    expect(container.querySelectorAll('[data-dimmed]')).toHaveLength(0);
+    rerender(<Example />);
+    expect(container.querySelectorAll('[data-dimmed]')).toHaveLength(0);
+  });
+
   it('without data, is only the empty circle', () => {
     const { container } = render(<Example data={[]} />);
     expect(marks(container)).toEqual([]);

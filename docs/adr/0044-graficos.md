@@ -27,7 +27,11 @@ juntas. A referência visual tem barras largas com fundo, anéis de pontas redon
 8. **O mouse sobre uma parte, ou sobre o nome dela, apaga as outras.** É um reforço: nada depende disso.
 9. **Sem animação ao entrar** (ADR 0021). A mudança de um valor é animada.
 10. **Nas barras, o valor aparece sempre que cabe.** Quando não cabe, aparece com o mouse ou o toque. Com mais de 12 barras, só
-    alguns nomes ficam na tela.
+    alguns nomes ficam na tela. Um nome comprido é cortado, e aparece inteiro junto do valor, sem sair do gráfico.
+11. **Um valor acima de `max` aumenta o topo das barras.** Cortado, 10 e 16 pareceriam iguais. Nos anéis, passar da meta continua
+    sendo um anel completo.
+12. **O que não dá para desenhar conta como zero:** negativo, `NaN` e `Infinity`, comum em uma divisão por zero.
+13. **Com algo no meio, os anéis afinam** para deixar espaço.
 
 ## Alternativas consideradas
 

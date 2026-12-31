@@ -487,7 +487,7 @@ describe('with react-hook-form and Zod', () => {
     const end = screen.getByRole('textbox', { name: /end/ });
     await expect.poll(() => end).toHaveAccessibleDescription('Not before the start.');
     expect(errors()).toHaveLength(1);
-    expect(end).toHaveFocus();
+    await expect.poll(() => end).toHaveFocus();
   });
 
   it('the FieldCounter follows a controlled field', async () => {

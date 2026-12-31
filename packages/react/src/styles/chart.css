@@ -78,7 +78,6 @@
   .azio-ring-chart__center {
     /* The pointer goes through to the ring. */
     pointer-events: none;
-    max-inline-size: 60%;
     font-family: var(--azio-font-family-heading);
     font-size: var(--azio-font-size-2xl);
     font-weight: var(--azio-font-weight-heading);

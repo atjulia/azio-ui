@@ -1,7 +1,7 @@
-import type { ComponentPropsWithRef } from 'react';
+import type { ComponentPropsWithRef, CSSProperties } from 'react';
 import type { CategoryColor } from '../../styles/category.js';
 import type { ChartItem } from '../../utils/chart.js';
-import { clamp } from '../../utils/clamp.js';
+import { toAmount } from '../../utils/clamp.js';
 import { cx } from '../../utils/cx.js';
 import '../../styles/category.css';
 import '../../styles/chart.css';
@@ -14,11 +14,11 @@ export interface BarChartProps extends Omit<ComponentPropsWithRef<'figure'>, 'ch
   /** What the chart is about. Read by the screen reader, before the values. */
   label: string;
   /**
-   * In the order of the screen. Use short names, which stay on one line. With more than 12 bars, only some
-   * of the names show.
+   * In the order of the screen. Use short names, which stay on one line: what does not fit is cut. With
+   * more than 12 bars, only some of the names show. The whole name shows with the pointer over its bar.
    */
   data: readonly BarChartItem[];
-  /** The top of the chart, such as a goal. By default, the largest value. */
+  /** The top of the chart, such as a goal. By default, the largest value, which can also go past it. */
   max?: number;
   /** One for all the bars: they are about the same thing. By default, the accent color. */
   color?: CategoryColor;
@@ -55,10 +55,11 @@ export function BarChart({
   className,
   ...props
 }: BarChartProps) {
-  const values = data.map(({ value }) => clamp(value, Infinity));
-  // With many bars, only some of the names fit. The others show along with the value.
+  const values = data.map(({ value }) => toAmount(value));
+  // Two values past the goal still have to look different.
+  const top = Math.max(toAmount(max), ...values);
+  // With many bars, only some of the names fit.
   const step = Math.ceil(data.length / MAX_NAMES);
-  const top = clamp(max ?? Math.max(...values, 0), Infinity);
 
   return (
     <figure
@@ -69,30 +70,39 @@ export function BarChart({
       data-values={hideValues ? 'hidden' : undefined}
     >
       {data.length > 0 && (
-        <dl className="azio-bar-chart__bars">
+        <dl
+          className="azio-bar-chart__bars"
+          style={{ '--_count': data.length, '--_step': step } as CSSProperties}
+        >
           {data.map((item, index) => {
             const value = values[index]!;
             const hasName = index % step === 0;
             return (
-              <div key={index} className="azio-bar-chart__column">
+              <div
+                key={index}
+                className="azio-bar-chart__column"
+                style={{ '--_index': index } as CSSProperties}
+              >
                 <dt className="azio-bar-chart__label">
-                  <span className={hasName ? undefined : 'azio-visually-hidden'}>{item.label}</span>
+                  <span className={hasName ? 'azio-bar-chart__label-text' : 'azio-visually-hidden'}>
+                    {item.label}
+                  </span>
                 </dt>
                 <dd className="azio-bar-chart__value">
                   <span className="azio-bar-chart__text">
-                    {!hasName && (
+                    <span className="azio-bar-chart__tip">
                       <span aria-hidden="true" className="azio-bar-chart__name">
                         {item.label}:{' '}
                       </span>
-                    )}
-                    {item.valueText}
+                      {item.valueText}
+                    </span>
                   </span>
                 </dd>
                 <dd aria-hidden="true" className="azio-bar-chart__track">
-                  {value > 0 && top > 0 && (
+                  {value > 0 && (
                     <span
                       className="azio-bar-chart__fill"
-                      style={{ blockSize: `${(clamp(value, top) / top) * 100}%` }}
+                      style={{ blockSize: `${(value / top) * 100}%` }}
                     />
                   )}
                 </dd>

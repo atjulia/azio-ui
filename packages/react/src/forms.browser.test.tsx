@@ -425,6 +425,37 @@ describe('a message that shows on leaving the field', () => {
   });
 });
 
+describe('a field that is blocked with its panel open', () => {
+  it.each(
+    ['Combobox', 'DatePicker', 'ColorPicker'].flatMap((name) =>
+      (['disabled', 'readOnly'] as const).map((prop) => [name, prop] as const),
+    ),
+  )('%s closes it when it becomes %s, and opens again after', async (name, prop) => {
+    const field = (props: object) => {
+      const { type: Control, props: own } = controls[name]!.control(true) as ReactElement<object>;
+      return <Control aria-label="Field" {...own} {...props} />;
+    };
+    const panel = () => document.querySelector(':popover-open');
+    const open = () =>
+      userEvent.click(
+        name === 'Combobox'
+          ? screen.getByRole('combobox')
+          : screen.getByRole('button', { name: /^Choose a/ }),
+      );
+    const { rerender } = render(field({}));
+    await open();
+    await expect.poll(panel).not.toBeNull();
+    rerender(field({ [prop]: true }));
+    await expect.poll(panel).toBeNull();
+
+    rerender(field({}));
+    await animationsSettled();
+    expect(panel()).toBeNull();
+    await open();
+    await expect.poll(panel).not.toBeNull();
+  });
+});
+
 describe('a field with an error that is not on screen', () => {
   const field = required('Input', controls['Input']!.control());
 
@@ -706,7 +737,7 @@ describe('an ErrorSummary that finds the errors', () => {
 
     await send();
     await expect.poll(links).toHaveLength(1);
-    expect(summary()).toHaveFocus();
+    await expect.poll(summary).toHaveFocus();
     await userEvent.type(second, 'b');
     await send();
     expect(onSubmit).toHaveBeenCalledOnce();
@@ -735,7 +766,7 @@ describe('an ErrorSummary that finds the errors', () => {
     expect(links()).toEqual([]);
     await userEvent.click(screen.getByRole('button', { name: 'Answer' }));
     await expect.poll(links).toEqual(['Already in use.']);
-    expect(summary()).toHaveFocus();
+    await expect.poll(summary).toHaveFocus();
   });
 
   it('goes away when the form is reset', async () => {

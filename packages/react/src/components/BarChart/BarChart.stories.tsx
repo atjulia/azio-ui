@@ -66,6 +66,34 @@ export const Many: Story = {
   },
 };
 
+/** Prefira nomes curtos. O que não cabe é cortado, e aparece inteiro com o mouse, junto com o valor. */
+export const LongNames: Story = {
+  args: {
+    label: 'Gastos por mês',
+    max: undefined!,
+    data: [
+      'Janeiro',
+      'Fevereiro',
+      'Março',
+      'Abril',
+      'Maio',
+      'Junho',
+      'Julho',
+      'Agosto',
+      'Setembro',
+      'Outubro',
+      'Novembro',
+      'Dezembro',
+    ].map((label, month) => {
+      const value = 900 + ((month * 470) % 1100);
+      return { label, value, valueText: `R$ ${value.toLocaleString('pt-BR')},00` };
+    }),
+  },
+};
+
+/** Um valor acima do `max` aumenta o topo do gráfico, para as barras continuarem comparáveis. */
+export const AboveMax: Story = { args: { max: 8 } };
+
 /** Um valor pequeno ainda aparece; zero fica vazio. */
 export const SmallValues: Story = {
   args: {

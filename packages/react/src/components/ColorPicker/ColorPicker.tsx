@@ -4,6 +4,7 @@ import { useEffect, useImperativeHandle, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { parseColor } from '../../utils/color.js';
 import { cx } from '../../utils/cx.js';
+import { useCloseWhen } from '../../utils/useCloseWhen.js';
 import { warn } from '../../utils/warn.js';
 import { useFieldControl } from '../Field/useFieldControl.js';
 import type { InputProps } from '../Input/index.js';
@@ -108,6 +109,8 @@ export function ColorPicker({
   const inputRef = useRef<HTMLInputElement>(null);
   const control = useFieldControl({ ...props, ref: inputRef });
   useImperativeHandle(ref, () => inputRef.current!, []);
+  const panelRef = useRef<HTMLDivElement>(null);
+  useCloseWhen(control.disabled || props.readOnly, panelRef);
 
   const [internal, setInternal] = useState<string | null>(defaultValue);
   const given = controlled === undefined ? internal : controlled;
@@ -210,6 +213,9 @@ export function ColorPicker({
           />
         )}
         <PopoverContent
+          ref={panelRef}
+          // The same name as the button, which is not there with `readOnly`.
+          aria-label={openLabel}
           // Before it shows, so that the position already takes the size of the panel into account.
           onBeforeToggle={(event) => {
             if (event.newState === 'open' && !hasOpened) setHasOpened(true);

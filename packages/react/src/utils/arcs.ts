@@ -1,4 +1,4 @@
-import { clamp } from './clamp.js';
+import { toAmount } from './clamp.js';
 
 /** A piece of a circle, with the whole circle being 100: what `stroke-dasharray` and `stroke-dashoffset` need. */
 export interface Arc {
@@ -45,10 +45,10 @@ function toShares(sizes: number[], whole: number, least: number) {
 
 /** One arc for each part of a whole, one after the other, with a `gap` between them. */
 export function toArcs(parts: readonly Part[], whole: number, cap: number, gap: number) {
-  const values = parts.map(({ value }) => clamp(value, Infinity));
-  const sizes = parts.map(({ max }, index) => Math.max(values[index]!, clamp(max ?? 0, Infinity)));
+  const values = parts.map(({ value }) => toAmount(value));
+  const sizes = parts.map(({ max }, index) => Math.max(values[index]!, toAmount(max)));
   const count = sizes.filter((size) => size > 0).length;
-  const total = Math.max(clamp(whole, Infinity), sum(sizes));
+  const total = Math.max(toAmount(whole), sum(sizes));
   const shares = toShares(sizes, total, Math.min(cap + gap, 100 / Math.max(count, 1)));
 
   let end = 0;

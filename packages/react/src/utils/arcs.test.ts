@@ -59,6 +59,15 @@ describe('toArcs', () => {
     expect(toArcs([], 0, 4, 2)).toEqual([]);
   });
 
+  it('what cannot be drawn counts as zero, without taking the others with it', () => {
+    for (const value of [Infinity, NaN, -5])
+      expect(spans([{ value }, { value: 1 }, { value: 1 }])).toEqual([null, [1, 49], [51, 99]]);
+    expect(spans([{ value: 1 }, { value: 1 }], Infinity)).toEqual([
+      [1, 49],
+      [51, 99],
+    ]);
+  });
+
   it('what is not a number counts as zero, and many parts still fit', () => {
     expect(spans([{ value: NaN }, { value: -3 }, { value: 2 }]).slice(0, 2)).toEqual([null, null]);
     const many = spans(Array.from({ length: 40 }, () => ({ value: 1 })));

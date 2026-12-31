@@ -22,7 +22,9 @@ diferente em cada sistema, não aceita ficar vazio e não permite sugerir cores 
 7. **Cores prontas são opções com nome,** da aplicação. O Azio não traz nenhuma.
 8. **O que está no painel não vai no formulário:** `form=""` tira cada controle dele.
 9. **O painel é igual da direita para a esquerda.** Cores não têm direção de leitura.
-10. **O anel da cor escolhida usa a cor do texto,** e não a da própria cor: um amarelo-claro sumiria no branco.
+10. **Bloqueado com o painel aberto, o campo fecha o painel,** como o navegador faz com os dele. Vale também para o `DatePicker` e o
+    `Combobox`.
+11. **O anel da cor escolhida usa a cor do texto,** e não a da própria cor: um amarelo-claro sumiria no branco.
 
 ## Alternativas consideradas
 

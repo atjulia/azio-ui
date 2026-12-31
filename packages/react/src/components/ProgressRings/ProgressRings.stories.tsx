@@ -60,6 +60,9 @@ export const Values: Story = {
   },
 };
 
+/** Com algo no meio, como o número principal, os anéis afinam para deixar espaço. */
+export const WithCenter: Story = { args: { children: '56%' } };
+
 /** Quando não usar: para uma meta só, use `ProgressRing`; para comparar várias, `ProgressBar`. */
 export const WhenNotToUse: Story = {
   args: { data: [{ label: 'Movimento', value: 360, max: 600, valueText: '360 kcal' }] },

@@ -489,6 +489,8 @@ export function Combobox({
   const [internal, setInternal] = useState(() => toValues(defaultValue));
   const values = controlled === undefined ? internal : toValues(controlled);
   const [open, setOpen] = useState(false);
+  // It can no longer be changed.
+  if (open && blocked) setOpen(false);
   // `null` until something is typed: the field shows the chosen option, and the list, everything.
   const [query, setQuery] = useState<string | null>(null);
   const [activeValue, setActiveValue] = useState<string | null>(null);

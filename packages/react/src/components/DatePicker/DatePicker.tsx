@@ -3,6 +3,7 @@
 import { useEffect, useId, useImperativeHandle, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { cx } from '../../utils/cx.js';
+import { useCloseWhen } from '../../utils/useCloseWhen.js';
 import { dayFormat, isDay, parseDay, separateDay, withoutLetters } from '../../utils/day.js';
 import { useRegister } from '../../utils/useRegister.js';
 import { afterClick, replaceBalloon } from '../../utils/validity.js';
@@ -135,6 +136,7 @@ export function DatePicker({
   const { disabled } = useFieldControl({ disabled: props.disabled });
   const inputRef = useRef<HTMLInputElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  useCloseWhen(disabled || props.readOnly, panelRef);
   useImperativeHandle(ref, () => inputRef.current!, []);
 
   const write = (day: string | null | undefined) =>

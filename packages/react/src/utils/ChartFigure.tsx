@@ -52,7 +52,10 @@ export function RingFigure({
   children,
   ...props
 }: RingFigureProps) {
-  const highlight = useHighlight();
+  const highlight = useHighlight(items.length);
+  // As a share of the drawing, with some room around what goes there.
+  const inner = Math.min(50 - thickness / 2, ...rings.map(({ radius }) => radius)) - thickness / 2;
+  const center = { maxInlineSize: `${2 * inner * 0.86}%` };
   const circle = ({ radius, arc }: Ring, className: string) => (
     <circle
       className={className}
@@ -92,7 +95,11 @@ export function RingFigure({
             </g>
           ))}
         </svg>
-        {children != null && <div className="azio-ring-chart__center">{children}</div>}
+        {children != null && (
+          <div className="azio-ring-chart__center" style={center}>
+            {children}
+          </div>
+        )}
       </div>
       {items.length > 0 && (
         <dl className={legend === 'hidden' ? 'azio-visually-hidden' : 'azio-chart-legend'}>

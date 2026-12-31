@@ -17,10 +17,10 @@ const Example = ({ width, ...props }: Partial<BarChartProps> & { width: number }
 
 const columns = () => Array.from(document.querySelectorAll('.azio-bar-chart__column'));
 const text = (index: number) =>
-  columns()[index]!.querySelector<HTMLElement>('.azio-bar-chart__text')!;
+  columns()[index]!.querySelector<HTMLElement>('.azio-bar-chart__tip')!;
 /** Whether it is inside the line where the values show, or over it. */
 const isShown = (element: HTMLElement) => {
-  const line = element.parentElement!;
+  const line = element.closest('.azio-bar-chart__value')!;
   if (getComputedStyle(line).overflow === 'visible') return true;
   const { top, bottom } = element.getBoundingClientRect();
   const { top: start, bottom: end } = line.getBoundingClientRect();
@@ -65,6 +65,40 @@ describe('BarChart in the browser', () => {
     const last = columns().at(-1)!.querySelector('.azio-bar-chart__fill')!;
     expect(last.getBoundingClientRect().height).toBeGreaterThanOrEqual(4);
   });
+
+  it.each(['ltr', 'rtl'])(
+    'long names are cut, and show whole inside the chart (%s)',
+    async (dir) => {
+      document.documentElement.dir = dir;
+      const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August'];
+      render(
+        <Example
+          width={260}
+          data={[...months, 'September', 'October', 'November', 'December'].map((label) => ({
+            label,
+            value: 1,
+            valueText: 'R$ 12,345.67',
+          }))}
+        />,
+      );
+      const names = Array.from(document.querySelectorAll('.azio-bar-chart__label-text'), (name) =>
+        name.getBoundingClientRect(),
+      ).sort((a, b) => a.left - b.left);
+      names.slice(1).forEach(({ left }, index) => {
+        expect(left).toBeGreaterThanOrEqual(names[index]!.right);
+      });
+
+      const chart = screen.getByRole('figure').getBoundingClientRect();
+      for (const index of [0, 1, 6, 11]) {
+        await userEvent.hover(columns()[index]!);
+        const tip = text(index).getBoundingClientRect();
+        expect(text(index).textContent).toMatch(/^[A-Z][a-z]+: R\$ 12,345\.67$/);
+        // At most half of the space between two bars.
+        expect(tip.left).toBeGreaterThanOrEqual(chart.left - 6);
+        expect(tip.right).toBeLessThanOrEqual(chart.right + 6);
+      }
+    },
+  );
 
   it('goes from right to left with the text', () => {
     document.documentElement.dir = 'rtl';

@@ -52,4 +52,12 @@ describe('ProgressRings', () => {
     });
     expect(rings.at(-1)!.radius - rings.at(-1)!.half).toBeGreaterThan(0);
   });
+
+  it.each([1, 2, 3, 4])('%d rings leave room for what goes in the middle', (count) => {
+    const many = Array.from({ length: count }, (_, index) => ({ ...data[0]!, label: `${index}` }));
+    const { container } = render(<Example data={many}>50%</Example>);
+    const last = Array.from(container.querySelectorAll('.azio-ring-chart__track')).at(-1)!;
+    const hole = 2 * Number(last.getAttribute('r')) - Number(last.getAttribute('stroke-width'));
+    expect(hole).toBeGreaterThanOrEqual(43.9);
+  });
 });
