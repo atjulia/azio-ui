@@ -1,4 +1,4 @@
-# Azio-ui
+# Azio UI
 
 Design system para React com mais de 50 componentes acessíveis, formulários com validação e as cores da sua marca.
 Sem dependências de terceiros.
