@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useId, useImperativeHandle, useRef, useState } from 'react';
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 import { cx } from '../../utils/cx.js';
+import { focusWhenShown } from '../../utils/focusWhenShown.js';
 import { controlOf, failureOf, groupOf, summaries } from '../../utils/validity.js';
 import { warn } from '../../utils/warn.js';
 import './ErrorSummary.css';
@@ -80,8 +81,7 @@ function focusField(target: HTMLElement | null): boolean {
     (name ?? control).scrollIntoView?.({ block: 'center' });
     control.focus({ preventScroll: true });
   };
-  // What was hidden can only have the focus once it has started to open, which is in the second frame.
-  if (reveal(control)) requestAnimationFrame(() => requestAnimationFrame(focus));
+  if (reveal(control)) focusWhenShown(control, focus);
   else focus();
   return true;
 }
