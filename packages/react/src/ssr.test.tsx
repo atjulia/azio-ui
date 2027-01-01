@@ -26,6 +26,7 @@ const {
   Separator,
   Skeleton,
   SortableList,
+  SortableListGroup,
   SortableListRow,
   Stat,
   StatStrip,
@@ -89,6 +90,8 @@ const {
   Menu,
   MenuItem,
   MenuList,
+  MenuRadioGroup,
+  MenuRadioItem,
   MenuSeparator,
   MenuTrigger,
   NavGroup,
@@ -390,6 +393,9 @@ const examples: Record<string, React.ReactElement> = {
       <MenuList>
         <MenuItem>Item</MenuItem>
         <MenuSeparator />
+        <MenuRadioGroup label="Theme" value="dark" onValueChange={() => {}}>
+          <MenuRadioItem value="dark">Dark</MenuRadioItem>
+        </MenuRadioGroup>
       </MenuList>
     </Menu>
   ),
@@ -443,6 +449,25 @@ const examples: Record<string, React.ReactElement> = {
         moveToTop: 'Top',
         moveToBottom: 'Bottom',
         moved: () => '',
+      }}
+    />
+  ),
+  SortableListGroup: (
+    <SortableListGroup
+      lists={[{ id: 'A', title: 'A', items: [{ id: 'B' }] }]}
+      onChange={() => {}}
+      getItemLabel={({ id }) => id}
+      renderItem={({ id }) => <SortableListRow>{id}</SortableListRow>}
+      renderList={(_, rows) => rows}
+      labels={{
+        move: String,
+        moveTo: String,
+        moveUp: 'Up',
+        moveDown: 'Down',
+        moveToTop: 'Top',
+        moveToBottom: 'Bottom',
+        moved: () => '',
+        empty: 'Empty',
       }}
     />
   ),

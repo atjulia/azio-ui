@@ -76,6 +76,8 @@ export type Page = { title: string; summary: string } & (
       kind: 'component';
       path: string;
       entry: ComponentEntry;
+      /** Where its code is, in `packages/react/src/components`. */
+      folder: string;
       api: ComponentDocs['api'];
       examples: Example[];
     }
@@ -140,10 +142,19 @@ function toExample(meta: StoriesModule['default'], story: Story, docs: ExampleDo
   };
 }
 
+const nameOf = (file: string) => file.slice(file.lastIndexOf('/') + 1, -'.stories.tsx'.length);
+
+/** What has examples but is not in `content.ts`, and would be left out without a warning. */
+export const unlisted = Object.keys(stories)
+  .map(nameOf)
+  .filter((name) => !components.some((entry) => entry.name === name));
+
 export async function loadComponent(entry: ComponentEntry) {
-  const file = `../../../packages/react/src/components/${entry.name}/${entry.name}.stories.tsx`;
+  // The folder may have the name of another component.
+  const file = Object.keys(stories).find((path) => nameOf(path) === entry.name)!;
   const [module, docs] = await Promise.all([stories[file]!(), storyDocs[file]!()]);
   return {
+    folder: file.split('/').at(-2)!,
     api: docs.api,
     examples: docs.examples.map((item) => toExample(module.default, module[item.name]!, item)),
   };
@@ -188,11 +199,12 @@ export async function loadPage(path: string): Promise<Page> {
   const entry = components.find(({ name }) => slugOf(name) === slug);
   if (!entry) return missing;
   if (section === 'componentes') {
-    const { api, examples } = await loadComponent(entry);
+    const { folder, api, examples } = await loadComponent(entry);
     return {
       kind: 'component',
       path,
       entry,
+      folder,
       api,
       examples,
       title: entry.name,

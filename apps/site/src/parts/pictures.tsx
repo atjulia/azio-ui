@@ -435,9 +435,11 @@ export const pictures: Readonly<Record<string, Picture>> = {
     ),
   },
   SortableList: { zoom: 0.72, width: '24rem', fromTop: true },
+  SortableListGroup: { zoom: 0.72, width: '24rem', fromTop: true },
   StatStrip: { zoom: 0.72, width: '23rem' },
   StepProgress: {
     zoom: 1.2,
+    width: '14rem',
     Component: () => (
       <StepProgress
         label="6 de 14 tarefas"

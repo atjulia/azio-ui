@@ -1,7 +1,7 @@
 /** What the site says about each component. A component without an entry here stops the build. */
 
 export interface ComponentEntry {
-  /** Name of the folder in `packages/react/src/components`. */
+  /** Name of its `*.stories.tsx` file, in `packages/react/src/components`. */
   name: string;
   summary: string;
 }
@@ -141,6 +141,10 @@ export const componentGroups: readonly ComponentGroup[] = [
         name: 'SortableList',
         summary: 'Lista na ordem que a pessoa escolher, arrastando ou pelo menu.',
       },
+      {
+        name: 'SortableListGroup',
+        summary: 'Listas que trocam itens entre si, como as etapas de um plano.',
+      },
       { name: 'StatStrip', summary: 'De dois a quatro números que resumem uma página.' },
       { name: 'StepProgress', summary: 'Progresso dividido em etapas.' },
       {
@@ -214,6 +218,7 @@ export const exampleTitles: Readonly<Record<string, string>> = {
   IconTrigger: 'Aberto por um ícone',
   InAList: 'Em uma lista',
   InCard: 'Dentro de um cartão',
+  InDrawer: 'Com um painel aberto',
   InForm: 'Em um formulário',
   InSettings: 'Em uma configuração',
   InText: 'No meio do texto',
@@ -239,6 +244,8 @@ export const exampleTitles: Readonly<Record<string, string>> = {
   NoResults: 'Busca sem resultado',
   Open: 'Aberta',
   OpensDialog: 'Abrindo um diálogo',
+  Options: 'Opções que valem na hora',
+  OptionsWithActions: 'Opções junto de ações',
   Overflow: 'Mais abas do que espaço',
   PartsWithLimit: 'Partes com limite próprio',
   Password: 'Senha',

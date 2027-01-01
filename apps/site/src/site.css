@@ -1711,6 +1711,15 @@ main:focus {
   .logo {
     block-size: 1.0625rem;
   }
+
+  /* One under the other: two long names do not fit side by side. */
+  .neighbors {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .neighbors > [rel='next'] {
+    grid-column: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

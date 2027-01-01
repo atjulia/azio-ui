@@ -1,4 +1,9 @@
 @layer azio.components {
+  /* Where the Toasts are, in the page or in a dialog: it takes no space in the layout around it. */
+  .azio-toaster__place {
+    display: contents;
+  }
+
   /* Visible only to the screen reader. */
   .azio-toaster__announcer {
     position: absolute;
@@ -42,6 +47,16 @@
     --_peek: -1;
 
     inset-block-end: 0;
+  }
+
+  /* In a small Drawer, inside its edges. */
+  .azio-drawer > .azio-toaster__place > .azio-toaster {
+    inline-size: min(26rem, var(--_width) + 2 * var(--_gap), 100%);
+  }
+
+  /* Above its actions, and not over them. Without a footer, at the edge as always. */
+  .azio-drawer > .azio-toaster__place > .azio-toaster[data-position^='bottom'] {
+    inset-block-end: anchor(--azio-drawer-footer top, 0px);
   }
 
   .azio-toaster[data-position$='start'] {
@@ -108,8 +123,9 @@
     --_enter: var(--azio-space-2);
   }
 
+  /* Once in view, going to another dialog is not an entry. */
   @starting-style {
-    .azio-toast {
+    .azio-toast:not([data-shown]) {
       opacity: 0;
       translate: 0 var(--_enter);
     }
@@ -190,6 +206,11 @@
       inline-size: 100%;
       margin: 0;
       padding-block-end: max(var(--azio-space-4), env(safe-area-inset-bottom));
+    }
+
+    .azio-drawer > .azio-toaster__place > .azio-toaster[data-position] {
+      inline-size: 100%;
+      inset-block-end: anchor(--azio-drawer-footer top, 0px);
     }
 
     .azio-toaster[data-position] > .azio-toaster__list {

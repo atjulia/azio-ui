@@ -31,4 +31,4 @@ o Azio a quem está escolhendo um design system: a navegação é de ferramenta,
 
 - O site acompanha a `main`. Entre um merge e a publicação da versão, ele pode mostrar algo que o npm ainda não tem.
 - Não há controles para mudar as props ao vivo. Os exemplos mostram as variações, e a cor e o tema podem ser trocados no topo.
-- Um componente novo precisa entrar em `src/content.ts` e em `src/parts/pictures.tsx`.
+- Um componente ou exemplo novo precisa de um título em `src/content.ts`. Sem ele, a geração das páginas para, e a CI avisa.

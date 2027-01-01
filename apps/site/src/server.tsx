@@ -1,6 +1,10 @@
 import { renderToString } from 'react-dom/server';
 import { App } from './App.tsx';
-import { loadPage, pages } from './routes.tsx';
+import { loadPage, pages, unlisted } from './routes.tsx';
+
+if (unlisted.length > 0) {
+  throw new Error(`Add to src/content.ts: ${unlisted.join(', ')}.`);
+}
 
 /** Every page of the site. The ones with a single example come from the component they belong to. */
 export const paths = ['/', '/componentes/', ...pages.map(({ path }) => path), '/404/'];

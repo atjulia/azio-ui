@@ -41,8 +41,8 @@ export function createApiReader(packageRoot: string) {
     return program;
   }
 
-  /** Every component that a folder exports. The one with the name of the folder comes first. */
-  function read(folder: string): ApiData[] {
+  /** Every component that a folder exports, except the ones in `others`. The one called `first` comes first. */
+  function read(folder: string, first: string, others: readonly string[]): ApiData[] {
     const current = getProgram();
     const checker = current.getTypeChecker();
     const module = checker.getSymbolAtLocation(current.getSourceFile(entry)!)!;
@@ -56,10 +56,11 @@ export function createApiReader(packageRoot: string) {
       .filter(
         ({ name, target }) =>
           /^[A-Z]/.test(name) &&
+          !others.includes(name) &&
           target.flags & ts.SymbolFlags.Value &&
           target.valueDeclaration?.getSourceFile().fileName.startsWith(directory),
       )
-      .sort((a, b) => Number(b.name === folder) - Number(a.name === folder));
+      .sort((a, b) => Number(b.name === first) - Number(a.name === first));
 
     const isOurs = (declaration: ts.Declaration) =>
       declaration.getSourceFile().fileName.startsWith(sources);

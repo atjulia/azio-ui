@@ -12,7 +12,7 @@ arquitetura; decisão nova ou mudança de decisão vira ADR nova.
   `Field` + `Label` + `Input`, a referência de composição e formulários.
 - `apps/site`: site de documentação (ADR 0052), publicado no GitHub Pages a cada mudança na `main`. Lê as
   stories e os tipos dos componentes: exemplo, código e tabela de props saem de lá. Componente novo entra em
-  `src/content.ts` e ganha uma prévia em `src/parts/pictures.tsx`.
+  `src/content.ts` (sem isso a geração para) e pode ajustar a prévia da lista em `src/parts/pictures.tsx`.
 - `apps/docs`: Storybook. Stories de componente ficam ao lado do componente.
 
 ## Regras
@@ -54,6 +54,9 @@ arquitetura; decisão nova ou mudança de decisão vira ADR nova.
 - Camadas flutuantes seguem a ADR 0013: `popover` nativo, classe `azio-floating` com `data-side` e
   `data-align`, e `trackPosition()` enquanto abertas. Sem portal, `z-index` nem biblioteca de posição.
   Só fazem sentido no navegador: teste-as em `*.browser.test.tsx`.
+- Toast (ADR 0048): com um `<dialog>` modal aberto, os Toasts ficam dentro dele (`useFollowDialogs.ts`). Nada fora de um
+  diálogo modal recebe clique, foco ou leitor de tela.
+- Opções no `Menu` (ADR 0049) valem na hora. Valor de formulário é `Select` ou `RadioGroup`.
 - Foco, teclado nativo, rolagem, layout e RTL são testados em `*.browser.test.tsx` (ADR 0010).
   Componente novo entra em `src/a11y.browser.test.tsx` e em `src/ssr.test.tsx`.
 - RTL: use propriedades lógicas (`inset-inline-start`, `padding-inline`), nunca `:dir()` nem
@@ -73,8 +76,8 @@ arquitetura; decisão nova ou mudança de decisão vira ADR nova.
 - Cores da marca: `createThemeCss` (ADR 0024). Token novo de `action` ou `accent` entra nela e no teste.
 - Campo com um painel: `useCloseWhen` (`utils/useCloseWhen.ts`) fecha o painel quando o campo fica bloqueado. Entra no teste
   de `src/forms.browser.test.tsx`.
-- Itens que mudam de lugar (ADRs 0025 e 0046): `Kanban` e `SortableList` dividem `utils/useReorder.ts`, `utils/MoveTrigger.tsx` e
-  `styles/reorder.css`. Todo arrasto tem o mesmo caminho pelo menu.
+- Itens que mudam de lugar (ADRs 0025, 0046 e 0047): `Kanban`, `SortableList` e `SortableListGroup` dividem
+  `utils/useReorder.ts`, `utils/MoveTrigger.tsx` e `styles/reorder.css`. Todo arrasto tem o mesmo caminho pelo menu.
 - Gráficos (ADR 0044): o desenho é `aria-hidden`, e os dados são uma `<dl>` que o leitor de tela sempre lê. A ordem de
   `CHART_COLORS` (`utils/chart.ts`) é calculada: mudou uma cor de categoria, o teste diz se ela ainda serve.
 - Cor de categoria (ADR 0027): `color.text.category` e `color.bg.category`. Não indicam situação.

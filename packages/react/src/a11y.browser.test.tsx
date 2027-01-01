@@ -1,4 +1,4 @@
-import { act, render } from '@testing-library/react';
+import { act, render, waitFor } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { axeViolations } from '../test/axe.js';
@@ -25,6 +25,7 @@ import {
   Separator,
   Skeleton,
   SortableList,
+  SortableListGroup,
   SortableListRow,
   Stat,
   StatStrip,
@@ -76,6 +77,8 @@ import {
   Menu,
   MenuItem,
   MenuList,
+  MenuRadioGroup,
+  MenuRadioItem,
   MenuSeparator,
   MenuTrigger,
   NumberInput,
@@ -321,6 +324,35 @@ function Gallery() {
           moved: () => '',
         }}
       />
+      <SortableListGroup
+        lists={[
+          { id: 'plan', title: 'Plan', items: [{ id: 'Four' }] },
+          { id: 'build', title: 'Build', items: [] },
+        ]}
+        onChange={() => {}}
+        getItemLabel={({ id }) => id}
+        renderItem={({ id }) => (
+          <SortableListRow>
+            <ListRowTitle>{id}</ListRowTitle>
+          </SortableListRow>
+        )}
+        renderList={({ title }, rows) => (
+          <section aria-label={title}>
+            <h3>{title}</h3>
+            {rows}
+          </section>
+        )}
+        labels={{
+          move: (item) => `Move ${item}`,
+          moveTo: (list) => `Move to ${list}`,
+          moveUp: 'Move up',
+          moveDown: 'Move down',
+          moveToTop: 'Move to the top',
+          moveToBottom: 'Move to the bottom',
+          moved: () => '',
+          empty: 'No tasks.',
+        }}
+      />
       <ProgressBar label="Storage" value={40} valueText="40%" />
       <ProgressRing label="Website" value={40} valueText="40%">
         40%
@@ -450,6 +482,11 @@ describe.each(['light', 'dark'])('accessibility in the %s theme, with contrast',
           <MenuList>
             <MenuItem>Rename</MenuItem>
             <MenuItem disabled>Move</MenuItem>
+            <MenuSeparator />
+            <MenuRadioGroup label="Theme" value="dark" onValueChange={() => {}}>
+              <MenuRadioItem value="light">Light</MenuRadioItem>
+              <MenuRadioItem value="dark">Dark</MenuRadioItem>
+            </MenuRadioGroup>
             <MenuSeparator />
             <MenuItem variant="danger">Delete</MenuItem>
           </MenuList>
@@ -674,6 +711,22 @@ describe.each(['light', 'dark'])('accessibility in the %s theme, with contrast',
       toast('Changes saved.', { variant: 'success' });
       toast('No connection.', { variant: 'warning' });
     });
+    expect(await axeViolations(container, { contrast: true })).toEqual([]);
+    act(clearToasts);
+  });
+
+  it('visible toasts in a dialog', async () => {
+    document.documentElement.dataset['theme'] = theme;
+    const { container } = render(
+      <>
+        <Toaster label="Notifications" closeLabel="Close" />
+        <Dialog open>
+          <DialogTitle>Task</DialogTitle>
+        </Dialog>
+      </>,
+    );
+    act(() => void toast('Link copied.', { action: { label: 'Undo', onClick: () => {} } }));
+    await waitFor(() => expect(container.querySelector('dialog .azio-toast')).not.toBeNull());
     expect(await axeViolations(container, { contrast: true })).toEqual([]);
     act(clearToasts);
   });

@@ -1,10 +1,10 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { createRef } from 'react';
+import { createRef, useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { installPopoverStub } from '../../../test/popover.js';
-import { Menu, MenuItem, MenuList, MenuTrigger } from './Menu.js';
-import type { MenuItemProps, MenuListProps, MenuTriggerProps } from './Menu.js';
+import { Menu, MenuItem, MenuList, MenuRadioGroup, MenuRadioItem, MenuTrigger } from './Menu.js';
+import type { MenuItemProps, MenuListProps, MenuRadioItemProps, MenuTriggerProps } from './Menu.js';
 
 /** The logic of Menu, with a simulated `popover`. The real behavior is in `Menu.browser.test.tsx`. */
 const { isOpen } = installPopoverStub();
@@ -180,5 +180,113 @@ describe('Menu, interaction', () => {
     expect(listRef.current).toBe(menu());
     expect(onClick).toHaveBeenCalledOnce();
     expect(onToggle).toHaveBeenCalledOnce();
+  });
+});
+
+describe('Menu with options, interaction', () => {
+  const onValueChange = vi.fn();
+
+  function Options({
+    actions,
+    option,
+  }: {
+    actions?: boolean;
+    option?: Partial<MenuRadioItemProps>;
+  }) {
+    const [value, setValue] = useState<string | null>('b');
+    return (
+      <Menu>
+        <MenuTrigger>Actions</MenuTrigger>
+        <MenuList>
+          {actions && <MenuItem>First</MenuItem>}
+          <MenuRadioGroup
+            value={value}
+            onValueChange={(next) => {
+              onValueChange(next);
+              setValue(next);
+            }}
+          >
+            <MenuRadioItem value="a" {...option}>
+              Alpha
+            </MenuRadioItem>
+            <MenuRadioItem value="b">Beta</MenuRadioItem>
+            <MenuRadioItem value="c" disabled>
+              Gamma
+            </MenuRadioItem>
+          </MenuRadioGroup>
+          {actions && <MenuItem>Last</MenuItem>}
+        </MenuList>
+      </Menu>
+    );
+  }
+  const setupOptions = (props: Parameters<typeof Options>[0] = {}) => {
+    onValueChange.mockClear();
+    render(<Options {...props} />);
+    return userEvent.setup();
+  };
+
+  it.each(['{Enter}', '{ArrowDown}', '{ArrowUp}'])(
+    '%s opens with the focus on the current option',
+    async (key) => {
+      await openWith(setupOptions(), key);
+      expect(item('Beta')).toHaveFocus();
+    },
+  );
+
+  it.each([
+    ['{ArrowDown}', 'First'],
+    ['{ArrowUp}', 'Last'],
+  ])('with actions around them, %s opens on %s', async (key, name) => {
+    await openWith(setupOptions({ actions: true }), key);
+    expect(item(name)).toHaveFocus();
+  });
+
+  it('arrows and typing go through the options along with the actions', async () => {
+    const user = setupOptions({ actions: true });
+    await openWith(user);
+    const path = [];
+    for (let step = 0; step < 5; step++) {
+      await user.keyboard('{ArrowDown}');
+      path.push(document.activeElement!.textContent);
+    }
+    expect(path).toEqual(['Alpha', 'Beta', 'Gamma', 'Last', 'First']);
+    await user.keyboard('be');
+    expect(item('Beta')).toHaveFocus();
+  });
+
+  it('choosing marks the option, closes and returns the focus', async () => {
+    const user = setupOptions();
+    await openWith(user);
+    await user.keyboard('{ArrowUp}{Enter}');
+    await closed();
+    expect(onValueChange.mock.calls).toEqual([['a']]);
+    expect(item('Alpha')).toHaveAttribute('aria-checked', 'true');
+    expect(item('Beta')).toHaveAttribute('aria-checked', 'false');
+    expect(button()).toHaveFocus();
+  });
+
+  it('choosing the current one only closes', async () => {
+    const user = setupOptions();
+    await openWith(user);
+    await user.keyboard('{Enter}');
+    await closed();
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
+  it('a disabled option cannot be chosen', async () => {
+    const user = setupOptions();
+    await openWith(user);
+    await user.click(item('Gamma'));
+    expect(onValueChange).not.toHaveBeenCalled();
+    expect(isOpen(menu())).toBe(true);
+  });
+
+  it('preventDefault in onClick chooses and keeps the menu open', async () => {
+    const user = setupOptions({ option: { onClick: (event) => event.preventDefault() } });
+    await openWith(user);
+    await user.click(item('Alpha'));
+    expect(onValueChange.mock.calls).toEqual([['a']]);
+    expect(isOpen(menu())).toBe(true);
+    expect(item('Alpha')).toHaveAttribute('aria-checked', 'true');
   });
 });

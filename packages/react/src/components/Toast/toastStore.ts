@@ -11,14 +11,17 @@ export interface ToastAction {
 
 export interface ToastOptions {
   variant?: ToastVariant;
-  /** With an action, the Toast stays on screen until it is closed. */
+  /** It goes away with the Toast: what it does has to be possible in another way too. */
   action?: ToastAction;
+  /** Stays on screen until it is closed. Only for what people cannot miss. */
+  persistent?: boolean;
 }
 
 export interface ToastData extends ToastOptions {
   id: number;
   message: string;
   variant: ToastVariant;
+  persistent: boolean;
   /** The screen reader has already received the text. */
   announced: boolean;
   /** Closed, but still on screen until the exit animation ends. */
@@ -70,9 +73,12 @@ export const clearToasts = () => update(EMPTY);
  */
 export function toast(
   message: string,
-  { variant = 'neutral', action }: ToastOptions = {},
+  { variant = 'neutral', action, persistent = false }: ToastOptions = {},
 ): () => void {
   const id = nextId++;
-  update([...toasts, { id, message, variant, action, announced: false, leaving: false }]);
+  update([
+    ...toasts,
+    { id, message, variant, action, persistent, announced: false, leaving: false },
+  ]);
   return () => dismissToast(id);
 }

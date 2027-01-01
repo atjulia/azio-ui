@@ -9,7 +9,7 @@ import type { Page } from '../routes.tsx';
 
 type Props = Extract<Page, { kind: 'component' }>;
 
-export function ComponentPage({ path, entry, api, examples, summary }: Props) {
+export function ComponentPage({ path, entry, folder, api, examples, summary }: Props) {
   const names = api.map(({ name }) => name);
   const line = `import { ${names.join(', ')} } from '@azio-ui/react';`;
   const code =
@@ -24,7 +24,7 @@ export function ComponentPage({ path, entry, api, examples, summary }: Props) {
       path={path}
       title={entry.name}
       summary={summary}
-      source={`packages/react/src/components/${entry.name}`}
+      source={`packages/react/src/components/${folder}`}
       headings={[
         ...ordered.map(({ slug, title }) => ({ id: slug, title })),
         { id: 'props', title: 'Props' },

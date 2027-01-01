@@ -6,7 +6,15 @@ import { pressTab } from '../../../test/keyboard.js';
 import { animationsSettled } from '../../../test/motion.js';
 import { Dialog, DialogClose } from '../Dialog/index.js';
 import { Tooltip } from '../Tooltip/index.js';
-import { Menu, MenuItem, MenuList, MenuSeparator, MenuTrigger } from './Menu.js';
+import {
+  Menu,
+  MenuItem,
+  MenuList,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuSeparator,
+  MenuTrigger,
+} from './Menu.js';
 import type { MenuListProps } from './Menu.js';
 
 function Example({
@@ -157,6 +165,37 @@ describe('Menu in the browser', () => {
       position: { x: 700, y: 450 },
     });
     await closed();
+  });
+
+  it('the current option has a mark at the end; choosing another one moves it', async () => {
+    function Options() {
+      const [value, setValue] = useState<string | null>('light');
+      return (
+        <Menu>
+          <MenuTrigger>Actions</MenuTrigger>
+          <MenuList>
+            <MenuRadioGroup label="Theme" value={value} onValueChange={setValue}>
+              <MenuRadioItem value="light">Light</MenuRadioItem>
+              <MenuRadioItem value="dark">Dark</MenuRadioItem>
+            </MenuRadioGroup>
+          </MenuList>
+        </Menu>
+      );
+    }
+    render(<Options />);
+    const option = (name: string) => screen.getByRole('menuitemradio', { name });
+    const isMarked = (name: string) => getComputedStyle(option(name), '::after').content !== 'none';
+    await openWith('Enter');
+    expect(screen.getByRole('group', { name: 'Theme' })).toContainElement(option('Dark'));
+    expect(option('Light')).toHaveFocus();
+    expect([isMarked('Light'), isMarked('Dark')]).toEqual([true, false]);
+
+    await userEvent.click(option('Dark'));
+    await closed();
+    expect(trigger()).toHaveFocus();
+    await openWith('ArrowDown');
+    expect(option('Dark')).toHaveFocus();
+    expect([isMarked('Light'), isMarked('Dark')]).toEqual([false, true]);
   });
 
   it('inside a dialog, Esc closes only the menu', async () => {
