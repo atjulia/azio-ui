@@ -57,6 +57,7 @@ function Api({ name, element, props }: ApiData) {
   return (
     <section className="api" aria-labelledby={`props-${name}`}>
       <h3 id={`props-${name}`}>{name}</h3>
+      {/^[a-z]/.test(name) && <p>Função. Estas são as opções, no último argumento.</p>}
       {element && (
         <p>
           {props.length > 0 ? 'Aceita também os atributos de ' : 'Aceita só os atributos de '}

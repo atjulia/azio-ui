@@ -41,7 +41,7 @@ export function createApiReader(packageRoot: string) {
     return program;
   }
 
-  /** Every component that a folder exports, except the ones in `others`. The one called `first` comes first. */
+  /** Every component and function that a folder exports, except the ones in `others`. The one called `first` comes first. */
   function read(folder: string, first: string, others: readonly string[]): ApiData[] {
     const current = getProgram();
     const checker = current.getTypeChecker();
@@ -55,7 +55,6 @@ export function createApiReader(packageRoot: string) {
       }))
       .filter(
         ({ name, target }) =>
-          /^[A-Z]/.test(name) &&
           !others.includes(name) &&
           target.flags & ts.SymbolFlags.Value &&
           target.valueDeclaration?.getSourceFile().fileName.startsWith(directory),
@@ -128,7 +127,8 @@ export function createApiReader(packageRoot: string) {
 
     return components.map(({ name, target }) => {
       const signature = checker.getTypeOfSymbol(target).getCallSignatures()[0];
-      const parameter = signature?.parameters[0];
+      // A component gets everything in its props. A function, such as `toast()`, has the options at the end.
+      const parameter = signature?.parameters.at(/^[A-Z]/.test(name) ? 0 : -1);
       const declaration = parameter?.valueDeclaration;
       if (!parameter || !declaration || !ts.isParameter(declaration)) {
         return { name, element: null, props: [] };
