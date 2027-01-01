@@ -1,6 +1,8 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef, useState } from 'react';
+import { hydrateRoot } from 'react-dom/client';
+import { renderToString } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import { axeViolations } from '../../../test/axe.js';
 import { Field, FieldDescription, FieldError } from '../Field/index.js';
@@ -34,6 +36,19 @@ describe('NumberInput', () => {
     await userEvent.tab();
     expect(input()).toHaveValue('9.876,50');
     expect(sent(container)).toBe('9876.5');
+  });
+
+  it('hydrates when the server writes the symbol in another way', async () => {
+    const onRecoverableError = vi.fn();
+    const input = <NumberInput aria-label="Price" locale="ja-JP" currency="JPY" />;
+    const container = document.createElement('div');
+    document.body.append(container);
+    // The yen of Node and the one of Safari.
+    container.innerHTML = renderToString(input).replace('\uffe5', '\u00a5');
+    const root = await act(() => hydrateRoot(container, input, { onRecoverableError }));
+    expect(onRecoverableError).not.toHaveBeenCalled();
+    await act(() => root.unmount());
+    container.remove();
   });
 
   it('is a named field, with the symbol in its description', async () => {
