@@ -67,6 +67,20 @@ export const primitives = {
       900: '#151517',
       950: '#0a0a0c',
     }),
+    /** The color of Azio: 300 is the exact one, and the others are the same hue, lighter or darker. */
+    lime: scale({
+      50: '#f4fee9',
+      100: '#e7fcce',
+      200: '#d4f9a4',
+      300: '#bdf36b',
+      400: '#ade259',
+      500: '#9ed247',
+      600: '#719d1f',
+      700: '#4f700c',
+      800: '#3d570f',
+      900: '#2c3e0d',
+      950: '#1a2606',
+    }),
     blue: scale({
       50: '#eff6ff',
       100: '#dae9fe',

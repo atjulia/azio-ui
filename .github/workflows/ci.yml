@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   quality:
-    name: Código, testes unitários e Storybook
+    name: Código, testes unitários e documentação
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -37,7 +37,7 @@ jobs:
       - run: pnpm check:size
       - run: pnpm typecheck
       - run: pnpm test
-      - run: pnpm --filter docs build
+      - run: pnpm --filter site build
 
   browser:
     name: Testes no navegador

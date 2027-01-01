@@ -7,17 +7,17 @@ Você precisa do Node 22.12 ou mais novo (`.nvmrc`) e do pnpm 10 (`corepack enab
 ```sh
 pnpm install
 pnpm test:browser:install # navegadores dos testes, uma vez
-pnpm dev                  # Storybook em http://localhost:6006
+pnpm dev                  # site de documentação em http://localhost:4321
 ```
 
 ## Estrutura
 
-| Pasta                                | O que tem                                         |
-| ------------------------------------ | ------------------------------------------------- |
-| [`packages/tokens`](packages/tokens) | Tokens e temas, independentes de plataforma       |
-| [`packages/react`](packages/react)   | Componentes; stories e testes ficam ao lado deles |
-| [`apps/docs`](apps/docs)             | Storybook                                         |
-| [`docs/adr`](docs/adr)               | Decisões de arquitetura e seus motivos            |
+| Pasta                                | O que tem                                          |
+| ------------------------------------ | -------------------------------------------------- |
+| [`packages/tokens`](packages/tokens) | Tokens e temas, independentes de plataforma        |
+| [`packages/react`](packages/react)   | Componentes; exemplos e testes ficam ao lado deles |
+| [`apps/site`](apps/site)             | Site de documentação                               |
+| [`docs/adr`](docs/adr)               | Decisões de arquitetura e seus motivos             |
 
 Leia as [decisões](docs/adr/) antes de propor uma mudança na API ou no visual. Uma decisão nova ganha um registro.
 
@@ -41,10 +41,10 @@ histórico. Os dois pacotes têm sempre a mesma versão. Em `0.x`, uma mudança 
 
 ## Enviar
 
-Abra um PR para a `main`. A CI repete o `pnpm check`.
+Abra um PR para a `main`. A CI repete o `pnpm check`. Depois do merge, o site é publicado sozinho.
 
 - **Em inglês:** código, comentários, testes, mensagens de commit, nome da branch e texto do PR.
-- **Em português:** documentação, decisões, stories e o texto do histórico.
+- **Em português:** documentação, decisões, exemplos e o texto do histórico.
 
 ## Publicar
 

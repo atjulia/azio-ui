@@ -41,7 +41,7 @@ export default defineConfig({
       // V8 only measures Chromium; Istanbul adds up the unit tests and the three browsers.
       provider: 'istanbul',
       include: ['src/**/*.{ts,tsx}'],
-      exclude: ['**/*.stories.tsx', '**/*.test.tsx', '**/index.ts'],
+      exclude: ['**/*.examples.tsx', '**/*.test.tsx', '**/index.ts'],
       reporter: ['text', 'html'],
     },
     projects: [

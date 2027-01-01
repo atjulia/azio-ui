@@ -1,6 +1,6 @@
 # 0004 — Convenções de API dos componentes React
 
-- Status: Aceita
+- Status: Aceita, revista em parte pela [ADR 0053](0053-exemplos-sem-storybook.md)
 - Data: 2026-12-22
 
 ## Contexto

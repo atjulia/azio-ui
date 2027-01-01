@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -5.5 293 56" width="293" height="56" fill="none" stroke="#151517" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round">
+  <title>AzioUI</title>
+  <path d="M7.7 42.3 25.85 2.7" stroke-width="15.4" />
+  <path d="M81.75 45.25 100.5-.25l18.75 45.5M89.5 31.5h22M134.25 14.75h20l-20 30.5h20.5M171.75 14.75v30.5" />
+  <circle cx="204" cy="30" r="15.25" />
+  <g fill="#bdf36b" stroke="none">
+    <circle cx="41.25" cy="36.25" r="13.75" />
+    <circle cx="171.75" cy=".5" r="5.9" />
+  </g>
+  <path stroke="#77777a" d="M237.25-.25v29.5a16 16 0 0 0 32 0v-29.5M287.75-.25v45.5" />
+</svg>

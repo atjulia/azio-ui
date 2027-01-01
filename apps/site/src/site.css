@@ -1,0 +1,1732 @@
+/*
+ * The styles of the site. They must not reach what is inside of an example: no rule here selects an element
+ * by its tag without `>` from a class of the site. Outside of any layer, it would win over Azio.
+ */
+
+:root {
+  --header: 4.25rem;
+  /* Around an example or a piece of code: a soft frame, instead of a line. */
+  --frame: color-mix(in srgb, var(--azio-color-bg-neutral) 75%, var(--azio-color-bg-canvas));
+  --frame-gap: 0.375rem;
+  --soft: color-mix(in srgb, var(--azio-color-bg-neutral) 85%, transparent);
+  /* What stands out over a frame or a soft background. In the dark, the lighter one is on top. */
+  --raised: var(--azio-color-bg-floating);
+  --raised-shadow: 0 1px 3px rgb(10 10 12 / 0.14);
+  --code-foreground: var(--azio-color-text);
+  --code-token-keyword: var(--azio-color-text-category-purple);
+  --code-token-string: var(--azio-color-text-category-green);
+  --code-token-string-expression: var(--azio-color-text-category-green);
+  --code-token-comment: var(--azio-color-text-subtle);
+  --code-token-function: var(--azio-color-text-category-blue);
+  --code-token-constant: var(--azio-color-text-category-orange);
+  --code-token-parameter: var(--azio-color-text);
+  --code-token-punctuation: var(--azio-color-text-subtle);
+  --code-token-link: var(--azio-color-text-accent);
+
+  /* What a link of the menu or of the keyboard reaches does not stop under the header. */
+  scroll-padding-block: calc(var(--header) + var(--azio-space-6)) var(--azio-space-6);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --raised: var(--azio-color-bg-neutral-hover);
+    --raised-shadow: 0 1px 3px rgb(0 0 0 / 0.4);
+  }
+}
+
+:root[data-theme='dark'] {
+  --raised: var(--azio-color-bg-neutral-hover);
+  --raised-shadow: 0 1px 3px rgb(0 0 0 / 0.4);
+}
+
+body {
+  margin: 0;
+  background-color: var(--azio-color-bg-canvas);
+  color: var(--azio-color-text);
+  font-family: var(--azio-font-family-sans);
+  line-height: var(--azio-font-line-height-normal);
+  -webkit-text-size-adjust: 100%;
+}
+
+.sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  inset-block-start: var(--azio-space-2);
+  inset-inline-start: var(--azio-space-2);
+  z-index: 3;
+  padding: var(--azio-space-2) var(--azio-space-4);
+  border-radius: var(--azio-radius-md);
+  background-color: var(--azio-color-bg-inverse);
+  color: var(--azio-color-text-on-inverse);
+  translate: 0 -200%;
+}
+
+.skip-link:focus {
+  translate: none;
+}
+
+main:focus {
+  outline: none;
+}
+
+/* Header: at the top it is part of the page; after that, it floats. */
+
+.header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  display: grid;
+  align-items: center;
+  box-sizing: border-box;
+  block-size: var(--header);
+  padding-inline: var(--azio-space-3);
+  pointer-events: none;
+}
+
+/* What goes past behind the floating header fades before it reaches the top of the window. */
+.header::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: linear-gradient(var(--azio-color-bg-canvas) 35%, transparent);
+  content: '';
+  opacity: 0;
+  transition: opacity var(--azio-duration-slow) var(--azio-easing-standard);
+}
+
+.header[data-floating]::before {
+  opacity: 1;
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--azio-space-3);
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 84rem;
+  block-size: 3.25rem;
+  margin-inline: auto;
+  padding-inline: var(--azio-space-4) var(--azio-space-2);
+  border: 1px solid transparent;
+  border-radius: var(--azio-radius-full);
+  pointer-events: auto;
+  transition:
+    max-inline-size 400ms var(--azio-easing-standard),
+    background-color var(--azio-duration-slow) var(--azio-easing-standard),
+    border-color var(--azio-duration-slow) var(--azio-easing-standard),
+    box-shadow var(--azio-duration-slow) var(--azio-easing-standard);
+}
+
+.header[data-floating] > .header__inner {
+  border-color: var(--azio-color-border-floating);
+  background-color: color-mix(in srgb, var(--azio-color-bg-floating) 82%, transparent);
+  box-shadow: var(--azio-shadow-floating);
+  backdrop-filter: blur(16px) saturate(1.6);
+}
+
+.header[data-section='home'][data-floating] > .header__inner {
+  max-inline-size: 60rem;
+}
+
+.header__start,
+.header__nav,
+.header__end {
+  display: flex;
+  align-items: center;
+  gap: var(--azio-space-2);
+}
+
+.header__nav {
+  gap: var(--azio-space-1);
+  margin-inline-start: var(--azio-space-3);
+}
+
+.header__end {
+  margin-inline-start: auto;
+}
+
+.header__nav > a {
+  padding: 0.375rem var(--azio-space-3);
+  border-radius: var(--azio-radius-full);
+  color: var(--azio-color-text-subtle);
+  font-size: var(--azio-font-size-sm);
+  font-weight: var(--azio-font-weight-medium);
+  text-decoration: none;
+  transition: color var(--azio-duration-fast);
+}
+
+.header__nav > a[aria-current] {
+  color: var(--azio-color-text);
+}
+
+.header__menu {
+  display: none;
+}
+
+.brand {
+  display: inline-flex;
+  border-radius: var(--azio-radius-sm);
+  color: inherit;
+}
+
+.logo {
+  block-size: 1.25rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 9.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.logo__brand {
+  fill: var(--azio-color-bg-action);
+  stroke: none;
+}
+
+.logo__ui {
+  stroke: var(--azio-color-text-subtle);
+}
+
+.header__version {
+  padding: 0.0625rem var(--azio-space-2);
+  border-radius: var(--azio-radius-full);
+  background-color: var(--soft);
+  color: var(--azio-color-text-subtle);
+  font-size: var(--azio-font-size-xs);
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+
+/* The controls of the header have the shape of the header. */
+.search,
+.brand-button {
+  border-radius: var(--azio-radius-full);
+}
+
+.search {
+  min-inline-size: 12rem;
+  justify-content: flex-start;
+  background-color: var(--soft);
+  color: var(--azio-color-text-subtle);
+  font-weight: var(--azio-font-weight-regular);
+}
+
+.search__text {
+  flex: 1;
+  text-align: start;
+}
+
+.brand-button {
+  inline-size: var(--azio-space-8);
+  padding: 0;
+}
+
+.brand-button > span {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  border-radius: 50%;
+  background-image: linear-gradient(
+    135deg,
+    var(--azio-color-bg-action) 50%,
+    var(--azio-color-bg-accent) 50%
+  );
+  box-shadow: inset 0 0 0 1px var(--azio-color-border-floating);
+}
+
+.brand-panel {
+  display: grid;
+  gap: var(--azio-space-4);
+}
+
+.brand-panel > p {
+  margin: 0;
+  color: var(--azio-color-text-subtle);
+  font-size: var(--azio-font-size-sm);
+}
+
+.header__github {
+  display: grid;
+  place-items: center;
+  inline-size: var(--azio-space-8);
+  block-size: var(--azio-space-8);
+  border-radius: var(--azio-radius-full);
+  color: var(--azio-color-text);
+}
+
+.header__start-button {
+  display: none;
+  padding: 0.4375rem var(--azio-space-4);
+  border-radius: var(--azio-radius-full);
+  background-color: var(--azio-color-bg-action);
+  color: var(--azio-color-text-on-action);
+  font-size: var(--azio-font-size-sm);
+  font-weight: var(--azio-font-weight-medium);
+  text-decoration: none;
+}
+
+.header[data-section='home'][data-floating] .header__start-button {
+  display: block;
+}
+
+/* The top of the home page already has it. */
+.header[data-section='home'] .header__version {
+  display: none;
+}
+
+/* Sun and moon, with a circle that slides under the chosen one. */
+.theme-switch {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, 1.75rem);
+  margin: 0;
+  padding: 0.125rem;
+  border: 0;
+  border-radius: var(--azio-radius-full);
+  background-color: var(--soft);
+  --chosen: 0;
+}
+
+.theme-switch::before {
+  position: absolute;
+  inset-block-start: 0.125rem;
+  inset-inline-start: 0.125rem;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  border-radius: 50%;
+  background-color: var(--raised);
+  box-shadow: var(--raised-shadow);
+  content: '';
+  translate: calc(var(--chosen) * 100%);
+  transition: translate 320ms var(--azio-easing-spring);
+}
+
+/* From the document, and not from the field: it is right before React starts. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .theme-switch {
+    --chosen: 1;
+  }
+}
+
+:root[data-theme='dark'] .theme-switch {
+  --chosen: 1;
+}
+
+.theme-switch > label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  block-size: 1.75rem;
+  border-radius: 50%;
+  color: var(--azio-color-text-subtle);
+  cursor: pointer;
+  transition: color var(--azio-duration-normal);
+}
+
+.theme-switch > label:has(:checked) {
+  color: var(--azio-color-text);
+}
+
+/* Colors of the brand */
+.dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--azio-space-1);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.dots > label {
+  display: grid;
+  place-items: center;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.dots > label::before {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  border-radius: 50%;
+  background: var(--dot, #bdf36b);
+  box-shadow: inset 0 0 0 1px rgb(127 127 127 / 0.3);
+  content: '';
+  transition: scale 200ms var(--azio-easing-spring);
+}
+
+.dots > label:has(:checked) {
+  box-shadow: inset 0 0 0 2px var(--azio-color-text);
+}
+
+.dots > label:has(:checked)::before {
+  scale: 0.8;
+}
+
+@media (hover: hover) {
+  .dots > label:hover:not(:has(:checked))::before {
+    scale: 1.15;
+  }
+
+  .header__github:hover,
+  .docs__title a:hover {
+    background-color: var(--azio-color-bg-neutral);
+  }
+
+  .header__start-button:hover {
+    background-color: var(--azio-color-bg-action-hover);
+  }
+}
+
+:is(.theme-switch, .dots) > label:has(:focus-visible) {
+  outline: 2px solid var(--azio-color-border-focus);
+  outline-offset: 2px;
+}
+
+/* Documentation: the menu, the page and its sections. */
+
+.docs {
+  display: grid;
+  /* At 1280 px, the page has to fit what an application looks like on a computer (48rem). */
+  grid-template-columns: 13rem minmax(0, 1fr) 11rem;
+  gap: var(--azio-space-8);
+  box-sizing: border-box;
+  max-inline-size: 84rem;
+  margin-inline: auto;
+  padding-inline: var(--azio-space-6);
+}
+
+.docs__sidebar,
+.toc {
+  position: sticky;
+  inset-block-start: var(--header);
+  align-self: start;
+  box-sizing: border-box;
+  max-block-size: calc(100dvh - var(--header));
+  padding-block: var(--azio-space-8) var(--azio-space-12);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  mask-image: linear-gradient(transparent, #000 1.5rem, #000 calc(100% - 3rem), transparent);
+}
+
+.docs__sidebar {
+  /* Room for the focus ring, which would be cut. */
+  margin-inline-start: calc(-1 * var(--azio-space-3));
+  padding-inline: var(--azio-space-1);
+}
+
+.docs__main {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 50rem;
+  margin-inline: auto;
+  padding-block: var(--azio-space-10) var(--azio-space-16);
+}
+
+.docs__title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--azio-space-4);
+}
+
+.docs__title > nav {
+  display: flex;
+  gap: var(--azio-space-2);
+}
+
+.docs__title a {
+  display: grid;
+  place-items: center;
+  inline-size: var(--azio-space-8);
+  block-size: var(--azio-space-8);
+  border-radius: var(--azio-radius-full);
+  background-color: var(--soft);
+  color: inherit;
+}
+
+.docs__title > h1,
+.index__header > h1,
+.page > h1 {
+  margin: 0;
+  font-family: var(--azio-font-family-heading);
+  font-size: var(--azio-font-size-4xl);
+  font-weight: var(--azio-font-weight-heading);
+  line-height: var(--azio-font-line-height-tight);
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  margin-block: var(--azio-space-3) var(--azio-space-8);
+  color: var(--azio-color-text-subtle);
+  font-size: var(--azio-font-size-lg);
+  text-wrap: pretty;
+}
+
+.site-nav {
+  display: grid;
+  gap: var(--azio-space-6);
+}
+
+.site-nav > section > h2,
+.toc > h2 {
+  margin: 0 0 var(--azio-space-2);
+  color: var(--azio-color-text-subtle);
+  font-size: var(--azio-font-size-xs);
+  font-weight: var(--azio-font-weight-medium);
+}
+
+.site-nav > section > h2 {
+  padding-inline: var(--azio-space-3);
+}
+
+.site-nav ul,
+.toc ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav a,
+.toc a {
+  display: block;
+  border-radius: var(--azio-radius-sm);
+  font-size: var(--azio-font-size-sm);
+  text-decoration: none;
+}
+
+.site-nav a {
+  padding: 0.3125rem var(--azio-space-3);
+  border-radius: 0.625rem;
+  color: var(--azio-color-text);
+}
+
+.site-nav a[aria-current] {
+  background-color: var(--azio-color-bg-neutral);
+  font-weight: var(--azio-font-weight-medium);
+}
+
+.toc a {
+  padding-block: 0.1875rem;
+  color: var(--azio-color-text-subtle);
+  transition: color var(--azio-duration-normal);
+}
+
+.toc a[aria-current] {
+  color: var(--azio-color-text);
+  font-weight: var(--azio-font-weight-medium);
+}
+
+@media (hover: hover) {
+  .header__nav > a:hover,
+  .header__version:hover,
+  .toc a:hover {
+    color: var(--azio-color-text);
+  }
+
+  .site-nav a:hover:not([aria-current]) {
+    background-color: var(--soft);
+  }
+}
+
+:is(.brand, .header a, .site-nav a, .toc a, .skip-link, .docs__title a):focus-visible,
+:is(.news, .index__groups > a):focus-visible,
+:is(.neighbors, .footer, .docs__footer) a:focus-visible,
+:is(.example, .prose, .props, .docs__main > section) > h2 > a:focus-visible,
+.code > pre:focus-visible {
+  outline: 2px solid var(--azio-color-border-focus);
+  outline-offset: 2px;
+}
+
+:is(.site-nav, .toc) a:focus-visible,
+.code > pre:focus-visible {
+  outline-offset: -2px;
+}
+
+/* The title of a section is its own address. */
+.docs__main > section > h2,
+.prose > h2 {
+  margin: var(--azio-space-12) 0 var(--azio-space-3);
+  font-family: var(--azio-font-family-heading);
+  font-size: var(--azio-font-size-xl);
+  font-weight: var(--azio-font-weight-heading);
+  line-height: var(--azio-font-line-height-tight);
+}
+
+.docs__main > section > h2 > a,
+.prose > h2 > a {
+  border-radius: var(--azio-radius-sm);
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .docs__main > section > h2 > a:hover,
+  .prose > h2 > a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+}
+
+/* Text */
+
+.prose > p,
+.prose > ul,
+.example > p {
+  margin-block: 0 var(--azio-space-4);
+  text-wrap: pretty;
+}
+
+.example > p {
+  color: var(--azio-color-text-subtle);
+}
+
+.prose > ul,
+.prop ul {
+  padding-inline-start: var(--azio-space-5);
+}
+
+.prose > ul > li + li {
+  margin-block-start: var(--azio-space-2);
+}
+
+.prose > .azio-table-area,
+.prose > .code,
+.prose > .example__box {
+  margin-block: var(--azio-space-4) var(--azio-space-6);
+}
+
+:is(.prose > p, .prose > ul, .example > p, .lead, .index p, .api > p, .prop p, .prop li) code,
+.azio-table-area code:not(.token) {
+  padding: 0.125em 0.3em;
+  border-radius: var(--azio-radius-sm);
+  background-color: var(--azio-color-bg-neutral);
+  color: var(--azio-color-text);
+  font-family: var(--azio-font-family-mono);
+  font-size: 0.875em;
+  overflow-wrap: break-word;
+}
+
+/* Example */
+
+.example__box {
+  padding: var(--frame-gap);
+  border-radius: var(--azio-radius-lg);
+  background-color: var(--frame);
+}
+
+.example__stage {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding: var(--azio-space-10) var(--azio-space-6);
+  border-radius: calc(var(--azio-radius-lg) - var(--frame-gap));
+  background-color: var(--azio-color-bg-surface);
+  /* A table or a board wider than the page scrolls by itself: this is for what does not. */
+  overflow-x: auto;
+}
+
+.example__stage[data-centered] {
+  display: flex;
+  align-items: center;
+  justify-content: safe center;
+  min-block-size: 11rem;
+}
+
+.example__frame {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  border: 0;
+  border-radius: calc(var(--azio-radius-lg) - var(--frame-gap));
+}
+
+.example > .example__box + p {
+  margin-block-start: var(--azio-space-3);
+  font-size: var(--azio-font-size-sm);
+}
+
+.frame {
+  min-block-size: 100dvh;
+}
+
+.frame[data-centered] {
+  display: grid;
+  place-items: center;
+}
+
+/* Code */
+
+.code {
+  position: relative;
+  /* The code scrolls beside the button, and not under it. */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  border-radius: var(--azio-radius-lg);
+  background-color: var(--frame);
+}
+
+.example__box > .code {
+  background-color: transparent;
+}
+
+.code > pre {
+  margin: 0;
+  grid-area: 1 / 1;
+  padding: var(--azio-space-4) var(--azio-space-3) var(--azio-space-4) var(--azio-space-5);
+  border-radius: inherit;
+  overflow-x: auto;
+  color: var(--code-foreground);
+  font-family: var(--azio-font-family-mono);
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  tab-size: 2;
+}
+
+.code > pre > code {
+  font: inherit;
+}
+
+.code > .copy {
+  grid-area: 1 / 2;
+  margin: var(--azio-space-2);
+}
+
+.code[data-cut] > pre {
+  max-block-size: 13rem;
+  overflow: hidden;
+  mask-image: linear-gradient(#000 45%, transparent);
+}
+
+.code__more {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  padding-block-end: var(--azio-space-4);
+}
+
+.code[data-cut] > .code__more {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+}
+
+/* On the frame, and sometimes over the code: with the background of the frame, it would not show. */
+.code__more > .azio-button {
+  border-radius: var(--azio-radius-full);
+  background-color: var(--raised);
+  box-shadow: var(--raised-shadow);
+}
+
+/* Props */
+
+.api > h3 {
+  margin: var(--azio-space-8) 0 var(--azio-space-2);
+  font-family: var(--azio-font-family-mono);
+  font-size: var(--azio-font-size-md);
+  font-weight: var(--azio-font-weight-semibold);
+}
+
+.api > p {
+  margin-block: 0 var(--azio-space-3);
+  color: var(--azio-color-text-subtle);
+  font-size: var(--azio-font-size-sm);
+}
+
+.api > dl {
+  margin: 0;
+}
+
+.prop {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: var(--azio-space-2) var(--azio-space-5);
+  padding-block: var(--azio-space-4);
+  font-size: var(--azio-font-size-sm);
+}
+
+.prop {
+  border-block-start: 1px solid var(--azio-color-border);
+}
+
+.prop > dt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  align-content: start;
+  gap: var(--azio-space-2);
+}
+
+.prop > dd {
+  margin: 0;
+}
+
+.prop p,
+.prop ul {
+  margin-block: 0;
+}
+
+.prop div > * {
+  margin-block-start: var(--azio-space-2);
+}
+
+.prop__name {
+  font-family: var(--azio-font-family-mono);
+  font-weight: var(--azio-font-weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.prop .prop__type {
+  color: var(--azio-color-text-subtle);
+}
+
+.prop .prop__type code {
+  padding: 0;
+  background-color: transparent;
+  overflow-wrap: anywhere;
+}
+
+/* End of the page */
+
+.docs__footer {
+  margin-block-start: var(--azio-space-16);
+  padding-block-start: var(--azio-space-6);
+  border-block-start: 1px solid var(--azio-color-border);
+}
+
+.neighbors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--azio-space-4);
+  margin-block-end: var(--azio-space-6);
+}
+
+.neighbors > a {
+  display: grid;
+  padding: var(--azio-space-3) var(--azio-space-4);
+  border-radius: var(--azio-radius-md);
+  background-color: var(--frame);
+  color: inherit;
+  font-weight: var(--azio-font-weight-medium);
+  text-decoration: none;
+}
+
+.neighbors > a > span {
+  color: var(--azio-color-text-subtle);
+  font-size: var(--azio-font-size-xs);
+  font-weight: var(--azio-font-weight-regular);
+}
+
+.neighbors > [rel='next'] {
+  grid-column: 2;
+  text-align: end;
+}
+
+@media (hover: hover) {
+  .neighbors > a:hover {
+    background-color: var(--azio-color-bg-neutral);
+  }
+}
+
+.docs__footer > a,
+.footer a,
+.page > p > a {
+  border-radius: var(--azio-radius-sm);
+  color: inherit;
+  font-size: var(--azio-font-size-sm);
+  text-underline-offset: 0.2em;
+}
+
+/* Pages without the menu on the side */
+
+.page {
+  box-sizing: border-box;
+  max-inline-size: 84rem;
+  margin-inline: auto;
+  padding: var(--azio-space-10) var(--azio-space-6) var(--azio-space-16);
+}
+
+/* Home */
+
+.home {
+  overflow-x: clip;
+}
+
+.hero {
+  display: grid;
+  justify-items: center;
+  padding: clamp(2.5rem, 7vw, 5.5rem) var(--azio-space-6) var(--azio-space-16);
+  text-align: center;
+}
+
+.news {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--azio-space-2);
+  padding: 0.25rem var(--azio-space-3) 0.25rem 0.25rem;
+  border-radius: var(--azio-radius-full);
+  background-color: var(--soft);
+  color: var(--azio-color-text);
+  font-size: var(--azio-font-size-sm);
+  text-decoration: none;
+}
+
+.news > span {
+  padding: 0.0625rem var(--azio-space-2);
+  border-radius: var(--azio-radius-full);
+  background-color: var(--raised);
+  box-shadow: var(--raised-shadow);
+  font-size: var(--azio-font-size-xs);
+  font-weight: var(--azio-font-weight-medium);
+  line-height: 1.25rem;
+}
+
+.news > svg {
+  inline-size: 0.875rem;
+  color: var(--azio-color-text-subtle);
+  transition: translate var(--azio-duration-normal) var(--azio-easing-standard);
+}
+
+@media (hover: hover) {
+  .news:hover > svg {
+    translate: 0.1875rem;
+  }
+}
+
+.hero > h1 {
+  max-inline-size: 64rem;
+  margin: var(--azio-space-5) 0 0;
+  font-family: var(--azio-font-family-heading);
+  font-size: clamp(2.375rem, 1.4rem + 4vw, 4.5rem);
+  font-weight: var(--azio-font-weight-heading);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+/* The second half of a title is quieter; in the main one, it has the color of the brand. */
+.hero em,
+.section em {
+  color: var(--azio-color-text-subtle);
+  font-style: normal;
+}
+
+.hero em {
+  display: block;
+  color: var(--azio-color-text-accent);
+}
+
+.hero > .lead {
+  max-inline-size: 36rem;
+  margin-block: var(--azio-space-5) var(--azio-space-8);
+  text-wrap: balance;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--azio-space-3);
+}
+
+.actions > .azio-button {
+  border-radius: var(--azio-radius-full);
+}
+
+.hero__brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--azio-space-2) var(--azio-space-3);
+  margin-block-start: var(--azio-space-8);
+}
+
+.hero__brand > p {
+  margin: 0;
+  color: var(--azio-color-text-subtle);
+  font-size: var(--azio-font-size-sm);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero > *,
+  .wall {
+    animation: rise 700ms var(--azio-easing-standard) backwards;
+  }
+
+  .hero > :nth-child(2) {
+    animation-delay: 60ms;
+  }
+
+  .hero > :nth-child(3) {
+    animation-delay: 120ms;
+  }
+
+  .hero > :nth-child(4) {
+    animation-delay: 180ms;
+  }
+
+  .hero > :nth-child(5),
+  .wall {
+    animation-delay: 240ms;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 1rem;
+    }
+  }
+}
+
+/* The cards are over a light of the color of the brand. */
+.wall {
+  position: relative;
+  padding: 0 var(--azio-space-6) var(--azio-space-16);
+}
+
+.wall::before {
+  position: absolute;
+  /* `closest-side`: it ends before the edges, whatever the size of the screen. */
+  inset: -14rem -6rem -4rem;
+  z-index: -1;
+  background-image: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--azio-color-bg-action) 28%, transparent),
+    transparent
+  );
+  content: '';
+}
+
+.showcase {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--azio-space-5);
+  align-items: start;
+  max-inline-size: 100rem;
+  margin-inline: auto;
+}
+
+.showcase > div {
+  display: grid;
+  gap: var(--azio-space-5);
+  min-inline-size: 0;
+}
+
+.showcase__calendar {
+  display: grid;
+  justify-content: center;
+}
+
+.showcase__status:not(:empty) {
+  margin-block-start: var(--azio-space-5);
+}
+
+.showcase__form {
+  display: grid;
+  gap: var(--azio-space-5);
+  margin-block-start: var(--azio-space-3);
+}
+
+.showcase__actions,
+.settings__actions,
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--azio-space-3);
+}
+
+.showcase__team {
+  display: grid;
+  gap: var(--azio-space-3);
+  margin: var(--azio-space-3) 0 0;
+  padding: 0;
+  font-size: var(--azio-font-size-sm);
+  font-weight: var(--azio-font-weight-medium);
+  list-style: none;
+}
+
+.showcase__team > li {
+  display: flex;
+  align-items: center;
+  gap: var(--azio-space-3);
+}
+
+.showcase__team > li > span:nth-child(2) {
+  flex: 1;
+}
+
+.showcase__team small {
+  display: block;
+  color: var(--azio-color-text-subtle);
+  font-size: var(--azio-font-size-xs);
+  font-weight: var(--azio-font-weight-regular);
+}
+
+.section {
+  box-sizing: border-box;
+  max-inline-size: 84rem;
+  margin-inline: auto;
+  padding: var(--azio-space-16) var(--azio-space-6);
+}
+
+.section h2 {
+  margin: 0;
+  font-family: var(--azio-font-family-heading);
+  font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem);
+  font-weight: var(--azio-font-weight-heading);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.section h2 > em {
+  display: block;
+}
+
+.section__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--azio-space-4) var(--azio-space-12);
+  margin-block-end: var(--azio-space-8);
+}
+
+.section__header > p {
+  max-inline-size: 26rem;
+  margin: 0;
+  color: var(--azio-color-text-subtle);
+  text-wrap: pretty;
+}
+
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--azio-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.highlights > li {
+  display: flex;
+  flex-direction: column;
+  grid-column: span 2;
+  padding: var(--frame-gap) var(--frame-gap) var(--azio-space-5);
+  border-radius: var(--azio-radius-lg);
+  background-color: var(--frame);
+}
+
+.highlights > li:first-child {
+  grid-column: span 4;
+}
+
+.highlights__picture {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  box-sizing: border-box;
+  min-block-size: 14rem;
+  padding: var(--azio-space-6);
+  border-radius: calc(var(--azio-radius-lg) - var(--frame-gap));
+  background-color: var(--azio-color-bg-surface);
+  overflow: hidden;
+}
+
+.highlights > li > h3,
+.highlights > li > p {
+  margin: 0;
+  padding-inline: var(--azio-space-4);
+}
+
+.highlights > li > h3 {
+  margin-block-start: var(--azio-space-4);
+  font-size: var(--azio-font-size-md);
+  font-weight: var(--azio-font-weight-semibold);
+}
+
+.highlights > li > p {
+  margin-block-start: var(--azio-space-1);
+  color: var(--azio-color-text-subtle);
+  font-size: var(--azio-font-size-sm);
+  text-wrap: pretty;
+}
+
+/* The same card in both themes: it fills its picture. */
+.highlights__picture:has(> .twins) {
+  align-content: stretch;
+  padding: 0;
+}
+
+.twins {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.twin {
+  display: grid;
+  align-content: center;
+  gap: var(--azio-space-3);
+  padding: var(--azio-space-8);
+  background-color: var(--azio-color-bg-surface);
+  color: var(--azio-color-text);
+  font-size: var(--azio-font-size-sm);
+}
+
+.twin > div:not(.azio-field) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--azio-space-2);
+}
+
+.twin > div:first-child {
+  justify-content: space-between;
+}
+
+.twin > p {
+  margin: 0;
+  color: var(--azio-color-text-subtle);
+}
+
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--azio-space-3);
+}
+
+.keys > kbd {
+  min-inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding-inline: var(--azio-space-3);
+  border-radius: var(--azio-radius-md);
+  font-size: var(--azio-font-size-sm);
+}
+
+.sizes,
+.languages {
+  margin: 0;
+}
+
+.sizes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--azio-space-4);
+}
+
+.sizes > div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.sizes dt,
+.languages dt {
+  color: var(--azio-color-text-subtle);
+  font-size: var(--azio-font-size-sm);
+}
+
+.sizes dd {
+  margin: 0;
+  font-size: var(--azio-font-size-3xl);
+  font-weight: var(--azio-font-weight-semibold);
+  letter-spacing: -0.03em;
+}
+
+.languages > div {
+  display: flex;
+  justify-content: space-between;
+  padding-block: var(--azio-space-2);
+}
+
+.languages > div + div {
+  border-block-start: 1px solid var(--azio-color-border);
+}
+
+.languages dd {
+  margin: 0;
+  font-size: var(--azio-font-size-sm);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--azio-font-weight-medium);
+}
+
+.start {
+  display: grid;
+  justify-items: center;
+  gap: var(--azio-space-6);
+  padding-block-end: 6rem;
+  text-align: center;
+}
+
+.install {
+  display: flex;
+  align-items: center;
+  gap: var(--azio-space-3);
+  padding: var(--azio-space-2) var(--azio-space-2) var(--azio-space-2) var(--azio-space-5);
+  border-radius: var(--azio-radius-full);
+  background-color: var(--frame);
+}
+
+.install > code {
+  font-family: var(--azio-font-family-mono);
+  font-size: var(--azio-font-size-sm);
+}
+
+/* All the components */
+
+.index__header > .lead {
+  margin-block-end: var(--azio-space-6);
+}
+
+.index__groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--azio-space-2);
+}
+
+.index__groups > a {
+  display: inline-flex;
+  gap: var(--azio-space-2);
+  padding: 0.375rem var(--azio-space-3);
+  border-radius: var(--azio-radius-full);
+  background-color: var(--soft);
+  color: inherit;
+  font-size: var(--azio-font-size-sm);
+  font-weight: var(--azio-font-weight-medium);
+  text-decoration: none;
+}
+
+.index__groups > a > span {
+  color: var(--azio-color-text-subtle);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--azio-font-weight-regular);
+}
+
+.index > section > h2 {
+  margin: var(--azio-space-12) 0 var(--azio-space-4);
+  font-family: var(--azio-font-family-heading);
+  font-size: var(--azio-font-size-xl);
+  font-weight: var(--azio-font-weight-heading);
+}
+
+.index > section > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: var(--azio-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.index > section > ul > li {
+  position: relative;
+  padding: var(--frame-gap) var(--frame-gap) var(--azio-space-4);
+  border-radius: var(--azio-radius-lg);
+  background-color: var(--frame);
+}
+
+.index > section > ul > li > a,
+.index > section > ul > li > p {
+  display: block;
+  margin: 0;
+  padding-inline: var(--azio-space-3);
+}
+
+.index > section > ul > li > a {
+  margin-block-start: var(--azio-space-3);
+  color: inherit;
+  font-weight: var(--azio-font-weight-medium);
+  text-decoration: none;
+}
+
+/* The whole card is the link. */
+.index > section > ul > li > a::after {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--azio-radius-lg);
+  content: '';
+}
+
+.index > section > ul > li > a:focus-visible {
+  outline: none;
+}
+
+.index > section > ul > li > a:focus-visible::after {
+  outline: 2px solid var(--azio-color-border-focus);
+  outline-offset: 2px;
+}
+
+.index > section > ul > li > p {
+  color: var(--azio-color-text-subtle);
+  font-size: var(--azio-font-size-sm);
+  text-wrap: pretty;
+}
+
+.index__picture {
+  position: relative;
+  display: grid;
+  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  block-size: 13rem;
+  box-sizing: border-box;
+  padding: var(--azio-space-5);
+  border-radius: calc(var(--azio-radius-lg) - var(--frame-gap));
+  background-color: var(--azio-color-bg-surface);
+  overflow: hidden;
+}
+
+/*
+ * The pictures (`parts/pictures.tsx`). Here, and only here, the styles of the site reach the components:
+ * what floats over the page stays in the card.
+ */
+
+.picture {
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  font-size: var(--azio-font-size-sm);
+}
+
+.picture[data-from-top] {
+  align-self: start;
+}
+
+.index__picture:has(> .picture[data-from-top])::after {
+  position: absolute;
+  inset: 60% 0 0;
+  background-image: linear-gradient(transparent, var(--azio-color-bg-surface));
+  content: '';
+}
+
+.index__picture:has(> .picture[data-full]) {
+  grid-template-rows: minmax(0, 1fr);
+  padding: 0;
+}
+
+.picture[data-full] {
+  place-self: stretch;
+}
+
+.picture-list {
+  display: grid;
+  gap: var(--azio-space-3);
+}
+
+.picture-line {
+  display: flex;
+  align-items: center;
+  gap: var(--azio-space-3);
+}
+
+.picture-line > div {
+  flex: 1;
+}
+
+.picture-nav {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.picture .row {
+  justify-content: center;
+  gap: var(--azio-space-2);
+}
+
+.picture .azio-dialog {
+  position: static;
+  inline-size: 100%;
+  max-inline-size: none;
+  margin: 0;
+  box-shadow: none;
+}
+
+/* The button that opened it stays behind it. */
+.picture > .azio-button:has(+ .azio-dialog) {
+  display: none;
+}
+
+.picture .azio-floating {
+  position: static;
+  margin-block: var(--azio-space-2) 0;
+  opacity: 1;
+  scale: none;
+}
+
+.picture-tooltip {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+}
+
+.picture-tooltip > .azio-tooltip {
+  margin-block: 0 var(--azio-space-2);
+}
+
+.picture .azio-toaster {
+  position: static;
+  inline-size: 100%;
+  padding: 0;
+}
+
+.picture .azio-app-shell {
+  block-size: 100%;
+  min-block-size: 0;
+}
+
+.picture-drawer {
+  position: relative;
+  box-sizing: border-box;
+  block-size: 100%;
+  padding: var(--azio-space-6);
+}
+
+.picture-drawer > .azio-dialog.azio-drawer {
+  position: absolute;
+  inset-block: var(--azio-space-2);
+  inset-inline: auto var(--azio-space-2);
+  inline-size: 17rem;
+  block-size: auto;
+  margin: 0;
+  box-shadow: var(--azio-shadow-floating);
+}
+
+.footer a,
+.docs__footer > a,
+.page > p > a {
+  border-radius: var(--azio-radius-sm);
+  color: inherit;
+  font-size: var(--azio-font-size-sm);
+  text-underline-offset: 0.2em;
+}
+
+.footer > p {
+  box-sizing: border-box;
+  max-inline-size: 84rem;
+  margin: 0 auto;
+  padding: var(--azio-space-8) var(--azio-space-6);
+  color: var(--azio-color-text-subtle);
+  font-size: var(--azio-font-size-sm);
+  text-align: center;
+}
+
+/* In the guides */
+
+.settings__actions {
+  align-items: center;
+}
+
+.settings {
+  display: grid;
+  gap: var(--azio-space-5);
+}
+
+.theme-demo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--azio-space-8);
+  align-items: start;
+}
+
+.token {
+  font-family: var(--azio-font-family-mono);
+  font-size: var(--azio-font-size-xs);
+  font-weight: var(--azio-font-weight-regular);
+  white-space: nowrap;
+}
+
+.swatch {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 3rem;
+  block-size: 1.75rem;
+  border: 1px solid var(--azio-color-border);
+  border-radius: var(--azio-radius-sm);
+  background-color: var(--azio-color-bg-subtle);
+}
+
+.bar {
+  display: block;
+  block-size: var(--azio-space-3);
+  background-color: var(--azio-color-bg-action);
+}
+
+/* Smaller screens */
+
+@media (max-width: 86rem) {
+  .showcase {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .showcase > :nth-child(4) {
+    display: none;
+  }
+}
+
+@media (max-width: 79.99rem) {
+  .docs {
+    grid-template-columns: 13rem minmax(0, 1fr);
+  }
+
+  .docs > :last-child {
+    display: none;
+  }
+}
+
+@media (max-width: 64rem) {
+  .showcase {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .showcase > :nth-child(4) {
+    display: grid;
+  }
+
+  .highlights > li,
+  .highlights > li:first-child {
+    grid-column: span 3;
+  }
+
+  .highlights > li:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 56rem) {
+  .docs {
+    display: block;
+  }
+
+  .docs__sidebar,
+  .header__nav,
+  .header__version {
+    display: none;
+  }
+
+  .header__menu {
+    display: block;
+  }
+
+  .header__inner {
+    padding-inline-start: var(--azio-space-2);
+  }
+
+  .search {
+    min-inline-size: 0;
+  }
+
+  .search > kbd {
+    display: none;
+  }
+
+  .docs__main {
+    padding-block-start: var(--azio-space-6);
+  }
+}
+
+@media (max-width: 40rem) {
+  .docs,
+  .page,
+  .hero,
+  .wall,
+  .section,
+  .footer > p {
+    padding-inline: var(--azio-space-4);
+  }
+
+  .header {
+    padding-inline: var(--azio-space-2);
+  }
+
+  /* The name of the button is still there for the screen reader. */
+  .search {
+    inline-size: var(--azio-space-8);
+    padding: 0;
+    justify-content: center;
+  }
+
+  .search__text {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .header__github,
+  .header[data-section='home'][data-floating] .header__start-button {
+    display: none;
+  }
+
+  .showcase {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* On a phone, two columns in a row are already a lot. */
+  .showcase > :nth-child(n + 3) {
+    display: none;
+  }
+
+  .highlights > li {
+    grid-column: 1 / -1;
+  }
+
+  .twins {
+    grid-template-columns: 1fr;
+  }
+
+  .twin {
+    padding: var(--azio-space-6);
+  }
+
+  .example__stage {
+    padding: var(--azio-space-6) var(--azio-space-4);
+  }
+
+  .prop {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .neighbors {
+    gap: var(--azio-space-3);
+  }
+
+  /* A long name needs the whole line; the same links are at the end of the page. */
+  .docs__title > nav {
+    display: none;
+  }
+}
+
+@media (max-width: 22rem) {
+  .logo {
+    block-size: 1.0625rem;
+  }
+
+  /* One under the other: two long names do not fit side by side. */
+  .neighbors {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .neighbors > [rel='next'] {
+    grid-column: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header__inner,
+  .header::before,
+  .theme-switch::before,
+  .dots > label::before {
+    transition: none;
+  }
+}
