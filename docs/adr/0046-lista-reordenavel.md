@@ -1,6 +1,6 @@
 # 0046 — Lista reordenável
 
-- Status: Aceita
+- Status: Aceita, completada pela [ADR 0047](0047-listas-que-trocam-itens.md): itens entre listas
 - Data: 2026-12-30
 
 ## Contexto

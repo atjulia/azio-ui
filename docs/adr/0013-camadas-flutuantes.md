@@ -1,6 +1,7 @@
 # 0013 — Tooltip e Menu com Popover API e âncora CSS
 
-- Status: Aceita, revista em parte pela [ADR 0022](0022-superficie-flutuante.md)
+- Status: Aceita, revista em parte pela [ADR 0022](0022-superficie-flutuante.md) e completada pela
+  [ADR 0049](0049-opcoes-no-menu.md): opções no `Menu`
 - Data: 2026-12-22
 
 ## Contexto

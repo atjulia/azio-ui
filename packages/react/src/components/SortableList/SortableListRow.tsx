@@ -6,8 +6,14 @@ import { cx } from '../../utils/cx.js';
 import { useDragSource } from '../../utils/useReorder.js';
 import { ListRow } from '../List/index.js';
 import type { ListRowProps } from '../List/index.js';
-import { Menu, MenuItem, MenuList } from '../Menu/index.js';
+import { Menu, MenuItem, MenuList, MenuSeparator } from '../Menu/index.js';
 import type { SortableListLabels } from './SortableList.js';
+import type { SortableListGroupList } from './moveItem.js';
+
+export interface SortableRowLabels extends Omit<SortableListLabels, 'moved'> {
+  /** Only in a group: with a single list, there is no other to move to. */
+  moveTo?: (list: string) => string;
+}
 
 interface SortableRowContextValue {
   id: string;
@@ -17,8 +23,11 @@ interface SortableRowContextValue {
   /** Side of this row where the dragged one would go. */
   drop: 'before' | 'after' | undefined;
   dragging: boolean;
-  labels: SortableListLabels;
-  onMove: (id: string, before: number) => void;
+  labels: SortableRowLabels;
+  /** The one this row is in. */
+  list: string;
+  lists: readonly SortableListGroupList[];
+  onMove: (id: string, to: string, before: number) => void;
   onGrab: (id: string) => void;
   onRelease: () => void;
 }
@@ -39,10 +48,12 @@ export function SortableListRow({
 }: SortableListRowProps) {
   const row = useContext(SortableRowContext);
   if (!row) throw new Error('SortableListRow must be inside a SortableList.');
-  const { id, label, index, total, drop, dragging, labels, onMove, onGrab, onRelease } = row;
-  const source = useDragSource({ id, label, onGrab, onRelease });
+  const { id, label, index, total, drop, dragging, labels, list, lists, onMove, ...drag } = row;
+  const source = useDragSource({ id, label, ...drag });
+  const others = lists.filter((other) => other.id !== list);
+  const moveWithin = (before: number) => onMove(id, list, before);
   // Alone, there is nowhere to go.
-  const movable = total > 1;
+  const movable = total > 1 || others.length > 0;
 
   return (
     // Dragging is a shortcut: the menu does the same from the keyboard.
@@ -76,19 +87,30 @@ export function SortableListRow({
             <Menu>
               <MoveTrigger aria-label={labels.move(label)} />
               <MenuList align="end">
-                <MenuItem disabled={index === 0} onClick={() => onMove(id, index - 1)}>
-                  {labels.moveUp}
-                </MenuItem>
-                <MenuItem disabled={index === total - 1} onClick={() => onMove(id, index + 2)}>
-                  {labels.moveDown}
-                </MenuItem>
+                {others.map(({ id: other, title, items }) => (
+                  // To the end: it does not go ahead of what is already in order there.
+                  <MenuItem key={other} onClick={() => onMove(id, other, items.length)}>
+                    {labels.moveTo?.(title)}
+                  </MenuItem>
+                ))}
+                {others.length > 0 && total > 1 && <MenuSeparator />}
+                {total > 1 && (
+                  <>
+                    <MenuItem disabled={index === 0} onClick={() => moveWithin(index - 1)}>
+                      {labels.moveUp}
+                    </MenuItem>
+                    <MenuItem disabled={index === total - 1} onClick={() => moveWithin(index + 2)}>
+                      {labels.moveDown}
+                    </MenuItem>
+                  </>
+                )}
                 {/* With two rows, these would repeat the ones above. */}
                 {total > 2 && (
                   <>
-                    <MenuItem disabled={index === 0} onClick={() => onMove(id, 0)}>
+                    <MenuItem disabled={index === 0} onClick={() => moveWithin(0)}>
                       {labels.moveToTop}
                     </MenuItem>
-                    <MenuItem disabled={index === total - 1} onClick={() => onMove(id, total)}>
+                    <MenuItem disabled={index === total - 1} onClick={() => moveWithin(total)}>
                       {labels.moveToBottom}
                     </MenuItem>
                   </>

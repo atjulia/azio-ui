@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Copy, Ellipsis, Pencil, Trash2 } from 'lucide-react';
+import { Copy, Ellipsis, Monitor, Moon, Pencil, Sun, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { fn } from 'storybook/test';
 import { Button } from '../Button/Button.js';
@@ -14,12 +14,27 @@ import { Field } from '../Field/Field.js';
 import { Input } from '../Input/Input.js';
 import { Label } from '../Label/Label.js';
 import { Tooltip } from '../Tooltip/Tooltip.js';
-import { Menu, MenuItem, MenuList, MenuSeparator, MenuTrigger } from './Menu.js';
+import {
+  Menu,
+  MenuItem,
+  MenuList,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuSeparator,
+  MenuTrigger,
+} from './Menu.js';
 
 const meta = {
   title: 'Components/Menu',
   component: Menu,
-  subcomponents: { MenuTrigger, MenuList, MenuItem, MenuSeparator },
+  subcomponents: {
+    MenuTrigger,
+    MenuList,
+    MenuItem,
+    MenuRadioGroup,
+    MenuRadioItem,
+    MenuSeparator,
+  },
   tags: ['autodocs'],
   args: { children: null },
   argTypes: { children: { control: false } },
@@ -86,6 +101,69 @@ export const IconTrigger: Story = {
       </MenuList>
     </Menu>
   ),
+};
+
+const statuses: Record<string, string> = {
+  planned: 'Planejado',
+  active: 'Em andamento',
+  paused: 'Pausado',
+  done: 'Concluído',
+};
+
+/**
+ * Uma escolha que vale na hora: a opção atual vem marcada e, pelo teclado, o menu abre nela. Para um campo de
+ * formulário, use `Select` ou `RadioGroup`.
+ */
+export const Options: Story = {
+  render: function Render() {
+    const [status, setStatus] = useState('active');
+    return (
+      <Menu>
+        <MenuTrigger>{statuses[status]}</MenuTrigger>
+        <MenuList aria-label="Situação">
+          <MenuRadioGroup value={status} onValueChange={setStatus}>
+            {Object.entries(statuses).map(([value, name]) => (
+              <MenuRadioItem key={value} value={value}>
+                {name}
+              </MenuRadioItem>
+            ))}
+          </MenuRadioGroup>
+        </MenuList>
+      </Menu>
+    );
+  },
+};
+
+/** Junto de ações, `label` diz o que as opções mudam. */
+export const OptionsWithActions: Story = {
+  render: function Render() {
+    const [theme, setTheme] = useState('system');
+    return (
+      <Menu>
+        <MenuTrigger>Minha conta</MenuTrigger>
+        <MenuList>
+          <MenuItem onClick={onClick}>Editar perfil</MenuItem>
+          <MenuSeparator />
+          <MenuRadioGroup label="Tema" value={theme} onValueChange={setTheme}>
+            <MenuRadioItem value="light">
+              <Sun />
+              Claro
+            </MenuRadioItem>
+            <MenuRadioItem value="dark">
+              <Moon />
+              Escuro
+            </MenuRadioItem>
+            <MenuRadioItem value="system">
+              <Monitor />
+              Igual ao sistema
+            </MenuRadioItem>
+          </MenuRadioGroup>
+          <MenuSeparator />
+          <MenuItem onClick={onClick}>Sair</MenuItem>
+        </MenuList>
+      </Menu>
+    );
+  },
 };
 
 /** Cada item abre um diálogo. Ao fechar, o foco volta ao botão do menu. */

@@ -35,31 +35,43 @@ describe('Toast', () => {
     expect(region()).toHaveAttribute('data-position', 'bottom-end');
   });
 
-  it('disappears in 6 seconds', () => {
+  it('disappears in 5 seconds', () => {
     setup();
     show('Saved.');
-    wait(5999);
+    wait(4999);
     expect(messages()).toEqual(['Saved.']);
     wait(1);
     expect(messages()).toEqual([]);
   });
 
-  it('with an action, stays until it is closed', () => {
+  it('with an action, disappears in the same time; the action closes it earlier', () => {
     setup();
     const onClick = vi.fn();
     show('Archived.', { action: { label: 'Undo', onClick } });
-    wait(60_000);
+    wait(4999);
     expect(messages()).toEqual(['Archived.']);
+    wait(1);
+    expect(messages()).toEqual([]);
 
+    show('Archived.', { action: { label: 'Undo', onClick } });
     fireEvent.click(screen.getByText('Undo'));
     expect(onClick).toHaveBeenCalledOnce();
+    expect(messages()).toEqual([]);
+  });
+
+  it('persistent, stays until it is closed', () => {
+    setup();
+    show('Connection lost.', { persistent: true });
+    wait(60_000);
+    expect(messages()).toEqual(['Connection lost.']);
+    fireEvent.click(screen.getByLabelText('Close'));
     expect(messages()).toEqual([]);
   });
 
   it('with the pointer over it or the tab hidden, the countdown stops and then starts again', () => {
     setup();
     show('Saved.');
-    wait(5000);
+    wait(4000);
     fireEvent.pointerMove(region());
     wait(60_000);
     expect(messages()).toEqual(['Saved.']);
@@ -72,7 +84,7 @@ describe('Toast', () => {
     hidden.mockRestore();
     fireEvent(document, new Event('visibilitychange'));
 
-    wait(5999);
+    wait(4999);
     expect(messages()).toEqual(['Saved.']);
     wait(1);
     expect(messages()).toEqual([]);
@@ -87,7 +99,7 @@ describe('Toast', () => {
     expect(front[0]).toHaveTextContent('5');
     expect(region().querySelectorAll('[data-buried]')).toHaveLength(2);
 
-    wait(6000);
+    wait(5000);
     expect(messages()).toEqual([]);
   });
 
@@ -166,7 +178,7 @@ describe('Toast', () => {
     wait(60_000);
     expect(messages()).toEqual(['Saved.']);
     act(() => close.blur());
-    wait(6000);
+    wait(5000);
     expect(messages()).toEqual([]);
   });
 

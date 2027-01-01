@@ -15,7 +15,33 @@
   }
 
   /* Right after a drop, the row that looks hovered or pressed is not the one under the mouse. */
-  .azio-list[data-dropped] > .azio-sortable-list-row {
+  :is(.azio-list, .azio-sortable-list-group)[data-dropped] .azio-sortable-list-row {
     background-color: transparent;
+  }
+
+  .azio-sortable-list-group {
+    display: grid;
+    gap: var(--azio-space-6);
+  }
+
+  .azio-sortable-list-group__list {
+    min-inline-size: 0;
+  }
+
+  /* As tall as a row: an easy target. */
+  .azio-sortable-list-group__empty {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-block-size: var(--azio-space-16);
+    padding: var(--azio-space-2) var(--azio-space-4);
+    border-style: dashed;
+    background-color: transparent;
+    color: var(--azio-color-text-subtle);
+  }
+
+  .azio-sortable-list-group__empty[data-over] {
+    border-color: var(--azio-color-border-accent);
+    background-color: var(--azio-color-bg-subtle);
   }
 }

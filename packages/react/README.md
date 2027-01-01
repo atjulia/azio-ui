@@ -165,12 +165,16 @@ Prefira trocar as variáveis semânticas, como `--azio-color-bg-action`, às cla
 | Formulários      | `Field`, `Label`, `Input`, `InputGroup`, `NumberInput`, `FieldCounter`, `DatePicker`, `Calendar`, `ColorPicker`, `Textarea`, `Select`, `Combobox`, `Checkbox`, `CheckCircle`, `RadioGroup`, `Switch`, `Fieldset`, `FilterChip`, `ErrorSummary` |
 | Estrutura        | `AppShell`, `NavItem`, `Card`, `Tabs`, `Accordion`, `Breadcrumb`, `Carousel`, `Separator`                                                                                                                                                      |
 | Camadas          | `Dialog`, `ConfirmDialog`, `Drawer`, `Popover`, `Tooltip`                                                                                                                                                                                      |
-| Dados            | `Table`, `Pagination`, `List`, `SortableList`, `Kanban`, `StatStrip`, `ProgressBar`, `ProgressRing`, `StepProgress`, `BarChart`, `DonutChart`, `ProgressRings`, `Avatar`, `Badge`, `IconTile`                                                  |
+| Dados            | `Table`, `Pagination`, `List`, `SortableList`, `SortableListGroup`, `Kanban`, `StatStrip`, `ProgressBar`, `ProgressRing`, `StepProgress`, `BarChart`, `DonutChart`, `ProgressRings`, `Avatar`, `Badge`, `IconTile`                             |
 | Avisos e estados | `Alert`, `Toast`, `Spinner`, `Skeleton`, `EmptyState`, `ErrorState`                                                                                                                                                                            |
 
-- **Itens que mudam de lugar:** `Kanban` e `SortableList` aceitam qualquer conteúdo. Quem não arrasta move pelo menu de cada
-  item, e o leitor de tela anuncia a nova posição. `KanbanCard`, `KanbanCardHeader`, `KanbanCardTitle` e `KanbanCardRow`
-  são peças opcionais para montar o cartão.
+- **Itens que mudam de lugar:** `Kanban`, `SortableList` e `SortableListGroup`, para listas que trocam itens, aceitam qualquer
+  conteúdo. Quem não arrasta move pelo menu de cada item, e o leitor de tela anuncia a nova posição. `KanbanCard`,
+  `KanbanCardHeader`, `KanbanCardTitle` e `KanbanCardRow` são peças opcionais para montar o cartão.
+- **Toast:** o `Toaster` fica uma vez na raiz. Com um `Dialog` ou um `Drawer` aberto, os Toasts vão para dentro dele, e a ação
+  continua funcionando.
+- **Opções no `Menu`:** `MenuRadioGroup` e `MenuRadioItem` mostram a opção atual, como o tema ou a situação. Para formulários, use
+  `Select` ou `RadioGroup`.
 - **Gráficos:** `BarChart`, `DonutChart` e `ProgressRings` têm os nomes e os valores em texto, lidos pelo leitor de tela.
 - **Textos:** o Azio não traz nenhum, em nenhum idioma. Os nomes lidos pelo leitor de tela são props.
 - **Ícones:** os componentes aceitam qualquer `<svg>`. A sugestão é o [Lucide](https://lucide.dev).
