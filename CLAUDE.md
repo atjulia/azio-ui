@@ -10,10 +10,10 @@ arquitetura; decisão nova ou mudança de decisão vira ADR nova.
   Sem dependência de React: é o pacote que será compartilhado com React Native.
 - `packages/react` (`@azio-ui/react`): componentes Web. `Button` é a referência de padrões;
   `Field` + `Label` + `Input`, a referência de composição e formulários.
-- `apps/site`: site de documentação (ADR 0052), publicado no GitHub Pages a cada mudança na `main`. Lê as
-  stories e os tipos dos componentes: exemplo, código e tabela de props saem de lá. Componente novo entra em
-  `src/content.ts` (sem isso a geração para) e pode ajustar a prévia da lista em `src/parts/pictures.tsx`.
-- `apps/docs`: Storybook. Stories de componente ficam ao lado do componente.
+- `apps/site`: site de documentação (ADR 0052), publicado no GitHub Pages a cada mudança na `main`. Lê os
+  exemplos (`Name.examples.tsx`) e os tipos ao lado dos componentes: exemplo, código e tabela de props saem de lá.
+  Componente novo entra em `src/content.ts` (sem isso a geração para), onde também fica a área de cada exemplo, e pode
+  ajustar a prévia da lista em `src/parts/pictures.tsx`.
 
 ## Regras
 
@@ -24,7 +24,9 @@ arquitetura; decisão nova ou mudança de decisão vira ADR nova.
   usa um tom mais escuro. Perigo é tonal; profundidade por tom; sombra só no que flutua
   (`styles/raised.css`); raio `sm` em marcações, `md` em controles, `lg` em contêineres; movimento segue
   a ADR 0021 (só em resposta a uma ação, até 240 ms, desligado com `prefers-reduced-motion`).
-- Estrutura de componente: `Name.tsx`, `Name.css` (se houver estilo próprio), `Name.test.tsx`, `Name.stories.tsx`, `index.ts`.
+- Estrutura de componente: `Name.tsx`, `Name.css` (se houver estilo próprio), `Name.test.tsx`, `Name.examples.tsx`, `index.ts`.
+- Exemplos (ADR 0053): cada função exportada é um exemplo, na ordem da página. O comentário dela é o texto, e o título
+  fica em `src/content.ts`. O código mostrado é o da função, então ela precisa funcionar se for copiada.
 - CSS: classe `azio-<nome>` dentro de `@layer azio.components`; variantes via `data-*`;
   propriedades privadas `--_*`.
 - Diálogos seguem a ADR 0009 (`<dialog>` nativo). O jsdom não tem `showModal`: os testes unitários
@@ -36,10 +38,10 @@ arquitetura; decisão nova ou mudança de decisão vira ADR nova.
   `utils/Cover.tsx`. Progresso sempre com o valor em texto.
 - Validação (ADR 0039): o navegador verifica, e `FieldError when="missing" | "invalid"` mostra o texto da aplicação. Todo
   controle novo entra em `src/forms.browser.test.tsx`, que cobra o mesmo comportamento de todos.
-- Bibliotecas de formulário (ADR 0043): `zod` e `react-hook-form` só em testes e stories. Controle novo entra também em
+- Bibliotecas de formulário (ADR 0043): `zod` e `react-hook-form` só em testes e exemplos. Controle novo entra também em
   `src/form-libraries.browser.test.tsx`. Um estado ajustado durante o render não pode receber, nos eventos, o valor que já tem.
 - Erro de uso que não aparece na tela vira `warn()` (`utils/warn.ts`), sempre dentro de
-  `if (process.env.NODE_ENV !== 'production')` (ADR 0040). As stories não podem gerar nenhum aviso.
+  `if (process.env.NODE_ENV !== 'production')` (ADR 0040). Os exemplos não podem gerar nenhum aviso.
 - Números (ADR 0041): valor `number | null`, texto só pelo `Intl`, com `utils/number.ts`. Não arredonde nem corte o que a
   pessoa digitou: recuse e diga.
 - Datas (ADRs 0035 e 0038): texto `AAAA-MM-DD`, nunca `Date`, com `utils/day.ts`. O `DatePicker` valida e mostra o
@@ -81,7 +83,7 @@ arquitetura; decisão nova ou mudança de decisão vira ADR nova.
 - Gráficos (ADR 0044): o desenho é `aria-hidden`, e os dados são uma `<dl>` que o leitor de tela sempre lê. A ordem de
   `CHART_COLORS` (`utils/chart.ts`) é calculada: mudou uma cor de categoria, o teste diz se ela ainda serve.
 - Cor de categoria (ADR 0027): `color.text.category` e `color.bg.category`. Não indicam situação.
-- Ícones (ADR 0023): `lucide-react` só em stories e exemplos, nunca no código do pacote.
+- Ícones (ADR 0023): `lucide-react` só nos exemplos e no site, nunca no código do pacote.
 - Mudança visível para quem usa os pacotes leva um arquivo em `.changeset/` (ADR 0026). Publicar é decisão
   da mantenedora: não publique sem pedido explícito.
 - API pública: `src/api.test.ts` guarda a lista do que o pacote exporta. `pnpm check:packages` usa os pacotes
@@ -89,8 +91,8 @@ arquitetura; decisão nova ou mudança de decisão vira ADR nova.
 - Não adicione dependências sem justificar (e registrar em ADR quando for estrutural).
 - Segurança e tamanho (ADR 0032): ações da CI fixadas pelo commit; o pnpm recusa versões com menos de 3 dias;
   `pnpm check:size` limita o que cada componente pesa.
-- Código, comentários, testes, mensagens de erro, commits, branches e PRs em inglês. Docs, ADRs, changesets e textos das
-  stories em PT-BR.
+- Código, comentários, testes, mensagens de erro, commits, branches e PRs em inglês. Docs, ADRs, changesets e textos dos
+  exemplos em PT-BR.
 
 ## Verificação
 

@@ -37,7 +37,6 @@ jobs:
       - run: pnpm check:size
       - run: pnpm typecheck
       - run: pnpm test
-      - run: pnpm --filter docs build
       - run: pnpm --filter site build
 
   browser:
