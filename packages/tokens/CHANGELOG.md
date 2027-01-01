@@ -1,5 +1,11 @@
 # @azio-ui/tokens
 
+## 0.3.2
+
+### Patch Changes
+
+- 63fd8f2: O README e a descrição dos pacotes mostram o que há neles hoje: validação, gráficos e listas que a pessoa reordena.
+
 ## 0.3.1
 
 No changes in this release.

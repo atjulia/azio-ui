@@ -1,5 +1,17 @@
 # @azio-ui/react
 
+## 0.3.2
+
+### Patch Changes
+
+- 63fd8f2: O README e a descrição dos pacotes mostram o que há neles hoje: validação, gráficos e listas que a pessoa reordena.
+- c8252f8: Novo `SortableListGroup`: listas reordenáveis que trocam itens entre si, arrastando ou pelo menu da alça. Você monta cada lista na página com `renderList`, e um item pode ser solto em qualquer ponto dela, mesmo vazia. O `SortableList` continua igual.
+- c8252f8: `Menu`: novos `MenuRadioGroup` e `MenuRadioItem`, para escolhas que valem na hora, como o tema ou a situação. A opção atual vem marcada e, pelo teclado, o menu abre nela.
+- 68c35ef: **Muda o comportamento.** `toast()`: todo Toast some em 5 segundos, também o que tem uma ação, que antes ficava até ser fechado. A contagem para com o ponteiro ou o foco nele. Para manter um na tela, use `persistent: true`.
+- c8252f8: `Toaster`: com um `Dialog`, um `Drawer` ou outro `<dialog>` modal aberto, os Toasts vão para dentro dele. Agora recebem clique e foco, e são anunciados pelo leitor de tela. No `Drawer`, ficam acima dos botões do rodapé, e Esc em um Toast fecha só o Toast.
+- Updated dependencies [63fd8f2]
+  - @azio-ui/tokens@0.3.2
+
 ## 0.3.1
 
 ### Patch Changes
