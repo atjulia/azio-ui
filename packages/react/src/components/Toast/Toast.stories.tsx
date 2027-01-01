@@ -19,6 +19,9 @@ import { toast } from './toastStore.js';
  * Mensagem temporária. O `Toaster` fica uma vez na raiz da aplicação; `toast()` é chamado de
  * qualquer lugar. Troque a posição nos controles.
  *
+ * Some em 5 segundos, também quando tem uma ação, e a contagem para com o ponteiro ou o foco nele. O que a ação faz
+ * precisa existir em outro lugar da tela. Para o que a pessoa não pode perder, use `persistent`.
+ *
  * Com um `Dialog` ou um `Drawer` aberto, os Toasts vão para dentro dele. Veja em `InDrawer`.
  */
 const meta = {
@@ -71,6 +74,14 @@ const meta = {
         }
       >
         Com ação
+      </Button>
+      <Button
+        variant="secondary"
+        onClick={() =>
+          toast('A gravação parou: não há mais espaço.', { variant: 'danger', persistent: true })
+        }
+      >
+        Até ser fechado
       </Button>
       <Toaster {...args} />
     </div>

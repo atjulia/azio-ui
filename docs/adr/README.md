@@ -54,6 +54,7 @@ crie uma nova que a substitua e marque a antiga como `Substituída por ADR-NNNN`
 | [0047](0047-listas-que-trocam-itens.md)                      | Listas que trocam itens entre si                          | Aceita |
 | [0048](0048-toast-dentro-do-dialogo.md)                      | Toast dentro do diálogo aberto                            | Aceita |
 | [0049](0049-opcoes-no-menu.md)                               | Opções no Menu, com a atual marcada                       | Aceita |
+| [0050](0050-tempo-do-toast.md)                               | Todo Toast some em 5 segundos                             | Aceita |
 
 ## Modelo
 

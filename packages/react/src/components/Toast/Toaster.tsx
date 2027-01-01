@@ -20,7 +20,7 @@ import './Toast.css';
 
 /** Cards in view in the closed stack: the newest one and the edges of the next ones. */
 const STACK_SIZE = 3;
-const DURATION = 6000;
+const DURATION = 5000;
 /** Time for the screen reader to pick up the text before it leaves the announcement region. */
 const ANNOUNCE_TIME = 1000;
 
@@ -40,7 +40,7 @@ export interface ToasterProps {
  * anywhere.
  *
  * They stack, with the newest in front; the pointer, a touch or the focus opens the stack. Each one
- * disappears in 6 seconds, unless it has an action, and the countdown stops while the stack is open or
+ * disappears in 5 seconds, unless it is `persistent`, and the countdown stops while the stack is open or
  * the browser tab is not the current one.
  *
  * With a modal dialog open, such as a `Dialog` or a `Drawer`, they go into it: everything outside it is
@@ -214,9 +214,8 @@ interface ToastItemProps {
 }
 
 function ToastItem({ toast, depth, front, paused, closeLabel, onClose }: ToastItemProps) {
-  const { id, message, variant, action, leaving } = toast;
+  const { id, message, variant, action, persistent, leaving } = toast;
   const itemRef = useRef<HTMLLIElement>(null);
-  const persistent = action !== undefined;
 
   useEffect(() => {
     const timer = setTimeout(() => markAnnounced(id), ANNOUNCE_TIME);

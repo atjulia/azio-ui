@@ -15,7 +15,8 @@ import { Toaster } from './Toaster.js';
 import type { ToastPosition } from './Toaster.js';
 import { clearToasts, toast } from './toastStore.js';
 
-const action = { label: 'Undo', onClick: () => {} };
+// Persistent: a slow machine could take longer than the countdown.
+const action = { action: { label: 'Undo', onClick: () => {} }, persistent: true };
 
 function Example({ position }: { position?: ToastPosition }) {
   return (
@@ -79,8 +80,8 @@ describe('Toast in the browser', () => {
     const origin = screen.getByRole('button', { name: 'Page' });
     origin.focus();
     act(() => {
-      toast('One', { action });
-      toast('Two', { action });
+      toast('One', action);
+      toast('Two', action);
     });
     expect(origin).toHaveFocus();
 
@@ -108,8 +109,8 @@ describe('Toast in the browser', () => {
 
   it('on close, animates out, out of reach of the keyboard, and the others slide', async () => {
     render(<Example />);
-    act(() => void toast('One', { action }));
-    act(() => void toast('Two', { action }));
+    act(() => void toast('One', action));
+    act(() => void toast('Two', action));
     await animationsSettled();
     const [first, second] = [item('One'), item('Two')];
     // With the stack opened by the focus.
@@ -134,7 +135,7 @@ describe('Toast in the browser', () => {
     'in %s, the ones behind show only the edge, and the focus opens the stack',
     async (position, side) => {
       render(<Example position={position} />);
-      for (const message of ['One', 'Two', 'Three']) act(() => void toast(message, { action }));
+      for (const message of ['One', 'Two', 'Three']) act(() => void toast(message, action));
       await animationsSettled();
       const edge = (message: string) => {
         const box = item(message).getBoundingClientRect();
@@ -158,7 +159,7 @@ describe('Toast in the browser', () => {
 
 describe('Toast with a modal dialog open', () => {
   const onUndo = vi.fn();
-  const undo = { label: 'Undo', onClick: onUndo };
+  const undo = { action: { label: 'Undo', onClick: onUndo }, persistent: true };
   const region = () => document.querySelector<HTMLElement>('.azio-toaster')!;
   const isOpen = (name: string) =>
     screen.getByText(name, { selector: 'h2' }).closest('dialog')!.open;
@@ -192,7 +193,7 @@ describe('Toast with a modal dialog open', () => {
       </>,
     );
     await click('Open Task');
-    act(() => void toast('Removed.', { action: undo }));
+    act(() => void toast('Removed.', undo));
     await click('Undo');
     expect(onUndo).toHaveBeenCalledOnce();
     expect(isOpen('Task')).toBe(true);
@@ -206,7 +207,7 @@ describe('Toast with a modal dialog open', () => {
         <Modal name="Task" />
       </>,
     );
-    act(() => void toast('Removed.', { action: undo }));
+    act(() => void toast('Removed.', undo));
     await animationsSettled();
     const shown = item('Removed.');
     await click('Open Task');
@@ -280,7 +281,7 @@ describe('Toast with a modal dialog open', () => {
       </>,
     );
     await click('Open Task');
-    act(() => void toast('Removed.', { action: undo }));
+    act(() => void toast('Removed.', undo));
     screen.getByRole('button', { name: 'Leave Task' }).focus();
     await pressTab();
     expect(screen.getByRole('button', { name: 'Undo' })).toHaveFocus();
@@ -300,7 +301,7 @@ describe('Toast with a modal dialog open', () => {
       </>,
     );
     await click('Open Task');
-    act(() => void toast('Removed.', { action: undo }));
+    act(() => void toast('Removed.', undo));
     await userEvent.click(screen.getByText('Removed.', { selector: '.azio-toast__message' }));
     await click('Close');
     await expect.poll(() => screen.queryByText('Removed.')).toBeNull();
@@ -321,7 +322,7 @@ describe('Toast with a modal dialog open', () => {
     await inside('Outer');
     await click('Ask');
     await inside('Inner');
-    act(() => void toast('Removed.', { action: undo }));
+    act(() => void toast('Removed.', undo));
     await click('Undo');
     expect(onUndo).toHaveBeenCalledOnce();
     await click('Leave Inner');
@@ -338,7 +339,7 @@ describe('Toast with a modal dialog open', () => {
       </>,
     );
     await click('Open Task');
-    act(() => void toast('Removed.', { action: undo }));
+    act(() => void toast('Removed.', undo));
     await click('Undo');
     expect(onUndo).toHaveBeenCalledOnce();
   });
@@ -360,7 +361,7 @@ describe('Toast with a modal dialog open', () => {
       </>,
     );
     await inside('Native');
-    act(() => void toast('Removed.', { action: undo }));
+    act(() => void toast('Removed.', undo));
     rerender(
       <>
         <Example />
@@ -419,7 +420,7 @@ describe('Toast with a modal dialog open', () => {
         </Drawer>
       </>,
     );
-    act(() => void toast('Removed.', { action: undo }));
+    act(() => void toast('Removed.', undo));
     await animationsSettled();
     const save = screen.getByRole('button', { name: 'Save' });
     const footer = save.closest('.azio-drawer-footer')!.getBoundingClientRect();

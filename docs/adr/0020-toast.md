@@ -1,6 +1,7 @@
 # 0020 — Toast
 
-- Status: Aceita, revista em parte pela [ADR 0048](0048-toast-dentro-do-dialogo.md): com um diálogo aberto
+- Status: Aceita, revista em parte pela [ADR 0048](0048-toast-dentro-do-dialogo.md),
+  com um diálogo aberto, e pela [ADR 0050](0050-tempo-do-toast.md), no tempo
 - Data: 2026-12-23
 
 ## Contexto
