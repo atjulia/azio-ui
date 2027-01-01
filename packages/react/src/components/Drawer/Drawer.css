@@ -9,6 +9,8 @@
     /* Where the header sticks: below the handle, when there is one. */
     --_top: 0px;
 
+    /* For the Toasts: each panel has its own footer. */
+    anchor-scope: --azio-drawer-footer;
     max-inline-size: min(var(--_width), 100dvi - 2 * var(--_gap));
     inline-size: 100%;
     margin: var(--_gap);
@@ -184,6 +186,7 @@
   }
 
   .azio-drawer-footer {
+    anchor-name: --azio-drawer-footer;
     inset-block-end: 0;
     display: flex;
     flex-wrap: wrap;

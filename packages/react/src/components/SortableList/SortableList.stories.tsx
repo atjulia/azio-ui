@@ -111,7 +111,7 @@ function Queue() {
 export const People: Story = { render: () => <Queue /> };
 
 /**
- * Quando não usar: se a ordem vem dos dados, como a data ou o nome, use `List`; se os itens passam por etapas, use
- * `Kanban`; para comparar colunas de valores, use `Table`.
+ * Quando não usar: se a ordem vem dos dados, como a data ou o nome, use `List`; se os itens mudam de uma lista para
+ * outra, use `SortableListGroup` ou, em colunas, `Kanban`; para comparar colunas de valores, use `Table`.
  */
 export const WhenNotToUse: Story = { render: () => <Queue /> };

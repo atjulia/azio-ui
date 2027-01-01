@@ -1,23 +1,27 @@
 import { act, render, screen } from '@testing-library/react';
+import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { hydrateRoot } from 'react-dom/client';
+import { renderToString } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { pressTab } from '../../../test/keyboard.js';
 import { animationsSettled } from '../../../test/motion.js';
+import { Button } from '../Button/index.js';
 import { Dialog, DialogTitle } from '../Dialog/index.js';
+import type { DialogProps } from '../Dialog/index.js';
+import { Drawer, DrawerBody, DrawerFooter, DrawerHeader, DrawerTitle } from '../Drawer/index.js';
 import { Toaster } from './Toaster.js';
 import type { ToastPosition } from './Toaster.js';
 import { clearToasts, toast } from './toastStore.js';
 
 const action = { label: 'Undo', onClick: () => {} };
 
-function Example({ position, dialog = false }: { position?: ToastPosition; dialog?: boolean }) {
+function Example({ position }: { position?: ToastPosition }) {
   return (
     <>
       <button>Page</button>
       <Toaster label="Notifications" closeLabel="Close" position={position} />
-      <Dialog open={dialog}>
-        <DialogTitle>Dialog</DialogTitle>
-      </Dialog>
     </>
   );
 }
@@ -87,17 +91,19 @@ describe('Toast in the browser', () => {
     expect(origin).toHaveFocus();
   });
 
-  it('appears in front of a modal dialog', async () => {
-    const { rerender } = render(<Example />);
-    rerender(<Example dialog />);
-    const region = screen.getByRole('region', { name: 'Notifications', hidden: true });
-    let reopened = false;
-    region.addEventListener('beforetoggle', (event) => {
-      reopened ||= event.newState === 'open';
-    });
+  it('the HTML from the server only has its place, which the browser fills', async () => {
+    const error = vi.spyOn(console, 'error');
+    const root = document.body.appendChild(document.createElement('div'));
+    root.innerHTML = renderToString(<Example />);
+    expect(root.querySelector('.azio-toaster__place')).toBeEmptyDOMElement();
+    const app = await act(async () => hydrateRoot(root, <Example />));
     act(() => void toast('Saved.'));
-    expect(reopened).toBe(true);
-    expect(region.matches(':popover-open')).toBe(true);
+    expect(root.querySelector('.azio-toaster')!.matches(':popover-open')).toBe(true);
+    expect(root).toContainElement(item('Saved.'));
+    expect(error).not.toHaveBeenCalled();
+    act(() => app.unmount());
+    root.remove();
+    error.mockRestore();
   });
 
   it('on close, animates out, out of reach of the keyboard, and the others slide', async () => {
@@ -148,4 +154,290 @@ describe('Toast in the browser', () => {
       expect(item('Two').querySelector('p')).toBeVisible();
     },
   );
+});
+
+describe('Toast with a modal dialog open', () => {
+  const onUndo = vi.fn();
+  const undo = { label: 'Undo', onClick: onUndo };
+  const region = () => document.querySelector<HTMLElement>('.azio-toaster')!;
+  const isOpen = (name: string) =>
+    screen.getByText(name, { selector: 'h2' }).closest('dialog')!.open;
+  const inside = (name: string) =>
+    expect.poll(() => region().closest('dialog')?.querySelector('h2')?.textContent).toBe(name);
+  const inPage = () => expect.poll(() => region().closest('dialog')).toBeNull();
+
+  afterEach(() => onUndo.mockClear());
+
+  /** A button that opens it, and another that closes it from the application. */
+  function Modal({ name, children, ...props }: DialogProps & { name: string }) {
+    const [open, setOpen] = useState(false);
+    return (
+      <>
+        <button onClick={() => setOpen(true)}>Open {name}</button>
+        <Dialog {...props} open={open} onClose={() => setOpen(false)}>
+          <DialogTitle>{name}</DialogTitle>
+          <button onClick={() => setOpen(false)}>Leave {name}</button>
+          {children}
+        </Dialog>
+      </>
+    );
+  }
+  const click = (name: string) => userEvent.click(screen.getByRole('button', { name }));
+
+  it('gets clicks, and its action runs', async () => {
+    render(
+      <>
+        <Example />
+        <Modal name="Task" />
+      </>,
+    );
+    await click('Open Task');
+    act(() => void toast('Removed.', { action: undo }));
+    await click('Undo');
+    expect(onUndo).toHaveBeenCalledOnce();
+    expect(isOpen('Task')).toBe(true);
+    await expect.poll(() => screen.queryByText('Removed.')).toBeNull();
+  });
+
+  it('one that was already in view goes along, and back, without coming in again', async () => {
+    render(
+      <>
+        <Example />
+        <Modal name="Task" />
+      </>,
+    );
+    act(() => void toast('Removed.', { action: undo }));
+    await animationsSettled();
+    const shown = item('Removed.');
+    await click('Open Task');
+    await inside('Task');
+    expect(item('Removed.')).toBe(shown);
+    expect(shown.getAnimations()).toHaveLength(0);
+    expect(getComputedStyle(shown).opacity).toBe('1');
+
+    await click('Leave Task');
+    await inPage();
+    expect(shown.getAnimations()).toHaveLength(0);
+    expect(region().matches(':popover-open')).toBe(true);
+    await click('Undo');
+    expect(onUndo).toHaveBeenCalledOnce();
+  });
+
+  it('requested as the dialog closes, still comes in', async () => {
+    function Form() {
+      const [open, setOpen] = useState(true);
+      const save = () => {
+        toast('Saved.');
+        setOpen(false);
+      };
+      return (
+        <Dialog open={open}>
+          <DialogTitle>Form</DialogTitle>
+          <button onClick={save}>Save</button>
+        </Dialog>
+      );
+    }
+    render(
+      <>
+        <Example />
+        <Form />
+      </>,
+    );
+    await inside('Form');
+    const entries: string[] = [];
+    const onRun = ({ target, propertyName }: TransitionEvent) => {
+      const element = target as HTMLElement;
+      if (element.matches('.azio-toast') && !element.closest('dialog')) entries.push(propertyName);
+    };
+    document.addEventListener('transitionrun', onRun);
+    await click('Save');
+    await inPage();
+    await expect.poll(() => entries).toEqual(expect.arrayContaining(['opacity', 'translate']));
+    document.removeEventListener('transitionrun', onRun);
+  });
+
+  it('the announcement region is already in the dialog when the message comes', async () => {
+    render(
+      <>
+        <Example />
+        <Modal name="Task" />
+      </>,
+    );
+    await click('Open Task');
+    await inside('Task');
+    const status = screen.getByRole('status');
+    expect(status.closest('dialog')).not.toBeNull();
+    expect(status).toBeEmptyDOMElement();
+    act(() => void toast('Saved.'));
+    expect(status).toHaveTextContent('Saved.');
+  });
+
+  it('Tab reaches it, and Esc closes only the Toast', async () => {
+    render(
+      <>
+        <Example />
+        <Modal name="Task" />
+      </>,
+    );
+    await click('Open Task');
+    act(() => void toast('Removed.', { action: undo }));
+    screen.getByRole('button', { name: 'Leave Task' }).focus();
+    await pressTab();
+    expect(screen.getByRole('button', { name: 'Undo' })).toHaveFocus();
+    await userEvent.keyboard('{Escape}');
+    await expect.poll(() => screen.queryByText('Removed.')).toBeNull();
+    expect(isOpen('Task')).toBe(true);
+    expect(screen.getByRole('button', { name: 'Leave Task' })).toHaveFocus();
+    await userEvent.keyboard('{Escape}');
+    await expect.poll(() => isOpen('Task')).toBe(false);
+  });
+
+  it('a click on it is not a click outside the dialog', async () => {
+    render(
+      <>
+        <Example />
+        <Modal name="Task" closedby="any" />
+      </>,
+    );
+    await click('Open Task');
+    act(() => void toast('Removed.', { action: undo }));
+    await userEvent.click(screen.getByText('Removed.', { selector: '.azio-toast__message' }));
+    await click('Close');
+    await expect.poll(() => screen.queryByText('Removed.')).toBeNull();
+    expect(isOpen('Task')).toBe(true);
+  });
+
+  it('with several, stays in the one in front, whatever their order in the page', async () => {
+    render(
+      <>
+        <Example />
+        <Modal name="Inner" />
+        <Modal name="Outer">
+          <button onClick={() => screen.getByText('Open Inner').click()}>Ask</button>
+        </Modal>
+      </>,
+    );
+    await click('Open Outer');
+    await inside('Outer');
+    await click('Ask');
+    await inside('Inner');
+    act(() => void toast('Removed.', { action: undo }));
+    await click('Undo');
+    expect(onUndo).toHaveBeenCalledOnce();
+    await click('Leave Inner');
+    await inside('Outer');
+    await click('Leave Outer');
+    await inPage();
+  });
+
+  it('works in a dialog rendered elsewhere', async () => {
+    render(
+      <>
+        <Example />
+        {createPortal(<Modal name="Task" />, document.body)}
+      </>,
+    );
+    await click('Open Task');
+    act(() => void toast('Removed.', { action: undo }));
+    await click('Undo');
+    expect(onUndo).toHaveBeenCalledOnce();
+  });
+
+  it('survives a dialog that leaves the page while open', async () => {
+    function Native() {
+      const ref = useRef<HTMLDialogElement>(null);
+      useEffect(() => ref.current!.showModal(), []);
+      return (
+        <dialog ref={ref}>
+          <h2>Native</h2>
+        </dialog>
+      );
+    }
+    const { rerender } = render(
+      <>
+        <Example />
+        <Native />
+      </>,
+    );
+    await inside('Native');
+    act(() => void toast('Removed.', { action: undo }));
+    rerender(
+      <>
+        <Example />
+      </>,
+    );
+    await inPage();
+    // Opens the stack, which measures again: there is nothing to slide.
+    await userEvent.hover(item('Removed.'));
+    expect(region()).toHaveAttribute('data-expanded');
+    expect(
+      item('Removed.')
+        .getAnimations()
+        .filter((animation) => !(animation instanceof CSSTransition)),
+    ).toEqual([]);
+    await click('Undo');
+    expect(onUndo).toHaveBeenCalledOnce();
+  });
+
+  it('leaves nothing behind when the Toaster leaves the page', async () => {
+    const { rerender } = render(
+      <>
+        <Modal name="Task" />
+        <Example />
+      </>,
+    );
+    await click('Open Task');
+    await inside('Task');
+    rerender(
+      <>
+        <Modal name="Task" />
+      </>,
+    );
+    expect(document.querySelector('.azio-toaster, .azio-toaster__place')).toBeNull();
+    await click('Leave Task');
+    expect(document.querySelector('.azio-toaster, .azio-toaster__place')).toBeNull();
+  });
+
+  it.each([
+    [800, 'bottom-end'],
+    [360, 'bottom-end'],
+    [360, 'top-end'],
+  ] as const)('in a Drawer, at %i px and %s, sits above its actions', async (width, position) => {
+    await page.viewport(width, 500);
+    const onSave = vi.fn();
+    render(
+      <>
+        <Example position={position} />
+        <Drawer open>
+          <DrawerHeader>
+            <DrawerTitle>Task</DrawerTitle>
+          </DrawerHeader>
+          <DrawerBody>Content</DrawerBody>
+          <DrawerFooter>
+            <Button onClick={onSave}>Save</Button>
+          </DrawerFooter>
+        </Drawer>
+      </>,
+    );
+    act(() => void toast('Removed.', { action: undo }));
+    await animationsSettled();
+    const save = screen.getByRole('button', { name: 'Save' });
+    const footer = save.closest('.azio-drawer-footer')!.getBoundingClientRect();
+    const box = item('Removed.').getBoundingClientRect();
+    expect(box.bottom).toBeLessThanOrEqual(footer.top);
+    expect(footer.top - box.bottom).toBeLessThan(40);
+    await userEvent.click(save);
+    expect(onSave).toHaveBeenCalledOnce();
+  });
+
+  it('takes no space where it is', () => {
+    render(
+      <div data-testid="row" style={{ display: 'inline-flex', gap: 50 }}>
+        <span style={{ inlineSize: 10 }} />
+        <Toaster label="Notifications" closeLabel="Close" />
+      </div>,
+    );
+    act(() => void toast('Saved.'));
+    expect(screen.getByTestId('row').getBoundingClientRect().width).toBe(10);
+  });
 });

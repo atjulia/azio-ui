@@ -238,11 +238,21 @@ export type {
   ListRowTitleProps,
 } from './components/List/index.js';
 
-export { Menu, MenuItem, MenuList, MenuSeparator, MenuTrigger } from './components/Menu/index.js';
+export {
+  Menu,
+  MenuItem,
+  MenuList,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuSeparator,
+  MenuTrigger,
+} from './components/Menu/index.js';
 export type {
   MenuItemProps,
   MenuListProps,
   MenuProps,
+  MenuRadioGroupProps,
+  MenuRadioItemProps,
   MenuSeparatorProps,
   MenuTriggerProps,
 } from './components/Menu/index.js';
@@ -302,8 +312,16 @@ export type { SeparatorProps } from './components/Separator/index.js';
 export { Skeleton } from './components/Skeleton/index.js';
 export type { SkeletonProps } from './components/Skeleton/index.js';
 
-export { SortableList, SortableListRow } from './components/SortableList/index.js';
+export {
+  SortableList,
+  SortableListGroup,
+  SortableListRow,
+} from './components/SortableList/index.js';
 export type {
+  SortableListGroupLabels,
+  SortableListGroupList,
+  SortableListGroupMove,
+  SortableListGroupProps,
   SortableListLabels,
   SortableListMove,
   SortableListProps,

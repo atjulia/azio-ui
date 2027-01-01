@@ -49,8 +49,8 @@ export interface MenuProps {
 }
 
 /**
- * Button that opens a list of actions. To choose a form value, use a select or `RadioGroup`; for site
- * navigation, use a list of links.
+ * Button that opens a list of actions, or of options that apply right away (`MenuRadioGroup`). To choose
+ * a form value, use a select or `RadioGroup`; for site navigation, use a list of links.
  *
  * ```tsx
  * <Menu>
@@ -132,7 +132,11 @@ export function MenuTrigger({
 }
 
 const itemsOf = (list: HTMLElement) =>
-  Array.from(list.querySelectorAll<HTMLElement>('[role="menuitem"]'));
+  Array.from(list.querySelectorAll<HTMLElement>('[role^="menuitem"]'));
+
+/** From the keyboard, a menu that starts with options opens on the current one, as in a select. */
+const currentOf = (item: HTMLElement | undefined) =>
+  item?.closest('[role="group"]')?.querySelector<HTMLElement>('[aria-checked="true"]') ?? item;
 
 /** Pause that ends the typed word. */
 const TYPEAHEAD_TIMEOUT = 500;
@@ -228,7 +232,8 @@ export function MenuList({
           if (trigger) stopTrackingRef.current = trackPosition(list, trigger);
           const initialFocus = initialFocusRef.current;
           const target =
-            initialFocus !== 'list' && itemsOf(list).at(initialFocus === 'last' ? -1 : 0);
+            initialFocus !== 'list' &&
+            currentOf(itemsOf(list).at(initialFocus === 'last' ? -1 : 0));
           (target || list).focus({ preventScroll: true });
           initialFocusRef.current = 'first';
         } else if (
@@ -269,21 +274,24 @@ export interface MenuItemProps extends Omit<
 }
 
 /** An action. The menu closes after `onClick`; `event.preventDefault()` keeps it open. */
-export function MenuItem({
+export function MenuItem(props: MenuItemProps) {
+  return <ItemButton {...props} role="menuitem" />;
+}
+
+function ItemButton({
   variant = 'default',
   disabled = false,
   onClick,
   onPointerMove,
   className,
   ...props
-}: MenuItemProps) {
+}: MenuItemProps & { role: string }) {
   const { close } = useMenuContext('MenuItem');
 
   return (
     <button
       {...props}
       type="button"
-      role="menuitem"
       tabIndex={-1}
       aria-disabled={disabled || undefined}
       onClick={(event) => {
@@ -299,6 +307,85 @@ export function MenuItem({
       }}
       className={cx('azio-menu-item', className)}
       data-variant={variant}
+    />
+  );
+}
+
+interface MenuRadioContextValue {
+  value: string | null;
+  onValueChange: (value: string) => void;
+}
+
+const MenuRadioContext = createContext<MenuRadioContextValue | null>(null);
+
+export interface MenuRadioGroupProps extends Omit<ComponentPropsWithRef<'div'>, 'role'> {
+  /** The current option. Use `null` for none. */
+  value: string | null;
+  /** Called when another option is chosen. Update `value` in it. */
+  onValueChange: (value: string) => void;
+  /**
+   * Text above the options, which also names the group. Leave it out when the options are all there is in
+   * the menu: the button already says what they are.
+   */
+  label?: string;
+}
+
+/**
+ * Options of a menu, with the current one marked. Choosing one applies it right away and closes the menu.
+ *
+ * ```tsx
+ * <MenuList>
+ *   <MenuRadioGroup label="Theme" value={theme} onValueChange={setTheme}>
+ *     <MenuRadioItem value="light">Light</MenuRadioItem>
+ *     <MenuRadioItem value="dark">Dark</MenuRadioItem>
+ *   </MenuRadioGroup>
+ * </MenuList>
+ * ```
+ */
+export function MenuRadioGroup({
+  value,
+  onValueChange,
+  label,
+  children,
+  ...props
+}: MenuRadioGroupProps) {
+  const labelId = useId();
+  const context = useMemo(() => ({ value, onValueChange }), [value, onValueChange]);
+
+  return (
+    <MenuRadioContext value={context}>
+      <div aria-labelledby={label === undefined ? undefined : labelId} {...props} role="group">
+        {label !== undefined && (
+          // `presentation`: a menu only has items, and the group already has this name.
+          <div id={labelId} role="presentation" className="azio-menu-label">
+            {label}
+          </div>
+        )}
+        {children}
+      </div>
+    </MenuRadioContext>
+  );
+}
+
+export interface MenuRadioItemProps extends Omit<MenuItemProps, 'value' | 'variant'> {
+  value: string;
+}
+
+/** An option of a `MenuRadioGroup`. `event.preventDefault()` in `onClick` keeps the menu open. */
+export function MenuRadioItem({ value, onClick, ...props }: MenuRadioItemProps) {
+  const group = useContext(MenuRadioContext);
+  if (!group) throw new Error('MenuRadioItem must be inside a MenuRadioGroup.');
+  const checked = group.value === value;
+
+  return (
+    <ItemButton
+      {...props}
+      role="menuitemradio"
+      aria-checked={checked}
+      onClick={(event) => {
+        onClick?.(event);
+        if (!checked) group.onValueChange(value);
+      }}
     />
   );
 }

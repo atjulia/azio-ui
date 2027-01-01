@@ -1,13 +1,10 @@
 'use client';
 
-import { memo, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react';
-import type { ComponentPropsWithRef, DragEvent, ReactNode } from 'react';
-import { placeAt, useReorder } from '../../utils/useReorder.js';
-import { warn } from '../../utils/warn.js';
-import { List } from '../List/index.js';
-import { SortableRowContext } from './SortableListRow.js';
-import { moveItem } from './moveItem.js';
-import type { SortableListMove } from './moveItem.js';
+import { useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react';
+import type { ComponentPropsWithRef, ReactNode } from 'react';
+import { SortableLane } from './SortableLane.js';
+import type { MoveResult, SortableListGroupList } from './moveItem.js';
+import { useSortableLists } from './useSortableLists.js';
 import '../../styles/visually-hidden.css';
 import './SortableList.css';
 
@@ -20,6 +17,14 @@ export interface SortableListLabels {
   moveToBottom: string;
   /** Read by the screen reader after a move, such as "Send the contract: 1 of 3". */
   moved: (result: { item: string; position: number; total: number }) => string;
+}
+
+export interface SortableListMove<Item extends { id: string }> {
+  item: Item;
+  /** Position it had, starting at 0. */
+  from: number;
+  /** Final position, starting at 0. */
+  to: number;
 }
 
 export interface SortableListProps<Item extends { id: string }> extends Omit<
@@ -37,40 +42,12 @@ export interface SortableListProps<Item extends { id: string }> extends Omit<
   labels: SortableListLabels;
 }
 
-interface ItemProps<Item extends { id: string }> extends Pick<
-  SortableListProps<Item>,
-  'getItemLabel' | 'renderItem' | 'labels'
-> {
-  item: Item;
-  index: number;
-  total: number;
-  drop: 'before' | 'after' | undefined;
-  dragging: boolean;
-  onMove: (id: string, before: number) => void;
-  onGrab: (id: string) => void;
-  onRelease: () => void;
-}
-
-/** While another item is dragged, its props do not change and it does not render. */
-const SortableItem = memo(function SortableItem<Item extends { id: string }>({
-  item,
-  getItemLabel,
-  renderItem,
-  ...row
-}: ItemProps<Item>) {
-  return (
-    <SortableRowContext value={{ ...row, id: item.id, label: getItemLabel(item) }}>
-      {renderItem(item)}
-    </SortableRowContext>
-  );
-}) as <Item extends { id: string }>(props: ItemProps<Item>) => ReactNode;
-
 /**
  * A `List` in the order the person chooses. People drag the row, or use its handle to choose where to
  * move it: that is the way for the keyboard, the screen reader and anyone who cannot drag.
  *
- * It is controlled: keep the items in state and update them in `onChange`. For items that go through
- * stages, use a `Kanban`.
+ * It is controlled: keep the items in state and update them in `onChange`. To move items between lists,
+ * use a `SortableListGroup`, or a `Kanban` for columns side by side.
  *
  * ```tsx
  * <SortableList
@@ -104,118 +81,46 @@ export function SortableList<Item extends { id: string }>({
   useImperativeHandle(ref, () => rootRef.current!, []);
 
   const [announcement, setAnnouncement] = useState('');
-  // `dropTarget`: the dragged row goes before the one currently at this position.
-  const { dragging, draggingRef, dropTarget, setDropTarget, grab, release, allowDrop, refocus } =
-    useReorder<number>(rootRef, 'azio-sortable-list-row', items);
-
-  useEffect(() => {
-    if (process.env.NODE_ENV !== 'production') {
-      const list = rootRef.current!;
-      if (Array.from(list.children).some((row) => !row.matches('.azio-sortable-list-row')))
-        warn(
-          'renderItem of SortableList has to return a SortableListRow. Other elements have no handle, ' +
-            'and people cannot move them.',
-          list,
-        );
-    }
-  }, [items, renderItem]);
-
-  // These keep their identity while a row is dragged, so that only the rows that change render again.
-  const move = useCallback(
-    (id: string, before: number) => {
-      const result = moveItem(items, id, before);
-      if (!result) return false;
+  const lists = useMemo(() => [{ id: '', title: '', items }], [items]);
+  const onMove = useCallback(
+    ({ lists: [list], move: { item, index } }: MoveResult<SortableListGroupList<Item>>) => {
       setAnnouncement(
-        labels.moved({
-          item: getItemLabel(result.move.item),
-          position: result.move.to + 1,
-          total: items.length,
-        }),
+        labels.moved({ item: getItemLabel(item), position: index + 1, total: items.length }),
       );
-      onChange(result.items, result.move);
-      return true;
+      onChange([...list!.items], { item, from: items.indexOf(item), to: index });
     },
     [items, labels, getItemLabel, onChange],
   );
-
-  const moveFromMenu = useCallback(
-    (id: string, before: number) => {
-      if (move(id, before)) refocus(id);
-    },
-    [move, refocus],
-  );
-
-  const placeOf = ({ currentTarget, clientY }: DragEvent<HTMLElement>) =>
-    placeAt(Array.from(currentTarget.children), clientY);
-
-  // Where the row already is, there is nothing to indicate.
-  const drop =
-    dragging !== null && dropTarget !== null && moveItem(items, dragging, dropTarget)
-      ? dropTarget
-      : null;
+  const sortable = useSortableLists(rootRef, lists, onMove);
+  const receive = sortable.receive('');
 
   return (
     <>
-      <List
+      <SortableLane
         {...props}
         ref={rootRef}
+        list={lists[0]!}
+        sortable={sortable}
+        getItemLabel={getItemLabel}
+        renderItem={renderItem}
+        labels={labels}
         onDragEnter={(event) => {
           onDragEnter?.(event);
-          allowDrop(event);
+          receive.onDragEnter(event);
         }}
         onDragOver={(event) => {
           onDragOver?.(event);
-          if (draggingRef.current === null) return;
-          // Without this, the browser does not allow dropping here.
-          event.preventDefault();
-          event.dataTransfer.dropEffect = 'move';
-          setDropTarget(placeOf(event));
+          receive.onDragOver(event);
         }}
         onDragLeave={(event) => {
           onDragLeave?.(event);
-          if (!event.currentTarget.contains(event.relatedTarget as Node | null))
-            setDropTarget(null);
+          receive.onDragLeave(event);
         }}
         onDrop={(event) => {
           onDrop?.(event);
-          const id = draggingRef.current;
-          if (id === null) return;
-          event.preventDefault();
-          // Not from `dropTarget`: in a quick drop, it has not been rendered yet.
-          move(id, placeOf(event));
-          // The row changes place on the page, and then `dragend` may not come.
-          release();
-          // Until the mouse moves, the browser takes it as still where the drag began, over another row.
-          const list = event.currentTarget;
-          list.dataset['dropped'] = '';
-          document.addEventListener('pointermove', () => delete list.dataset['dropped'], {
-            once: true,
-          });
+          receive.onDrop(event);
         }}
-      >
-        {items.map((item, index) => (
-          <SortableItem
-            key={item.id}
-            item={item}
-            index={index}
-            total={items.length}
-            drop={
-              drop === index
-                ? 'before'
-                : drop === items.length && index === items.length - 1
-                  ? 'after'
-                  : undefined
-            }
-            dragging={dragging === item.id}
-            getItemLabel={getItemLabel}
-            renderItem={renderItem}
-            labels={labels}
-            onMove={moveFromMenu}
-            onGrab={grab}
-            onRelease={release}
-          />
-        ))}
-      </List>
+      />
       <div role="status" className="azio-visually-hidden">
         {announcement}
       </div>

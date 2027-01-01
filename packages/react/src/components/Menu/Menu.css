@@ -69,6 +69,24 @@
     cursor: not-allowed;
   }
 
+  /* The mark goes to the end, as in `Select`: the texts of the whole menu start aligned. */
+  .azio-menu-item[aria-checked='true']::after {
+    content: '';
+    flex: none;
+    inline-size: var(--azio-space-3);
+    block-size: var(--azio-space-3);
+    margin-inline-start: auto;
+    background-color: currentColor;
+    clip-path: polygon(8% 52%, 20% 40%, 39% 59%, 80% 16%, 92% 28%, 39% 83%);
+  }
+
+  .azio-menu-label {
+    padding: var(--azio-space-2) var(--azio-space-2) var(--azio-space-1);
+    color: var(--azio-color-text-subtle);
+    font-size: var(--azio-font-size-xs);
+    font-weight: var(--azio-font-weight-medium);
+  }
+
   .azio-menu-separator {
     margin-block: var(--_padding);
     margin-inline: var(--azio-space-2);
@@ -90,6 +108,15 @@
 
     .azio-menu-item[aria-disabled='true'] {
       color: GrayText;
+    }
+
+    .azio-menu-item[aria-checked='true']::after {
+      background-color: CanvasText;
+      forced-color-adjust: none;
+    }
+
+    .azio-menu-item[aria-checked='true'][aria-disabled='true']::after {
+      background-color: GrayText;
     }
   }
 }

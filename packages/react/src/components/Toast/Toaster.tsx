@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import type { CSSProperties, FocusEvent, RefObject } from 'react';
+import { createPortal } from 'react-dom';
 import { StatusIcon } from '../Alert/StatusIcon.js';
 import { Button } from '../Button/Button.js';
 import {
@@ -13,6 +14,7 @@ import {
   subscribe,
 } from './toastStore.js';
 import type { ToastData } from './toastStore.js';
+import { useFollowDialogs } from './useFollowDialogs.js';
 import '../../styles/raised.css';
 import './Toast.css';
 
@@ -41,6 +43,9 @@ export interface ToasterProps {
  * disappears in 6 seconds, unless it has an action, and the countdown stops while the stack is open or
  * the browser tab is not the current one.
  *
+ * With a modal dialog open, such as a `Dialog` or a `Drawer`, they go into it: everything outside it is
+ * out of reach.
+ *
  * ```tsx
  * <Toaster label="Notifications" closeLabel="Close" />
  * ```
@@ -48,7 +53,6 @@ export interface ToasterProps {
 export function Toaster({ label, closeLabel, position = 'bottom-end' }: ToasterProps) {
   const toasts = useSyncExternalStore(subscribe, getToasts, getServerToasts);
   const newestFirst = toasts.toReversed();
-  const newestId = newestFirst[0]?.id;
   const staying = newestFirst.filter(({ leaving }) => !leaving);
   // The front one sets the height of the stack. If only one is left and it is leaving, it is that one.
   const front = staying[0] ?? newestFirst[0];
@@ -74,18 +78,9 @@ export function Toaster({ label, closeLabel, position = 'bottom-end' }: ToasterP
     };
   }, [hovered]);
 
+  const placeRef = useRef<HTMLDivElement>(null);
+  const container = useFollowDialogs(placeRef);
   useSlide(regionRef);
-
-  // Top layer: above everything, without `z-index`. Reopening puts the Toasts in front of a modal
-  // dialog opened later. jsdom has no popover.
-  useEffect(() => {
-    const region = regionRef.current;
-    if (!region?.showPopover) return;
-    const isOpen = region.matches(':popover-open');
-    if (isOpen && !document.querySelector('dialog:modal')) return;
-    if (isOpen) region.hidePopover();
-    region.showPopover();
-  }, [newestId]);
 
   const close = (id: number) => {
     // The element leaves the page without reporting that it lost the focus.
@@ -109,7 +104,7 @@ export function Toaster({ label, closeLabel, position = 'bottom-end' }: ToasterP
   const isOutside = ({ currentTarget, relatedTarget }: FocusEvent) =>
     !currentTarget.contains(relatedTarget as Node | null);
 
-  return (
+  const content = (
     <>
       {/* Only the text: in the visible list, the screen reader would also read the buttons. */}
       <div role="status" className="azio-toaster__announcer">
@@ -158,6 +153,12 @@ export function Toaster({ label, closeLabel, position = 'bottom-end' }: ToasterP
       </div>
     </>
   );
+
+  return (
+    <div ref={placeRef} className="azio-toaster__place">
+      {container && createPortal(content, container)}
+    </div>
+  );
 }
 
 /** When the stack opens, closes or loses a Toast, the others slide to their new place instead of jumping. */
@@ -166,7 +167,8 @@ function useSlide(regionRef: RefObject<HTMLElement | null>) {
 
   useLayoutEffect(() => {
     const list = regionRef.current?.querySelector('ul');
-    if (!list) return;
+    // A dialog that leaves the page takes the Toasts with it for a moment: there is nothing to measure.
+    if (!list?.isConnected) return;
     const previous = topsRef.current;
     const tops = new Map<Element, number>();
     const listTop = list.getBoundingClientRect().top;
@@ -221,6 +223,16 @@ function ToastItem({ toast, depth, front, paused, closeLabel, onClose }: ToastIt
     return () => clearTimeout(timer);
   }, [id]);
 
+  // In the second frame, it has already been painted once.
+  useEffect(() => {
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => {
+        itemRef.current!.dataset['shown'] = '';
+      });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
   // Leaves the page when the animation ends, or right away if there is no animation (jsdom has none).
   useLayoutEffect(() => {
     if (!leaving) return;
@@ -250,7 +262,10 @@ function ToastItem({ toast, depth, front, paused, closeLabel, onClose }: ToastIt
       data-buried={depth === STACK_SIZE || undefined}
       style={{ '--_depth': depth } as CSSProperties}
       onKeyDown={(event) => {
-        if (event.key === 'Escape') onClose(id);
+        if (event.key !== 'Escape') return;
+        // In a dialog, the same key would also close it.
+        event.preventDefault();
+        onClose(id);
       }}
     >
       {variant !== 'neutral' && <StatusIcon variant={variant} className="azio-toast__icon" />}
