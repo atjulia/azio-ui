@@ -10,6 +10,8 @@
   "scripts": {
     "build": "pnpm -r --filter \"./packages/*\" build",
     "dev": "pnpm --filter @azio-ui/tokens build && pnpm --filter docs dev",
+    "site": "pnpm --filter @azio-ui/tokens build && pnpm --filter site dev",
+    "site:build": "pnpm --filter @azio-ui/tokens build && pnpm --filter site build",
     "docs:build": "pnpm build && pnpm --filter docs build",
     "test": "pnpm -r test",
     "test:coverage": "pnpm --filter @azio-ui/react test:coverage",

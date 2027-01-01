@@ -1,0 +1,53 @@
+import { IconOnly, WithText } from './Icons.tsx';
+
+O Azio não traz uma biblioteca de ícones: os componentes aceitam qualquer `<svg>` como conteúdo. A sugestão é o [Lucide](https://lucide.dev), usado em todos os exemplos daqui. Só os ícones importados entram na sua aplicação.
+
+## Configuração
+
+Instale `lucide-react` e defina o tamanho e o traço uma vez, na raiz:
+
+```tsx
+import { LucideProvider } from 'lucide-react';
+
+<LucideProvider size={16} strokeWidth={2.25}>
+  <App />
+</LucideProvider>;
+```
+
+O Lucide desenha em uma grade de 24 px. Em 16 px, `2.25` dá um traço de 1,5 px, igual ao dos ícones internos do Azio.
+
+## Com texto
+
+O ícone vem antes do texto e é decorativo: o Lucide já o esconde do leitor de tela. O espaço entre os dois vem do componente.
+
+<Demo>
+  <WithText />
+</Demo>
+
+```tsx
+<Button>
+  <Plus /> Novo projeto
+</Button>
+```
+
+## Só ícone
+
+Sem texto, o botão precisa de um nome. O [`IconButton`](/componentes/icon-button/) recebe esse nome em `label`, para o leitor de tela. Se o desenho pode não ser entendido, mostre o nome também para quem enxerga, com um [`Tooltip`](/componentes/tooltip/).
+
+<Demo>
+  <IconOnly />
+</Demo>
+
+```tsx
+<Tooltip content="Configurações" type="label">
+  <IconButton label="Configurações">
+    <Settings />
+  </IconButton>
+</Tooltip>
+```
+
+## Regras
+
+- **Cor:** deixe o ícone herdar a do texto. Para mudar, use tokens semânticos de texto.
+- **Significado:** cor e desenho nunca são o único sinal. Na dúvida, use texto.
+- **Constância:** em um menu, use ícones em todos os itens ou em nenhum.

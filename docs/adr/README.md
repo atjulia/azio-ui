@@ -51,6 +51,8 @@ crie uma nova que a substitua e marque a antiga como `Substituída por ADR-NNNN`
 | [0044](0044-graficos.md)                                     | Gráficos: barras, rosca e anéis de metas                  | Aceita |
 | [0045](0045-seletor-de-cor.md)                               | Seletor de cor                                            | Aceita |
 | [0046](0046-lista-reordenavel.md)                            | Lista reordenável                                         | Aceita |
+| [0051](0051-cor-principal.md)                                | Cor principal do Azio                                     | Aceita |
+| [0052](0052-site-de-documentacao.md)                         | Site de documentação próprio                              | Aceita |
 
 ## Modelo
 

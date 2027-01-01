@@ -7,6 +7,7 @@ Você precisa do Node 22.12 ou mais novo (`.nvmrc`) e do pnpm 10 (`corepack enab
 ```sh
 pnpm install
 pnpm test:browser:install # navegadores dos testes, uma vez
+pnpm site                 # site de documentação em http://localhost:4321
 pnpm dev                  # Storybook em http://localhost:6006
 ```
 
@@ -16,6 +17,7 @@ pnpm dev                  # Storybook em http://localhost:6006
 | ------------------------------------ | ------------------------------------------------- |
 | [`packages/tokens`](packages/tokens) | Tokens e temas, independentes de plataforma       |
 | [`packages/react`](packages/react)   | Componentes; stories e testes ficam ao lado deles |
+| [`apps/site`](apps/site)             | Site de documentação                              |
 | [`apps/docs`](apps/docs)             | Storybook                                         |
 | [`docs/adr`](docs/adr)               | Decisões de arquitetura e seus motivos            |
 
@@ -41,7 +43,7 @@ histórico. Os dois pacotes têm sempre a mesma versão. Em `0.x`, uma mudança 
 
 ## Enviar
 
-Abra um PR para a `main`. A CI repete o `pnpm check`.
+Abra um PR para a `main`. A CI repete o `pnpm check`. Depois do merge, o site é publicado sozinho.
 
 - **Em inglês:** código, comentários, testes, mensagens de commit, nome da branch e texto do PR.
 - **Em português:** documentação, decisões, stories e o texto do histórico.

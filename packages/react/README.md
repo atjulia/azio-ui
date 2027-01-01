@@ -3,6 +3,7 @@
 Mais de 50 componentes React para Web: acessíveis, com validação de formulários, temas claro e escuro e sem dependências
 de terceiros.
 
+[Documentação](https://atjulia.github.io/azio-ui/) ·
 [Repositório](https://github.com/atjulia/azio-ui) ·
 [Histórico](https://github.com/atjulia/azio-ui/blob/main/packages/react/CHANGELOG.md)
 
