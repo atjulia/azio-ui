@@ -1,5 +1,5 @@
 /**
- * `Button.stories.tsx?docs`: the code of the examples, already highlighted, and the props of the
+ * `Button.examples.tsx?docs`: the code of the examples, already highlighted, and the props of the
  * component. Everything is ready when the site is built, and the page gets only the result.
  */
 import { readdir, readFile } from 'node:fs/promises';
@@ -9,10 +9,10 @@ import { exampleTitles } from '../src/content.ts';
 import { createApiReader } from './api.ts';
 import type { ApiData } from './api.ts';
 import { highlight } from './highlight.ts';
-import { readStories } from './stories.ts';
+import { readExamples } from './examples.ts';
 
 export interface ExampleDocs {
-  /** Name of the export in the stories file. */
+  /** Name of the function in the examples file. */
   name: string;
   title: string;
   text: string;
@@ -26,7 +26,7 @@ export interface ComponentDocs {
 }
 
 const QUERY = '?docs';
-const EXTENSION = '.stories.tsx';
+const EXTENSION = '.examples.tsx';
 
 /** `Quando não usar: em formulários.`, under this same title → `Em formulários.` */
 function withoutTitle(text: string, title: string) {
@@ -51,11 +51,11 @@ export function docs(): Plugin {
         .filter((name) => name.endsWith(EXTENSION))
         .map((name) => basename(name, EXTENSION))
         .filter((name) => name !== component);
-      const stories = await readStories(file, await readFile(file, 'utf8'));
+      const found = await readExamples(file, await readFile(file, 'utf8'));
       const result: ComponentDocs = {
         api: api.read(basename(dirname(file)), component, others),
         examples: await Promise.all(
-          stories.map(async ({ name, text, code }) => {
+          found.map(async ({ name, text, code }) => {
             const title = exampleTitles[`${component}.${name}`] ?? exampleTitles[name];
             if (!title) throw new Error(`${component}: give "${name}" a title in src/content.ts.`);
             return {

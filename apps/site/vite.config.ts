@@ -54,10 +54,6 @@ export default defineConfig(({ isPreview }) => ({
         find: '@azio-ui/tokens/tokens.css',
         replacement: resolve(packages, 'tokens/dist/tokens.css'),
       },
-      {
-        find: 'storybook/test',
-        replacement: resolve(import.meta.dirname, 'src/parts/storybook-test.ts'),
-      },
     ],
   },
   server: { port: 4321, strictPort: true },

@@ -1,8 +1,7 @@
-import { createElement } from 'react';
-import type { ComponentType, ReactNode } from 'react';
+import type { ComponentType } from 'react';
 import type { MDXContent } from 'mdx/types';
 import type { ComponentDocs, ExampleDocs } from '../plugins/docs.ts';
-import { componentGroups, slugOf } from './content.ts';
+import { areas, componentGroups, slugOf } from './content.ts';
 import type { ComponentEntry } from './content.ts';
 
 export interface Example extends ExampleDocs {
@@ -89,31 +88,11 @@ export interface Heading {
   title: string;
 }
 
-type Props = Record<string, unknown>;
-type Decorator = (
-  Story: ComponentType,
-  context: { args: Props; parameters: Parameters },
-) => ReactNode;
-
-interface Parameters {
-  layout?: 'centered' | 'padded' | 'fullscreen';
-  docs?: { story?: { inline?: boolean; iframeHeight?: number } };
-}
-
-interface Story {
-  args?: Props;
-  render?: ComponentType;
-  decorators?: Decorator[];
-  parameters?: Parameters;
-}
-
-type StoriesModule = Record<string, Story> & { default: Story & { component: ComponentType } };
-
-const stories = import.meta.glob<StoriesModule>(
-  '../../../packages/react/src/components/*/*.stories.tsx',
+const modules = import.meta.glob<Record<string, ComponentType>>(
+  '../../../packages/react/src/components/*/*.examples.tsx',
 );
-const storyDocs = import.meta.glob<ComponentDocs>(
-  '../../../packages/react/src/components/*/*.stories.tsx',
+const docs = import.meta.glob<ComponentDocs>(
+  '../../../packages/react/src/components/*/*.examples.tsx',
   { query: '?docs', import: 'default' },
 );
 const guideContents = import.meta.glob<MDXContent>('./guides/*.mdx', { import: 'default' });
@@ -122,41 +101,41 @@ const guideHeadings = import.meta.glob<Heading[]>('./guides/*.mdx', {
   import: 'default',
 });
 
-/** The story as a component that takes nothing. */
-function toExample(meta: StoriesModule['default'], story: Story, docs: ExampleDocs): Example {
-  const args = { ...meta.args, ...story.args };
-  const parameters = { ...meta.parameters, ...story.parameters };
-  const render = story.render ?? meta.render ?? meta.component;
-  let Component: ComponentType = () => createElement(render, args);
-  for (const decorate of [...(story.decorators ?? []), ...(meta.decorators ?? [])]) {
-    const Inner: ComponentType = Component;
-    Component = () => decorate(Inner, { args, parameters });
-  }
-  const { inline = true, iframeHeight = 500 } = parameters.docs?.story ?? {};
+function toExample(entry: ComponentEntry, Own: ComponentType, item: ExampleDocs): Example {
+  const {
+    fill = false,
+    width,
+    frame,
+  } = areas[`${entry.name}.${item.name}`] ?? areas[entry.name] ?? {};
+  const Placed = () => (
+    <div style={{ inlineSize: width, maxInlineSize: '100%' }}>
+      <Own />
+    </div>
+  );
   return {
-    ...docs,
-    slug: slugOf(docs.name),
-    Component,
-    centered: (parameters.layout ?? 'centered') === 'centered',
-    frameHeight: inline ? null : iframeHeight,
+    ...item,
+    slug: slugOf(item.name),
+    Component: width ? Placed : Own,
+    centered: !fill,
+    frameHeight: frame ?? null,
   };
 }
 
-const nameOf = (file: string) => file.slice(file.lastIndexOf('/') + 1, -'.stories.tsx'.length);
+const nameOf = (file: string) => file.slice(file.lastIndexOf('/') + 1, -'.examples.tsx'.length);
 
 /** What has examples but is not in `content.ts`, and would be left out without a warning. */
-export const unlisted = Object.keys(stories)
+export const unlisted = Object.keys(modules)
   .map(nameOf)
   .filter((name) => !components.some((entry) => entry.name === name));
 
 export async function loadComponent(entry: ComponentEntry) {
   // The folder may have the name of another component.
-  const file = Object.keys(stories).find((path) => nameOf(path) === entry.name)!;
-  const [module, docs] = await Promise.all([stories[file]!(), storyDocs[file]!()]);
+  const file = Object.keys(modules).find((path) => nameOf(path) === entry.name)!;
+  const [module, { api, examples }] = await Promise.all([modules[file]!(), docs[file]!()]);
   return {
     folder: file.split('/').at(-2)!,
-    api: docs.api,
-    examples: docs.examples.map((item) => toExample(module.default, module[item.name]!, item)),
+    api,
+    examples: examples.map((item) => toExample(entry, module[item.name]!, item)),
   };
 }
 

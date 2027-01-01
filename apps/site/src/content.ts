@@ -1,7 +1,7 @@
 /** What the site says about each component. A component without an entry here stops the build. */
 
 export interface ComponentEntry {
-  /** Name of its `*.stories.tsx` file, in `packages/react/src/components`. */
+  /** Name of its `*.examples.tsx` file, in `packages/react/src/components`. */
   name: string;
   summary: string;
 }
@@ -303,6 +303,58 @@ export const exampleTitles: Readonly<Record<string, string>> = {
   WithText: 'Com texto',
   WithTypedName: 'Digitando o nome',
   WithoutSwatches: 'Sem cores prontas',
+};
+
+/** How the site places an example. */
+export interface Area {
+  /** From the start of the area, instead of in the middle of it. */
+  fill?: boolean;
+  width?: string;
+  /** Height of a page of its own, for what takes the whole screen. */
+  frame?: number;
+}
+
+/** `Component.Example` takes the place of `Component`. Without either, the example is in the middle. */
+export const areas: Readonly<Record<string, Area>> = {
+  Accordion: { fill: true },
+  Alert: { fill: true },
+  AppShell: { fill: true, frame: 600 },
+  'AppShell.WhenNotToUse': {},
+  BarChart: { fill: true, width: '28rem' },
+  Breadcrumb: { fill: true },
+  Card: { width: '20rem' },
+  Carousel: { fill: true },
+  Checkbox: { fill: true },
+  ColorPicker: { width: '16rem' },
+  'ColorPicker.InSettings': { width: '30rem' },
+  Combobox: { fill: true, width: '20rem' },
+  CommandPalette: { frame: 520 },
+  DatePicker: { width: '20rem' },
+  DonutChart: { fill: true, width: '24rem' },
+  EmptyState: { fill: true },
+  ErrorSummary: { fill: true },
+  Field: { fill: true },
+  Fieldset: { fill: true },
+  InputGroup: { fill: true, width: '20rem' },
+  Kanban: { fill: true },
+  List: { fill: true },
+  NumberInput: { fill: true, width: '20rem' },
+  Pagination: { fill: true },
+  ProgressBar: { fill: true },
+  ProgressRings: { fill: true, width: '26rem' },
+  RadioGroup: { fill: true },
+  Select: { fill: true },
+  Separator: { width: '20rem' },
+  Skeleton: { fill: true },
+  SortableList: { fill: true },
+  SortableListGroup: { fill: true },
+  StatStrip: { fill: true },
+  StepProgress: { fill: true, width: '24rem' },
+  Switch: { fill: true },
+  Table: { fill: true },
+  Tabs: { fill: true },
+  Textarea: { fill: true },
+  'Toast.InDrawer': { frame: 560 },
 };
 
 /** `DatePicker` → `date-picker` */
