@@ -172,6 +172,7 @@ function resolveColors({ action, accent, ...options }: ThemeOptions) {
     set('border.accent', light, darkFill);
     set('border.focus', light, darkText);
     set('text.accent', light, darkText);
+    set('text.onAccent', WHITE, WHITE);
   }
 
   applyExact();

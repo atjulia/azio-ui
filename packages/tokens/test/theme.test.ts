@@ -50,7 +50,7 @@ describe('createThemeCss', () => {
           check('border-focus', surface, 3);
           check('border-accent', surface, 3);
         }
-        check('bg-accent', '#ffffff', 3);
+        check('bg-accent', css['text-on-accent']![theme], 3);
       }
       expect(failures).toEqual([]);
     },
@@ -75,6 +75,7 @@ describe('createThemeCss', () => {
       'border-accent',
       'border-focus',
       'text-accent',
+      'text-on-accent',
     ]);
   });
 

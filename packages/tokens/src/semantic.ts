@@ -5,8 +5,9 @@ import type { TokenAlias, TokenGroup, TokenOf } from './types.ts';
  * They are the only layer that components consume. Every theme has to define exactly the same
  * keys — ensured by the `Theme` type and by the tests.
  *
- * Action and state have separate colors: `action` (neutral) is what people can do; `accent` (blue)
- * is what is selected, focused or a link. A button never uses `accent`.
+ * Action and state have separate colors: `action` is what people can do; `accent` is what is selected,
+ * focused or a link. A button never uses `accent`. Both come from `lime`, the color of Azio. It is light:
+ * the exact one is a fill with dark text on top, and on a light page `accent` needs a darker step.
  *
  * The `default` segment is omitted from the CSS var name: `color.bg.action.default` →
  * `--azio-color-bg-action`.
@@ -28,9 +29,9 @@ const light = {
       /** Maximum contrast with the page: passing information, such as the Tooltip. */
       inverse: ref('{color.neutral.900}'),
       action: {
-        default: ref('{color.neutral.900}'),
-        hover: ref('{color.neutral.800}'),
-        active: ref('{color.neutral.700}'),
+        default: ref('{color.lime.300}'),
+        hover: ref('{color.lime.400}'),
+        active: ref('{color.lime.500}'),
       },
       // One step beyond `subtle`: secondary actions also appear on subtle surfaces.
       neutral: {
@@ -38,7 +39,7 @@ const light = {
         hover: ref('{color.neutral.200}'),
         active: ref('{color.neutral.300}'),
       },
-      accent: ref('{color.blue.600}'),
+      accent: ref('{color.lime.700}'),
       success: ref('{color.green.100}'),
       warning: ref('{color.amber.100}'),
       danger: {
@@ -62,12 +63,12 @@ const light = {
       subtle: ref('{color.neutral.600}'),
       disabled: ref('{color.neutral.400}'),
       onInverse: ref('{color.white}'),
-      onAction: ref('{color.white}'),
+      onAction: ref('{color.neutral.900}'),
       onAccent: ref('{color.white}'),
       onSuccess: ref('{color.green.700}'),
       onWarning: ref('{color.amber.800}'),
       onDanger: ref('{color.red.600}'),
-      accent: ref('{color.blue.600}'),
+      accent: ref('{color.lime.700}'),
       danger: ref('{color.red.600}'),
       success: ref('{color.green.700}'),
       warning: ref('{color.amber.800}'),
@@ -85,8 +86,8 @@ const light = {
     border: {
       default: ref('{color.neutral.200}'),
       strong: ref('{color.neutral.500}'),
-      accent: ref('{color.blue.600}'),
-      focus: ref('{color.blue.600}'),
+      accent: ref('{color.lime.700}'),
+      focus: ref('{color.lime.700}'),
       danger: ref('{color.red.600}'),
       /** Decorative only: it does not have the contrast to indicate a control. */
       floating: ref('{color.hairline.dark}'),
@@ -111,16 +112,16 @@ const dark: Theme = {
       overlay: ref('{color.scrim}'),
       inverse: ref('{color.neutral.50}'),
       action: {
-        default: ref('{color.neutral.50}'),
-        hover: ref('{color.neutral.200}'),
-        active: ref('{color.neutral.300}'),
+        default: ref('{color.lime.300}'),
+        hover: ref('{color.lime.400}'),
+        active: ref('{color.lime.500}'),
       },
       neutral: {
         default: ref('{color.neutral.800}'),
         hover: ref('{color.neutral.700}'),
         active: ref('{color.neutral.850}'),
       },
-      accent: ref('{color.blue.500}'),
+      accent: ref('{color.lime.300}'),
       success: ref('{color.green.950}'),
       warning: ref('{color.amber.950}'),
       danger: {
@@ -144,11 +145,11 @@ const dark: Theme = {
       disabled: ref('{color.neutral.600}'),
       onInverse: ref('{color.neutral.900}'),
       onAction: ref('{color.neutral.900}'),
-      onAccent: ref('{color.white}'),
+      onAccent: ref('{color.neutral.900}'),
       onSuccess: ref('{color.green.400}'),
       onWarning: ref('{color.amber.400}'),
       onDanger: ref('{color.red.400}'),
-      accent: ref('{color.blue.400}'),
+      accent: ref('{color.lime.300}'),
       danger: ref('{color.red.400}'),
       success: ref('{color.green.400}'),
       warning: ref('{color.amber.400}'),
@@ -165,8 +166,8 @@ const dark: Theme = {
     border: {
       default: ref('{color.neutral.800}'),
       strong: ref('{color.neutral.550}'),
-      accent: ref('{color.blue.500}'),
-      focus: ref('{color.blue.400}'),
+      accent: ref('{color.lime.300}'),
+      focus: ref('{color.lime.300}'),
       danger: ref('{color.red.400}'),
       floating: ref('{color.hairline.light}'),
     },
