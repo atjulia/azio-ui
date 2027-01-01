@@ -10,16 +10,20 @@ arquitetura; decisão nova ou mudança de decisão vira ADR nova.
   Sem dependência de React: é o pacote que será compartilhado com React Native.
 - `packages/react` (`@azio-ui/react`): componentes Web. `Button` é a referência de padrões;
   `Field` + `Label` + `Input`, a referência de composição e formulários.
+- `apps/site`: site de documentação (ADR 0052), publicado no GitHub Pages a cada mudança na `main`. Lê as
+  stories e os tipos dos componentes: exemplo, código e tabela de props saem de lá. Componente novo entra em
+  `src/content.ts` (sem isso a geração para) e pode ajustar a prévia da lista em `src/parts/pictures.tsx`.
 - `apps/docs`: Storybook. Stories de componente ficam ao lado do componente.
 
 ## Regras
 
 - Cores nos componentes vêm só de tokens **semânticos** (`--azio-color-bg-action`), nunca de
   primitivos. Nenhum valor literal de cor ou espaçamento.
-- Linguagem visual (ADRs 0011, 0015 e 0022): neutro age (`action`), azul informa (`accent`: seleção, foco, link);
-  perigo é tonal; profundidade por tom; sombra só no que flutua (`styles/raised.css`); raio `sm` em marcações, `md` em controles, `lg` em
-  contêineres; movimento segue a ADR 0021 (só em resposta a uma ação, até 240 ms, desligado com
-  `prefers-reduced-motion`).
+- Linguagem visual (ADRs 0011, 0015, 0022 e 0051): a cor do Azio é `lime.300` (`#bdf36b`), exata no
+  botão principal (`action`), com texto escuro. `accent` informa (seleção, foco, link) e, no tema claro,
+  usa um tom mais escuro. Perigo é tonal; profundidade por tom; sombra só no que flutua
+  (`styles/raised.css`); raio `sm` em marcações, `md` em controles, `lg` em contêineres; movimento segue
+  a ADR 0021 (só em resposta a uma ação, até 240 ms, desligado com `prefers-reduced-motion`).
 - Estrutura de componente: `Name.tsx`, `Name.css` (se houver estilo próprio), `Name.test.tsx`, `Name.stories.tsx`, `index.ts`.
 - CSS: classe `azio-<nome>` dentro de `@layer azio.components`; variantes via `data-*`;
   propriedades privadas `--_*`.

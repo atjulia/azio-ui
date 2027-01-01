@@ -1,0 +1,44 @@
+import { ColorTokens, FontTokens, Palette, Radii, Shadows, Spaces } from './TokenLists.tsx';
+
+Tokens são variáveis CSS com o prefixo `--azio-`. Use-as no CSS da sua aplicação, para que ela acompanhe o tema. Para trocar as cores, veja [Temas](/guias/temas/).
+
+```css
+.painel {
+  padding: var(--azio-space-4);
+  border: 1px solid var(--azio-color-border);
+  border-radius: var(--azio-radius-md);
+  background-color: var(--azio-color-bg-surface);
+}
+```
+
+Em JavaScript, instale o `@azio-ui/tokens`, que tem os mesmos valores.
+
+## Cores
+
+Cada cor tem uma função e muda com o tema. São as que a sua aplicação deve usar. Dentro de cada nome, `bg` é fundo, `text` é texto e `border` é borda.
+
+<ColorTokens />
+
+## Espaço
+
+<Spaces />
+
+## Raio
+
+<Radii />
+
+## Sombra
+
+Só para o que flutua sobre a página, como o `Menu`, a lista do `Select` e o `Toast`.
+
+<Shadows />
+
+## Texto
+
+<FontTokens />
+
+## Paleta
+
+As cores de que as outras são feitas. Não mudam com o tema: evite usar direto.
+
+<Palette />

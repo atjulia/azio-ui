@@ -165,6 +165,8 @@ export function NumberInput({
       aria-hidden="true"
       // Tells the tools that check contrast that it is part of a disabled field.
       aria-disabled={control.disabled || undefined}
+      // Node and the browser may write it in different ways: for the yen, `￥` and, in Safari, `¥`.
+      suppressHydrationWarning
       className="azio-number-input__symbol"
     >
       {symbol.text}

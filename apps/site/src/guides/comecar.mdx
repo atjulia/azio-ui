@@ -1,0 +1,48 @@
+## Instalação
+
+```sh
+npm install @azio-ui/react
+```
+
+Requer React 19. O pacote é só ESM: use com Vite, Next.js ou outro bundler atual.
+
+## Primeiro componente
+
+Importe o CSS uma vez, na raiz da aplicação:
+
+```tsx
+import '@azio-ui/react/styles.css';
+import { Button } from '@azio-ui/react';
+
+<Button onClick={save}>Salvar</Button>;
+```
+
+No Next.js, o CSS vai no `layout.tsx`. Os componentes interativos já vêm com `'use client'`.
+
+## Fundo e fonte da página
+
+O Azio estiliza só os próprios componentes. O fundo, a cor do texto e a fonte da página ficam no CSS da sua aplicação, com as variáveis do tema:
+
+```css
+body {
+  margin: 0;
+  background-color: var(--azio-color-bg-canvas);
+  color: var(--azio-color-text);
+  font-family: var(--azio-font-family-sans);
+  line-height: var(--azio-font-line-height-normal);
+}
+```
+
+Os valores mudam com o tema claro ou escuro e com um [tema seu](/guias/temas/), se ele definir fundo, texto ou fonte.
+
+## Textos
+
+O Azio não traz nenhum texto, em nenhum idioma. Os nomes lidos pelo leitor de tela são props, como em `<DialogClose label="Fechar">`.
+
+## Ajustar os estilos
+
+Os estilos ficam nas camadas `azio.tokens` e `azio.components`. Seu CSS fora de camadas vence sem `!important`. Prefira trocar as variáveis semânticas, como `--azio-color-bg-action`, às classes internas.
+
+## Navegadores
+
+Testado nas versões atuais do Chromium, do Firefox e do WebKit, o motor do Safari.

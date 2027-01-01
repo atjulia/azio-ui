@@ -1,12 +1,18 @@
-# Azio UI
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-dark.svg">
+    <img src="docs/images/logo-light.svg" alt="AzioUI" height="48">
+  </picture>
+</h1>
 
 Design system para React com mais de 50 componentes acessíveis, formulários com validação e as cores da sua marca.
 Sem dependências de terceiros.
 
-[![npm](https://img.shields.io/npm/v/%40azio-ui%2Freact?label=npm&color=2563eb)](https://www.npmjs.com/package/@azio-ui/react)
+[![npm](https://img.shields.io/npm/v/%40azio-ui%2Freact?label=npm&color=bdf36b)](https://www.npmjs.com/package/@azio-ui/react)
 [![CI](https://github.com/atjulia/azio-ui/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/atjulia/azio-ui/actions/workflows/ci.yml)
-[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-2563eb)](LICENSE)
+[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-bdf36b)](LICENSE)
 
+[Documentação](https://atjulia.github.io/azio-ui/) ·
 [Começando](#começando) ·
 [Componentes](#componentes) ·
 [Temas](#temas) ·
@@ -71,13 +77,7 @@ formulários e ajustar os estilos.
 | Dados            | Tabela, paginação, listas, itens que a pessoa reordena, Kanban, gráficos, progresso e etiquetas |
 | Avisos e estados | Alerta, notificação, carregamento, tela vazia e tela de erro                                    |
 
-A [lista completa](packages/react/README.md#componentes) tem o nome de cada um. O Storybook mostra todos com exemplos,
-props e quando não usar. Por enquanto, ele roda no seu computador:
-
-```sh
-pnpm install
-pnpm dev # http://localhost:6006
-```
+O [site](https://atjulia.github.io/azio-ui/componentes/) mostra todos, com exemplos, código, props e quando não usar.
 
 ## Temas
 
@@ -95,8 +95,8 @@ Também dá para definir as [cores exatas, as fontes e os raios](packages/tokens
 
 | Pacote                                         | Para que serve                                              | Versão                                                                                                                        |
 | ---------------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| [`@azio-ui/react`](packages/react/README.md)   | Componentes React para Web                                  | [![npm](https://img.shields.io/npm/v/%40azio-ui%2Freact?label=&color=2563eb)](https://www.npmjs.com/package/@azio-ui/react)   |
-| [`@azio-ui/tokens`](packages/tokens/README.md) | Cores, espaços e fontes, em CSS e JavaScript; gera os temas | [![npm](https://img.shields.io/npm/v/%40azio-ui%2Ftokens?label=&color=2563eb)](https://www.npmjs.com/package/@azio-ui/tokens) |
+| [`@azio-ui/react`](packages/react/README.md)   | Componentes React para Web                                  | [![npm](https://img.shields.io/npm/v/%40azio-ui%2Freact?label=&color=bdf36b)](https://www.npmjs.com/package/@azio-ui/react)   |
+| [`@azio-ui/tokens`](packages/tokens/README.md) | Cores, espaços e fontes, em CSS e JavaScript; gera os temas | [![npm](https://img.shields.io/npm/v/%40azio-ui%2Ftokens?label=&color=bdf36b)](https://www.npmjs.com/package/@azio-ui/tokens) |
 
 O Azio está em `0.x`: uma versão `minor` pode trazer mudanças que quebram, sempre descritas no
 [histórico](packages/react/CHANGELOG.md).

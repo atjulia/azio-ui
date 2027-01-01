@@ -55,6 +55,8 @@ crie uma nova que a substitua e marque a antiga como `Substituída por ADR-NNNN`
 | [0048](0048-toast-dentro-do-dialogo.md)                      | Toast dentro do diálogo aberto                            | Aceita |
 | [0049](0049-opcoes-no-menu.md)                               | Opções no Menu, com a atual marcada                       | Aceita |
 | [0050](0050-tempo-do-toast.md)                               | Todo Toast some em 5 segundos                             | Aceita |
+| [0051](0051-cor-principal.md)                                | Cor principal do Azio                                     | Aceita |
+| [0052](0052-site-de-documentacao.md)                         | Site de documentação próprio                              | Aceita |
 
 ## Modelo
 

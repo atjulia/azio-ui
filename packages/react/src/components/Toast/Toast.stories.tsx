@@ -22,7 +22,7 @@ import { toast } from './toastStore.js';
  * Some em 5 segundos, também quando tem uma ação, e a contagem para com o ponteiro ou o foco nele. O que a ação faz
  * precisa existir em outro lugar da tela. Para o que a pessoa não pode perder, use `persistent`.
  *
- * Com um `Dialog` ou um `Drawer` aberto, os Toasts vão para dentro dele. Veja em `InDrawer`.
+ * Com um `Dialog` ou um `Drawer` aberto, os Toasts vão para dentro dele. Veja o exemplo "Com um painel aberto".
  */
 const meta = {
   title: 'Components/Toast',
@@ -102,6 +102,7 @@ const guests = ['Ana Souza', 'Bruno Lima', 'Carla Dias'];
 export const InDrawer: Story = {
   // A second Toaster on the same page would show everything twice.
   tags: ['!autodocs'],
+  parameters: { docs: { story: { inline: false, iframeHeight: 560 } } },
   render: function Render(args) {
     const [open, setOpen] = useState(false);
     const [names, setNames] = useState(guests);

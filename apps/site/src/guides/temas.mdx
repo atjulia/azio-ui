@@ -1,0 +1,82 @@
+import { BrandPicker } from '../parts/BrandPicker.tsx';
+import { Settings } from './Settings.tsx';
+import { Field, Label } from '@azio-ui/react';
+
+## Claro e escuro
+
+O tema segue a preferência do sistema. Para fixar um, use `data-theme="light"` ou `data-theme="dark"` em `<html>`, ou em qualquer elemento para mudar só aquela parte da página.
+
+```html
+<html data-theme="dark"></html>
+```
+
+## Cores da marca
+
+O Azio tem duas cores principais, e a aplicação pode trocar as duas:
+
+- **`action`:** o que a pessoa pode fazer. É o botão principal: por padrão, um verde-lima (`#bdf36b`) com texto escuro.
+- **`accent`:** o que está selecionado, focado ou é link. Por padrão, é o mesmo verde, mais escuro no tema claro para ter contraste.
+
+Escolha uma cor para ver as duas mudarem, aqui e no resto do site:
+
+<Demo>
+  <div className="theme-demo">
+    <Field>
+      <Label>Cor da marca</Label>
+      <BrandPicker />
+    </Field>
+    <Settings />
+  </div>
+</Demo>
+
+Na sua aplicação, instale também o `@azio-ui/tokens`, gere o CSS e ponha na página, depois dos estilos do Azio:
+
+```tsx
+import { createThemeCss } from '@azio-ui/tokens';
+
+<style>{createThemeCss({ action: '#7c3aed', accent: '#7c3aed' })}</style>;
+```
+
+Hover, pressionado, cor do texto e tema escuro saem dessas cores. Quando a cor não tem contraste suficiente, ela é clareada ou escurecida só o necessário: um azul médio pode ficar um pouco mais escuro no botão, e um amarelo recebe texto preto.
+
+A função pode rodar no navegador, com uma cor escolhida por quem usa a aplicação. Só aceita `#rrggbb` e lança um erro com qualquer outro valor.
+
+## Um tema completo
+
+Para controlar tudo, passe também as cores exatas de cada tema, as fontes e os raios. O que você não informar continua com o padrão do Azio:
+
+```tsx
+createThemeCss({
+  action: '#18181b',
+  light: { 'bg.canvas': '#f1f1f3', 'text.subtle': '#5d5d66' },
+  dark: { 'bg.canvas': '#09090b', 'text.subtle': '#a5a5ae' },
+  font: {
+    body: 'Geist, sans-serif',
+    heading: "'Bricolage Grotesque', sans-serif",
+    headingWeight: 650,
+  },
+  radius: { sm: 8, md: 10, lg: 14 },
+});
+```
+
+O editor completa os nomes das cores. As cores exatas vencem as que saem de `action` e `accent`. As fontes precisam ser carregadas pela aplicação.
+
+## Confira o contraste
+
+Cores exatas não são ajustadas. `findContrastIssues` recebe o mesmo tema e devolve os pares que não passam no WCAG AA. Ponha em um teste da sua aplicação:
+
+```ts
+import { findContrastIssues } from '@azio-ui/tokens';
+
+expect(findContrastIssues(theme)).toEqual([]);
+```
+
+## Outros tokens
+
+Espaço, tamanhos de texto e sombras podem ser trocados em CSS. A lista está em [Tokens](/guias/tokens/).
+
+```css
+:root {
+  --azio-font-size-sm: 0.9375rem;
+}
+```
