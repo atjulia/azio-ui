@@ -1,6 +1,6 @@
 {
   "name": "@azio-ui/react",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Componentes React acessíveis, com validação de formulários e temas claro e escuro. Sem dependências de terceiros.",
   "license": "MIT",
   "author": "Julia Karolina Atanazio",
